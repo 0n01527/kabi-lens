@@ -12,10 +12,10 @@
     "is_loanword": false,
     "image": "signs/s01.webp",
     "target_box": [
-      0.4219,
-      0.3776,
-      0.2257,
-      0.3255
+      0.3333,
+      0.2596,
+      0.3333,
+      0.4808
     ],
     "image_credit": {
       "title": "Ilsan by night",
@@ -23,7 +23,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/30139045@N00/2882513575",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -39,10 +39,10 @@
     "is_loanword": false,
     "image": "signs/s02.webp",
     "target_box": [
-      0.283,
-      0.2539,
-      0.4167,
-      0.2083
+      0.25,
+      0.3047,
+      0.5,
+      0.25
     ],
     "image_credit": {
       "title": "Route 2 - Jeju Olle, Korea",
@@ -50,7 +50,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/71035721@N00/5198720241",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -66,10 +66,10 @@
     "is_loanword": false,
     "image": "signs/s03.webp",
     "target_box": [
-      0.2917,
-      0.3819,
-      0.4167,
-      0.3819
+      0.275,
+      0.3321,
+      0.45,
+      0.4128
     ],
     "image_credit": {
       "title": "Motel on the evacuation route",
@@ -77,7 +77,7 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://www.flickr.com/photos/97304820@N00/6080708533",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -104,7 +104,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/38102502@N07/3541492631",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -120,10 +120,10 @@
     "is_loanword": false,
     "image": "signs/s05.webp",
     "target_box": [
-      0.4618,
-      0.5234,
-      0.191,
-      0.1745
+      0.3553,
+      0.3669,
+      0.2895,
+      0.2643
     ],
     "image_credit": {
       "title": "Insa-Dong - Séoul Corée du Sud",
@@ -131,7 +131,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/10921955@N02/8323940320",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -147,10 +147,10 @@
     "is_loanword": false,
     "image": "signs/s06.webp",
     "target_box": [
-      0.2652,
-      0.6156,
-      0.1768,
-      0.3785
+      0.3875,
+      0.5103,
+      0.225,
+      0.4822
     ],
     "image_credit": {
       "title": "Korean Food Stalls",
@@ -158,7 +158,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/51648834@N00/3053736127",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -174,10 +174,10 @@
     "is_loanword": false,
     "image": "signs/s07.webp",
     "target_box": [
-      0.4336,
-      0.1499,
-      0.2112,
-      0.4376
+      0.3533,
+      0.1967,
+      0.2933,
+      0.6083
     ],
     "image_credit": {
       "title": "Eccentric entertainer in Namdaemun Market, Seoul, South Korea",
@@ -185,7 +185,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/126817823@N08/15150611521",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -201,10 +201,10 @@
     "is_loanword": false,
     "image": "signs/s08.webp",
     "target_box": [
-      0.3872,
-      0.3021,
-      0.2431,
-      0.0755
+      0.3333,
+      0.4143,
+      0.3333,
+      0.1036
     ],
     "image_credit": {
       "title": "Seoul - Street Sign",
@@ -212,7 +212,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/55254782@N00/2031429860",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -228,10 +228,10 @@
     "is_loanword": false,
     "image": "signs/s09.webp",
     "target_box": [
-      0.4512,
-      0.041,
-      0.3086,
-      0.2196
+      0.3119,
+      0.05,
+      0.3762,
+      0.2679
     ],
     "image_credit": {
       "title": "“Live fast. Die young. Be wild. Have fun.” ―Lana Del Rey 🇰🇷 🌃",
@@ -239,7 +239,7 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://www.flickr.com/photos/30760976@N04/25898607501",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -255,10 +255,10 @@
     "is_loanword": false,
     "image": "signs/s10.webp",
     "target_box": [
-      0.2392,
-      0.0588,
-      0.202,
-      0.4588
+      0.305,
+      0.075,
+      0.2575,
+      0.5854
     ],
     "image_credit": {
       "title": "Namdaemun Market - Seoul, South Korea",
@@ -266,34 +266,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/17616316@N00/5748329630",
-      "modified": "cropped and resized"
-    }
-  },
-  {
-    "id": "s11",
-    "text": "금연구역",
-    "romanization": "geumyeonguyeok",
-    "pronunciation": "[그면구역]",
-    "meaning_en": "No-smoking area",
-    "description_en": "Smoking is not allowed here — fines are common.",
-    "category": "warning",
-    "difficulty": 3,
-    "tip_en": "ㅁ batchim moves to the empty ㅇ: 금연 → [그면].",
-    "is_loanword": false,
-    "image": "signs/s11.webp",
-    "target_box": [
-      0.7188,
-      0.2832,
-      0.1562,
-      0.0391
-    ],
-    "image_credit": {
-      "title": "no smoking in the loo, please 🚽",
-      "author": "anokarina",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/30760976@N04/25902155446",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -309,10 +282,10 @@
     "is_loanword": false,
     "image": "signs/s12.webp",
     "target_box": [
-      0.5174,
-      0.4622,
-      0.1042,
-      0.1992
+      0.4211,
+      0.3491,
+      0.1579,
+      0.3018
     ],
     "image_credit": {
       "title": "홍연시장 정류장 근처에 있는 포장마차. 진짜 짱 맛있다!",
@@ -320,7 +293,7 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://www.flickr.com/photos/28021450@N05/8542690018",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -336,10 +309,10 @@
     "is_loanword": false,
     "image": "signs/s13.webp",
     "target_box": [
-      0.0658,
-      0.3831,
-      0.2199,
-      0.3944
+      0.0833,
+      0.25,
+      0.2786,
+      0.5
     ],
     "image_credit": {
       "title": "Insadong Seoul South Korea HDR",
@@ -347,7 +320,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/76771463@N02/7207255180",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -374,7 +347,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/34255186@N05/6630075003",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -390,10 +363,10 @@
     "is_loanword": false,
     "image": "signs/s15.webp",
     "target_box": [
-      0.3922,
-      0.5956,
-      0.2784,
-      0.0926
+      0.3028,
+      0.4354,
+      0.3944,
+      0.1313
     ],
     "image_credit": {
       "title": "Jeonju, South Korea",
@@ -401,7 +374,7 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/17616316@N00/5748332819",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
@@ -417,10 +390,10 @@
     "is_loanword": false,
     "image": "signs/s16.webp",
     "target_box": [
-      0.5586,
-      0.2518,
-      0.2246,
-      0.1435
+      0.3289,
+      0.3254,
+      0.3158,
+      0.1479
     ],
     "image_credit": {
       "title": "",
@@ -428,26 +401,26 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://www.flickr.com/photos/39824398@N06/52393442269",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   },
   {
     "id": "s17",
-    "text": "출입구",
-    "romanization": "churipgu",
-    "pronunciation": "[추립꾸]",
-    "meaning_en": "Entrance / Exit",
-    "description_en": "A subway exit pole: exit number 2 of 성신여대입구 Station.",
+    "text": "성신여대입구",
+    "romanization": "seongsinyeodaeipgu",
+    "pronunciation": "[성신녀대입꾸]",
+    "meaning_en": "Sungshin Women’s Univ. Station",
+    "description_en": "A subway exit pole. Many station names end with 입구 (entrance): “the entrance to Sungshin Women’s University”.",
     "category": "transport",
     "difficulty": 3,
-    "tip_en": "ㄹ moves to the empty ㅇ (출입 → [추립]), and ㅂ makes ㄱ tense (→ [꾸]).",
+    "tip_en": "Read top to bottom. 입구 = entrance; ㅂ makes the next ㄱ tense → [입꾸].",
     "is_loanword": false,
     "image": "signs/s17.webp",
     "target_box": [
-      0.4648,
-      0.167,
-      0.1016,
-      0.0779
+      0.4267,
+      0.1562,
+      0.1567,
+      0.575
     ],
     "image_credit": {
       "title": "Sungshin Women's Univ. Station Exit 2 Pole Sign 1.jpg",
@@ -455,7 +428,7 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=74887048",
-      "modified": "cropped and resized"
+      "modified": "cropped, resized and colour-adjusted"
     }
   }
 ]

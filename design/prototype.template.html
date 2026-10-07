@@ -403,7 +403,7 @@ a{color:var(--brand)}
 /* Content: generated from content/signs.json + content/hangul_chart.json (see tools/build_prototype.py) */
 const RAW=/*SIGNS_JSON*/[];
 const CHART=/*CHART_JSON*/{};
-const IMG_DIR='../assets/', AUDIO_DIR='../assets/audio/';
+const IMG_DIR='../assets/';
 const CATS=[
   {k:'food',l:'Food',e:'🍜'},{k:'transport',l:'Transport',e:'🚇'},{k:'shopping',l:'Shopping',e:'🛍️'},{k:'health',l:'Health',e:'💊'},
   {k:'service',l:'Services',e:'✂️'},{k:'public',l:'Public',e:'🚻'},{k:'warning',l:'Warnings',e:'⚠️'}];
@@ -412,7 +412,7 @@ const SIGNS=RAW.map(s=>({id:s.id,text:s.text,rom:s.romanization,pron:s.pronuncia
 const BY=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 const catImg=k=>(SIGNS.find(s=>s.cat===k)||SIGNS[0]).img;
 const cons=CHART.consonants, vow=CHART.vowels, fin=CHART.finals;
-const AUDIO=Object.fromEntries([...SIGNS.map(s=>[s.text,s.id+'.mp3']),...cons.map((r,i)=>[r[2],'jamo_c'+String(i+1).padStart(2,'0')+'.mp3']),...vow.map((r,i)=>[r[2],'jamo_v'+String(i+1).padStart(2,'0')+'.mp3']),...fin.map((r,i)=>[r[2],'jamo_f'+String(i+1).padStart(2,'0')+'.mp3'])]);
+/* Pronunciation: device text-to-speech (ko-KR). Typecast voice files are NOT bundled (licence check pending, PRD_SRS R5). */
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const credit=s=>`📷 ${esc(s.credit.author)} · ${esc(s.credit.license)}`;
 
@@ -626,7 +626,7 @@ setcats:()=>`<div class="screen">${backbar('Topics')}<div class="scroll"><p clas
 credits:()=>`<div class="screen">${backbar('Credits')}<div class="scroll pad" style="line-height:1.5">
   <p class="muted" style="font-weight:700;margin-bottom:8px">Photos are used under Creative Commons licenses. They were cropped and resized for the app.</p>
   ${SIGNS.map(s=>`<div style="display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0"><img src="${s.img}" alt="" style="width:44px;height:58px;border-radius:10px;object-fit:cover"><div style="font-size:13px;font-weight:700"><b class="ko" style="font-size:15px">${s.text}</b><br>${esc(s.credit.title||'Untitled')} — ${esc(s.credit.author)}<br><a href="${s.credit.license_url}" target="_blank" rel="noopener">${esc(s.credit.license)}</a> · <a href="${s.credit.source_url}" target="_blank" rel="noopener">source</a></div></div>`).join('')}
-  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px">Voice: 필재 (Piljae) by <a href="https://typecast.ai" target="_blank" rel="noopener">Typecast</a>.</p>
+  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px">Voice: your phone’s Korean text-to-speech.</p>
   <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">Fonts: Nunito, Noto Sans KR (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</p></div></div>`,
 
 chart:()=>{const t=S.chartTab,list=t===0?cons:vow;
@@ -663,7 +663,7 @@ function dialog({title,body,btns,opts}){overlay.innerHTML=`<div class="dialog-wr
   <div class="btns">${btns.map((b,i)=>`<button data-dlg="${i}" class="${b.kind==='text'?'textbtn':'btn3d '+(b.kind||'blue')}" ${b.kind==='danger'?'style="--c:var(--danger);--d:#D33131"':''}>${b.l}</button>`).join('')}</div></div></div>`;dlg={btns,opts}}
 function quitDialog(){setId('DLG-01 Quit session');dialog({title:'Quit this session?',body:'Your progress so far is saved. You can continue later from Home.',btns:[{l:'Keep learning',kind:'blue',fn:closeOverlay},{l:'Quit',kind:'text',fn:()=>go('home')}]})}
 function resetDialog(){setId('DLG-02 Reset progress');dialog({title:'Reset all progress?',body:'This deletes your streak, stats and review schedule. Saved signs stay. This can’t be undone.',btns:[{l:'Reset',kind:'danger',fn:()=>{for(const id in S.progress){const p=S.progress[id];S.progress[id]={box:0,next:0,seen:0,known:0,unknown:0,mastered:false,saved:p.saved,savedAt:p.savedAt}}S.stats={streak:0,last:null,sessions:0,days:{},done:{}};S.session=null;closeOverlay();render();toast('Progress reset')}},{l:'Cancel',kind:'text',fn:closeOverlay}]})}
-function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:'Audio not available',body:'This sign’s voice file isn’t installed and your phone has no Korean voice. Install a Korean text-to-speech voice in system settings.',btns:[{l:'Open settings',kind:'blue',fn:()=>{S.ttsWarned=true;closeOverlay();toast('Would open system TTS settings')}},{l:'Not now',kind:'text',fn:()=>{S.ttsWarned=true;closeOverlay()}}]})}
+function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:'Audio not available',body:'Your phone has no Korean voice yet. Install a Korean text-to-speech voice in system settings to hear pronunciations.',btns:[{l:'Open settings',kind:'blue',fn:()=>{S.ttsWarned=true;closeOverlay();toast('Would open system TTS settings')}},{l:'Not now',kind:'text',fn:()=>{S.ttsWarned=true;closeOverlay()}}]})}
 function choiceDialog(title,list,cur,apply){dialog({title,opts:list.map(v=>({l:String(v.l??v),on:(v.v??v)===cur,v:v.v??v})),btns:[{l:'Cancel',kind:'text',fn:closeOverlay}]});dlg.pick=v=>{apply(v);closeOverlay();render()}}
 let toastT;function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;
   t.style.bottom=['home','wordbook','progress','settings'].includes(S.screen)?'80px':(S.screen==='session'?'150px':'24px');document.getElementById('phone').appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
@@ -672,13 +672,10 @@ function confetti(){const box=document.createElement('div');box.className='confe
   document.getElementById('phone').appendChild(box);setTimeout(()=>box.remove(),1600);const c=document.getElementById('cnt');if(c&&S.lastResult)setTimeout(()=>c.textContent=S.lastResult.streak,600)}
 function flash(txt){const f=document.createElement('div');f.className='flash';f.textContent=txt;document.getElementById('phone').appendChild(f);setTimeout(()=>f.remove(),720)}
 
-/* Audio: Typecast clips (필재) with device-TTS fallback (FR-21/22) + tiny UI sounds */
+/* Audio: device TTS only (FR-21/22) + tiny UI sounds */
 function koVoice(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).find(v=>/^ko/i.test(v.lang))}
 let cur=null;const setPlaying=on=>document.querySelectorAll('.speak').forEach(b=>b.classList.toggle('playing',on));
-function speak(text,auto){if(!S.settings.sound&&auto)return;const file=AUDIO[text];if(cur){cur.pause();cur=null}if(window.speechSynthesis)speechSynthesis.cancel();
-  if(file){const a=new Audio(AUDIO_DIR+file);cur=a;a.playbackRate=S.settings.rate;a.preservesPitch=true;let fell=false;const fb=()=>{if(fell)return;fell=true;setPlaying(false);deviceSpeak(text,auto)};
-    a.onerror=fb;a.onended=()=>setPlaying(false);setPlaying(true);a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){setPlaying(false);return}fb()});return}
-  deviceSpeak(text,auto)}
+function speak(text,auto){if(!S.settings.sound&&auto)return;if(cur){cur.pause();cur=null}if(window.speechSynthesis)speechSynthesis.cancel();deviceSpeak(text,auto)}
 function deviceSpeak(text,auto){if(!window.speechSynthesis||!koVoice()){if(!auto&&!S.ttsWarned)ttsDialog();else if(!auto)toast('Korean voice not available');return}
   const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.voice=koVoice();u.rate=S.settings.rate;setPlaying(true);u.onend=u.onerror=()=>setPlaying(false);speechSynthesis.speak(u)}
 let actx;function blip(ok){if(!S.settings.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';

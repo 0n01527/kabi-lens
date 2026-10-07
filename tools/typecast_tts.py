@@ -11,9 +11,10 @@ How it saves credits
   * --max-chars stops before going over a budget (default 2000 per run).
 
 Where files go
-  voice_cache/typecast/  (git-ignored; NOT bundled into the app).
-  Typecast audio stays out of the app until the licence for in-app use is confirmed
-  (free plan = non-commercial + attribution required). See docs/PRD_SRS.md R5.
+  voice_cache/typecast/  (git-ignored, never pushed).
+  This project is for PERSONAL, NON-COMMERCIAL learning, which the Typecast free plan allows
+  as long as the audio is credited ("Voice: Typecast"). The personal build of the app/prototype
+  plays these cached files; nothing is published or sold. Re-check the licence before any public release.
 
 Usage
     set TYPECAST_API_KEY=...                  (Windows)   /  export TYPECAST_API_KEY=...  (macOS/Linux)
@@ -90,6 +91,14 @@ def synthesize(text: str, key: str) -> bytes:
         raise RuntimeError(f"Typecast {e.code}: {e.read().decode('utf-8', 'replace')[:300]}") from None
 
 
+def write_manifest(manifest):
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # manifest.js lets the HTML prototype find the cached files even when opened from file://
+    (OUT_DIR / "manifest.js").write_text(
+        "window.TYPECAST_VOICE=" + json.dumps({"voice": VOICE_NAME, "files": manifest.get("files", {})}, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="only report what would be downloaded")
@@ -111,6 +120,8 @@ def main():
             todo.append((t, fname))
 
     chars = sum(len(t) for t, _ in todo)
+    if not todo and files:
+        write_manifest({**manifest, "files": files})  # keep manifest.js in sync, no API call
     print(f"cached: {len(files) - len(todo)}  to download: {len(todo)}  (~{chars} credits)")
     if args.dry_run or not todo:
         return
@@ -130,10 +141,10 @@ def main():
     manifest.update({
         "voice": VOICE_NAME, "voice_id": VOICE_ID, "model": MODEL, "emotion_preset": EMOTION_PRESET,
         "generated_with": "Typecast API (https://typecast.ai)", "attribution": TYPECAST_ATTRIBUTION,
-        "licence_note": "Free plan: non-commercial use only, credit 'Voice: Typecast' when published.",
+        "licence_note": "Personal, non-commercial learning use (Typecast free plan). Credit: Voice by Typecast (필재).",
         "files": files,
     })
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_manifest(manifest)
     print("manifest updated")
 
 

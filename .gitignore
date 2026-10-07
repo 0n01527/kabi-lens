@@ -34,3 +34,6 @@ Thumbs.db
 # Secrets (Typecast API key etc.)
 .env
 *.key
+
+# Typecast voice cache (downloaded once, not bundled into the app)
+voice_cache/

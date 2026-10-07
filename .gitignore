@@ -30,3 +30,7 @@ ios/Runner.xcworkspace/xcuserdata/
 # OS
 .DS_Store
 Thumbs.db
+
+# Secrets (Typecast API key etc.)
+.env
+*.key

@@ -149,12 +149,12 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .scard.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:24px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#222;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .face img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.face .shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
-.face .topshade{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(rgba(0,0,0,.45),transparent);pointer-events:none}
-.target{position:absolute;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 2000px rgba(0,0,0,.28),0 0 18px rgba(255,255,255,.6);pointer-events:none;animation:targetPulse 1.8s ease-in-out infinite}
+.face .shade{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.face .topshade{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(rgba(0,0,0,.35),transparent);pointer-events:none}
+.target{position:absolute;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 14px rgba(255,255,255,.55);pointer-events:none;animation:targetPulse 2.2s ease-in-out infinite}
 .target::after{content:"READ THIS";position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#fff;color:#111;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 8px;border-radius:8px;white-space:nowrap}
 .target.below::after{top:auto;bottom:-30px}
-@keyframes targetPulse{0%,100%{box-shadow:0 0 0 2000px rgba(0,0,0,.28),0 0 10px rgba(255,255,255,.4)}50%{box-shadow:0 0 0 2000px rgba(0,0,0,.28),0 0 24px rgba(255,255,255,.9)}}
+@keyframes targetPulse{0%,100%{box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 8px rgba(255,255,255,.35)}50%{box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 20px rgba(255,255,255,.85)}}
 .badge{position:absolute;top:14px;left:14px;z-index:3;font-size:11px;font-weight:900;color:#fff;padding:5px 9px;border-radius:9px;letter-spacing:.08em}
 .badge.new{background:var(--known)} .badge.review{background:var(--brand)} .badge.again{background:var(--unknown)}
 .meta{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
@@ -399,6 +399,7 @@ a{color:var(--brand)}
 </div>
 <button class="panel-fab" id="fab" aria-label="Prototype menu"><span class="ms">tune</span></button>
 
+<script src="../voice_cache/typecast/manifest.js" onerror="window.TYPECAST_VOICE=null"></script>
 <script>
 /* Content: generated from content/signs.json + content/hangul_chart.json (see tools/build_prototype.py) */
 const RAW=/*SIGNS_JSON*/[];
@@ -412,7 +413,10 @@ const SIGNS=RAW.map(s=>({id:s.id,text:s.text,rom:s.romanization,pron:s.pronuncia
 const BY=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 const catImg=k=>(SIGNS.find(s=>s.cat===k)||SIGNS[0]).img;
 const cons=CHART.consonants, vow=CHART.vowels, fin=CHART.finals;
-/* Pronunciation: device text-to-speech (ko-KR). Typecast voice files are NOT bundled (licence check pending, PRD_SRS R5). */
+/* Pronunciation: Typecast voice 필재 downloaded ONCE into voice_cache/ (personal, non-commercial use),
+   loaded via voice_cache/typecast/manifest.js. No API call at runtime. Falls back to device TTS. */
+const VOICE_DIR='../voice_cache/typecast/';
+const TC=()=>window.TYPECAST_VOICE&&window.TYPECAST_VOICE.files||{};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const credit=s=>`📷 ${esc(s.credit.author)} · ${esc(s.credit.license)}`;
 
@@ -626,7 +630,7 @@ setcats:()=>`<div class="screen">${backbar('Topics')}<div class="scroll"><p clas
 credits:()=>`<div class="screen">${backbar('Credits')}<div class="scroll pad" style="line-height:1.5">
   <p class="muted" style="font-weight:700;margin-bottom:8px">Photos are used under Creative Commons licenses. They were cropped and resized for the app.</p>
   ${SIGNS.map(s=>`<div style="display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0"><img src="${s.img}" alt="" style="width:44px;height:58px;border-radius:10px;object-fit:cover"><div style="font-size:13px;font-weight:700"><b class="ko" style="font-size:15px">${s.text}</b><br>${esc(s.credit.title||'Untitled')} — ${esc(s.credit.author)}<br><a href="${s.credit.license_url}" target="_blank" rel="noopener">${esc(s.credit.license)}</a> · <a href="${s.credit.source_url}" target="_blank" rel="noopener">source</a></div></div>`).join('')}
-  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px">Voice: your phone’s Korean text-to-speech.</p>
+  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px">${Object.keys(TC()).length?'Voice: 필재 (Piljae) by <a href="https://typecast.ai" target="_blank" rel="noopener">Typecast</a> — personal, non-commercial learning use.':'Voice: your phone’s Korean text-to-speech. (Run tools/typecast_tts.py to use the Typecast voice 필재.)'}</p>
   <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">Fonts: Nunito, Noto Sans KR (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</p></div></div>`,
 
 chart:()=>{const t=S.chartTab,list=t===0?cons:vow;
@@ -672,10 +676,13 @@ function confetti(){const box=document.createElement('div');box.className='confe
   document.getElementById('phone').appendChild(box);setTimeout(()=>box.remove(),1600);const c=document.getElementById('cnt');if(c&&S.lastResult)setTimeout(()=>c.textContent=S.lastResult.streak,600)}
 function flash(txt){const f=document.createElement('div');f.className='flash';f.textContent=txt;document.getElementById('phone').appendChild(f);setTimeout(()=>f.remove(),720)}
 
-/* Audio: device TTS only (FR-21/22) + tiny UI sounds */
+/* Audio: cached Typecast clip → device TTS fallback (FR-21/22) + tiny UI sounds */
 function koVoice(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).find(v=>/^ko/i.test(v.lang))}
 let cur=null;const setPlaying=on=>document.querySelectorAll('.speak').forEach(b=>b.classList.toggle('playing',on));
-function speak(text,auto){if(!S.settings.sound&&auto)return;if(cur){cur.pause();cur=null}if(window.speechSynthesis)speechSynthesis.cancel();deviceSpeak(text,auto)}
+function speak(text,auto){if(!S.settings.sound&&auto)return;if(cur){cur.pause();cur=null}if(window.speechSynthesis)speechSynthesis.cancel();
+  const f=TC()[text];if(f){const a=new Audio(VOICE_DIR+f);cur=a;a.playbackRate=S.settings.rate;a.preservesPitch=true;let fell=false;const fb=()=>{if(fell)return;fell=true;setPlaying(false);deviceSpeak(text,auto)};
+    a.onerror=fb;a.onended=()=>setPlaying(false);setPlaying(true);a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){setPlaying(false);return}fb()});return}
+  deviceSpeak(text,auto)}
 function deviceSpeak(text,auto){if(!window.speechSynthesis||!koVoice()){if(!auto&&!S.ttsWarned)ttsDialog();else if(!auto)toast('Korean voice not available');return}
   const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.voice=koVoice();u.rate=S.settings.rate;setPlaying(true);u.onend=u.onerror=()=>setPlaying(false);speechSynthesis.speak(u)}
 let actx;function blip(ok){if(!S.settings.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';

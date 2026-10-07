@@ -7,10 +7,10 @@
 - 플랫폼: Flutter (Android / iOS)
 - 문서: [PRD + SRS](docs/PRD_SRS.md)
 - 디자인: [인터랙티브 프로토타입](design/prototype.html) — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
-- 간판 사진: 실제 한국 거리 사진 17장(CC0 / CC BY / CC BY-SA, `assets/signs/`). 출처는 `content/signs.json`의 `image_credit`과 앱 Credits 화면에 있습니다.
-- 발음 음성: 앱은 기기 TTS(ko-KR)를 사용합니다. Typecast 음성(성우 필재)은 라이선스 확인 전까지 앱에 넣지 않고, 개발자 PC의 `voice_cache/`에만 한 번 내려받아 둡니다.
+- 간판 사진: 실제 한국 거리 사진 16장(CC0 / CC BY / CC BY-SA, `assets/signs/`). 출처는 `content/signs.json`의 `image_credit`과 앱 Credits 화면에 있습니다.
+- 발음 음성: Typecast 성우 **필재** 음성을 개발자 PC에 **한 번만 내려받아** 재사용합니다(개인 학습용·비상업). 받아 둔 음성이 없으면 기기 TTS로 읽습니다.
 
-## Typecast 음성 내려받기 (선택, 앱에는 포함하지 않음)
+## Typecast 음성 내려받기 (한 번만)
 
 한 번 내려받은 음성은 해시 기준으로 캐시되어, 다시 실행해도 API를 호출하지 않습니다(크레딧 0).
 
@@ -20,8 +20,8 @@ set TYPECAST_API_KEY=발급받은_키           # Windows (cmd). 키는 절대 �
 python tools/typecast_tts.py             # 없는 파일만 내려받기 → voice_cache/typecast/
 ```
 
-- 무료 플랜 음성은 **비상업적 용도만** 가능하고 **"Typecast로 제작" 출처 표기가 필요**합니다.
-- `voice_cache/`는 `.gitignore`에 있어 저장소와 앱에 들어가지 않습니다.
+- 이 프로젝트는 **개인 학습용(비상업)** 입니다. Typecast 무료 플랜은 이 경우 출처 표기("Voice: Typecast")를 조건으로 사용을 허용합니다. 판매·공개 배포를 하게 되면 라이선스를 다시 확인하세요.
+- `voice_cache/`는 `.gitignore`에 있어 GitHub에 올라가지 않습니다. 프로토타입은 `voice_cache/typecast/manifest.js`가 있으면 그 음성을 재생합니다.
 
 ## 프로토타입 빌드
 

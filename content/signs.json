@@ -1,0 +1,572 @@
+[
+  {
+    "id": "s01",
+    "text": "카페",
+    "romanization": "kape",
+    "pronunciation": null,
+    "meaning_en": "Cafe",
+    "description_en": "Coffee shop. One of the most common signs on any Korean street.",
+    "category": "food",
+    "difficulty": 1,
+    "tip_en": "A loanword from “café”: 카 = ka, 페 = pe.",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s01.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s02",
+    "text": "치킨",
+    "romanization": "chikin",
+    "pronunciation": null,
+    "meaning_en": "Fried chicken",
+    "description_en": "Korean fried chicken restaurant. Often open late.",
+    "category": "food",
+    "difficulty": 1,
+    "tip_en": "Loanword: 치 = chi, 킨 = kin.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s02.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s03",
+    "text": "분식",
+    "romanization": "bunsik",
+    "pronunciation": null,
+    "meaning_en": "Snack food",
+    "description_en": "Cheap snack restaurant: tteokbokki, gimbap, ramyeon.",
+    "category": "food",
+    "difficulty": 2,
+    "tip_en": "ㄴ batchim in 분, ㄱ batchim in 식.",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s03.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s04",
+    "text": "식당",
+    "romanization": "sikdang",
+    "pronunciation": "[식땅]",
+    "meaning_en": "Restaurant",
+    "description_en": "A general restaurant, usually serving Korean home-style meals.",
+    "category": "food",
+    "difficulty": 2,
+    "tip_en": "ㄱ batchim makes the next ㄷ tense: 당 → [땅].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s04.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s05",
+    "text": "국밥",
+    "romanization": "gukbap",
+    "pronunciation": "[국빱]",
+    "meaning_en": "Rice soup",
+    "description_en": "Hot soup with rice. A classic, filling meal.",
+    "category": "food",
+    "difficulty": 3,
+    "tip_en": "ㄱ batchim makes the next ㅂ tense: 밥 → [빱].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s05.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s06",
+    "text": "닭갈비",
+    "romanization": "dakgalbi",
+    "pronunciation": "[닥깔비]",
+    "meaning_en": "Spicy stir-fried chicken",
+    "description_en": "Chicken stir-fried with chili paste on a big pan, famous in Chuncheon.",
+    "category": "food",
+    "difficulty": 3,
+    "tip_en": "ㄺ before a consonant is read as ㄱ: 닭 → [닥], then 갈 → [깔].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s06.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s07",
+    "text": "출구",
+    "romanization": "chulgu",
+    "pronunciation": null,
+    "meaning_en": "Exit",
+    "description_en": "Way out. In subway stations it comes with a number (e.g. 3번 출구 = Exit 3).",
+    "category": "transport",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s07.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s08",
+    "text": "지하철",
+    "romanization": "jihacheol",
+    "pronunciation": null,
+    "meaning_en": "Subway",
+    "description_en": "Subway / metro. Look for it at stairs going underground.",
+    "category": "transport",
+    "difficulty": 2,
+    "tip_en": "지 + 하 + 철 — ㄹ batchim at the end.",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s08.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s09",
+    "text": "버스 정류장",
+    "romanization": "beoseu jeongnyujang",
+    "pronunciation": "[버스 정뉴장]",
+    "meaning_en": "Bus stop",
+    "description_en": "Where city buses stop. Usually has a route map and arrival screen.",
+    "category": "transport",
+    "difficulty": 3,
+    "tip_en": "ㅇ batchim + ㄹ → ㄹ sounds like ㄴ: 정류 → [정뉴].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s09.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s10",
+    "text": "택시",
+    "romanization": "taeksi",
+    "pronunciation": null,
+    "meaning_en": "Taxi",
+    "description_en": "Taxi stand. Line up here to get a taxi.",
+    "category": "transport",
+    "difficulty": 1,
+    "tip_en": "Loanword: 택 = taek, 시 = si.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s10.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s11",
+    "text": "편의점",
+    "romanization": "pyeonuijeom",
+    "pronunciation": "[펴니점]",
+    "meaning_en": "Convenience store",
+    "description_en": "24-hour shop for snacks, drinks, transit card top-ups.",
+    "category": "shopping",
+    "difficulty": 3,
+    "tip_en": "ㄴ moves to the empty ㅇ, and 의 often sounds like 이: [펴니점].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s11.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s12",
+    "text": "마트",
+    "romanization": "mateu",
+    "pronunciation": null,
+    "meaning_en": "Mart / supermarket",
+    "description_en": "Grocery store or supermarket.",
+    "category": "shopping",
+    "difficulty": 1,
+    "tip_en": "Loanword from “mart”. 트 = teu.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s12.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s13",
+    "text": "시장",
+    "romanization": "sijang",
+    "pronunciation": null,
+    "meaning_en": "Market",
+    "description_en": "Traditional market with food stalls and shops.",
+    "category": "shopping",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s13.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s14",
+    "text": "세일",
+    "romanization": "seil",
+    "pronunciation": null,
+    "meaning_en": "Sale",
+    "description_en": "Discount sale. Often with a % number.",
+    "category": "shopping",
+    "difficulty": 1,
+    "tip_en": "Loanword from “sale”.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s14.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s15",
+    "text": "약국",
+    "romanization": "yakguk",
+    "pronunciation": "[약꾹]",
+    "meaning_en": "Pharmacy",
+    "description_en": "Where you buy medicine. Look for the character 藥.",
+    "category": "health",
+    "difficulty": 2,
+    "tip_en": "ㄱ batchim makes the next ㄱ tense: 국 → [꾹].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s15.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s16",
+    "text": "병원",
+    "romanization": "byeongwon",
+    "pronunciation": null,
+    "meaning_en": "Hospital / clinic",
+    "description_en": "Hospital or clinic. Small clinics are usually named after the specialty.",
+    "category": "health",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s16.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s17",
+    "text": "치과",
+    "romanization": "chigwa",
+    "pronunciation": "[치꽈]",
+    "meaning_en": "Dentist",
+    "description_en": "Dental clinic.",
+    "category": "health",
+    "difficulty": 3,
+    "tip_en": "In this word 과 is pronounced tense: [꽈].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s17.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s18",
+    "text": "호텔",
+    "romanization": "hotel",
+    "pronunciation": null,
+    "meaning_en": "Hotel",
+    "description_en": "Hotel.",
+    "category": "stay",
+    "difficulty": 1,
+    "tip_en": "Loanword from “hotel”.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s18.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s19",
+    "text": "게스트하우스",
+    "romanization": "geseuteuhauseu",
+    "pronunciation": null,
+    "meaning_en": "Guesthouse",
+    "description_en": "Budget accommodation, popular with travelers.",
+    "category": "stay",
+    "difficulty": 1,
+    "tip_en": "Loanword. Korean adds ㅡ to final sounds: guest → 게스트.",
+    "is_loanword": true,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s19.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s20",
+    "text": "숙박",
+    "romanization": "sukbak",
+    "pronunciation": "[숙빡]",
+    "meaning_en": "Lodging",
+    "description_en": "Accommodation available — often on motels and inns.",
+    "category": "stay",
+    "difficulty": 3,
+    "tip_en": "ㄱ batchim makes the next ㅂ tense: 박 → [빡].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s20.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s21",
+    "text": "은행",
+    "romanization": "eunhaeng",
+    "pronunciation": null,
+    "meaning_en": "Bank",
+    "description_en": "Bank. ATMs are often inside or next to it.",
+    "category": "service",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s21.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s22",
+    "text": "세탁소",
+    "romanization": "setakso",
+    "pronunciation": null,
+    "meaning_en": "Laundry / dry cleaner",
+    "description_en": "Dry cleaning and clothes repair.",
+    "category": "service",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s22.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s23",
+    "text": "미용실",
+    "romanization": "miyongsil",
+    "pronunciation": null,
+    "meaning_en": "Hair salon",
+    "description_en": "Hair salon.",
+    "category": "service",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s23.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s24",
+    "text": "화장실",
+    "romanization": "hwajangsil",
+    "pronunciation": null,
+    "meaning_en": "Restroom",
+    "description_en": "Toilet / restroom. Usually with a man and woman pictogram.",
+    "category": "public",
+    "difficulty": 2,
+    "tip_en": "화 = 호 + 아 sound together: hwa.",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s24.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s25",
+    "text": "입구",
+    "romanization": "ipgu",
+    "pronunciation": "[입꾸]",
+    "meaning_en": "Entrance",
+    "description_en": "Way in. The opposite of 출구 (exit).",
+    "category": "public",
+    "difficulty": 2,
+    "tip_en": "ㅂ batchim makes the next ㄱ tense: 구 → [꾸].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s25.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s26",
+    "text": "안내",
+    "romanization": "annae",
+    "pronunciation": null,
+    "meaning_en": "Information",
+    "description_en": "Information desk or guide board.",
+    "category": "public",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s26.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s27",
+    "text": "금연",
+    "romanization": "geumyeon",
+    "pronunciation": "[그면]",
+    "meaning_en": "No smoking",
+    "description_en": "Smoking is not allowed here.",
+    "category": "warning",
+    "difficulty": 3,
+    "tip_en": "ㅁ batchim moves to the empty ㅇ: 금연 → [그면].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s27.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s28",
+    "text": "출입금지",
+    "romanization": "churipgeumji",
+    "pronunciation": "[추립끔지]",
+    "meaning_en": "No entry",
+    "description_en": "Do not enter. Authorized people only.",
+    "category": "warning",
+    "difficulty": 3,
+    "tip_en": "ㄹ moves to the empty ㅇ: 출입 → [추립]; then ㅂ + ㄱ → [끔].",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s28.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s29",
+    "text": "주의",
+    "romanization": "juui",
+    "pronunciation": "[주이]",
+    "meaning_en": "Caution",
+    "description_en": "Be careful — often with 미끄럼 (slippery) or 머리 (head).",
+    "category": "warning",
+    "difficulty": 1,
+    "tip_en": "의 not at the start of a word is often read as 이.",
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s29.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "s30",
+    "text": "포장마차",
+    "romanization": "pojangmacha",
+    "pronunciation": null,
+    "meaning_en": "Street food tent",
+    "description_en": "Orange tent street bar selling snacks and soju at night.",
+    "category": "food",
+    "difficulty": 2,
+    "tip_en": null,
+    "is_loanword": false,
+    "image": null,
+    "image_credit": "Illustration (prototype)",
+    "audio": "audio/s30.mp3",
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    }
+  }
+]

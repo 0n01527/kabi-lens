@@ -2,13 +2,14 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.1 (초안) |
+| 문서 버전 | v0.2 (화면 설계 명세 보완) |
 | 작성일 | 2026-10-07 |
 | 작성자 | 오도윤 (호서대학교 컴퓨터공학부) |
 | 상태 | 검토 중 |
 | 플랫폼 | Flutter (Android / iOS) |
 
 > 이 문서는 제품 요구사항(PRD, 1~6장)과 소프트웨어 요구사항 명세(SRS, 7~12장)를 하나로 합친 문서입니다.
+> 화면 ID 규칙: `SCR-`(화면), `DLG-`(대화상자), `CMP-`(공통 컴포넌트) — 11장 참고.
 > 요구사항 ID 규칙: `FR-`(기능), `NFR-`(비기능), `DR-`(데이터), `IR-`(인터페이스). 우선순위는 MoSCoW(**M**ust / **S**hould / **C**ould / **W**on't)로 표기합니다.
 
 ---
@@ -216,7 +217,7 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
 | FR-50 | 카테고리 필터로 특정 카테고리만 학습할 수 있다. | S | |
 | FR-51 | 단어장 화면: 저장한 간판 목록, 탭 시 정답 시트. | S | |
 | FR-52 | 자모 참고표(자음·모음·겹받침) 화면. | C | |
-| FR-53 | 설정: 세션 장수, 로마자 표시 여부, TTS 속도(0.5/0.75/1.0), 일일 알림 시간, 온보딩 다시 보기. | S | 설정값이 앱 재시작 후에도 유지된다. |
+| FR-53 | 설정: 세션 장수, 로마자 표시 여부, 정답 시트 발음 자동 재생, TTS 속도(0.5/0.75/1.0), 일일 알림 시간, 온보딩 다시 보기. | S | 설정값이 앱 재시작 후에도 유지된다. |
 | FR-54 | 일일 학습 알림(로컬 알림, 기본 꺼짐). | C | 설정한 시각에 알림이 1회 온다. |
 
 ### 9. 비기능 요구사항
@@ -245,6 +246,7 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
 | DR-01 | MVP 출시 시 최소 100장, 목표 200장의 간판을 포함한다. |
 | DR-02 | 카테고리는 다음 8개로 한다: `food`(음식점·카페), `transport`(교통·역·출구), `shopping`(마트·편의점·시장), `health`(약국·병원), `stay`(숙소), `service`(은행·세탁소·미용실), `public`(화장실·관공서·안내), `warning`(주의·금지 표지). |
 | DR-03 | 난이도는 1~3으로 매긴다. 1 = 받침 없거나 외래어(예: 카페, 마트), 2 = 일반 받침 포함(예: 약국, 식당), 3 = 겹받침·발음 변화·한자어 조합(예: 국밥, 닭갈비, 출입금지). |
+| DR-04 | 사진 자르기 기준점 `focus`(x, y: 0~1)를 선택 필드로 둔다. 없으면 가운데(0.5, 0.5). |
 
 예시 레코드:
 ```json
@@ -260,7 +262,8 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
   "difficulty": 2,
   "tip_en": "ㄱ batchim makes the next ㄱ sound tense: 국 → [꾹].",
   "is_loanword": false,
-  "image_credit": "Photo by 오도윤 (CC BY 4.0)"
+  "image_credit": "Photo by 오도윤 (CC BY 4.0)",
+  "focus": { "x": 0.5, "y": 0.45 }
 }
 ```
 
@@ -270,7 +273,7 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
 | `card_progress` | `signId` | `box`(int 0–5), `nextDueAt`(DateTime), `seenCount`, `knownCount`, `unknownCount`, `lastResult`, `mastered`(bool), `bookmarked`(bool) |
 | `swipe_log` | 자동 증가 | `signId`, `result`(known/unknown), `peeked`(bool), `timestamp`, `sessionId` |
 | `session_state` | `current` | `sessionId`, `queue`(signId 목록), `index`, `startedAt` |
-| `settings` | 키별 | `sessionSize`, `showRomanization`, `ttsRate`, `reminderTime`, `onboardingDone`, `categories` |
+| `settings` | 키별 | `sessionSize`, `showRomanization`, `autoPlayAudio`, `ttsRate`, `reminderTime`, `onboardingDone`, `categories` |
 | `stats` | `global` | `streak`, `lastStudyDate`, `totalSessions` |
 
 | ID | 요구사항 |
@@ -279,42 +282,661 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
 | DR-11 | Undo 시 직전 `swipe_log` 항목을 삭제하고 `card_progress`를 이전 값으로 복원한다(직전 값을 메모리에 보관). |
 | DR-12 | 콘텐츠 업데이트로 카드가 삭제되면 해당 `card_progress`는 무시한다(오류 없이). |
 
-### 11. 인터페이스 요구사항
+### 11. 인터페이스 요구사항 (화면 설계 명세)
 
-#### 11.1 화면 목록
-| ID | 화면 | 주요 요소 |
+> 이 장은 화면설계서(스토리보드)를 바로 그릴 수 있도록 화면 ID, 레이아웃 치수, 요소별 문구·동작, 상태(로딩/빈 화면/오류), 화면 전환을 정의합니다.
+> 모든 치수는 **기준 프레임 360 × 800 dp**(Android 일반 크기) 기준이며, 다른 크기에서는 가로는 비율로, 세로는 카드 영역이 늘어나거나 줄어드는 방식으로 대응합니다.
+
+#### 11.1 화면 ID 체계
+| 접두어 | 의미 | 예 |
 |---|---|---|
-| IR-01 | 온보딩 | 스와이프 데모 애니메이션 3장, 카테고리 선택, Start 버튼 |
-| IR-02 | 홈 | 오늘의 복습 수, Start 버튼, streak, 진도 요약, 하단 탭(Home / Wordbook / Progress / Settings) |
-| IR-03 | 스와이프 세션 | 상단 진행 바(n/20)·닫기, 중앙 카드 스택(현재 + 다음 1장 살짝 보임), 하단 ✗ / ↶(Undo) / ✓ 버튼 |
-| IR-04 | 정답 시트 | 한글 텍스트(크게), 로마자, 발음, 🔊, 뜻, 설명, 팁, ☆, Next 버튼 |
-| IR-05 | 결과 | 읽음/모름 수, 틀린 간판 목록, 다시 하기 / 홈 버튼 |
-| IR-06 | 단어장 | 저장 간판 그리드 |
-| IR-07 | 진도 | 카테고리별 막대, 익힘/학습 중/새 카드 수 |
-| IR-08 | 설정 | FR-53 항목 |
+| `SCR-0x` | 첫 실행 흐름 | SCR-01 온보딩 |
+| `SCR-1x` | 홈 | SCR-10 홈 |
+| `SCR-2x` | 학습 세션 | SCR-20 세션, SCR-22 정답 시트 |
+| `SCR-3x` | 단어장·상세 | SCR-30 단어장 |
+| `SCR-4x` | 진도 | SCR-40 진도 |
+| `SCR-5x` | 설정·참고 | SCR-50 설정 |
+| `DLG-xx` | 대화상자 | DLG-01 세션 종료 확인 |
+| `CMP-xx` | 공통 컴포넌트 | CMP-04 간판 카드 |
 
-#### 11.2 세션 화면 와이어프레임
+#### 11.2 디자인 기본값 (Design Tokens)
+
+**색상**
+| 토큰 | 값(라이트) | 값(다크) | 용도 |
+|---|---|---|---|
+| `color.primary` | `#3D5AFE` | `#8C9EFF` | 주요 버튼, 진행 바, 선택 상태 |
+| `color.known` | `#2E9E5B` | `#5CCB88` | "I can read" 라벨·버튼 |
+| `color.unknown` | `#F2994A` | `#F7B57A` | "Not yet" 라벨·버튼 |
+| `color.bg` | `#F7F7FA` | `#121214` | 화면 배경 |
+| `color.surface` | `#FFFFFF` | `#1E1E22` | 카드, 시트, 하단 탭 |
+| `color.text` | `#1B1B1F` | `#ECECF1` | 본문 |
+| `color.textSub` | `#6B6B76` | `#A0A0AB` | 보조 문구 |
+| `color.divider` | `#E4E4EA` | `#2C2C33` | 구분선 |
+| `color.danger` | `#D93025` | `#F28B82` | 초기화 등 위험 동작 |
+
+> 좌/우 판정은 색과 함께 반드시 아이콘(✓/✗)과 문구를 같이 씁니다(NFR-08).
+
+**글꼴** — 영어·한국어 모두 `Pretendard`(앱에 포함, OFL 라이선스). 시스템 글꼴 크기 설정을 따릅니다(최대 1.3배까지 레이아웃이 깨지지 않아야 함).
+
+| 토큰 | 크기 / 굵기 | 용도 |
+|---|---|---|
+| `type.display` | 40sp / Bold | 정답 시트의 간판 한글 텍스트 |
+| `type.title` | 22sp / Bold | 화면 제목 |
+| `type.subtitle` | 18sp / SemiBold | 섹션 제목, 카드 뒷면 뜻 |
+| `type.body` | 16sp / Regular | 본문 |
+| `type.caption` | 13sp / Regular | 보조 설명, 이미지 출처 |
+| `type.button` | 16sp / SemiBold | 버튼 |
+
+**간격·모양**
+| 토큰 | 값 |
+|---|---|
+| 기본 간격 단위 | 4dp (사용 값: 4 / 8 / 12 / 16 / 24 / 32) |
+| 화면 좌우 여백 | 16dp |
+| 카드 모서리 | 20dp |
+| 버튼·칩 모서리 | 12dp (원형 버튼은 50%) |
+| 바텀시트 상단 모서리 | 24dp |
+| 그림자(카드) | y=4, blur=16, 검정 12% |
+| 최소 터치 영역 | 48 × 48dp |
+
+**아이콘** — Material Symbols Rounded. 주요 아이콘: `close`, `undo`, `check`, `volume_up`, `star`/`star_border`, `home`, `bookmark`, `bar_chart`, `settings`, `chevron_right`.
+
+**모션**
+| 이름 | 시간 / 곡선 | 설명 |
+|---|---|---|
+| 카드 날아가기 | 250ms / easeOutCubic | 확정된 스와이프 방향으로 화면 밖까지 이동 |
+| 카드 제자리 복귀 | 300ms / spring(감쇠 0.7) | 임계값 미만에서 손을 뗐을 때 |
+| 카드 뒤집기 | 350ms / easeInOut | Y축 180° 회전, 90° 지점에서 앞/뒷면 교체 |
+| 다음 카드 올라오기 | 250ms | 뒤 카드 scale 0.95 → 1.0, y +8dp → 0 |
+| 바텀시트 | 250ms / easeOut | 아래에서 위로 |
+| Undo 복귀 | 300ms | 직전 카드가 나갔던 방향에서 다시 들어옴 |
+
+> 시스템의 "애니메이션 줄이기" 설정이 켜져 있으면 회전·날아가기 대신 페이드(150ms)로 바꿉니다.
+
+#### 11.3 화면 흐름도
+
 ```
-┌───────────────────────────┐
-│ ✕        ▓▓▓▓▓░░░  7/20   │
-│                           │
-│   ┌───────────────────┐   │
-│   │                   │   │
-│   │   [간판 사진]      │   │
-│   │                   │   │
-│   │                   │   │
-│   └───────────────────┘   │
-│      tap to flip          │
-│                           │
-│    (✗)     (↶)     (✓)    │
-│  Not yet  Undo  I can read│
-└───────────────────────────┘
+[SCR-00 스플래시]
+      │ onboardingDone?
+      ├─ 아니오 ─▶ [SCR-01 온보딩 1→2→3] ─▶ [SCR-02 카테고리 선택] ─┐
+      └─ 예 ─────────────────────────────────────────────────────▶ [SCR-10 홈]
+                                                                      │
+   ┌──────────── 하단 탭 (CMP-02) ───────────────────────────────────┤
+   │ Home(SCR-10) · Wordbook(SCR-30) · Progress(SCR-40) · Settings(SCR-50)
+   │
+[SCR-10 홈] ─ Start ─▶ [SCR-20 세션] ⇄ [SCR-21 카드 뒷면(같은 화면, 뒤집힘)]
+                          │  ← 스와이프 / ✗
+                          ├──────────▶ [SCR-22 정답 시트] ─ Next ─▶ 다음 카드
+                          │  ✕(닫기)
+                          ├──────────▶ [DLG-01 세션 종료 확인] ─ Quit ─▶ SCR-10
+                          │  마지막 카드
+                          └──────────▶ [SCR-24 결과] ─ Study again ─▶ SCR-20
+                                                     └ Done ─▶ SCR-10
+[SCR-24 결과] / [SCR-30 단어장] ─ 항목 탭 ─▶ [SCR-31 간판 상세]
+[SCR-50 설정] ─▶ [SCR-51 자모표] / [DLG-02 기록 초기화] / [SCR-01 온보딩 다시 보기]
+🔊 탭 & 한국어 음성 없음 ─▶ [DLG-03 TTS 안내]
 ```
 
-#### 11.3 외부 인터페이스
+**뒤로 가기(Android) 규칙**
+| 현재 화면 | 뒤로 가기 동작 |
+|---|---|
+| SCR-01, SCR-02 | 이전 온보딩 페이지, 첫 페이지면 앱 종료 |
+| SCR-10 | 2초 안에 두 번 누르면 앱 종료(토스트 "Press back again to exit") |
+| SCR-30/40/50 | 홈 탭으로 이동 |
+| SCR-20 | DLG-01 표시 |
+| SCR-22 | 시트 닫기 = Next와 같음(다음 카드) |
+| SCR-24 | 홈으로 |
+| 그 외 | 이전 화면 |
+
+#### 11.4 공통 컴포넌트
+
+| ID | 이름 | 명세 |
+|---|---|---|
+| CMP-01 | 상단 바 | 높이 56dp, 배경 `color.bg`, 제목 `type.title` 왼쪽 정렬(좌측 16dp). 오른쪽 아이콘 버튼 최대 2개(48dp). |
+| CMP-02 | 하단 탭 바 | 높이 64dp, 배경 `color.surface`, 상단 구분선 1dp. 탭 4개(아이콘 24dp + 라벨 12sp): Home / Wordbook / Progress / Settings. 선택 탭은 `color.primary`, 나머지 `color.textSub`. **세션(SCR-20)·결과(SCR-24) 화면에서는 숨김.** |
+| CMP-03 | 기본 버튼 | 높이 52dp, 가로 꽉 채움(좌우 16dp 여백), 모서리 12dp. Primary: 배경 `color.primary`·흰 글씨. Secondary: 테두리 1dp `color.primary`·투명 배경. 비활성: 투명도 38%. |
+| CMP-04 | 간판 카드 | 아래 11.6 참고. 앞면=사진, 뒷면=정답 요약. |
+| CMP-05 | 원형 액션 버튼 | ✗/✓: 지름 64dp, 흰 배경 + 2dp 테두리(각각 `color.unknown`/`color.known`), 아이콘 32dp. Undo: 지름 48dp, 테두리 `color.divider`, 아이콘 24dp. 누르면 scale 0.9 → 1.0(100ms). 아래에 라벨 13sp. |
+| CMP-06 | 진행 바 | 높이 6dp, 모서리 3dp, 배경 `color.divider`, 채움 `color.primary`. 값 = 현재 인덱스 / 세션 장수. |
+| CMP-07 | 바텀시트 | 상단 모서리 24dp, 손잡이(32 × 4dp, `color.divider`) 상단 8dp. 배경 어둡게(검정 40%). 아래로 끌어 닫기 가능. |
+| CMP-08 | 카테고리 칩 | 높이 36dp, 좌우 패딩 12dp, 이모지 + 영문 라벨. 미선택: 테두리 1dp `color.divider`. 선택: 배경 `color.primary` 12% + 테두리 `color.primary` + 체크 아이콘. |
+| CMP-09 | 토스트(스낵바) | 하단 탭 위 16dp, 2초 표시, 선택적 액션 버튼 1개. |
+| CMP-10 | 대화상자 | 너비 = 화면 − 48dp, 제목 `type.subtitle`, 본문 `type.body`, 버튼 오른쪽 정렬(텍스트 버튼 2개). |
+| CMP-11 | 빈 화면 | 가운데 일러스트(120dp) + 제목 + 설명 1줄 + (선택) 버튼. |
+| CMP-12 | 간판 썸네일 | 정사각형, 모서리 12dp, 하단에 한글 텍스트 1줄(14sp, 말줄임). |
+
+**카테고리 정의 (칩·필터·진도 공통)**
+| 키 | 라벨 | 이모지 |
+|---|---|---|
+| food | Food & Cafe | 🍜 |
+| transport | Transport | 🚇 |
+| shopping | Shopping | 🛒 |
+| health | Health | 💊 |
+| stay | Stay | 🏨 |
+| service | Services | ✂️ |
+| public | Public places | 🚻 |
+| warning | Warnings | ⚠️ |
+
+#### 11.5 화면별 상세
+
+각 화면은 ① 목적 ② 진입/이탈 ③ 와이어프레임 ④ 요소 표 ⑤ 상태 ⑥ 관련 요구사항 순서로 적습니다. 와이어프레임의 번호(①②…)는 요소 표의 번호와 같습니다.
+
+---
+
+##### SCR-00 스플래시
+- **목적**: 콘텐츠(`signs.json`)와 로컬 DB를 불러오는 동안 표시.
+- **레이아웃**: 배경 `color.primary`, 가운데 앱 아이콘(96dp)과 앱 이름 "Sign Swipe"(`type.title`, 흰색), 아래 "간판 스와이프"(`type.body`, 흰색 70%).
+- **동작**: 로딩 완료 후 `onboardingDone`이 false면 SCR-01, true면 SCR-10. 최소 표시 0.5초, 최대 3초(NFR-03).
+- **오류**: 콘텐츠 로딩 실패 시 "Something went wrong. Please restart the app." 문구 + [Retry] 버튼.
+
+---
+
+##### SCR-01 온보딩 (3페이지)
+- **목적**: 스와이프 규칙 학습(FR-01).
+- **진입**: 첫 실행, 또는 SCR-50 "Show tutorial again".
+
+```
+┌──────────────────────────────┐
+│                        Skip ①│
+│                              │
+│      ┌──────────────┐        │
+│      │  ② 일러스트/  │        │  240 × 240dp
+│      │   애니메이션   │        │
+│      └──────────────┘        │
+│                              │
+│     ③ Read Korean signs      │
+│   ④ Real signs from Korean   │
+│      streets, one swipe      │
+│          at a time.          │
+│                              │
+│           ● ○ ○  ⑤           │
+│  ┌────────────────────────┐  │
+│  │        Next  ⑥          │  │
+│  └────────────────────────┘  │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | Skip 텍스트 버튼 | 오른쪽 위. 누르면 SCR-02로 이동. 3페이지에서는 숨김. |
+| ② | 일러스트 | 페이지별 Lottie 애니메이션(반복). |
+| ③ | 제목 | `type.title`, 가운데 정렬. |
+| ④ | 설명 | `type.body`, `color.textSub`, 최대 3줄. |
+| ⑤ | 페이지 표시 | 점 3개(8dp, 선택 시 가로 20dp 막대). 가로 스와이프로 페이지 이동 가능. |
+| ⑥ | 버튼(CMP-03 Primary) | 1·2페이지 "Next", 3페이지 "Get started" → SCR-02. |
+
+| 페이지 | ③ 제목 | ④ 설명 | ② 애니메이션 |
+|---|---|---|---|
+| 1 | Read Korean signs | Real signs from Korean streets, one swipe at a time. | 간판 카드 여러 장이 겹쳐 있음 |
+| 2 | Can read it? Swipe right | Swipe right if you can read the sign. Swipe left if not yet — we'll show you the answer. | 카드가 오른쪽(초록 ✓), 왼쪽(주황 ✗)으로 번갈아 날아감 |
+| 3 | Tap to peek | Not sure? Tap the card to see the answer. Signs you miss will come back later. | 카드가 뒤집히는 모습 |
+
+---
+
+##### SCR-02 카테고리 선택
+- **목적**: 관심 카테고리 선택(FR-02).
+
+```
+┌──────────────────────────────┐
+│ ①  What do you want to read  │
+│    first?                    │
+│ ②  Pick any. You can change  │
+│    this later.               │
+│                              │
+│ ③ [🍜 Food & Cafe] [🚇 Transport]
+│   [🛒 Shopping]  [💊 Health] │
+│   [🏨 Stay]      [✂️ Services]│
+│   [🚻 Public places]         │
+│   [⚠️ Warnings]               │
+│                              │
+│  ┌────────────────────────┐  │
+│  │   Start learning  ④     │  │
+│  └────────────────────────┘  │
+│        Skip for now  ⑤       │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 제목 | `type.title`, 왼쪽 정렬, 상단 여백 48dp. |
+| ② | 설명 | `type.body`, `color.textSub`. |
+| ③ | 카테고리 칩(CMP-08) | 8개, 줄바꿈 배치(Wrap, 간격 8dp). 다중 선택. 기본값 = 선택 없음. |
+| ④ | Primary 버튼 | 1개 이상 선택 시 활성. 선택값 저장 → `onboardingDone = true` → SCR-10으로 이동 후 **곧바로 SCR-20 첫 세션 시작**. |
+| ⑤ | 텍스트 버튼 | 전체 카테고리로 저장 후 ④와 같은 흐름. |
+
+---
+
+##### SCR-10 홈
+- **목적**: 오늘 할 일을 보여주고 세션 시작.
+
+```
+┌──────────────────────────────┐
+│ ① Sign Swipe          🔥 5 ② │  상단 바
+├──────────────────────────────┤
+│ ┌──────────────────────────┐ │
+│ │ ③ Today                  │ │  오늘 카드
+│ │   8 reviews · 10 new     │ │
+│ │                          │ │
+│ │ ┌──────────────────────┐ │ │
+│ │ │   Start (20 cards) ④  │ │ │
+│ │ └──────────────────────┘ │ │
+│ └──────────────────────────┘ │
+│                              │
+│ ⑤ Your progress              │
+│ ┌──────────────────────────┐ │
+│ │ ███████░░░░░░░░░░░░░░░░  │ │  누적 막대
+│ │ ● Mastered 42             │ │
+│ │ ● Learning 31             │ │
+│ │ ● New 127                 │ │
+│ └──────────────────────────┘ │
+│                              │
+│ ⑥ Study by category      >   │
+│  [🍜][🚇][🛒][💊][🏨]…   →   │  가로 스크롤
+│                              │
+├──────────────────────────────┤
+│ 🏠Home  ⭐Wordbook 📊Progress ⚙│ ⑦
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 상단 바(CMP-01) | 제목 "Sign Swipe". |
+| ② | 연속 학습일 | 🔥 + 숫자(`type.subtitle`). 0일이면 회색 🔥 0. 탭 시 툴팁 "Study every day to keep your streak." |
+| ③ | 오늘 카드 | `color.surface`, 모서리 20dp, 패딩 20dp. 1줄: "Today"(`type.subtitle`). 2줄: "{복습 수} reviews · {새 카드 수} new"(`type.body`, `color.textSub`). |
+| ④ | Start 버튼(CMP-03) | 문구 "Start ({세션 장수} cards)". 남은 카드가 세션 장수보다 적으면 실제 장수. → SCR-20(필터 = 선택한 카테고리). 진행 중 세션(FR-19)이 있으면 문구 "Continue ({남은 수} left)". |
+| ⑤ | 진도 요약 | 3색 누적 막대(Mastered=`color.known`, Learning=`color.primary`, New=`color.divider`) + 범례. 탭 시 SCR-40. |
+| ⑥ | 카테고리 바로가기 | 칩(CMP-08) 가로 스크롤. 칩 탭 → 해당 카테고리만으로 SCR-20 시작. "›" 탭 → SCR-40. |
+| ⑦ | 하단 탭(CMP-02) | Home 선택 상태. |
+
+| 상태 | 표시 |
+|---|---|
+| 기본 | 위 레이아웃 |
+| 복습 0 · 새 카드 0 (전부 익힘) | ③ 문구 "All caught up! 🎉 Come back tomorrow." ④ 문구 "Practice anyway"(익힌 카드 중 무작위 20장) |
+| 오늘 이미 1세션 완료 | ③ 우측 상단에 "✓ Done today" 배지(`color.known`) |
+
+---
+
+##### SCR-20 학습 세션 (핵심 화면)
+- **목적**: 간판 카드를 좌우로 넘기며 학습(FR-10~19).
+- **진입**: SCR-10 ④/⑥, SCR-02, SCR-24 "Study again".
+- **하단 탭 숨김, 화면 꺼짐 방지 없음, 세로 고정.**
+
+```
+┌──────────────────────────────┐ y=0
+│ (상태 표시줄 24dp)             │
+│ ✕ ①  ▓▓▓▓▓▓░░░░░░░  7/20 ② ③ │ y=24~80   상단 영역 56dp
+│                              │
+│  ┌────────────────────────┐  │ y=96
+│  │ REVIEW ⑤                │  │
+│  │                        │  │
+│  │                        │  │
+│  │      간판 사진 ④        │  │  카드 328 × 440dp
+│  │                        │  │
+│  │                        │  │
+│  │                        │  │
+│  │              📷 출처 ⑥  │  │
+│  └────────────────────────┘  │ y=536
+│   └ 뒤 카드(다음) 살짝 보임 ⑦  │
+│                              │
+│      Tap card to peek ⑧      │ y=568
+│                              │
+│    (✗)       (↶)      (✓)    │ y=640~704  ⑨⑩⑪
+│  Not yet    Undo   I can read│ y=712
+│                              │ 하단 여백 32dp
+└──────────────────────────────┘ y=800
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 닫기 버튼 | `close` 아이콘 48dp. 누르면 DLG-01. |
+| ② | 진행 바(CMP-06) | ①과 ③ 사이를 채움. 값 = (지금까지 넘긴 장수) / 세션 장수. 재출제 카드가 끼어들면 분모도 함께 늘어남. |
+| ③ | 카운터 | "{현재 번호}/{전체}", `type.caption`, 오른쪽 16dp. |
+| ④ | 간판 카드(CMP-04) | 아래 11.6 명세. |
+| ⑤ | 카드 배지 | 카드 왼쪽 위 12dp. 복습 카드 "REVIEW"(`color.primary` 배경), 새 카드 "NEW"(`color.known` 배경), 세션 내 재출제 "AGAIN"(`color.unknown` 배경). 11sp Bold, 흰 글씨, 모서리 6dp. |
+| ⑥ | 이미지 출처 | 카드 오른쪽 아래, `type.caption`, 흰 글씨 + 반투명 검정 배경(이미지 위 가독성). `image_credit` 값. |
+| ⑦ | 다음 카드 | 현재 카드 뒤에 scale 0.95, y +8dp. 드래그 진행률에 따라 scale 1.0까지 커짐. |
+| ⑧ | 힌트 문구 | "Tap card to peek", `type.caption`, `color.textSub`. **세션당 처음 3장만** 표시 후 숨김. |
+| ⑨ | ✗ 버튼(CMP-05) | 라벨 "Not yet". 누르면 카드가 왼쪽으로 날아감 = 왼쪽 스와이프(FR-13, FR-16). |
+| ⑩ | Undo 버튼(CMP-05) | 라벨 "Undo". 직전 카드가 없으면 비활성(38%). 누르면 FR-18. 연속 Undo 불가(1회만). |
+| ⑪ | ✓ 버튼(CMP-05) | 라벨 "I can read". 누르면 오른쪽 스와이프와 같음(FR-12). |
+
+**스와이프 인터랙션 상세** (카드 너비 W = 328dp)
+
+| 항목 | 값 |
+|---|---|
+| 드래그 축 | 가로·세로 모두 따라오지만 판정은 가로(dx)만 사용. 세로 이동은 0.3배로 감쇠. |
+| 회전 | angle = (dx / W) × 15°, 최대 ±15°. 회전 중심은 카드 아래쪽 중앙. |
+| 라벨 표시 | dx > 0: 카드 왼쪽 위에 **"I CAN READ ✓"** 도장(테두리 3dp `color.known`, −12° 기울임). dx < 0: 오른쪽 위에 **"NOT YET ✗"** 도장(`color.unknown`, +12°). 불투명도 = min(\|dx\| / (0.3W), 1). |
+| 버튼 반응 | 드래그 방향 쪽 원형 버튼(⑨ 또는 ⑪)이 같은 비율로 scale 1.0 → 1.15, 배경이 해당 색으로 채워짐. |
+| 확정 조건 | \|dx\| ≥ 0.3W(약 98dp) **또는** 가로 속도 ≥ 1000dp/s. |
+| 확정 시 | 카드가 그 방향 화면 밖으로 250ms 동안 날아감 → 가벼운 햅틱(light impact) → 기록 저장(NFR-09) → 오른쪽이면 다음 카드, 왼쪽이면 SCR-22. |
+| 미확정 시 | 스프링으로 제자리 복귀(300ms), 라벨·버튼 원래대로. |
+| 탭 | 이동 거리 < 8dp이고 300ms 이내 손을 떼면 탭 → 카드 뒤집기(SCR-21). |
+| 멀티터치 | 두 번째 손가락 입력은 무시. |
+| 날아가는 중 입력 | 애니메이션이 끝날 때까지 다른 입력 무시. |
+
+**상태**
+| 상태 | 표시 |
+|---|---|
+| 이미지 로딩 중 | 카드 안 shimmer(회색 그라데이션 흐름). 스와이프는 가능. |
+| 이미지 로드 실패 | 카드에 `image_not_supported` 아이콘 + "Image unavailable". 이 카드는 기록하지 않고 자동으로 다음 카드(로그만 남김). |
+| 출제할 카드 없음 | 진입하지 않음(SCR-10에서 처리). |
+| 앱 백그라운드 → 복귀 | 같은 카드, 같은 앞/뒷면 상태 유지(FR-19). |
+
+---
+
+##### SCR-21 카드 뒷면 (SCR-20의 뒤집힌 상태)
+- **목적**: 스와이프 전에 정답 미리 보기(FR-17). 별도 화면이 아니라 CMP-04의 뒷면입니다.
+
+```
+  ┌────────────────────────┐
+  │ PEEKED 👀 ①             │
+  │                        │
+  │        약국  ②          │  type.display
+  │      yakguk  ③         │
+  │      [약꾹]  ④          │
+  │                        │
+  │       🔊  ⑤             │  56dp 원형
+  │                        │
+  │     Pharmacy  ⑥        │  type.subtitle
+  │                        │
+  │   Tap to flip back ⑦    │
+  └────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 배지 | "PEEKED 👀"(`color.textSub` 배경). 이 상태에서 오른쪽 스와이프하면 `peeked=true`(FR-17, FR-33). |
+| ② | 한글 텍스트 | `type.display`, 가운데. 8자 넘으면 32sp로 줄임. |
+| ③ | 로마자 | `type.body`, `color.textSub`. 설정에서 로마자 끄면 숨김(FR-53). |
+| ④ | 발음 | `type.body`, `color.textSub`. 표기와 발음이 같으면 숨김. |
+| ⑤ | 듣기 버튼 | `volume_up`. 탭 → TTS 재생(FR-21), 재생 중엔 아이콘이 물결 애니메이션. 이 버튼 탭은 카드 뒤집기로 처리하지 않음. |
+| ⑥ | 영어 뜻 | `meaning_en`, `type.subtitle`. |
+| ⑦ | 안내 | `type.caption`. 카드 아무 곳(⑤ 제외) 탭 → 앞면으로. |
+
+- 뒷면 배경은 `color.surface`, 앞면 사진은 상단 20% 영역에 흐리게(blur 12) 깔아 같은 카드임을 보여줍니다.
+- 뒷면에서도 스와이프·버튼(⑨⑩⑪) 모두 동작합니다.
+
+---
+
+##### SCR-22 정답 시트 (왼쪽 스와이프 후)
+- **목적**: 모르는 간판의 정답 학습(FR-13, FR-20~24).
+- **형태**: 바텀시트(CMP-07), 화면 높이의 최대 75%, 내용이 많으면 시트 안에서 스크롤.
+
+```
+┌──────────────────────────────┐
+│ (SCR-20, 40% 어둡게)          │
+│  ┌────────────────────────┐  │
+│  │ 사진 축소 ①             │  │  높이 120dp
+├──┴────────────────────────┴──┤
+│            ────              │ 손잡이
+│  약국 ②               ☆ ③    │
+│  yakguk · [약꾹] ④     🔊 ⑤  │
+│ ──────────────────────────── │
+│  Pharmacy ⑥                  │
+│  Where you buy medicine.     │
+│  Look for the green cross ⑦  │
+│  💊 Health · ★★☆ ⑧           │
+│ ┌──────────────────────────┐ │
+│ │ 💡 Tip ⑨                  │ │
+│ │ ㄱ batchim makes the next │ │
+│ │ ㄱ sound tense: 국 → [꾹]. │ │
+│ └──────────────────────────┘ │
+│ ⑩ 약 → ㅇ + ㅑ + ㄱ           │
+│ ┌──────────────────────────┐ │
+│ │        Next  ⑪            │ │
+│ └──────────────────────────┘ │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 사진 축소 | 시트 위쪽 SCR-20 영역에 원본 사진을 가로 꽉 채워 120dp 높이로 다시 표시(글자를 사진과 대조하도록). 탭 → 전체 화면 사진 보기(핀치 줌). |
+| ② | 한글 텍스트 | `type.display`, 왼쪽 정렬. **음절별로 탭 가능**(FR-23). |
+| ③ | 단어장 저장 | `star_border` ↔ `star`(채움, `color.unknown`). 탭 시 토스트 "Saved to Wordbook" / "Removed from Wordbook"(FR-24). |
+| ④ | 로마자 · 발음 | `type.body`, `color.textSub`. |
+| ⑤ | 듣기 | 48dp. 시트가 열릴 때 **자동 1회 재생**(설정 "Auto-play audio" 켜짐일 때, 기본 켜짐). |
+| ⑥ | 영어 뜻 | `type.subtitle`. |
+| ⑦ | 설명 | `description_en`, `type.body`. 없으면 숨김. |
+| ⑧ | 메타 | 카테고리 이모지·라벨 + 난이도 별(1~3), `type.caption`. |
+| ⑨ | 팁 상자 | `tip_en`이 있을 때만. 배경 `color.primary` 8%, 모서리 12dp, 패딩 12dp. |
+| ⑩ | 자모 분해 | ②에서 음절을 탭하면 여기에 "{음절} → {초성} + {중성} (+ {종성})" 표시. 기본은 숨김, 처음 열 때 안내 문구 "Tap a syllable to break it down"(`type.caption`). |
+| ⑪ | Next 버튼(CMP-03) | 시트 닫고 다음 카드. 마지막 카드였다면 SCR-24. |
+
+- 시트를 아래로 끌어 닫거나 바깥 어두운 영역 탭 = ⑪과 같음.
+- 시트가 열려 있는 동안 Undo는 시트 안에서 할 수 없음(닫은 뒤 SCR-20의 Undo 사용).
+
+---
+
+##### SCR-24 세션 결과
+- **목적**: 세션 마무리와 성취감(FR-40).
+
+```
+┌──────────────────────────────┐
+│                          ✕ ① │
+│         🎉 ②                  │
+│     Session complete! ③       │
+│                              │
+│  ┌──────┐┌──────┐┌──────┐    │
+│  │  14  ││  6   ││  3   │ ④  │
+│  │ Read ││Not yet││Mastered│  │
+│  └──────┘└──────┘└──────┘    │
+│                              │
+│  🔥 6-day streak! ⑤           │
+│                              │
+│  Review these ⑥              │
+│  ┌────┐┌────┐┌────┐          │
+│  │약국 ││출구 ││국밥 │ …        │  2열 그리드
+│  └────┘└────┘└────┘          │
+│                              │
+│ ┌──────────────────────────┐ │
+│ │      Study again ⑦        │ │
+│ └──────────────────────────┘ │
+│ ┌──────────────────────────┐ │
+│ │         Done ⑧            │ │
+│ └──────────────────────────┘ │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 닫기 | → SCR-10. |
+| ② | 축하 그래픽 | 정답률 ≥ 70%면 🎉 + 0.8초 컨페티, 미만이면 💪 "Good effort!"로 ③ 문구 변경. |
+| ③ | 제목 | "Session complete!" `type.title`. |
+| ④ | 통계 타일 3개 | 숫자 28sp Bold + 라벨 `type.caption`. Read=`color.known`, Not yet=`color.unknown`, Mastered(이번 세션에 박스 5 도달)=`color.primary`. 같은 카드가 두 번 나오면 마지막 결과로 셈. |
+| ⑤ | 연속 학습일 | 오늘 첫 세션 완료로 streak가 늘었을 때만 "🔥 {n}-day streak!" + 숫자 카운트업 애니메이션. |
+| ⑥ | 틀린 간판 목록 | 이번 세션에서 한 번이라도 "Not yet"이었던 카드, CMP-12 썸네일 2열 그리드. 탭 → SCR-31. 없으면 "Perfect round — nothing to review!" |
+| ⑦ | Secondary 버튼 | 새 세션 바로 시작(SCR-20). |
+| ⑧ | Primary 버튼 | → SCR-10. |
+
+---
+
+##### SCR-30 단어장
+- **목적**: 저장한 간판 다시 보기(FR-51).
+
+```
+┌──────────────────────────────┐
+│ ① Wordbook           ⇅ ②     │
+│ ③ [All] [🍜] [🚇] [🛒] …      │
+│ ┌──────┐┌──────┐             │
+│ │ 사진  ││ 사진  │  ④ 2열 그리드 │
+│ │ 약국  ││ 출구  │             │
+│ └──────┘└──────┘             │
+│ ┌──────┐┌──────┐             │
+│ │ …    ││ …    │             │
+│ └──────┘└──────┘             │
+│ ┌──────────────────────────┐ │
+│ │  Study these (12) ⑤       │ │  하단 고정
+│ └──────────────────────────┘ │
+├──────────────────────────────┤
+│ 하단 탭 (Wordbook 선택)        │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 상단 바 | 제목 "Wordbook". |
+| ② | 정렬 | 메뉴: "Recently saved"(기본) / "A–Z (Hangul)" / "Hardest first"(unknownCount 많은 순). |
+| ③ | 카테고리 필터 | CMP-08 가로 스크롤, 단일 선택, "All" 기본. |
+| ④ | 그리드 | CMP-12, 2열, 간격 12dp. 탭 → SCR-31. 길게 누르기 → "Remove from Wordbook" 메뉴. |
+| ⑤ | Primary 버튼 | 저장한 카드(필터 적용)로만 세션 시작. 저장 수가 0이면 숨김. |
+
+| 상태 | 표시 |
+|---|---|
+| 빈 화면(CMP-11) | 제목 "No saved signs yet", 설명 "Tap ☆ on any answer to save it here." |
+
+---
+
+##### SCR-31 간판 상세
+- **진입**: SCR-24 ⑥, SCR-30 ④.
+- **레이아웃**: 상단 바(뒤로 가기 + ☆) → 사진(가로 꽉 채움, 4:3, 탭하면 전체 화면 줌) → SCR-22의 ②~⑩과 같은 내용 → 하단 학습 정보 카드:
+  - "Box {n}/5 · Seen {seenCount} times · Next review {날짜 또는 'Today'}"
+  - 정답률 막대(knownCount / seenCount)
+- 하단 버튼 없음.
+
+---
+
+##### SCR-40 진도
+- **목적**: 카테고리별 진도 확인(FR-41, FR-42).
+
+```
+┌──────────────────────────────┐
+│ ① Progress                   │
+│ ┌────────┐┌────────┐┌───────┐│
+│ │🔥 6    ││📚 73   ││✅ 42  ││ ②
+│ │Streak  ││Studied ││Mastered│
+│ └────────┘└────────┘└───────┘│
+│                              │
+│ ③ Last 7 days                │
+│  ▂ ▅ ▇ ▃ ▁ ▆ █               │  막대 차트
+│  M T W T F S S               │
+│                              │
+│ ④ By category                │
+│ 🍜 Food & Cafe     12/40   > │
+│ ███████░░░░░░░░░░░░           │
+│ 🚇 Transport        8/25   > │
+│ █████░░░░░░░░░░               │
+│ …                            │
+├──────────────────────────────┤
+│ 하단 탭 (Progress 선택)        │
+└──────────────────────────────┘
+```
+
+| No | 요소 | 내용 / 동작 |
+|---|---|---|
+| ① | 상단 바 | 제목 "Progress". |
+| ② | 요약 타일 3개 | Streak(연속일), Studied(1번 이상 본 카드 수), Mastered(익힘 수). |
+| ③ | 최근 7일 | 날짜별 스와이프 수 막대 차트(높이 120dp). 오늘 막대 `color.primary`, 나머지 `color.divider`. 막대 탭 → 툴팁 "{n} cards". |
+| ④ | 카테고리 목록 | 행 높이 64dp. "{익힘}/{전체}" + 2색 막대(익힘=`color.known`, 학습 중=`color.primary`). 행 탭 → 해당 카테고리로 SCR-20 시작. |
+
+| 상태 | 표시 |
+|---|---|
+| 학습 기록 없음 | ②는 0으로, ③ 대신 CMP-11 "Your stats will show up here after your first session." + [Start] 버튼 |
+
+---
+
+##### SCR-50 설정
+
+```
+┌──────────────────────────────┐
+│ ① Settings                   │
+│ LEARNING                     │
+│ Cards per session    20  >  ②│
+│ Show romanization    [ON]   ③│
+│ Auto-play audio      [ON]   ④│
+│ Speech speed       0.75x >  ⑤│
+│ Categories       All (8) >  ⑥│
+│ REMINDER                     │
+│ Daily reminder      [OFF]   ⑦│
+│ Reminder time       20:00 > ⑧│
+│ HELP                         │
+│ Hangul chart             >  ⑨│
+│ Show tutorial again      >  ⑩│
+│ DATA                         │
+│ Reset progress (빨강)    >  ⑪│
+│ ABOUT                        │
+│ Image credits & licenses >  ⑫│
+│ Version 1.0.0               ⑬│
+├──────────────────────────────┤
+│ 하단 탭 (Settings 선택)        │
+└──────────────────────────────┘
+```
+
+| No | 항목 | 형식 | 선택지 / 동작 | 기본값 |
+|---|---|---|---|---|
+| ② | Cards per session | 단일 선택 대화상자 | 10 / 20 / 30 | 20 |
+| ③ | Show romanization | 스위치 | 끄면 SCR-21·22·31의 로마자 숨김 | ON |
+| ④ | Auto-play audio | 스위치 | SCR-22 자동 재생 | ON |
+| ⑤ | Speech speed | 단일 선택 | 0.5x / 0.75x / 1.0x, 선택 시 "약국" 미리 듣기 | 0.75x |
+| ⑥ | Categories | 다중 선택 화면(칩) | SCR-02와 같은 칩, 최소 1개 | 온보딩 선택값 |
+| ⑦ | Daily reminder | 스위치 | 켤 때 OS 알림 권한 요청. 거부 시 스위치 다시 OFF + 토스트 "Notifications are blocked in system settings." | OFF |
+| ⑧ | Reminder time | 시간 선택기 | ⑦이 OFF면 비활성 | 20:00 |
+| ⑨ | Hangul chart | 이동 | SCR-51 | — |
+| ⑩ | Show tutorial again | 이동 | SCR-01(완료 후 SCR-50으로 복귀, SCR-02 생략) | — |
+| ⑪ | Reset progress | 이동 | DLG-02, 글자 `color.danger` | — |
+| ⑫ | Image credits & licenses | 이동 | 이미지 출처 목록 + 오픈소스 라이선스(Flutter `LicensePage`) | — |
+| ⑬ | Version | 텍스트 | 앱 버전 | — |
+
+- 섹션 제목(LEARNING 등)은 12sp SemiBold 대문자, `color.textSub`, 위 여백 24dp.
+- 행 높이 56dp, 좌우 16dp, 행 사이 구분선 없음.
+
+---
+
+##### SCR-51 자모표
+- **레이아웃**: 상단 바(뒤로 가기, "Hangul chart") → 탭 3개 [Consonants] [Vowels] [Final consonants].
+- 각 탭은 4열 그리드, 셀 72 × 72dp: 자모(28sp) + 로마자(12sp). 셀 탭 → 해당 소리 TTS 재생(예: "ㄱ" → "기역").
+- Final consonants 탭은 대표음 7개(ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ)와 그 대표음으로 소리 나는 받침 목록(예: ㄷ ← ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ).
+
+---
+
+##### 대화상자
+
+| ID | 제목 | 본문 | 버튼(왼쪽 / 오른쪽) | 동작 |
+|---|---|---|---|---|
+| DLG-01 세션 종료 | Quit this session? | Your progress so far is saved. You can continue later from Home. | Keep going / **Quit** | Quit → SCR-10(진행 상태 저장, FR-19) |
+| DLG-02 기록 초기화 | Reset all progress? | This deletes your streak, stats and review schedule. Saved signs in your Wordbook will stay. This can't be undone. | Cancel / **Reset**(`color.danger`) | Reset → 모든 카드 박스 0, 통계 0 → 토스트 "Progress reset" |
+| DLG-03 TTS 없음 | Korean voice not found | To hear pronunciations, install a Korean voice in your phone's text-to-speech settings. | Not now / **Open settings** | Open settings → OS TTS 설정 화면(FR-22). "Not now"를 누르면 이번 실행 동안 다시 표시하지 않음. |
+
+#### 11.6 CMP-04 간판 카드 상세
+
+| 항목 | 명세 |
+|---|---|
+| 크기 | 너비 = 화면 − 32dp(기준 328dp), 높이 = min(너비 × 4/3, 남은 세로 공간)(기준 440dp) |
+| 앞면 | 사진 `BoxFit.cover`, 사진 중심점은 `signs.json`의 `focus`(0~1, 기본 0.5/0.5) 값으로 맞춤. 상단·하단 48dp에 검정 0→25% 그라데이션(배지·출처 가독성). |
+| 뒷면 | SCR-21 참고. |
+| 그림자 | 11.2 카드 그림자. |
+| 스택 | 동시에 최대 2장(현재 + 다음)만 그림. 그다음 카드 이미지는 메모리에 미리 로드만(NFR-02). |
+| 접근성 | 앞면 `semanticsLabel` = "Korean sign, card {n} of {total}. Double tap to reveal answer." 정답 텍스트는 앞면 시맨틱에 넣지 않음(스크린리더로 정답이 새지 않게). 스크린리더 사용 시 스와이프 대신 ⑨⑪ 버튼 사용을 안내. |
+
+> 데이터 보완: `signs.json` 레코드에 선택 필드 `focus: {"x": 0.5, "y": 0.4}`를 추가합니다(DR-04).
+
+#### 11.7 화면-요구사항 대응표
+
+| 화면 | 관련 요구사항 |
+|---|---|
+| SCR-00 | NFR-03 |
+| SCR-01 | FR-01 |
+| SCR-02 | FR-02 |
+| SCR-10 | FR-19, FR-41, FR-50 |
+| SCR-20 / SCR-21 | FR-10~18, FR-32~34, NFR-01, NFR-02, NFR-06, NFR-08, NFR-09 |
+| SCR-22 | FR-13, FR-20~24 |
+| SCR-24 | FR-40 |
+| SCR-30 / SCR-31 | FR-24, FR-51 |
+| SCR-40 | FR-41, FR-42 |
+| SCR-50 / SCR-51 | FR-43, FR-52~54 |
+| DLG-01~03 | FR-19, FR-43, FR-22 |
+
+#### 11.8 외부 인터페이스
 - 기기 TTS 엔진(Android TextToSpeech / iOS AVSpeechSynthesizer) — `flutter_tts` 경유
 - 로컬 알림 — OS 알림 권한 필요(알림 켤 때만 요청)
+- 햅틱 — `HapticFeedback.lightImpact()`(스와이프 확정 시)
 - 네트워크 인터페이스 없음(MVP)
+
+#### 11.9 문구(Copy) 원칙
+- UI 언어는 영어, 짧은 문장, 존댓말·명령조 대신 친근한 2인칭("You", "Let's").
+- 간판 원문·자모는 항상 한글로 보여주고, 로마자는 보조 정보로만 씁니다.
+- 숫자+단위는 단수/복수 구분("1 card", "2 cards").
+- 모든 문구는 `lib/l10n/app_en.arb`에 키로 관리합니다(다국어 확장 대비).
+
 
 ### 12. 검증 및 추적성
 
@@ -351,3 +973,9 @@ MVP는 **서버 없는 오프라인 단독 앱**입니다. 간판 데이터(이�
 | 라이트너 박스 | 맞히면 다음 박스로, 틀리면 처음 박스로 옮기며 박스마다 복습 간격을 달리하는 방식 |
 | 로마자 표기 | 문화체육관광부 「국어의 로마자 표기법」 기준 |
 | Peek | 스와이프 전에 카드를 뒤집어 정답을 확인한 경우 |
+
+### 부록 B. 변경 이력
+| 버전 | 날짜 | 내용 |
+|---|---|---|
+| v0.1 | 2026-10-07 | 최초 작성 (PRD + SRS) |
+| v0.2 | 2026-10-07 | 11장을 화면 설계 명세로 확장: 디자인 토큰, 화면 흐름도, 공통 컴포넌트, 화면별 와이어프레임·요소·상태, 스와이프 인터랙션 수치, 대화상자 문구. FR-53에 자동 재생 추가, DR-04(focus) 추가 |

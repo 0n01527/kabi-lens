@@ -8,19 +8,20 @@
 - 문서: [PRD + SRS](docs/PRD_SRS.md)
 - 디자인: [인터랙티브 프로토타입](design/prototype.html) — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
 - 간판 사진: 실제 한국 거리 사진 17장(CC0 / CC BY / CC BY-SA, `assets/signs/`). 출처는 `content/signs.json`의 `image_credit`과 앱 Credits 화면에 있습니다.
-- 발음 음성: [Typecast](https://typecast.ai) 성우 **필재**(ssfm-v30)로 미리 생성한 MP3 — `assets/audio/`
+- 발음 음성: 앱은 기기 TTS(ko-KR)를 사용합니다. Typecast 음성(성우 필재)은 라이선스 확인 전까지 앱에 넣지 않고, 개발자 PC의 `voice_cache/`에만 한 번 내려받아 둡니다.
 
-## 발음 음성 만들기
+## Typecast 음성 내려받기 (선택, 앱에는 포함하지 않음)
+
+한 번 내려받은 음성은 해시 기준으로 캐시되어, 다시 실행해도 API를 호출하지 않습니다(크레딧 0).
 
 ```bash
-# API 키는 절대 커밋하지 마세요 (.env는 .gitignore에 포함)
-set TYPECAST_API_KEY=발급받은_키        # Windows (cmd)
-export TYPECAST_API_KEY=발급받은_키     # macOS / Linux
-python tools/typecast_tts.py            # 없는 파일만 생성
-python tools/typecast_tts.py --force    # 전부 다시 생성
+python tools/typecast_tts.py --dry-run   # 받을 개수와 예상 크레딧만 확인 (API 호출 없음)
+set TYPECAST_API_KEY=발급받은_키           # Windows (cmd). 키는 절대 커밋하지 마세요
+python tools/typecast_tts.py             # 없는 파일만 내려받기 → voice_cache/typecast/
 ```
 
-`content/signs.json`(간판 30개)과 `content/hangul_chart.json`(자모 47개)을 읽어 `assets/audio/`에 MP3와 `manifest.json`을 만듭니다.
+- 무료 플랜 음성은 **비상업적 용도만** 가능하고 **"Typecast로 제작" 출처 표기가 필요**합니다.
+- `voice_cache/`는 `.gitignore`에 있어 저장소와 앱에 들어가지 않습니다.
 
 ## 프로토타입 빌드
 

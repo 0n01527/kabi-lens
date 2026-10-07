@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
-"""Generate pronunciation audio for Sign Swipe with the Typecast API.
+"""Download pronunciation audio from Typecast ONCE and reuse it (no real-time API calls).
 
 Voice: 필재 (Piljae), model ssfm-v30, emotion preset "normal".
-Reads content/signs.json and content/hangul_chart.json and writes MP3 files to
-assets/audio/ plus assets/audio/manifest.json (Korean text -> file name).
 
-Usage:
-    export TYPECAST_API_KEY=...        # never commit the key
-    python tools/typecast_tts.py               # generate missing files only
-    python tools/typecast_tts.py --force       # regenerate everything
-    python tools/typecast_tts.py --only s15    # one sign
+How it saves credits
+  * Every clip is cached by a hash of (voice, model, emotion, tempo, text).
+    If the file already exists, no API call is made — re-running costs 0 credits.
+  * Identical texts are generated only once.
+  * --dry-run shows how many characters (= credits, 1 credit per character) a run would use.
+  * --max-chars stops before going over a budget (default 2000 per run).
+
+Where files go
+  voice_cache/typecast/  (git-ignored; NOT bundled into the app).
+  Typecast audio stays out of the app until the licence for in-app use is confirmed
+  (free plan = non-commercial + attribution required). See docs/PRD_SRS.md R5.
+
+Usage
+    set TYPECAST_API_KEY=...                  (Windows)   /  export TYPECAST_API_KEY=...  (macOS/Linux)
+    python tools/typecast_tts.py --dry-run    # cost check, no API call
+    python tools/typecast_tts.py              # download only what is missing
+    python tools/typecast_tts.py --only 약국   # one text
 
 Docs: https://typecast.ai/docs
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -29,25 +40,31 @@ VOICE_NAME = "필재 (Piljae)"
 MODEL = "ssfm-v30"
 LANGUAGE = "kor"
 EMOTION_PRESET = "normal"
-AUDIO_TEMPO = 1.0  # the app slows audio down on playback (Settings > Speech speed)
+AUDIO_TEMPO = 1.0  # playback speed is changed in the player, so one file serves every speed
 
 # Typecast attribution (kept in code and sent with every request).
 TYPECAST_ATTRIBUTION = {"source": "api-page", "generated_by": "claude"}
-USER_AGENT = "sign-swipe-tts/0.1 (source={source}; generated_by={generated_by})".format(**TYPECAST_ATTRIBUTION)
+USER_AGENT = "sign-swipe-tts/0.2 (source={source}; generated_by={generated_by})".format(**TYPECAST_ATTRIBUTION)
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "assets" / "audio"
+OUT_DIR = ROOT / "voice_cache" / "typecast"
+MANIFEST = OUT_DIR / "manifest.json"
 
 
-def items():
-    """Yield (file_stem, korean_text) for every clip the app needs."""
+def texts():
+    """Unique Korean texts the app may pronounce (signs + Hangul chart)."""
+    seen = []
     signs = json.loads((ROOT / "content" / "signs.json").read_text(encoding="utf-8"))
-    for s in signs:
-        yield s["id"], s["text"]
     chart = json.loads((ROOT / "content" / "hangul_chart.json").read_text(encoding="utf-8"))
-    for group, prefix in (("consonants", "c"), ("vowels", "v"), ("finals", "f")):
-        for i, row in enumerate(chart[group], 1):
-            yield f"jamo_{prefix}{i:02d}", row[2]
+    for t in [s["text"] for s in signs] + [r[2] for g in ("consonants", "vowels", "finals") for r in chart[g]]:
+        if t not in seen:
+            seen.append(t)
+    return seen
+
+
+def cache_key(text: str) -> str:
+    raw = "|".join([VOICE_ID, MODEL, EMOTION_PRESET, str(AUDIO_TEMPO), text])
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def synthesize(text: str, key: str) -> bytes:
@@ -65,54 +82,59 @@ def synthesize(text: str, key: str) -> bytes:
         headers={"X-API-KEY": key, "Content-Type": "application/json", "User-Agent": USER_AGENT},
         method="POST",
     )
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 3:
-                time.sleep(2 ** attempt * 2)
-                continue
-            raise RuntimeError(f"Typecast {e.code}: {e.read().decode('utf-8', 'replace')[:300]}") from None
-    raise RuntimeError("Typecast: too many retries")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        # No automatic retries: a failed call should never silently burn more credits.
+        raise RuntimeError(f"Typecast {e.code}: {e.read().decode('utf-8', 'replace')[:300]}") from None
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--force", action="store_true", help="regenerate existing files")
-    ap.add_argument("--only", help="generate a single file stem, e.g. s15")
+    ap.add_argument("--dry-run", action="store_true", help="only report what would be downloaded")
+    ap.add_argument("--only", help="a single Korean text, e.g. 약국")
+    ap.add_argument("--max-chars", type=int, default=2000, help="credit budget for this run (1 credit = 1 char)")
     args = ap.parse_args()
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"files": {}}
+    files = manifest.get("files", {})
+
+    todo = []
+    for t in texts():
+        if args.only and t != args.only:
+            continue
+        fname = f"{cache_key(t)}.mp3"
+        files[t] = fname
+        if not (OUT_DIR / fname).exists():
+            todo.append((t, fname))
+
+    chars = sum(len(t) for t, _ in todo)
+    print(f"cached: {len(files) - len(todo)}  to download: {len(todo)}  (~{chars} credits)")
+    if args.dry_run or not todo:
+        return
+    if chars > args.max_chars:
+        sys.exit(f"Stopped: {chars} chars is over --max-chars {args.max_chars}.")
 
     key = os.environ.get("TYPECAST_API_KEY")
     if not key:
-        sys.exit("Set TYPECAST_API_KEY first (do not commit it).")
+        sys.exit("Set TYPECAST_API_KEY first (never commit it).")
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    for stem, text in items():
-        fname = f"{stem}.mp3"
-        manifest[text] = fname
-        if args.only and stem != args.only:
-            continue
-        path = OUT_DIR / fname
-        if path.exists() and not args.force:
-            continue
-        audio = synthesize(text, key)
-        path.write_bytes(audio)
-        print(f"{fname:16} {text}  ({len(audio)//1024} KB)")
-        time.sleep(0.3)
+    for t, fname in todo:
+        audio = synthesize(t, key)
+        (OUT_DIR / fname).write_bytes(audio)
+        print(f"  {fname}  {t}  ({len(audio)//1024} KB)")
+        time.sleep(0.5)
 
-    meta = {
-        "voice": VOICE_NAME,
-        "voice_id": VOICE_ID,
-        "model": MODEL,
-        "emotion_preset": EMOTION_PRESET,
-        "generated_with": "Typecast API (https://typecast.ai)",
-        "attribution": TYPECAST_ATTRIBUTION,
-        "files": manifest,
-    }
-    (OUT_DIR / "manifest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"manifest: {len(manifest)} entries")
+    manifest.update({
+        "voice": VOICE_NAME, "voice_id": VOICE_ID, "model": MODEL, "emotion_preset": EMOTION_PRESET,
+        "generated_with": "Typecast API (https://typecast.ai)", "attribution": TYPECAST_ATTRIBUTION,
+        "licence_note": "Free plan: non-commercial use only, credit 'Voice: Typecast' when published.",
+        "files": files,
+    })
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("manifest updated")
 
 
 if __name__ == "__main__":

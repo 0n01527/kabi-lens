@@ -320,7 +320,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="layout">
   <aside class="panel" id="panel">
     <h1>Sign Swipe · Prototype</h1>
-    <p class="sub">Interactive design for PRD_SRS v0.2 §11. Every screen works — swipe the cards with a mouse or finger. Sign images are illustrations made for the prototype; real photos replace them later.</p>
+    <p class="sub">Interactive design for PRD_SRS v0.3 §11. Every screen works — swipe the cards with a mouse or finger. Sign images are illustrations made for the prototype; real photos replace them later. Audio: Typecast voice 필재 from <code>assets/audio/</code> (device TTS if a file is missing).</p>
     <h2>Screens</h2>
     <div class="jump" id="jump"></div>
     <h2>Prototype tools</h2>
@@ -392,6 +392,19 @@ const SIGNS=[
  {id:'s30',text:'포장마차',rom:'pojangmacha',pron:'',en:'Street food tent',desc:'Orange tent street bar selling snacks and soju at night.',tip:'',cat:'food',d:2,st:{v:'neon',bg:'#E85D04',fg:'#FFF3B0',font:'Jua',wall:'#22222B'}},
 ];
 const BY=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
+/* Hangul chart (SCR-51) — same data as content/hangul_chart.json */
+const cons=[['ㄱ','g/k','기역'],['ㄴ','n','니은'],['ㄷ','d/t','디귿'],['ㄹ','r/l','리을'],['ㅁ','m','미음'],['ㅂ','b/p','비읍'],['ㅅ','s','시옷'],['ㅇ','-/ng','이응'],['ㅈ','j','지읒'],['ㅊ','ch','치읓'],['ㅋ','k','키읔'],['ㅌ','t','티읕'],['ㅍ','p','피읖'],['ㅎ','h','히읗'],['ㄲ','kk','쌍기역'],['ㄸ','tt','쌍디귿'],['ㅃ','pp','쌍비읍'],['ㅆ','ss','쌍시옷'],['ㅉ','jj','쌍지읒']];
+const vow=[['ㅏ','a','아'],['ㅑ','ya','야'],['ㅓ','eo','어'],['ㅕ','yeo','여'],['ㅗ','o','오'],['ㅛ','yo','요'],['ㅜ','u','우'],['ㅠ','yu','유'],['ㅡ','eu','으'],['ㅣ','i','이'],['ㅐ','ae','애'],['ㅒ','yae','얘'],['ㅔ','e','에'],['ㅖ','ye','예'],['ㅘ','wa','와'],['ㅙ','wae','왜'],['ㅚ','oe','외'],['ㅝ','wo','워'],['ㅞ','we','웨'],['ㅟ','wi','위'],['ㅢ','ui','의']];
+const fin=[['ㄱ','ㄱ ㄲ ㅋ ㄳ ㄺ','윽'],['ㄴ','ㄴ ㄵ ㄶ','은'],['ㄷ','ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ','읃'],['ㄹ','ㄹ ㄼ ㄽ ㄾ ㅀ','을'],['ㅁ','ㅁ ㄻ','음'],['ㅂ','ㅂ ㅍ ㅄ ㄿ','읍'],['ㅇ','ㅇ','응']];
+/* Pronunciation audio: pre-generated with Typecast (voice 필재 / ssfm-v30) by tools/typecast_tts.py.
+   Files live in assets/audio/; if a file is missing the device TTS is used instead. */
+const AUDIO_DIR='../assets/audio/';
+const AUDIO=Object.fromEntries([
+  ...SIGNS.map(s=>[s.text,s.id+'.mp3']),
+  ...cons.map((r,i)=>[r[2],'jamo_c'+String(i+1).padStart(2,'0')+'.mp3']),
+  ...vow.map((r,i)=>[r[2],'jamo_v'+String(i+1).padStart(2,'0')+'.mp3']),
+  ...fin.map((r,i)=>[r[2],'jamo_f'+String(i+1).padStart(2,'0')+'.mp3'])]);
+
 
 /* =========================================================
    Sign illustration generator (stand-in for real photos)
@@ -732,12 +745,10 @@ setcats:()=>`<div class="screen">${backbar('Categories')}<div class="scroll"><p 
 credits:()=>`<div class="screen">${backbar('Image credits')}<div class="scroll pad" style="line-height:1.6">
   <p class="muted" style="margin-bottom:12px">In this prototype every sign image is an illustration drawn in code (SVG), so there are no third-party photos yet. In the app, each photo lists its author and license here (DR: image_credit).</p>
   ${SIGNS.map(s=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--divider);padding:10px 0;font-size:15px"><span>${s.text}</span><span class="muted caption">Illustration · CC0</span></div>`).join('')}
-  <p class="muted caption" style="margin:16px 0">Fonts: Noto Sans KR, Black Han Sans, Do Hyeon, Jua, Gowun Batang (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</p></div></div>`,
+  <p class="muted caption" style="margin:16px 0 0">Voice: 필재 (Piljae) by <a href="https://typecast.ai" style="color:var(--primary)">Typecast</a> — pre-generated pronunciation audio.</p>
+  <p class="muted caption" style="margin:8px 0 16px">Fonts: Noto Sans KR, Black Han Sans, Do Hyeon, Jua, Gowun Batang (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</p></div></div>`,
 
 chart:()=>{const t=S.chartTab;
-  const cons=[['ㄱ','g/k','기역'],['ㄴ','n','니은'],['ㄷ','d/t','디귿'],['ㄹ','r/l','리을'],['ㅁ','m','미음'],['ㅂ','b/p','비읍'],['ㅅ','s','시옷'],['ㅇ','-/ng','이응'],['ㅈ','j','지읒'],['ㅊ','ch','치읓'],['ㅋ','k','키읔'],['ㅌ','t','티읕'],['ㅍ','p','피읖'],['ㅎ','h','히읗'],['ㄲ','kk','쌍기역'],['ㄸ','tt','쌍디귿'],['ㅃ','pp','쌍비읍'],['ㅆ','ss','쌍시옷'],['ㅉ','jj','쌍지읒']];
-  const vow=[['ㅏ','a','아'],['ㅑ','ya','야'],['ㅓ','eo','어'],['ㅕ','yeo','여'],['ㅗ','o','오'],['ㅛ','yo','요'],['ㅜ','u','우'],['ㅠ','yu','유'],['ㅡ','eu','으'],['ㅣ','i','이'],['ㅐ','ae','애'],['ㅒ','yae','얘'],['ㅔ','e','에'],['ㅖ','ye','예'],['ㅘ','wa','와'],['ㅙ','wae','왜'],['ㅚ','oe','외'],['ㅝ','wo','워'],['ㅞ','we','웨'],['ㅟ','wi','위'],['ㅢ','ui','의']];
-  const fin=[['ㄱ','ㄱ ㄲ ㅋ ㄳ ㄺ','윽'],['ㄴ','ㄴ ㄵ ㄶ','은'],['ㄷ','ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ','읃'],['ㄹ','ㄹ ㄼ ㄽ ㄾ ㅀ','을'],['ㅁ','ㅁ ㄻ','음'],['ㅂ','ㅂ ㅍ ㅄ ㄿ','읍'],['ㅇ','ㅇ','응']];
   const list=t===0?cons:vow;
   return `<div class="screen">${backbar('Hangul chart')}
   <div class="seg">${['Consonants','Vowels','Final consonants'].map((l,i)=>`<button class="${t===i?'on':''}" data-chart="${i}">${l}</button>`).join('')}</div>
@@ -801,10 +812,26 @@ function confetti(){const box=document.createElement('div');box.className='confe
    TTS (FR-21, FR-22)
    ========================================================= */
 function koVoice(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).find(v=>/^ko/i.test(v.lang))}
+let curAudio=null;
+function setPlaying(on){document.querySelectorAll('.speak').forEach(b=>b.classList.toggle('playing',on))}
 function speak(text,auto){
+  const file=AUDIO[text];
+  if(curAudio){curAudio.pause();curAudio=null}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(file){
+    const a=new Audio(AUDIO_DIR+file);curAudio=a;
+    a.playbackRate=S.settings.rate;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+    let fell=false;const fallback=()=>{if(fell)return;fell=true;setPlaying(false);deviceSpeak(text,auto)};
+    a.onerror=fallback;a.onended=()=>setPlaying(false);
+    setPlaying(true);a.play().catch(err=>{ if(err&&err.name==='NotAllowedError'){setPlaying(false);return} fallback() });
+    return;
+  }
+  deviceSpeak(text,auto);
+}
+function deviceSpeak(text,auto){ // fallback: device TTS (FR-22)
   if(!window.speechSynthesis||!koVoice()){ if(!auto&&!S.ttsWarned)ttsDialog(); else if(!auto)toast('Korean voice not available'); return }
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.voice=koVoice();u.rate=S.settings.rate;
-  const btns=document.querySelectorAll('.speak');btns.forEach(b=>b.classList.add('playing'));u.onend=u.onerror=()=>btns.forEach(b=>b.classList.remove('playing'));
+  const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.voice=koVoice();u.rate=S.settings.rate;
+  setPlaying(true);u.onend=u.onerror=()=>setPlaying(false);
   speechSynthesis.speak(u);
 }
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};

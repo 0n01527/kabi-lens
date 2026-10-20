@@ -32,7 +32,8 @@ object SessionEngine {
     }
 
     fun answer(session: Session, progress: CardProgress, stats: Stats, answer: Answer, now: Long, today: LocalDate): Transition {
-        val item = requireNotNull(session.current) { "session already finished" }
+        // A late second tap after the last card must not crash: answering a finished session is a no-op.
+        val item = session.current ?: return Transition(session, progress, stats, null)
         val id = item.id
         val peeked = session.flipped
         val seenCount = session.seenCount + (id to (session.seenCount[id] ?: 0) + 1)

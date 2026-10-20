@@ -1,0 +1,82 @@
+package com.signswipe.core.application
+
+import com.signswipe.core.domain.model.CardProgress
+import com.signswipe.core.domain.model.Category
+import com.signswipe.core.domain.model.SignId
+import com.signswipe.core.domain.model.Stats
+import com.signswipe.core.domain.stats.HomeSummary
+import com.signswipe.core.domain.stats.HomeSummaryCalculator
+import com.signswipe.core.domain.stats.ProgressCalculator
+import com.signswipe.core.domain.stats.ProgressStats
+import com.signswipe.core.domain.stats.SavedList
+import com.signswipe.core.domain.stats.SavedQuery
+import com.signswipe.core.domain.stats.SavedSort
+import com.signswipe.core.domain.stats.SignDetail
+import com.signswipe.core.domain.stats.SignDetailCalculator
+import com.signswipe.core.port.Clock
+import com.signswipe.core.port.ContentRepository
+import com.signswipe.core.port.ProgressRepository
+import com.signswipe.core.port.RandomSource
+import com.signswipe.core.port.SessionRepository
+import com.signswipe.core.port.StatsRepository
+import com.signswipe.core.port.today
+
+class GetHomeSummary(
+    private val content: ContentRepository,
+    private val progress: ProgressRepository,
+    private val stats: StatsRepository,
+    private val settings: SettingsSource,
+    private val activeSession: GetActiveSession,
+    private val clock: Clock,
+    private val random: RandomSource,
+) {
+    suspend operator fun invoke(): HomeSummary = HomeSummaryCalculator.compute(
+        content.signs(), progress.loadAll(), stats.load(), settings.current(), activeSession(), clock.nowMillis(), clock.today(), random,
+    )
+}
+
+class GetProgressStats(
+    private val content: ContentRepository,
+    private val progress: ProgressRepository,
+    private val stats: StatsRepository,
+    private val clock: Clock,
+) {
+    suspend operator fun invoke(): ProgressStats = ProgressCalculator.compute(content.signs(), progress.loadAll(), stats.load(), clock.today())
+}
+
+class GetSavedSigns(private val content: ContentRepository, private val progress: ProgressRepository) {
+    suspend operator fun invoke(filter: Category?, sort: SavedSort): SavedList = SavedQuery.query(content.signs(), progress.loadAll(), filter, sort)
+}
+
+class GetSignDetail(private val content: ContentRepository, private val progress: ProgressRepository, private val clock: Clock) {
+    suspend operator fun invoke(id: SignId): SignDetail? {
+        val sign = content.signs().firstOrNull { it.id == id } ?: return null
+        return SignDetailCalculator.compute(sign, progress.loadAll()[id], clock.nowMillis(), clock.zone())
+    }
+}
+
+/** FR-41/63: toggle ☆. Returns the new saved state. */
+class ToggleSaved(private val progress: ProgressRepository, private val clock: Clock, private val lock: StateLock) {
+    suspend operator fun invoke(id: SignId): Boolean = lock.write {
+        val all = progress.loadAll()
+        val p = all[id] ?: CardProgress()
+        val updated = p.copy(saved = !p.saved, savedAt = clock.nowMillis())
+        progress.saveAll(all + (id to updated))
+        updated.saved
+    }
+}
+
+/** FR-93: wipe learning state, stats and the running session; keep ☆ saved signs. */
+class ResetProgress(
+    private val progress: ProgressRepository,
+    private val stats: StatsRepository,
+    private val sessions: SessionRepository,
+    private val lock: StateLock,
+) {
+    suspend operator fun invoke() = lock.write {
+        val kept = progress.loadAll().filterValues { it.saved }.mapValues { CardProgress(saved = true, savedAt = it.value.savedAt) }
+        progress.saveAll(kept)
+        stats.save(Stats())
+        sessions.save(null)
+    }
+}

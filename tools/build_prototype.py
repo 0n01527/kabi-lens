@@ -26,6 +26,20 @@ def build(bundle: bool) -> str:
             return f'"image": "data:image/webp;base64,{data}"'
         html = re.sub(r'"image": "(signs/[^"]+\.webp)"', inline, html)
         html = html.replace("const IMG_DIR='../assets/'", "const IMG_DIR=''")
+        # Typecast voices downloaded once into voice_cache/ -> inline them so the share copy plays them too
+        man = ROOT / "voice_cache" / "typecast" / "manifest.json"
+        if man.exists():
+            m = json.loads(man.read_text(encoding="utf-8"))
+            files = {}
+            for text, fname in m.get("files", {}).items():
+                f = man.parent / fname
+                if f.exists():
+                    files[text] = "data:audio/mpeg;base64," + base64.b64encode(f.read_bytes()).decode()
+            voice = json.dumps({"voice": m.get("voice", "Typecast"), "files": files}, ensure_ascii=False)
+            html = re.sub(r'<script src="\.\./voice_cache/typecast/manifest\.js"[^>]*></script>',
+                          lambda _: "<script>window.TYPECAST_VOICE=" + voice + ";</script>", html)
+            html = html.replace("const VOICE_DIR='../voice_cache/typecast/'", "const VOICE_DIR=''")
+            print(f"inlined {len(files)} Typecast clips")
     return html
 
 

@@ -9,6 +9,9 @@ import com.signswipe.core.application.GetSavedSigns
 import com.signswipe.core.application.GetSignDetail
 import com.signswipe.core.application.ResetProgress
 import com.signswipe.core.application.ToggleSaved
+import com.signswipe.core.application.UpdateSettings
+import com.signswipe.core.application.SyncLanguage
+import com.signswipe.core.application.ShouldNotifyToday
 import com.signswipe.core.application.GetActiveSession
 import com.signswipe.core.application.PeekCard
 import com.signswipe.core.application.SettingsSource
@@ -48,4 +51,9 @@ class TestApp(
     val signDetail = GetSignDetail(content, progressRepo, clock)
     val toggleSaved = ToggleSaved(progressRepo, clock, lock)
     val resetProgress = ResetProgress(progressRepo, statsRepo, sessionRepo, lock)
+    val reminders = FakeReminderScheduler()
+    val appLocale = FakeAppLocale()
+    val updateSettings = UpdateSettings(settings, content, reminders, appLocale, lock)
+    val syncLanguage = SyncLanguage(settings, { settingsRepo.value != null }, content, appLocale, lock)
+    val shouldNotifyToday = ShouldNotifyToday(statsRepo, clock)
 }

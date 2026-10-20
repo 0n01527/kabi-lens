@@ -111,6 +111,8 @@ class FinishSession(
 ) {
     suspend operator fun invoke(): SessionResult? = lock.write {
         val s = sessions.load() ?: return@write null
+        // Only a completed session counts toward the streak (a stray call must not end a running session).
+        if (!s.isFinished) return@write null
         val (result, newStats) = StreakPolicy.finish(s, stats.load(), clock.today())
         stats.save(newStats)
         sessions.save(null)

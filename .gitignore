@@ -36,4 +36,5 @@ Thumbs.db
 *.key
 
 # Typecast voice cache (downloaded once, not bundled into the app)
-voice_cache/
+voice_cache/*
+!voice_cache/gemini/

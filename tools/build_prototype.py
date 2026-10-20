@@ -26,20 +26,23 @@ def build(bundle: bool) -> str:
             return f'"image": "data:image/webp;base64,{data}"'
         html = re.sub(r'"image": "(signs/[^"]+\.webp)"', inline, html)
         html = html.replace("const IMG_DIR='../assets/'", "const IMG_DIR=''")
-        # Typecast voices downloaded once into voice_cache/ -> inline them so the share copy plays them too
-        man = ROOT / "voice_cache" / "typecast" / "manifest.json"
-        if man.exists():
+        # Voices downloaded once into voice_cache/ (Typecast, Gemini) -> inline them so the share copy plays them too
+        for name, var, dirvar in (("typecast", "TYPECAST_VOICE", "VOICE_DIR"), ("gemini", "GEMINI_VOICE", "GEMINI_DIR")):
+            man = ROOT / "voice_cache" / name / "manifest.json"
+            if not man.exists():
+                continue
             m = json.loads(man.read_text(encoding="utf-8"))
             files = {}
             for text, fname in m.get("files", {}).items():
                 f = man.parent / fname
                 if f.exists():
-                    files[text] = "data:audio/mpeg;base64," + base64.b64encode(f.read_bytes()).decode()
-            voice = json.dumps({"voice": m.get("voice", "Typecast"), "files": files}, ensure_ascii=False)
-            html = re.sub(r'<script src="\.\./voice_cache/typecast/manifest\.js"[^>]*></script>',
-                          lambda _: "<script>window.TYPECAST_VOICE=" + voice + ";</script>", html)
-            html = html.replace("const VOICE_DIR='../voice_cache/typecast/'", "const VOICE_DIR=''")
-            print(f"inlined {len(files)} Typecast clips")
+                    mime = "audio/wav" if fname.endswith(".wav") else "audio/mpeg"
+                    files[text] = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+            voice = json.dumps({"voice": m.get("voice", name), "model": m.get("model", ""), "files": files}, ensure_ascii=False)
+            html = re.sub(r'<script src="\.\./voice_cache/' + name + r'/manifest\.js"[^>]*></script>',
+                          lambda _: f"<script>window.{var}=" + voice + ";</script>", html)
+            html = re.sub(r"const " + dirvar + r"='\.\./voice_cache/" + name + "/'", f"const {dirvar}=''", html)
+            print(f"inlined {len(files)} {name} clips")
     return html
 
 

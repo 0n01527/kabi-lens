@@ -1,434 +1,542 @@
 [
-  {
-    "id": "s01",
-    "text": "약국",
-    "romanization": "yakguk",
-    "pronunciation": "[약꾹]",
-    "meaning_en": "Pharmacy",
-    "description_en": "Where you buy medicine. Pharmacies glow at night all over Korean streets.",
-    "category": "health",
-    "difficulty": 2,
-    "tip_en": "ㄱ batchim makes the next ㄱ tense: 국 → [꾹].",
-    "is_loanword": false,
-    "image": "signs/s01.webp",
-    "target_box": [
-      0.3333,
-      0.2596,
-      0.3333,
-      0.4808
-    ],
-    "image_credit": {
-      "title": "Ilsan by night",
-      "author": "tawalker",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/30139045@N00/2882513575",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s02",
-    "text": "화장실",
-    "romanization": "hwajangsil",
-    "pronunciation": null,
-    "meaning_en": "Restroom",
-    "description_en": "Toilet. Follow the arrow!",
-    "category": "public",
-    "difficulty": 2,
-    "tip_en": "화 = ㅎ + ㅘ (wa) → hwa.",
-    "is_loanword": false,
-    "image": "signs/s02.webp",
-    "target_box": [
-      0.25,
-      0.3047,
-      0.5,
-      0.25
-    ],
-    "image_credit": {
-      "title": "Route 2 - Jeju Olle, Korea",
-      "author": "Rick McCharles",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/71035721@N00/5198720241",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s03",
-    "text": "대피로",
-    "romanization": "daepiro",
-    "pronunciation": null,
-    "meaning_en": "Evacuation route",
-    "description_en": "Follow this sign in an emergency such as a fire or tsunami. 대피 = evacuate, 로 = road.",
-    "category": "warning",
-    "difficulty": 2,
-    "tip_en": "No batchim — read each syllable as written: 대·피·로.",
-    "is_loanword": false,
-    "image": "signs/s03.webp",
-    "target_box": [
-      0.275,
-      0.3321,
-      0.45,
-      0.4128
-    ],
-    "image_credit": {
-      "title": "Motel on the evacuation route",
-      "author": "Dushan and Miae",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/97304820@N00/6080708533",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s04",
-    "text": "원마트",
-    "romanization": "wonmateu",
-    "pronunciation": null,
-    "meaning_en": "One Mart",
-    "description_en": "A neighborhood mini-market. 원 is “one” and 마트 is “mart” — both borrowed from English.",
-    "category": "shopping",
-    "difficulty": 1,
-    "tip_en": "Loanwords: 원 (one) + 마트 (mart). Korean adds ㅡ to final consonants: mart → 마트.",
-    "is_loanword": true,
-    "image": "signs/s04.webp",
-    "target_box": [
-      0.1263,
-      0.7764,
-      0.7557,
-      0.2252
-    ],
-    "image_credit": {
-      "title": "One Mart",
-      "author": "lamoix",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/38102502@N07/3541492631",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s05",
-    "text": "냉면",
-    "romanization": "naengmyeon",
-    "pronunciation": null,
-    "meaning_en": "Cold noodles",
-    "description_en": "Chewy buckwheat noodles in icy broth — a summer favorite.",
-    "category": "food",
-    "difficulty": 2,
-    "tip_en": "냉 ends with ㅇ (ng): naeng-myeon.",
-    "is_loanword": false,
-    "image": "signs/s05.webp",
-    "target_box": [
-      0.3553,
-      0.3669,
-      0.2895,
-      0.2643
-    ],
-    "image_credit": {
-      "title": "Insa-Dong - Séoul Corée du Sud",
-      "author": "kama17",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/10921955@N02/8323940320",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s06",
-    "text": "손칼국수",
-    "romanization": "sonkalguksu",
-    "pronunciation": "[손칼국쑤]",
-    "meaning_en": "Handmade knife-cut noodles",
-    "description_en": "손 means hand: noodles rolled and cut by hand, served in hot broth.",
-    "category": "food",
-    "difficulty": 3,
-    "tip_en": "ㄱ batchim makes the next ㅅ tense: 국수 → [국쑤].",
-    "is_loanword": false,
-    "image": "signs/s06.webp",
-    "target_box": [
-      0.3875,
-      0.5103,
-      0.225,
-      0.4822
-    ],
-    "image_credit": {
-      "title": "Korean Food Stalls",
-      "author": "Andrew Turner",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/51648834@N00/3053736127",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s07",
-    "text": "숙녀복",
-    "romanization": "sungnyeobok",
-    "pronunciation": "[숭녀복]",
-    "meaning_en": "Women’s clothing",
-    "description_en": "A clothing store for women. 숙녀 = lady, 복 = clothes.",
-    "category": "shopping",
-    "difficulty": 3,
-    "tip_en": "ㄱ before ㄴ sounds like ㅇ: 숙녀 → [숭녀].",
-    "is_loanword": false,
-    "image": "signs/s07.webp",
-    "target_box": [
-      0.3533,
-      0.1967,
-      0.2933,
-      0.6083
-    ],
-    "image_credit": {
-      "title": "Eccentric entertainer in Namdaemun Market, Seoul, South Korea",
-      "author": "sunbeams879",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/126817823@N08/15150611521",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s08",
-    "text": "신당역",
-    "romanization": "sindangyeok",
-    "pronunciation": "[신당녁]",
-    "meaning_en": "Sindang Station",
-    "description_en": "A subway station. 역 at the end of a name means “station”.",
-    "category": "transport",
-    "difficulty": 3,
-    "tip_en": "A ㄴ sound is added before 역 after a consonant: 신당역 → [신당녁].",
-    "is_loanword": false,
-    "image": "signs/s08.webp",
-    "target_box": [
-      0.3333,
-      0.4143,
-      0.3333,
-      0.1036
-    ],
-    "image_credit": {
-      "title": "Seoul - Street Sign",
-      "author": "madmarv00",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/55254782@N00/2031429860",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s09",
-    "text": "노래방",
-    "romanization": "noraebang",
-    "pronunciation": null,
-    "meaning_en": "Karaoke room",
-    "description_en": "Private singing rooms rented by the hour — a must-try in Korea.",
-    "category": "service",
-    "difficulty": 2,
-    "tip_en": "노래 = song, 방 = room.",
-    "is_loanword": false,
-    "image": "signs/s09.webp",
-    "target_box": [
-      0.3119,
-      0.05,
-      0.3762,
-      0.2679
-    ],
-    "image_credit": {
-      "title": "“Live fast. Die young. Be wild. Have fun.” ―Lana Del Rey 🇰🇷 🌃",
-      "author": "anokarina",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/30760976@N04/25898607501",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s10",
-    "text": "부동산",
-    "romanization": "budongsan",
-    "pronunciation": null,
-    "meaning_en": "Real estate agency",
-    "description_en": "Real estate office — look for listings in the window.",
-    "category": "service",
-    "difficulty": 2,
-    "tip_en": "Read top to bottom: 부·동·산.",
-    "is_loanword": false,
-    "image": "signs/s10.webp",
-    "target_box": [
-      0.305,
-      0.075,
-      0.2575,
-      0.5854
-    ],
-    "image_credit": {
-      "title": "Namdaemun Market - Seoul, South Korea",
-      "author": "Emmanuel Dyan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/17616316@N00/5748329630",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s12",
-    "text": "김밥",
-    "romanization": "gimbap",
-    "pronunciation": "[김빱]",
-    "meaning_en": "Gimbap (rice rolls)",
-    "description_en": "Seaweed rice rolls sold at a street tent (포장마차). The tent reads top-to-bottom: 짜장, 우동, 김밥, 오뎅.",
-    "category": "food",
-    "difficulty": 2,
-    "tip_en": "Read the columns vertically. ㅁ batchim before ㅂ often makes it tense: [김빱].",
-    "is_loanword": false,
-    "image": "signs/s12.webp",
-    "target_box": [
-      0.4211,
-      0.3491,
-      0.1579,
-      0.3018
-    ],
-    "image_credit": {
-      "title": "홍연시장 정류장 근처에 있는 포장마차. 진짜 짱 맛있다!",
-      "author": "TFurban",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/28021450@N05/8542690018",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s13",
-    "text": "이모집",
-    "romanization": "imojip",
-    "pronunciation": null,
-    "meaning_en": "“Auntie’s place” restaurant",
-    "description_en": "이모 means aunt — a name for cozy home-style restaurants.",
-    "category": "food",
-    "difficulty": 2,
-    "tip_en": "이·모·집 — 집 means house.",
-    "is_loanword": false,
-    "image": "signs/s13.webp",
-    "target_box": [
-      0.0833,
-      0.25,
-      0.2786,
-      0.5
-    ],
-    "image_credit": {
-      "title": "Insadong Seoul South Korea HDR",
-      "author": "Katie Haugland Bowen",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/76771463@N02/7207255180",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s14",
-    "text": "헤어펌",
-    "romanization": "heeopeom",
-    "pronunciation": null,
-    "meaning_en": "Hair perm",
-    "description_en": "A hair salon sign: 헤어 (hair) + 펌 (perm).",
-    "category": "service",
-    "difficulty": 1,
-    "tip_en": "Loanwords: 헤어 = hair, 펌 = perm.",
-    "is_loanword": true,
-    "image": "signs/s14.webp",
-    "target_box": [
-      0.3657,
-      0.0694,
-      0.4931,
-      0.1528
-    ],
-    "image_credit": {
-      "title": "Haeundae2",
-      "author": "Anna L Martin",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/34255186@N05/6630075003",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s15",
-    "text": "할인마트",
-    "romanization": "harinmateu",
-    "pronunciation": "[하린마트]",
-    "meaning_en": "Discount mart",
-    "description_en": "A discount store. 할인 = discount.",
-    "category": "shopping",
-    "difficulty": 3,
-    "tip_en": "ㄹ moves to the empty ㅇ: 할인 → [하린].",
-    "is_loanword": false,
-    "image": "signs/s15.webp",
-    "target_box": [
-      0.3028,
-      0.4354,
-      0.3944,
-      0.1313
-    ],
-    "image_credit": {
-      "title": "Jeonju, South Korea",
-      "author": "Emmanuel Dyan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/17616316@N00/5748332819",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s16",
-    "text": "감자탕",
-    "romanization": "gamjatang",
-    "pronunciation": null,
-    "meaning_en": "Pork bone stew",
-    "description_en": "Spicy pork-bone stew with potatoes — great late at night.",
-    "category": "food",
-    "difficulty": 2,
-    "tip_en": "감자 = potato, 탕 = soup.",
-    "is_loanword": false,
-    "image": "signs/s16.webp",
-    "target_box": [
-      0.3289,
-      0.3254,
-      0.3158,
-      0.1479
-    ],
-    "image_credit": {
-      "title": "",
-      "author": "mirrors are more fun",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/39824398@N06/52393442269",
-      "modified": "cropped, resized and colour-adjusted"
-    }
-  },
-  {
-    "id": "s17",
-    "text": "성신여대입구",
-    "romanization": "seongsinyeodaeipgu",
-    "pronunciation": "[성신녀대입꾸]",
-    "meaning_en": "Sungshin Women’s Univ. Station",
-    "description_en": "A subway exit pole. Many station names end with 입구 (entrance): “the entrance to Sungshin Women’s University”.",
-    "category": "transport",
-    "difficulty": 3,
-    "tip_en": "Read top to bottom. 입구 = entrance; ㅂ makes the next ㄱ tense → [입꾸].",
-    "is_loanword": false,
-    "image": "signs/s17.webp",
-    "target_box": [
-      0.4267,
-      0.1562,
-      0.1567,
-      0.575
-    ],
-    "image_credit": {
-      "title": "Sungshin Women's Univ. Station Exit 2 Pole Sign 1.jpg",
-      "author": "Udonhan1992",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=74887048",
-      "modified": "cropped, resized and colour-adjusted"
-    }
+ {
+  "id": "s01",
+  "text": "약국",
+  "romanization": "yakguk",
+  "pronunciation": "[약꾹]",
+  "meaning_en": "Pharmacy",
+  "description_en": "Where you buy medicine. Green-lit pharmacies are everywhere, and staff often speak some English.",
+  "category": "health",
+  "difficulty": 2,
+  "tip_en": "ㄱ batchim makes the next ㄱ tense: 국 → [꾹].",
+  "is_loanword": false,
+  "image": "signs/s01.webp",
+  "target_box": [
+   0.2547,
+   0.278,
+   0.504,
+   0.112
+  ],
+  "image_credit": {
+   "title": "Pharmacy street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
   }
+ },
+ {
+  "id": "s02",
+  "text": "화장실",
+  "romanization": "hwajangsil",
+  "pronunciation": "[화장실]",
+  "meaning_en": "Restroom",
+  "description_en": "Public restrooms are free and easy to find in every subway station.",
+  "category": "public",
+  "difficulty": 1,
+  "tip_en": "Three simple blocks: 화 + 장 + 실. ㅘ = ㅗ + ㅏ glides into 'wa'.",
+  "is_loanword": false,
+  "image": "signs/s02.webp",
+  "target_box": [
+   0.2347,
+   0.214,
+   0.4907,
+   0.124
+  ],
+  "image_credit": {
+   "title": "Restroom street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s03",
+  "text": "명동역",
+  "romanization": "Myeongdong-yeok",
+  "pronunciation": "[명동녁]",
+  "meaning_en": "Myeongdong Station",
+  "description_en": "Line 4 stop for Myeongdong, Seoul's busiest shopping street for visitors.",
+  "category": "transport",
+  "difficulty": 2,
+  "tip_en": "역 means station. After ㅇ batchim, 역 is said [녁]: 명동역 → [명동녁].",
+  "is_loanword": false,
+  "image": "signs/s03.webp",
+  "target_box": [
+   0.3213,
+   0.218,
+   0.3707,
+   0.104
+  ],
+  "image_credit": {
+   "title": "Myeongdong Station street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s04",
+  "text": "편의점",
+  "romanization": "pyeonuijeom",
+  "pronunciation": "[펴니점]",
+  "meaning_en": "Convenience store",
+  "description_en": "Open 24 hours: snacks, drinks, T-money top-up and even hot ramyeon.",
+  "category": "shopping",
+  "difficulty": 2,
+  "tip_en": "ㄴ batchim slides into ㅢ: 편의 → [펴니]. In 의점, 의 is said like 이.",
+  "is_loanword": false,
+  "image": "signs/s04.webp",
+  "target_box": [
+   0.0347,
+   0.238,
+   0.5573,
+   0.112
+  ],
+  "image_credit": {
+   "title": "Convenience store street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s05",
+  "text": "냉면",
+  "romanization": "naengmyeon",
+  "pronunciation": "[냉면]",
+  "meaning_en": "Cold noodles",
+  "description_en": "Chewy buckwheat noodles in icy broth, a summer favourite.",
+  "category": "food",
+  "difficulty": 1,
+  "tip_en": "냉 = ㄴ+ㅐ+ㅇ. ㅐ sounds like 'e' in 'bed'.",
+  "is_loanword": false,
+  "image": "signs/s05.webp",
+  "target_box": [
+   0.3013,
+   0.158,
+   0.6773,
+   0.12
+  ],
+  "image_credit": {
+   "title": "Cold noodles street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s06",
+  "text": "떡볶이",
+  "romanization": "tteokbokki",
+  "pronunciation": "[떡뽀끼]",
+  "meaning_en": "Spicy rice cakes",
+  "description_en": "Chewy rice cakes in sweet-spicy red sauce, the classic street snack.",
+  "category": "food",
+  "difficulty": 3,
+  "tip_en": "ㄱ batchim makes ㅂ and ㄱ tense: 볶이 → [뽀끼].",
+  "is_loanword": false,
+  "image": "signs/s06.webp",
+  "target_box": [
+   0.6547,
+   0.106,
+   0.2373,
+   0.308
+  ],
+  "image_credit": {
+   "title": "Spicy rice cakes street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s07",
+  "text": "화장품",
+  "romanization": "hwajangpum",
+  "pronunciation": "[화장품]",
+  "meaning_en": "Cosmetics",
+  "description_en": "K-beauty shops line Myeongdong and hand out free samples.",
+  "category": "shopping",
+  "difficulty": 2,
+  "tip_en": "화장 is make-up, 품 is goods. Same 화장 as in 화장실!",
+  "is_loanword": false,
+  "image": "signs/s07.webp",
+  "target_box": [
+   0.008,
+   0.041,
+   0.784,
+   0.128
+  ],
+  "image_credit": {
+   "title": "Cosmetics street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s08",
+  "text": "광장시장",
+  "romanization": "Gwangjang Sijang",
+  "pronunciation": "[광장시장]",
+  "meaning_en": "Gwangjang Market",
+  "description_en": "Seoul's famous food market: bindaetteok, mayak gimbap and yukhoe.",
+  "category": "sights",
+  "difficulty": 3,
+  "tip_en": "시장 means market. ㅘ in 광 = 'gwa'.",
+  "is_loanword": false,
+  "image": "signs/s08.webp",
+  "target_box": [
+   0.3307,
+   0.264,
+   0.352,
+   0.118
+  ],
+  "image_credit": {
+   "title": "Gwangjang Market street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s09",
+  "text": "노래방",
+  "romanization": "noraebang",
+  "pronunciation": "[노래방]",
+  "meaning_en": "Karaoke room",
+  "description_en": "Private karaoke rooms rented by the hour, open late.",
+  "category": "service",
+  "difficulty": 1,
+  "tip_en": "노래 = song, 방 = room. Spot 방 on many signs: 찜질방, PC방.",
+  "is_loanword": false,
+  "image": "signs/s09.webp",
+  "target_box": [
+   0.3307,
+   0.156,
+   0.1387,
+   0.428
+  ],
+  "image_credit": {
+   "title": "Karaoke room street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s10",
+  "text": "찜질방",
+  "romanization": "jjimjilbang",
+  "pronunciation": "[찜질빵]",
+  "meaning_en": "Korean sauna",
+  "description_en": "24-hour bathhouse with hot rooms, sleeping halls and snacks.",
+  "category": "service",
+  "difficulty": 2,
+  "tip_en": "ㄹ batchim makes the next ㅂ tense here: 질방 → [질빵].",
+  "is_loanword": false,
+  "image": "signs/s10.webp",
+  "target_box": [
+   0.0613,
+   0.248,
+   0.6507,
+   0.168
+  ],
+  "image_credit": {
+   "title": "Korean sauna street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s11",
+  "text": "한복대여",
+  "romanization": "hanbok daeyeo",
+  "pronunciation": "[한복때여]",
+  "meaning_en": "Hanbok rental",
+  "description_en": "Rent a traditional dress; palaces let you in free when you wear one.",
+  "category": "service",
+  "difficulty": 3,
+  "tip_en": "대여 = rental. After ㄱ batchim, ㄷ turns tense: 복대 → [복때].",
+  "is_loanword": false,
+  "image": "signs/s11.webp",
+  "target_box": [
+   0.1013,
+   0.134,
+   0.7173,
+   0.14
+  ],
+  "image_credit": {
+   "title": "Hanbok rental street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s12",
+  "text": "김밥",
+  "romanization": "gimbap",
+  "pronunciation": "[김빱]",
+  "meaning_en": "Gimbap",
+  "description_en": "Rice and fillings rolled in seaweed, cheap and filling.",
+  "category": "food",
+  "difficulty": 1,
+  "tip_en": "Both [김밥] and [김빱] are standard pronunciations.",
+  "is_loanword": false,
+  "image": "signs/s12.webp",
+  "target_box": [
+   0.0613,
+   0.091,
+   0.7307,
+   0.124
+  ],
+  "image_credit": {
+   "title": "Gimbap street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s13",
+  "text": "치킨",
+  "romanization": "chikin",
+  "pronunciation": "[치킨]",
+  "meaning_en": "Fried chicken",
+  "description_en": "Korean fried chicken, best with beer: 치맥 (chicken + maekju).",
+  "category": "food",
+  "difficulty": 1,
+  "tip_en": "An English loanword: 치킨 = chicken.",
+  "is_loanword": true,
+  "image": "signs/s13.webp",
+  "target_box": [
+   0.0,
+   0.136,
+   0.4187,
+   0.278
+  ],
+  "image_credit": {
+   "title": "Fried chicken street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s14",
+  "text": "삼겹살",
+  "romanization": "samgyeopsal",
+  "pronunciation": "[삼겹쌀]",
+  "meaning_en": "Pork belly BBQ",
+  "description_en": "Grill-it-yourself pork belly, wrapped in lettuce with garlic.",
+  "category": "food",
+  "difficulty": 3,
+  "tip_en": "삼 = three, 겹 = layers, 살 = meat. ㅂ batchim makes ㅅ tense: [쌀].",
+  "is_loanword": false,
+  "image": "signs/s14.webp",
+  "target_box": [
+   0.368,
+   0.026,
+   0.4907,
+   0.178
+  ],
+  "image_credit": {
+   "title": "Pork belly BBQ street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s15",
+  "text": "카페",
+  "romanization": "kape",
+  "pronunciation": "[카페]",
+  "meaning_en": "Cafe",
+  "description_en": "Seoul has more cafes per street than almost anywhere; many open late.",
+  "category": "food",
+  "difficulty": 1,
+  "tip_en": "Loanword: 카페 = café. ㅋ is a strong k sound.",
+  "is_loanword": true,
+  "image": "signs/s15.webp",
+  "target_box": [
+   0.0213,
+   0.498,
+   0.4373,
+   0.11
+  ],
+  "image_credit": {
+   "title": "Cafe street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s16",
+  "text": "호떡",
+  "romanization": "hotteok",
+  "pronunciation": "[호떡]",
+  "meaning_en": "Sweet pancake",
+  "description_en": "Hot pancake filled with brown sugar and nuts, a winter street treat.",
+  "category": "food",
+  "difficulty": 1,
+  "tip_en": "ㄸ is a tense 'tt' sound, no puff of air.",
+  "is_loanword": false,
+  "image": "signs/s16.webp",
+  "target_box": [
+   0.1547,
+   0.248,
+   0.504,
+   0.178
+  ],
+  "image_credit": {
+   "title": "Sweet pancake street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s17",
+  "text": "포장마차",
+  "romanization": "pojangmacha",
+  "pronunciation": "[포장마차]",
+  "meaning_en": "Street tent bar",
+  "description_en": "Orange tents at night serving soju and snacks.",
+  "category": "food",
+  "difficulty": 3,
+  "tip_en": "포장 = cover/tarp, 마차 = cart. Each syllable is said as written.",
+  "is_loanword": false,
+  "image": "signs/s17.webp",
+  "target_box": [
+   0.288,
+   0.651,
+   0.5707,
+   0.148
+  ],
+  "image_credit": {
+   "title": "Street tent bar street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s18",
+  "text": "인사동",
+  "romanization": "Insadong",
+  "pronunciation": "[인사동]",
+  "meaning_en": "Insadong",
+  "description_en": "Street of tea houses, crafts and galleries near Jongno.",
+  "category": "sights",
+  "difficulty": 1,
+  "tip_en": "동 means neighbourhood. Look for it in place names: 명동, 인사동.",
+  "is_loanword": false,
+  "image": "signs/s18.webp",
+  "target_box": [
+   0.7787,
+   0.222,
+   0.176,
+   0.448
+  ],
+  "image_credit": {
+   "title": "Insadong street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s19",
+  "text": "경복궁",
+  "romanization": "Gyeongbokgung",
+  "pronunciation": "[경복꿍]",
+  "meaning_en": "Gyeongbokgung Palace",
+  "description_en": "The main royal palace of Joseon, with the guard changing ceremony.",
+  "category": "sights",
+  "difficulty": 2,
+  "tip_en": "궁 = palace. ㄱ batchim makes it tense: 복궁 → [복꿍].",
+  "is_loanword": false,
+  "image": "signs/s19.webp",
+  "target_box": [
+   0.3147,
+   0.506,
+   0.3707,
+   0.114
+  ],
+  "image_credit": {
+   "title": "Gyeongbokgung Palace street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ },
+ {
+  "id": "s20",
+  "text": "면세점",
+  "romanization": "myeonsejeom",
+  "pronunciation": "[면세점]",
+  "meaning_en": "Duty-free shop",
+  "description_en": "Tax-free shopping for travellers. Bring your passport.",
+  "category": "shopping",
+  "difficulty": 2,
+  "tip_en": "면세 = tax-exempt, 점 = store. 점 also ends 편의점!",
+  "is_loanword": false,
+  "image": "signs/s20.webp",
+  "target_box": [
+   0.1413,
+   0.146,
+   0.704,
+   0.168
+  ],
+  "image_credit": {
+   "title": "Duty-free shop street scene (prototype image)",
+   "author": "AI-generated (Pollinations)",
+   "license": "prototype image",
+   "license_url": "https://pollinations.ai",
+   "source_url": "https://pollinations.ai",
+   "modified": "generated scene; Korean sign text added by Sign Swipe"
+  }
+ }
 ]

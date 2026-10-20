@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FFF8FAFC</color>
+    <color name="known">#FF34D399</color>
+    <color name="ink">#FF0F172A</color>
+</resources>

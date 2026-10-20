@@ -1,0 +1,242 @@
+package com.signswipe.app.ui.components
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.signswipe.app.ui.theme.Dimens
+import com.signswipe.app.ui.theme.Palette
+import com.signswipe.app.ui.theme.popShadow
+
+/** `.card`: white surface, ink outline, small hard shadow. */
+@Composable
+fun PopCard(
+    modifier: Modifier = Modifier,
+    radius: Dp = 18.dp,
+    fill: Color = Palette.surface,
+    border: Color = Palette.ink,
+    shadow: Dp = Dimens.popSm,
+    contentPadding: PaddingValues = PaddingValues(16.dp),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(radius)
+    Column(
+        modifier.popShadow(shadow, radius, border).background(fill, shape).border(Dimens.border, border, shape).padding(contentPadding),
+        content = content,
+    )
+}
+
+/** `.pill.streak`: 🔥 n; grey when 0. */
+@Composable
+fun StreakPill(streak: Int, onClick: () -> Unit, contentDescription: String, modifier: Modifier = Modifier) {
+    val zero = streak == 0
+    Box(modifier.heightIn(min = Dimens.minTouch).clickable(role = Role.Button, onClickLabel = contentDescription, onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(
+            "🔥 $streak",
+            style = MaterialTheme.typography.titleSmall,
+            color = if (zero) Palette.textSub else Palette.amberText,
+            modifier = Modifier
+                .popShadow(Dimens.popSm, 16.dp)
+                .background(if (zero) Palette.surface else Palette.amberSoft, RoundedCornerShape(50))
+                .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(50))
+                .padding(horizontal = 12.dp, vertical = 5.dp),
+        )
+    }
+}
+
+/** `.chip`: rounded pill, mint when selected. */
+@Composable
+fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .heightIn(min = Dimens.minTouch)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (selected) Palette.knownText else Palette.ink,
+            maxLines = 1,
+            modifier = Modifier
+                .popShadow(Dimens.popSm, 19.dp)
+                .background(if (selected) Palette.knownSoft else Palette.surface, RoundedCornerShape(50))
+                .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(50))
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+        )
+    }
+}
+
+/** `.switch`: 50×30 track, knob slides right when on (mint). */
+@Composable
+fun PopSwitch(checked: Boolean, modifier: Modifier = Modifier) {
+    val x by animateDpAsState(if (checked) 22.dp else 2.dp, label = "knob")
+    Box(
+        modifier
+            .size(width = 50.dp, height = 30.dp)
+            .background(if (checked) Palette.known else Palette.line, RoundedCornerShape(15.dp))
+            .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(15.dp)),
+    ) {
+        Box(
+            Modifier
+                .offset(x = x, y = 2.dp)
+                .size(22.dp)
+                .background(Palette.surface, CircleShape)
+                .border(Dimens.borderThin, Palette.ink, CircleShape),
+        )
+    }
+}
+
+/** A settings row: label left, value/control right, whole row is the touch target. */
+@Composable
+fun SettingRow(
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    danger: Boolean = false,
+    toggle: Boolean? = null,
+    onClick: () -> Unit,
+    trailing: @Composable RowScope.() -> Unit = {},
+) {
+    val base = modifier.fillMaxWidth().heightIn(min = 56.dp)
+    val interactive = if (toggle != null) {
+        base.toggleable(value = toggle, enabled = enabled, role = Role.Switch, onValueChange = { onClick() })
+    } else {
+        base.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+    }
+    Row(
+        interactive.padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val c = when {
+            !enabled -> Palette.textSub.copy(alpha = 0.6f)
+            danger -> Palette.unknown
+            else -> Palette.ink
+        }
+        Text(label, style = MaterialTheme.typography.titleSmall, color = c, modifier = Modifier.weight(1f))
+        if (toggle != null) PopSwitch(toggle) else trailing()
+    }
+}
+
+/** `.seg`: segmented tabs (Hangul chart). */
+@Composable
+fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(Palette.surface, RoundedCornerShape(14.dp))
+            .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(14.dp))
+            .padding(3.dp),
+    ) {
+        labels.forEachIndexed { i, l ->
+            val on = i == selected
+            Box(
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = Dimens.minTouch)
+                    .background(if (on) Palette.known else Color.Transparent, RoundedCornerShape(10.dp))
+                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) }),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(l, style = MaterialTheme.typography.labelMedium, color = if (on) Palette.ink else Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+/** `.empty`: big emoji, title, body, optional action. */
+@Composable
+fun EmptyState(emoji: String, title: String?, body: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(emoji, style = MaterialTheme.typography.displayLarge)
+        if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, textAlign = TextAlign.Center)
+        if (action != null) Box(Modifier.padding(top = 12.dp)) { action() }
+    }
+}
+
+data class TabItem(val route: String, val icon: ImageVector, val label: String)
+
+/** `.tabs`: 4 bottom tabs, the current one mint with outline. */
+@Composable
+fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(Palette.surface)
+            .height(Dimens.tabBarHeight)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        items.forEach { item ->
+            val on = item.route == current
+            Box(Modifier.weight(1f).padding(horizontal = 4.dp, vertical = 6.dp).selectable(selected = on, role = Role.Tab, onClick = { onSelect(item.route) })) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .then(if (on) Modifier.popShadow(Dimens.popSm, 12.dp).background(Palette.knownSoft, RoundedCornerShape(12.dp)).border(Dimens.borderThin, Palette.ink, RoundedCornerShape(12.dp)) else Modifier)
+                        .padding(vertical = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(item.icon, contentDescription = null, tint = if (on) Palette.ink else Palette.textSub, modifier = Modifier.size(26.dp))
+                    Text(item.label, style = MaterialTheme.typography.labelSmall, color = if (on) Palette.ink else Palette.textSub, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+/** Section header row: title left, optional small action right (`.sec`). */
+@Composable
+fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
+    Row(modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 24.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        if (action != null) {
+            Box(Modifier.heightIn(min = Dimens.minTouch).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                Text(action.uppercase(), style = MaterialTheme.typography.labelMedium, color = Palette.brandDark)
+            }
+        }
+    }
+}
+
+@Composable
+fun Spacer(height: Dp) = androidx.compose.foundation.layout.Spacer(Modifier.height(height))
+
+@Composable
+fun HSpacer(width: Dp) = androidx.compose.foundation.layout.Spacer(Modifier.width(width))
+
+@Composable
+fun BadgeIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier) = Icon(icon, null, tint = tint, modifier = modifier.size(22.dp))

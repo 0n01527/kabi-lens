@@ -3,6 +3,12 @@ package com.signswipe.core.fakes
 import com.signswipe.core.application.AnswerCard
 import com.signswipe.core.application.CompleteOnboarding
 import com.signswipe.core.application.FinishSession
+import com.signswipe.core.application.GetHomeSummary
+import com.signswipe.core.application.GetProgressStats
+import com.signswipe.core.application.GetSavedSigns
+import com.signswipe.core.application.GetSignDetail
+import com.signswipe.core.application.ResetProgress
+import com.signswipe.core.application.ToggleSaved
 import com.signswipe.core.application.GetActiveSession
 import com.signswipe.core.application.PeekCard
 import com.signswipe.core.application.SettingsSource
@@ -18,7 +24,7 @@ import java.time.LocalDateTime
 class TestApp(
     signs: List<Sign> = TestSigns.many(20),
     val clock: FakeClock = FakeClock(LocalDateTime.of(2026, 10, 21, 9, 0)),
-    random: RandomSource = IdentityShuffle,
+    val random: RandomSource = IdentityShuffle,
 ) {
     val content = FakeContentRepository(signs)
     val settingsRepo = InMemorySettingsRepository()
@@ -36,4 +42,10 @@ class TestApp(
     val undo = UndoLastAnswer(progressRepo, statsRepo, sessionRepo, lock)
     val finish = FinishSession(statsRepo, sessionRepo, clock, lock)
     val completeOnboarding = CompleteOnboarding(settings, flagsRepo, lock)
+    val homeSummary = GetHomeSummary(content, progressRepo, statsRepo, settings, activeSession, clock, random)
+    val progressStats = GetProgressStats(content, progressRepo, statsRepo, clock)
+    val savedSigns = GetSavedSigns(content, progressRepo)
+    val signDetail = GetSignDetail(content, progressRepo, clock)
+    val toggleSaved = ToggleSaved(progressRepo, clock, lock)
+    val resetProgress = ResetProgress(progressRepo, statsRepo, sessionRepo, lock)
 }

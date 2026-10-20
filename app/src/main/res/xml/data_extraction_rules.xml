@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NFR-06: only learning state is backed up; temp and corrupt-backup files are excluded. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="state/settings.json" />
+        <include domain="file" path="state/progress.json" />
+        <include domain="file" path="state/stats.json" />
+        <include domain="file" path="state/app.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="state/" />
+    </device-transfer>
+</data-extraction-rules>

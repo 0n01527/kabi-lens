@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower (fullBackupContent). Same scope as data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="file" path="state/settings.json" />
+    <include domain="file" path="state/progress.json" />
+    <include domain="file" path="state/stats.json" />
+    <include domain="file" path="state/app.json" />
+</full-backup-content>

@@ -1,0 +1,39 @@
+package com.signswipe.core.fakes
+
+import com.signswipe.core.application.AnswerCard
+import com.signswipe.core.application.CompleteOnboarding
+import com.signswipe.core.application.FinishSession
+import com.signswipe.core.application.GetActiveSession
+import com.signswipe.core.application.PeekCard
+import com.signswipe.core.application.SettingsSource
+import com.signswipe.core.application.StartSession
+import com.signswipe.core.application.StateLock
+import com.signswipe.core.application.UndoLastAnswer
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.Sign
+import com.signswipe.core.port.RandomSource
+import java.time.LocalDateTime
+
+/** Wires the core use cases over fakes, like the app's AppContainer does over real adapters. */
+class TestApp(
+    signs: List<Sign> = TestSigns.many(20),
+    val clock: FakeClock = FakeClock(LocalDateTime.of(2026, 10, 21, 9, 0)),
+    random: RandomSource = IdentityShuffle,
+) {
+    val content = FakeContentRepository(signs)
+    val settingsRepo = InMemorySettingsRepository()
+    val progressRepo = InMemoryProgressRepository()
+    val statsRepo = InMemoryStatsRepository()
+    val sessionRepo = InMemorySessionRepository()
+    val flagsRepo = InMemoryAppFlagsRepository()
+    val lock = StateLock()
+    val settings = SettingsSource(settingsRepo) { Lang.EN }
+
+    val startSession = StartSession(content, settings, progressRepo, sessionRepo, clock, random, lock)
+    val activeSession = GetActiveSession(content, sessionRepo)
+    val answer = AnswerCard(progressRepo, statsRepo, sessionRepo, clock, lock)
+    val peek = PeekCard(sessionRepo, lock)
+    val undo = UndoLastAnswer(progressRepo, statsRepo, sessionRepo, lock)
+    val finish = FinishSession(statsRepo, sessionRepo, clock, lock)
+    val completeOnboarding = CompleteOnboarding(settings, flagsRepo, lock)
+}

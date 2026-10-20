@@ -25,6 +25,18 @@ python tools/typecast_tts.py             # 없는 파일만 내려받기 → voi
 - 이 프로젝트는 **개인 학습용(비상업)** 입니다. Typecast 무료 플랜은 이 경우 출처 표기("Voice: Typecast")를 조건으로 사용을 허용합니다. 판매·공개 배포를 하게 되면 라이선스를 다시 확인하세요.
 - `voice_cache/`는 `.gitignore`에 있어 GitHub에 올라가지 않습니다. 프로토타입은 `voice_cache/typecast/manifest.js`가 있으면 그 음성을 재생합니다.
 
+## Gemini 음성 (선택)
+
+Gemini Flash TTS(Kore 목소리)로도 같은 단어를 **한 번만** 내려받아 `voice_cache/gemini/`에 둡니다. 앱의 음성 스위치에서 Typecast / Gemini / Phone을 고를 수 있습니다.
+
+```bash
+set GEMINI_API_KEY=발급받은_키                  # 절대 커밋하지 마세요
+python tools/gemini_tts.py --dry-run           # 요청 수만 확인
+python tools/gemini_tts.py                     # 10단어씩 한 요청으로 읽힌 뒤 무음 구간에서 잘라 저장 (67개 = 7회 요청)
+```
+
+무료 등급은 모델별로 하루 약 10회 요청 제한이 있어 묶어서 요청합니다.
+
 ## 프로토타입 빌드
 
 ```bash

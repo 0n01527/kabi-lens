@@ -1,0 +1,538 @@
+# Sign Swipe — Android 구현 설계서 v1.0
+
+| 항목 | 내용 |
+|---|---|
+| 입력 문서 | `docs/PRD_SRS.md` v1.0, `design/prototype.html` v1.0 (화면·동작 최우선 기준) |
+| 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
+| 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
+| 다국어 | 영어(기본), 일본어. 이후 언어는 데이터만 추가 (§6) |
+| 후속 문서 | `docs/IMPLEMENTATION_PLAN.md` (Phase 단위 계획) |
+
+---
+
+## 1. 목표와 품질 속성
+
+| 품질 속성 | 설계에서의 대응 |
+|---|---|
+| **변경에 강함** | 학습 규칙·출제·연속일 같은 핵심 로직을 Android와 분리된 순수 Kotlin 모듈(`:core`)에 둔다. 저장 방식·음성 엔진·알림 방식이 바뀌어도 어댑터만 교체한다. |
+| **버그 없음** | 핵심 로직은 순수 함수·작은 클래스로 만들고 테스트로 먼저 고정한다(TDD). 시간·난수·파일·음성은 포트 뒤에 숨겨 테스트에서 가짜로 바꾼다. |
+| **HTML과 동일한 동작** | HTML의 계산(스와이프 임계값, 카드 더미 변형, Leitner 규칙)을 같은 숫자로 옮기고 각 수치를 테스트로 고정한다. |
+| **다국어 확장** | 사용자 문구는 데이터(strings.json, l10n 블록)에만 있다. 코드에는 키만 있다. |
+
+---
+
+## 2. 아키텍처: 경량 헥사고날
+
+### 2.1 왜 "경량"인가
+교과서식 헥사고날(모듈 10개, 매퍼 수십 개)은 1인 개발 앱에 과하다. 이 앱은 다음만 지킨다.
+1. **안쪽(core)은 바깥(Android)을 모른다.** `:core` 모듈은 순수 Kotlin(JVM) 모듈로 Android SDK 의존성이 없다. Gradle 모듈 경계가 이 규칙을 컴파일 단계에서 강제한다.
+2. **바깥과의 연결은 포트(interface)로만.** core가 필요한 외부 기능(저장, 시계, 난수, 음성, 알림, 콘텐츠)은 core 안에 인터페이스로 정의하고, `:app`이 어댑터로 구현한다.
+3. **유스케이스가 입구.** UI(ViewModel)는 유스케이스만 호출한다. 도메인 객체를 직접 조립하거나 저장소를 직접 부르지 않는다.
+4. **매핑은 필요한 곳만.** 저장 형식(DTO)과 도메인 모델이 다를 때만 매퍼를 둔다(저장·콘텐츠 파싱). UI 상태는 ViewModel에서 도메인 → UiState로 한 번만 바꾼다.
+
+### 2.2 모듈과 패키지
+```
+sign-swipe/
+├─ core/                         # :core  (kotlin("jvm"), Android 의존성 금지)
+│  └─ src/main/kotlin/com/signswipe/core/
+│     ├─ domain/                 # 엔티티·값 객체·순수 정책 (I/O 없음)
+│     │   ├─ model/              # Sign, Category, Lang, CardProgress, Settings, Stats, Session …
+│     │   ├─ learning/           # LeitnerPolicy, QueueBuilder, SessionEngine, StreakPolicy
+│     │   ├─ hangul/             # HangulDecomposer
+│     │   ├─ stats/              # HomeSummary, ProgressStats, ResultSummary
+│     │   ├─ swipe/              # SwipeDecider, DeckStack (제스처·더미 수학)
+│     │   └─ l10n/               # LocaleResolver, Localized<T> 대체 규칙
+│     ├─ port/                   # 아웃바운드 포트 (interface)
+│     └─ application/            # 유스케이스 (포트를 조합하는 얇은 계층)
+│  └─ src/testFixtures/kotlin/   # 가짜 어댑터 (FakeClock, InMemory*Repository …) — app 테스트도 재사용
+│  └─ src/test/kotlin/           # 도메인·유스케이스 단위 테스트
+├─ app/                          # :app  (Android application)
+│  └─ src/main/java/com/signswipe/app/
+│     ├─ di/                     # AppContainer (컴포지션 루트)
+│     ├─ adapter/                # 아웃바운드 어댑터 (assets, 파일, MediaPlayer, TTS, WorkManager …)
+│     ├─ ui/                     # 인바운드 어댑터: Compose 화면 + ViewModel
+│     │   ├─ theme/ components/  # 디자인 시스템 (HTML 토큰)
+│     │   ├─ navigation/
+│     │   └─ splash/ onboarding/ home/ session/ result/ saved/ detail/ progress/ settings/ chart/ credits/
+│     └─ SignSwipeApp.kt         # Application → AppContainer 생성
+│  └─ src/test/                  # Robolectric 어댑터 테스트, Compose UI 테스트
+├─ content/  assets/signs/  voice_cache/gemini/   # 콘텐츠 단일 원본 (빌드 시 app assets로 복사)
+└─ tools/                        # 프로토타입 빌드, 음성 다운로드, 문자열 생성
+```
+
+### 2.3 의존 방향
+```
+ ui(Compose, ViewModel) ──▶ application(UseCase) ──▶ domain
+          │                         │
+          │                         └──▶ port (interface) ◀── adapter(Android 구현)
+          └──────────── di/AppContainer 가 어댑터를 만들어 유스케이스에 주입 ────────┘
+```
+- 금지: domain → port/application, core → Android, ui → adapter 직접 호출(단, 이미지 로딩처럼 순수 표시용은 예외로 Coil 사용 허용).
+- 아키텍처 테스트(`ArchitectureTest`)가 `:core` 소스에 `android.`/`androidx.` import가 없는지, `domain` 패키지가 `port`/`application`을 import하지 않는지 검사한다.
+
+### 2.4 포트 목록
+| 포트 | 메서드 (요약) | 어댑터 (app) | 테스트 가짜 (testFixtures) |
+|---|---|---|---|
+| `ContentRepository` | `signs(): List<Sign>`, `chart(): HangulChart`, `languages(): List<Lang>` | `AssetContentRepository` (assets JSON + DTO 매핑) | `FakeContentRepository` (테스트용 간판 목록) |
+| `SettingsRepository` | `load(): Settings`, `save(Settings)` | `JsonSettingsRepository` | `InMemorySettingsRepository` |
+| `ProgressRepository` | `loadAll(): Map<SignId, CardProgress>`, `saveAll(map)` | `JsonProgressRepository` | `InMemoryProgressRepository` |
+| `StatsRepository` | `load(): Stats`, `save(Stats)` | `JsonStatsRepository` | `InMemoryStatsRepository` |
+| `SessionRepository` | `load(): Session?`, `save(Session?)` | `JsonSessionRepository` | `InMemorySessionRepository` |
+| `AppFlagsRepository` | `load(): AppFlags`, `save(AppFlags)` | `JsonAppFlagsRepository` | `InMemoryAppFlagsRepository` |
+| `Clock` | `nowMillis(): Long`, `zone(): ZoneId` | `SystemClockAdapter` | `FakeClock` (시간 이동 가능) |
+| `RandomSource` | `shuffle(list)` | `KotlinRandomSource` | `SeededRandom`, `IdentityShuffle` |
+| `VoiceCatalog` | `has(voice, text)`, `availableVoices()` | `AssetVoiceCatalog` (manifest.json) | `FakeVoiceCatalog` |
+| `ClipPlayer` | `play(voice, text, rate): PlayResult`, `stop()` | `MediaPlayerClipPlayer` | `FakeClipPlayer` (재생 기록) |
+| `DeviceTts` | `isKoreanAvailable()`, `speak(text, rate): PlayResult`, `stop()` | `AndroidDeviceTts` | `FakeDeviceTts` |
+| `ReminderScheduler` | `schedule(at: LocalTime)`, `cancel()` | `WorkManagerReminderScheduler` | `FakeReminderScheduler` |
+| `Feedback` | `haptic()`, `sound(SoundCue)` | `AndroidFeedback` (Vibrator + AudioTrack 톤) | `FakeFeedback` |
+| `AppLocale` | `current(): Lang?`, `apply(Lang)` | `AppCompatAppLocale` | `FakeAppLocale` |
+
+포트는 **필요해질 때 Phase에서 추가**한다. 미리 만들지 않는다(YAGNI).
+
+### 2.5 유스케이스 (application)
+| 유스케이스 | 입력 | 출력 | 관련 FR |
+|---|---|---|---|
+| `LoadAppState` | — | `AppSnapshot`(설정·진도·통계·세션·플래그) | FR-120 |
+| `CompleteOnboarding` / `SelectTopics` | 선택 주제 | 저장 후 세션 시작 가능 여부 | FR-03, 04 |
+| `GetHomeSummary` | — | `HomeSummary` | FR-10~16 |
+| `StartSession` | `SessionMode` (Normal, Topic(cat), Practice, Saved(ids)) | `Session?` (비면 null) | FR-35~37 |
+| `AnswerCard` | `Answer.Known/Unknown` | `AnswerOutcome`(다음 상태, 칭찬 종류, 끝났는지) | FR-32~34 |
+| `PeekCard` | 뒤집기 여부 | 갱신된 세션 | FR-24 |
+| `UndoLastAnswer` | — | 복원된 세션, 들어올 방향 | FR-38 |
+| `FinishSession` | — | `SessionResult` | FR-39, 50~53 |
+| `QuitSession` / `ResumeSession` | — | — | FR-39a |
+| `ToggleSaved` | signId | 새 저장 상태 | FR-41, 63 |
+| `GetSavedSigns` | 필터, 정렬 | 목록 | FR-60~62 |
+| `GetSignDetail` | signId | 상세 + 통계 | FR-63 |
+| `GetProgressStats` | — | 주간 막대·주제별 | FR-70~73 |
+| `UpdateSettings` | 변경 함수 | 저장된 Settings (+ 부수효과: 알림 예약, 언어 적용) | FR-80~89 |
+| `ResetProgress` | — | — | FR-93 |
+| `Pronounce` | text, manual/auto | `PronounceResult`(Played(voice), NeedsTtsInstall, Skipped) | FR-100~104 |
+| `ShouldNotifyToday` | — | Boolean | FR-111 |
+
+### 2.6 도메인 모델 (핵심 타입)
+```kotlin
+@JvmInline value class SignId(val value: String)
+@JvmInline value class Lang(val code: String) { companion object { val EN = Lang("en"); val JA = Lang("ja") } }
+enum class Category { FOOD, TRANSPORT, SHOPPING, HEALTH, SERVICE, PUBLIC, SIGHTS }
+data class SignText(val reading: String, val meaning: String, val description: String, val tip: String)
+data class Sign(val id: SignId, val hangul: String, val romanization: String, val pronunciation: String,
+                val category: Category, val difficulty: Int, val image: String, val targetBox: Box,
+                val l10n: Map<Lang, SignText>, val credit: ImageCredit) {
+    fun text(lang: Lang): SignText   // lang → en → 빈 값 (LR-04)
+}
+data class CardProgress(val box: Int = 0, val next: Long = 0, val seen: Int = 0, val known: Int = 0,
+                        val unknown: Int = 0, val mastered: Boolean = false, val saved: Boolean = false, val savedAt: Long = 0)
+enum class CardKind { NEW, REVIEW, AGAIN }
+data class QueueItem(val id: SignId, val kind: CardKind)
+data class Session(val queue: List<QueueItem>, val index: Int, val flipped: Boolean, val results: Map<SignId, Answer>,
+                   val seenCount: Map<SignId, Int>, val missed: List<SignId>, val mastered: List<SignId>,
+                   val last: UndoRecord?, val hintsLeft: Int, val combo: Int, val best: Int)
+data class Settings(val lang: Lang, val sessionSize: Int = 10, val highlight: Boolean = true, val showReading: Boolean = true,
+                    val topics: Set<Category> = emptySet() /* empty = all */, val sound: Boolean = true, val autoPlay: Boolean = true,
+                    val voice: Voice = Voice.TYPECAST, val rate: Float = 0.75f, val reminder: Boolean = false,
+                    val reminderTime: LocalTime = LocalTime.of(20, 0))
+data class Stats(val streak: Int = 0, val lastDoneDay: LocalDate? = null, val sessions: Int = 0,
+                 val days: Map<LocalDate, Int> = emptyMap(), val doneDays: Set<LocalDate> = emptySet())
+```
+- 모든 도메인 타입은 **불변**. 상태 변경은 새 값을 돌려주는 함수로만(`SessionEngine.answer(session, progress, answer, now) → Transition`).
+- 시간은 epoch millis + `ZoneId`로 받고 날짜 키는 `LocalDate`(기기 시간대 자정 기준, FR-39b).
+
+### 2.7 핵심 도메인 컴포넌트 (HTML 로직 이식)
+| 컴포넌트 | 책임 | HTML 원본 |
+|---|---|---|
+| `LeitnerPolicy` | 간격표 {0:0,1:0,2:1,3:3,4:7,5:21}일, known/unknown 적용, 엿보기 규칙 | `INTERVAL`, `commitSwipe` |
+| `QueueBuilder` | 일반/주제/연습/저장 큐 생성, 새 카드 10장 제한 | `buildQueue` |
+| `SessionEngine` | 판정 적용, AGAIN 재삽입(i+6, 최대 2회), 결과·오답·마스터·콤보, Undo 레코드 | `commitSwipe`, `undo` |
+| `StreakPolicy` | 세션 완료 시 연속일 계산, 완료일 기록 | `finishSession` |
+| `HomeSummaryCalculator` | 복습/새 카드 수, 시작 버튼 장수, 예상 분, 인사말 상태, 미리보기 3장 | `counts`, `VIEWS.home` |
+| `ProgressCalculator` | 마스터/학습 중/새 카드, 최근 7일 막대, 주제별 비율 | `overall`, `VIEWS.progress` |
+| `ResultCalculator` | 정답률, 좋음(≥70%) 판정 | `VIEWS.result` |
+| `SavedQuery` | 필터·정렬(recent/az/hard) | `VIEWS.wordbook` |
+| `HangulDecomposer` | 음절 → 초·중·종성 | `decompose` |
+| `SwipeDecider` | (dx, dy, vx, 시간, 폭) → Tap / Settle / Fly(Left/Right) | `bindDeck.up` |
+| `DeckStack` | 단계(0~3)와 진행률(0~1) → (translateY dp, scale, rotation°, 흰막 %) | `STACK`, `stackT` |
+| `DragVisuals` | dx → 회전(±15°), 도장 불투명도, 버튼 배율 | `paint` |
+| `LocaleResolver` | 기기 언어·저장값 → 지원 언어 (ja면 ja, 나머지 en) | `settings.lang` 초기값 |
+| `ReminderPolicy` | 다음 알림 시각, 오늘 완료 시 건너뜀 | (앱 전용) |
+
+---
+
+## 3. 의존성 주입 (DI)
+
+### 3.1 결정: 수동 생성자 주입 + 컴포지션 루트
+- **모든 클래스는 의존성을 생성자로 받는다.** 클래스 안에서 `new`하거나 싱글턴(`object`)·서비스 로케이터로 꺼내 쓰지 않는다(순수 함수 `object`는 예외).
+- 조립은 한 곳: `AppContainer`(Application이 1개 생성). ViewModel은 `ViewModelProvider.Factory`(`viewModelFactory { initializer { … } }`)로 컨테이너에서 유스케이스를 받는다.
+- Hilt/Koin을 쓰지 않는 이유: 그래프가 작고(포트 14개), 어노테이션 처리 없이 빌드가 빠르며, 테스트에서 컨테이너 일부만 가짜로 바꾸기 쉽다. 생성자 주입만 지키면 나중에 Hilt로 옮기는 비용이 작다.
+
+```kotlin
+class AppContainer(private val context: Context, overrides: Overrides = Overrides()) {
+    val clock: Clock = overrides.clock ?: SystemClockAdapter()
+    val content: ContentRepository by lazy { overrides.content ?: AssetContentRepository(context.assets) }
+    private val store by lazy { JsonFileStore(File(context.filesDir, "state")) }
+    val settingsRepo: SettingsRepository by lazy { overrides.settings ?: JsonSettingsRepository(store) }
+    // … 나머지 포트
+    val startSession by lazy { StartSession(content, settingsRepo, progressRepo, sessionRepo, clock, random) }
+    // … 나머지 유스케이스
+}
+```
+- 테스트: `AppContainer(context, Overrides(clock = FakeClock(...), …))`로 UI 테스트에서 시간·저장을 가짜로 바꾼다.
+- 코루틴: 유스케이스는 `suspend`, 디스패처는 `DispatcherProvider` 포트로 주입(테스트에서 `StandardTestDispatcher`).
+
+### 3.2 ViewModel 규칙
+- 입력: 사용자 동작을 `onAction(XAction)` 하나로 받는다(단방향 데이터 흐름).
+- 출력: `StateFlow<XUiState>`(화면 상태) + `Flow<XEffect>`(토스트, 이동, 소리 같은 1회성 효과).
+- 화면은 `XRoute`(ViewModel 연결)와 `XScreen(state, onAction)`(상태 없는 컴포저블)으로 나눈다. UI 테스트는 `XScreen`에 상태를 넣어 검사한다.
+
+---
+
+## 4. 화면 구현 설계 (HTML → Compose)
+
+### 4.1 디자인 시스템 (`ui/theme`, `ui/components`)
+| HTML | Compose |
+|---|---|
+| `:root` 토큰 | `SignSwipeColors`, `SignSwipeTypography`, `Dimens` (PRD §12.1 값 그대로) |
+| 점 무늬 배경 `.grid-bg-pattern` | `Modifier.dottedBackground()` (DrawScope에서 16dp 간격 점) |
+| `.btn3d` | `PopButton(style = Mint/Cyan/CoralOutline/Ghost/Disabled)` — 외곽선 2.5dp, 아래 그림자 5dp, 누르면 offset 5dp |
+| `.iconbtn`, `.pill`, `.chip`, `.card`, `.switch`, `.seg` | `PopIconButton`, `StreakPill`, `PopChip`, `PopCard`, `PopSwitch`, `SegmentedTabs` |
+| `.toast` | `ToastHost` (CompositionLocal, 1.8초) |
+| `.dialog`, choiceDialog | `PopDialog`, `ChoiceDialog` |
+| `.tabs` | `BottomTabs` |
+| `.vswitch` | `VoiceSwitch` |
+| `.empty` | `EmptyState` |
+
+### 4.2 세션 화면 구조
+```
+SessionRoute (ViewModel: SessionViewModel)
+└─ SessionScreen(state, onAction)
+   ├─ SessionTopBar(progress, combo, soundOn)
+   ├─ Deck
+   │   ├─ BehindCard × min(3, 남은 수)  ← DeckStack.transform(level, dragProgress)
+   │   └─ TopCard (pointerInput: SwipeGestureDetector → SwipeDecider)
+   │        ├─ CardFront(photo, highlight box, badge, meta, credit) / CardBack(...)   ← graphicsLayer rotationY
+   │        └─ Stamp(Yes/No, alpha = DragVisuals)
+   ├─ Hint (hintsLeft > 0)
+   ├─ ActionButtons(NotYet, Undo, CanRead)  ← DragVisuals.buttonScale
+   ├─ FlashMessage (칭찬/콤보)
+   └─ AnswerSheet (ModalBottomSheet 대신 자체 구현: 막 + 사진 띠 + 시트, 드래그 닫기 100dp)
+```
+- 제스처: `awaitEachGesture`로 down/move/up을 받아 `VelocityTracker`로 속도 측정, `SwipeDecider`에 넘긴다. 애니메이션 값은 `Animatable`(offsetX/Y, rotation)로 관리하고, 판정 확정 후에만 `onAction(Answer)`를 보낸다.
+- 날아가는 애니메이션(260ms)이 끝난 뒤 ViewModel이 상태를 바꾸고, 다음 카드는 뒤 카드 위치(`DeckStack(1,0)`)에서 제자리로 들어온다. Undo는 날아간 방향 화면 밖(±폭×1.6, ±20°)에서 들어온다.
+- 모션 줄이기: `Settings.Global.ANIMATOR_DURATION_SCALE == 0`이면 `MotionPolicy.reduced = true` → 페이드만.
+
+### 4.3 화면별 ViewModel 상태 (요약)
+| 화면 | UiState 핵심 필드 |
+|---|---|
+| Home | greeting(First/Back/Done), week(7×{label, done, today}), hero(previews[3], mode(Start n / Continue n left / Practice), reviews, news, minutes, doneToday), overall(m,l,n), topicTiles[4], streak |
+| Session | cards(top + behind[≤3]), flipped, highlightOn, showReading, kind, progressFraction, combo, hintVisible, undoEnabled, sheet(open, sign, playing), soundOn |
+| Result | good, read, notYet, accuracy, streakCard(from,to)?, missed[] |
+| Saved | filter, sort, items[], anySaved |
+| Detail | sign, saved, level, seen, next(Mastered/Today/Date/NotStudied), accuracy |
+| Progress | streak, studied, mastered, week[7], topics[], empty |
+| Settings | settings, availableVoices, versionName |
+
+### 4.4 내비게이션
+- `NavHost` 라우트: `splash`, `onboarding?fromSettings={bool}`, `categories`, `home`, `session`, `result`, `saved`, `detail/{id}?from={saved|result}`, `progress`, `settings`, `chart`, `topics`, `credits` (PRD §12.2).
+- 탭 이동은 `launchSingleTop + restoreState`, 탭 간 이동 시 홈을 스택 바닥으로 유지(FR-122).
+- 대화상자는 라우트가 아니라 화면 상태(`dialog: DialogState?`)로 관리한다(회전·프로세스 종료 시 사라져도 무방).
+
+---
+
+## 5. 데이터·저장 설계
+
+### 5.1 콘텐츠 → assets
+`app/build.gradle.kts`의 `copyContent` 작업이 빌드 때 저장소 루트의 원본을 `app/build/generated/assets/content`로 복사하고 `sourceSets.main.assets`에 추가한다.
+| 원본 | assets 경로 |
+|---|---|
+| content/signs.json, hangul_chart.json, locales.json | content/ |
+| assets/signs/*.webp | signs/ |
+| voice_cache/gemini/* (저장소에 포함) | voice/gemini/ |
+| voice_cache/typecast/* (있을 때만, git 제외) | voice/typecast/ |
+
+### 5.2 사용자 상태 파일
+- 위치: `filesDir/state/{settings,progress,stats,session,app}.json`, 각 파일 `{"schemaVersion":1, …}`.
+- `JsonFileStore`: `AtomicFile`로 쓰기(임시 파일 → fsync → rename), 읽기 실패·역직렬화 실패 시 `<name>.corrupt-<time>`으로 옮기고 기본값 반환(FR-121).
+- DTO(`@Serializable`)는 adapter 패키지에만 있다. 도메인 ↔ DTO 매퍼는 왕복 테스트로 검증.
+- 저장 시점: 판정·Undo·설정 변경·저장 토글 직후(ViewModel이 유스케이스 호출 → 유스케이스가 저장소 저장). 쓰기는 IO 디스패처의 단일 직렬 큐(`Mutex`)로 순서를 보장.
+- 스키마가 바뀌면 `Migrations`에서 버전별 변환 함수를 추가하고 테스트한다.
+
+---
+
+## 6. 다국어 설계
+
+### 6.1 문자열 (UI)
+- **단일 원본**: `content/strings.json` (en, ja). HTML 프로토타입과 앱이 같은 파일을 쓴다.
+- `tools/gen_android_strings.py`가 `app/src/main/res/values/strings.xml`, `values-ja/strings.xml`을 생성해 커밋한다.
+  - 키 변환: `home.hero.cardsLeft` → `home_hero_cardsLeft`
+  - 자리표시자: `{n}`→`%1$d`(숫자), `{t}`,`{d}`,`{voice}`,`{model}`→`%1$s`… (키마다 순서 고정), `{one,other}` → `<plurals>`
+  - 이스케이프: `'` → `\'`, `&`, `<`, `@`, `?` 처리
+- `StringsSyncTest`(JVM 테스트): strings.json을 다시 변환한 결과와 커밋된 xml이 같은지 확인 → 원본만 고치고 생성을 잊으면 테스트 실패.
+- `StringsCompletenessTest`: 모든 언어가 en과 같은 키 집합, 같은 자리표시자, 빈 문자열 없음.
+- 코드에서 문구: Compose `stringResource(R.string.x)` / `pluralStringResource`. ViewModel은 문자열을 만들지 않고 `UiText`(리소스 ID + 인자)를 내보낸다 → JVM 테스트에서 언어와 무관하게 검증.
+
+### 6.2 콘텐츠 (간판·자모표)
+- `Sign.text(lang)`: `l10n[lang] ?: l10n[EN] ?: SignText.EMPTY`. 화면은 빈 필드를 숨긴다.
+- 읽기 보조(`showReading`): `SignText.reading` — en은 로마자, ja는 가타카나. 실제 발음 `[ ]`은 공통.
+- 자모표: `ChartRow.reading[lang] ?: reading[EN]`.
+
+### 6.3 언어 선택과 적용
+- 지원 언어 목록: `content/locales.json` (`["en","ja"]`). 코드에 언어 분기(`if (lang == ja)`)를 두지 않는다. 언어별로 달라지는 것은 데이터와 리소스뿐.
+- `LocaleResolver.resolve(saved: Lang?, device: List<Locale>, supported)`: 저장값 우선 → 기기 언어 목록 중 첫 지원 언어 → en.
+- 적용: `AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))` (Android 13+는 시스템 앱 언어와 연동, `locales_config.xml` 제공). 설정 화면의 언어 변경도 같은 경로 → Activity 재생성 후 상태 복원.
+- 날짜: `DateTimeFormatter.ofLocalizedPattern`/`DateFormat.getBestDateTimePattern(locale, "MMMd")`.
+
+### 6.4 문화 맞춤 작성 규칙 (직역 금지)
+| 규칙 | en | ja |
+|---|---|---|
+| 말투 | 짧고 친근한 2인칭, 축약 허용 | です/ます 기본, 칭찬·응원은 친근체(いいね!, その調子!) |
+| 비유 | 영어권 생활 비유(food truck, sauna) | 일본 생활 비유(スーパー銭湯, 着物レンタル, 屋台, コンビニ) |
+| 학습 팁 | 영어 발음·외래어 비교 | **한자어 연결**(化粧室, 市場, 免税店), パッチム 용어 |
+| 읽기 보조 | Revised Romanization | 가타카나 근사 |
+| 정렬 이름 | A–Z (Hangul) | 가나다順 |
+| 금지 | 번역 투, 한국어 어순 그대로 | 機械翻訳調, 不自然な敬語の混在 |
+- 새 문구는 en을 먼저 쓰고 ja를 "같은 의도"로 새로 쓴다. 리뷰 시 PRD §9.4 체크리스트 통과가 필수.
+
+### 6.5 확장
+새 언어 = `locales.json` + `strings.json` 블록 + 간판 `l10n` 블록 + 자모 `reading` → 생성 스크립트 실행 → 테스트 통과. 코드 수정 없음(`LanguageExtensionTest`가 가짜 언어 "xx"를 넣어 코드 경로가 일반화돼 있는지 검사).
+
+---
+
+## 7. 테스트 설계
+
+### 7.1 테스트 피라미드와 도구
+| 층 | 비율 | 위치 | 도구 |
+|---|---|---|---|
+| 도메인 단위 | 60% | core/src/test | JUnit 4, kotlin.test, kotlinx-coroutines-test |
+| 유스케이스 | 15% | core/src/test | 가짜 포트(testFixtures) |
+| 어댑터 | 10% | app/src/test | Robolectric (assets, 파일, TTS 가용성, WorkManager test) |
+| UI(Compose) | 15% | app/src/test | Compose UI Test + Robolectric (에뮬레이터 없이 JVM에서 실행) |
+- 모의 객체 라이브러리(Mockito) 대신 **손으로 만든 가짜**를 쓴다. 가짜는 testFixtures에 두고 계약 테스트(`*ContractTest`)로 실제 어댑터와 같은 동작을 보장한다(예: `ProgressRepositoryContract`를 InMemory·Json 두 구현에 모두 실행).
+- 명령: `./gradlew test`(전체), `./gradlew :core:test`(빠른 피드백), `./gradlew koverVerify`(커버리지: core ≥ 90%, 전체 ≥ 70%).
+
+### 7.2 TDD 작업 규칙 (구현 시 준수)
+1. **Red**: 요구사항(FR/LR ID)에서 테스트 케이스를 먼저 쓰고 실패를 확인한다. 테스트 이름에 ID를 넣는다: ``fun `FR-33 unknown card reappears five cards later`()``.
+2. **Green**: 테스트를 통과하는 가장 단순한 코드.
+3. **Refactor**: 중복 제거·이름 정리, 테스트는 계속 통과.
+4. 버그를 고칠 때는 버그를 재현하는 테스트를 먼저 추가한다.
+5. Phase 종료 조건: `./gradlew test` 전체 통과 + 새 코드에 테스트 존재 + 커밋. 이어서 Phase 코드 리뷰(§9) → 수정 → 테스트 → 커밋.
+
+### 7.3 테스트 케이스 카탈로그
+> 형식: ID · 대상 · Given / When / Then. 경계값·예외·회귀 케이스를 포함한다. 구현 시 이 목록을 최소 기준으로 삼고 더 추가한다.
+
+#### A. Leitner·출제 (LeitnerPolicy, QueueBuilder)
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-L01 | box 0, 엿보지 않음 | Known | box 1, next = now + 0일 |
+| TC-L02 | box 1 | Known | box 2, next = now + 1일 |
+| TC-L03 | box 2/3/4 | Known | box 3/4/5, next = +3/+7/+21일 |
+| TC-L04 | box 5 | Known(엿보지 않음) | mastered = true, box 5 유지, 세션 마스터 목록에 추가 |
+| TC-L05 | box 3, 엿봄 | Known | box 3 유지, next = +3일, known+1 |
+| TC-L06 | box 4, mastered=false | Unknown | box 1, next = now, unknown+1 |
+| TC-L07 | mastered=true(연습 세션) | Unknown | mastered=false, box 1 |
+| TC-L08 | 새 카드 15장, 세션 15 | 일반 큐 | 새 카드 10장만(새 카드 상한) |
+| TC-L09 | 복습 3(next 순서 섞임), 새 5, 세션 5 | 일반 큐 | 복습 3(next 오름차순) + 새 2(난이도→ID 순) |
+| TC-L10 | 복습 12, 세션 10 | 일반 큐 | 복습 10, 새 0 |
+| TC-L11 | 미래 next인 카드, mastered 카드 | 일반 큐 | 둘 다 제외 |
+| TC-L12 | 주제=[FOOD] | 일반 큐 | FOOD 카드만 |
+| TC-L13 | 주제 학습(HEALTH) + 설정 주제 [FOOD] | 주제 큐 | HEALTH만(설정 무시) |
+| TC-L14 | 본 카드 4장 | 연습 큐(세션 10) | 4장, 모두 REVIEW, 셔플(시드 고정) |
+| TC-L15 | 저장 3장(1장은 미학습) | 저장 큐 | 3장, 미학습은 NEW |
+| TC-L16 | 학습 대상 0 | 일반 큐 | 빈 큐 → StartSession null |
+| TC-L17 | 새 카드 난이도 동률 | 일반 큐 | ID 오름차순 |
+
+#### B. 세션 엔진 (SessionEngine)
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-S01 | 10장 큐, index 2 | Unknown(첫 등장) | index+6 위치에 AGAIN 삽입, 큐 11장 |
+| TC-S02 | index 8, 큐 10장 | Unknown | 큐 끝(10)에 삽입(넘지 않음) |
+| TC-S03 | 같은 카드 두 번째 등장 | Unknown | 재삽입 없음(최대 2회) |
+| TC-S04 | 같은 카드 2회 오답 | — | missed에 1번만 |
+| TC-S05 | 첫 등장 Unknown → AGAIN에서 Known | 결과 | results[id] = Known(마지막 결과) |
+| TC-S06 | combo 2, 엿보지 않음 | Known | combo 3, best 3, 칭찬 = Combo(3) |
+| TC-S07 | combo 2, 엿봄 | Known | combo 0, 칭찬 없음 |
+| TC-S08 | combo 4 | Unknown | combo 0, best 4 유지 |
+| TC-S09 | hintsLeft 3 | 판정 3번 | hintsLeft 0, 이후 음수 아님 |
+| TC-S10 | 마지막 카드 | Known | isFinished = true |
+| TC-S11 | 판정 | — | stats.days[오늘] +1 |
+| TC-S12 | flipped=true | 판정 후 | 다음 카드 flipped=false |
+| TC-S13 | 칭찬 순환 | Known 연속 1,2 | Nice!(combo%3=1)… HTML과 같은 인덱스 |
+
+#### C. Undo
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-U01 | 판정 없음 | Undo | 변화 없음, undoEnabled=false |
+| TC-U02 | Known 직후 | Undo | 진도 스냅샷 복원(box·next·seen·known), index 복귀, 들어올 방향 RIGHT |
+| TC-U03 | Unknown(재삽입) 직후 | Undo | 재삽입 카드 제거, missed에서 제거, 방향 LEFT |
+| TC-U04 | box5 Known으로 mastered 직후 | Undo | mastered=false, 세션 마스터 목록에서 제거 |
+| TC-U05 | 같은 카드 두 번째 판정 후 | Undo | results가 첫 판정 결과로 복원 |
+| TC-U06 | Undo 직후 | Undo 다시 | 변화 없음(1단계만) |
+| TC-U07 | 판정으로 days[오늘]=5 | Undo | 4 (0 미만 없음) |
+| TC-U08 | combo/best 변경 후 | Undo | 판정 전 combo/best |
+| TC-U09 | 자정을 넘긴 뒤 Undo | Undo | 판정했던 날짜의 days에서 1 감소 |
+
+#### D. 연속일·통계 (StreakPolicy, ProgressCalculator, HomeSummary, Result)
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-T01 | streak 0, 처음 | 세션 완료 | streak 1, streakUp |
+| TC-T02 | 어제 완료, streak 4 | 오늘 첫 완료 | streak 5 |
+| TC-T03 | 그저께 완료 | 오늘 완료 | streak 1 |
+| TC-T04 | 오늘 이미 완료 | 다시 완료 | streak 그대로, streakUp=false, sessions+1 |
+| TC-T05 | 23:59 시작, 00:01 완료 | 완료 | 완료 시각의 날짜 기준 |
+| TC-T06 | 시간대 변경(서울→도쿄) | 날짜 계산 | 현재 기기 시간대 기준 |
+| TC-T07 | 읽음 7, 아직 3 | 결과 | 70%, good=true |
+| TC-T08 | 읽음 6, 아직 3 | 결과 | 67%, good=false |
+| TC-T09 | 판정 0(이론상) | 결과 | 0%, 0으로 나누기 없음 |
+| TC-T10 | 복습 3, 새 15, 세션 10 | 홈 | reviews 3, news 10, start 10장, 약 3분 |
+| TC-T11 | 복습 0, 새 0 | 홈 | Done 상태, Practice 버튼 |
+| TC-T12 | 진행 중 세션 | 홈 | Continue, 남은 장수 = 큐 길이 - index |
+| TC-T13 | 오늘 월요일이 아닌 날 | 주간 행 | 월요일 시작 7칸, 오늘 표시 |
+| TC-T14 | 최근 7일 기록 [0,3,0,8,0,0,2] | 막대 | 높이 = n / max(5, 8) |
+| TC-T15 | FOOD 8장 중 마스터 2, 학습 중 3 | 주제별 | 5/8, 비율 0.25/0.375 |
+
+#### E. 저장·상세·설정
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-V01 | 저장 3장 savedAt 다름 | 정렬 recent | savedAt 내림차순 |
+| TC-V02 | 저장 3장 | 정렬 az | 한글 가나다순(Collator ko) |
+| TC-V03 | unknown 동률 | 정렬 hard | unknown 내림차순, 동률은 가나다 |
+| TC-V04 | 필터 FOOD, FOOD 저장 0 | 목록 | 빈 목록 + anySaved=true |
+| TC-V05 | 미학습 카드 | 상세 | Next = NotStudied |
+| TC-V06 | next ≤ now | 상세 | Today |
+| TC-V07 | 저장 토글 | 두 번 | saved false, savedAt 갱신 |
+| TC-V08 | 주제 2개 선택 중 | 1개 끄기 → 마지막 끄기 | 마지막은 거부(LastTopic 오류) |
+| TC-V09 | 7개 모두 켬 | 저장 | topics = 빈 집합(All) |
+| TC-V10 | 초기화 | ResetProgress | 학습 상태·통계·세션 삭제, saved/savedAt 유지 |
+| TC-V11 | 알림 켬 20:00 | UpdateSettings | scheduler.schedule(20:00) 1회 |
+| TC-V12 | 알림 끔 | UpdateSettings | scheduler.cancel() |
+| TC-V13 | 오늘 완료 | ShouldNotifyToday | false |
+
+#### F. 한글·제스처·더미
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-H01 | "약" | 분해 | ㅇ, ㅑ, ㄱ |
+| TC-H02 | "카" (받침 없음) | 분해 | ㅋ, ㅏ |
+| TC-H03 | "닭" (겹받침) | 분해 | ㄷ, ㅏ, ㄺ |
+| TC-H04 | "A", "ㄱ", " " | 분해 | null(음절 아님) |
+| TC-H05 | "가"(AC00), "힣"(D7A3) | 분해 | 경계값 정상 |
+| TC-G01 | dx 7, dy 7, 299ms | 판정 | Tap |
+| TC-G02 | dx 8 또는 300ms | 판정 | Tap 아님 |
+| TC-G03 | 폭 300, dx 90 | 판정 | Fly Right (30% 경계 포함) |
+| TC-G04 | dx 89, vx 0 | 판정 | Settle |
+| TC-G05 | dx 21, vx 1000 | 판정 | Fly Right |
+| TC-G06 | dx 20, vx 1500 | 판정 | Settle(|dx| > 20 필요) |
+| TC-G07 | dx -30, vx +1200 | 판정 | Settle(방향 불일치) |
+| TC-G08 | dx = 폭 | 회전 | 15°, 2폭에서도 15°(제한) |
+| TC-G09 | dx = 0.15폭 | 도장/버튼 | pr 0.5, 해당 도장 0.5, 버튼 1.075 |
+| TC-G10 | level 1, pr 0 / 1 | 더미 | (14, .95, -2) / (0, 1, 0) |
+| TC-G11 | level 3, pr 0.5 | 더미 | (33, .875, 0.75) |
+| TC-G12 | 남은 카드 2 | 더미 | 뒤 카드 1장만 |
+
+#### G. 저장소·콘텐츠·음성·알림 어댑터
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-A01 | 파일 없음 | load | 기본값 |
+| TC-A02 | 저장 → 새 인스턴스 load | 왕복 | 같은 값(모든 필드) |
+| TC-A03 | 깨진 JSON | load | 기본값 + `.corrupt-*` 백업 파일 |
+| TC-A04 | 쓰기 중 예외(가짜 파일시스템) | save | 이전 파일 보존 |
+| TC-A05 | schemaVersion 1 파일 | load(현재 2) | 마이그레이션 적용 |
+| TC-A06 | 실제 assets signs.json | parse | 20장, 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
+| TC-A07 | 모든 간판 | l10n | en·ja 모두 meaning/reading 비어 있지 않음 |
+| TC-A08 | category 문자열 오류 | parse | 명확한 예외(ContentFormatException) |
+| TC-A09 | Gemini manifest | has("약국") | true, 파일 존재 |
+| TC-P01 | 선택 Typecast, 파일 없음 | Pronounce | Gemini 아님, **기기 TTS로 대체**(PRD FR-102) |
+| TC-P02 | 선택 Gemini, 파일 있음 | Pronounce | ClipPlayer(gemini, rate 0.75) |
+| TC-P03 | 클립 재생 실패 | Pronounce | 기기 TTS로 대체 |
+| TC-P04 | TTS 한국어 없음, manual, 처음 | Pronounce | NeedsTtsInstall(대화상자) |
+| TC-P05 | TTS 한국어 없음, manual, 두 번째 | Pronounce | TtsUnavailable(토스트) |
+| TC-P06 | sound=false, auto | Pronounce | Skipped(재생 없음) |
+| TC-P07 | sound=false, manual | Pronounce | 재생 |
+| TC-P08 | 재생 중 새 요청 | Pronounce | 이전 stop 후 재생 |
+| TC-R01 | 지금 19:00, 알림 20:00 | 다음 시각 | 오늘 20:00 |
+| TC-R02 | 지금 21:00 | 다음 시각 | 내일 20:00 |
+| TC-R03 | 서머타임 전환일 | 다음 시각 | 해당 지역 시각 기준 정확 |
+
+#### H. 다국어
+| ID | Given | When | Then |
+|---|---|---|---|
+| TC-I01 | strings.json | 키 비교 | ja 키 집합 = en 키 집합 |
+| TC-I02 | 같은 키 | 자리표시자 | en·ja 자리표시자 집합 일치 |
+| TC-I03 | strings.json | 생성 결과 | 커밋된 strings.xml과 동일(동기화) |
+| TC-I04 | 기기 [ja-JP] | resolve | ja |
+| TC-I05 | 기기 [ko-KR, ja-JP] | resolve | ja(목록 중 첫 지원 언어) |
+| TC-I06 | 기기 [fr-FR] | resolve | en |
+| TC-I07 | 저장값 en, 기기 ja | resolve | en(사용자 선택 우선) |
+| TC-I08 | 간판 l10n에 "xx" 없음 | text(xx) | en 값 |
+| TC-I09 | 가짜 언어 xx 추가 | 앱 경로 | 코드 수정 없이 목록·문자열·콘텐츠 표시 |
+| TC-I10 | ja 화면 | 렌더 | 설정 라벨 "読みがな(カタカナ)を表示", 읽기 보조 가타카나 |
+| TC-I11 | en, n=1/2 | 복수형 | "1 card left" / "2 cards left" |
+| TC-I12 | 날짜 10/24 | 상세 Next | en "Oct 24", ja "10月24日" |
+
+#### I. UI (Compose, Robolectric)
+| ID | 화면 | 검사 |
+|---|---|---|
+| TC-UI01 | Splash | 1초 후 첫 실행이면 온보딩, 아니면 홈 |
+| TC-UI02 | Onboarding | 1~2장 Skip 노출, 3장 Get started, 스와이프로 장 이동 |
+| TC-UI03 | Categories | 선택 0 → Start 비활성, 1개 선택 → 활성 |
+| TC-UI04 | Home | 상태 3종 문구·버튼, 주간 7칸, 진도 3칸 |
+| TC-UI05 | Session | 카드 더미 수, 강조 박스 표시/숨김, 힌트 3장 뒤 사라짐 |
+| TC-UI06 | Session | 버튼 Can read → 다음 카드, Not yet → 정답 패널 |
+| TC-UI07 | Session | 드래그 30% → 판정, 29% → 복귀 |
+| TC-UI08 | Session | 탭 → 뒷면(PEEKED, 한글, 읽기 보조) |
+| TC-UI09 | Session | Undo 활성/비활성, 토스트 Undone |
+| TC-UI10 | Sheet | 음절 탭 → 자모 분해 문구, ☆ 토스트, Got it/뒤로 → 다음 |
+| TC-UI11 | Result | 70%/69% 문구, 연속일 카드 유무, 오답 썸네일 |
+| TC-UI12 | Saved | 빈 상태 2종, 정렬 대화상자, Practice 버튼 |
+| TC-UI13 | Progress | 빈 상태, 막대 탭 말풍선 |
+| TC-UI14 | Settings | 모든 행 표시, 토글 저장, 알림 꺼짐 시 시각 비활성 |
+| TC-UI15 | Back | FR-122 규칙 전부 |
+| TC-UI16 | A11y | 모든 아이콘 버튼 contentDescription, 터치 영역 48dp |
+| TC-UI17 | Locale | ja로 바꾸면 탭 이름 学ぶ/保存/記録/設定 |
+| TC-UI18 | Font scale 1.3 | 버튼·제목 잘림 없음(텍스트 overflow 없음) |
+
+#### J. 시나리오(E2E, Robolectric)
+| ID | 시나리오 |
+|---|---|
+| TC-E01 | 첫 실행 → 온보딩 Skip → 주제 1개 → 10장 중 3장 Not yet → 결과 70% → 홈 Done 배지 |
+| TC-E02 | 세션 중 Quit → 앱 재생성(프로세스 종료 흉내) → 홈 Continue → 남은 장수 일치 |
+| TC-E03 | 다음 날(FakeClock) → 복습 카드가 홈 숫자에 반영 → 연속일 2 |
+| TC-E04 | 저장 2장 → 저장 탭 → Practice → 2장 세션 |
+| TC-E05 | 설정 ja → 전 화면 일본어 → 초기화 → 저장 유지 |
+
+---
+
+## 8. 코딩 규칙 (구현 시 준수)
+1. `:core`에 Android import 금지, `domain`은 I/O 금지(아키텍처 테스트).
+2. 생성자 주입만. `lateinit`/전역 싱글턴 상태 금지(Application의 AppContainer 1개 제외).
+3. 시간은 `Clock` 포트로만(`System.currentTimeMillis()` 직접 호출 금지 — detekt 규칙/리뷰 체크).
+4. 난수는 `RandomSource`로만.
+5. 사용자 문구는 리소스/콘텐츠로만(하드코딩 금지, 리뷰 체크). 로그·예외 메시지는 영어 허용.
+6. 불변 데이터 클래스, `copy`로 변경. 컬렉션은 읽기 전용 타입으로 노출.
+7. 숫자 상수는 HTML 출처를 주석으로 남긴다(`// HTML: STACK[1]`).
+8. 공개 함수에는 요구사항 ID 주석(KDoc `@see FR-33`).
+9. 포맷: ktlint(공식 스타일), 경고 0. `./gradlew check` 통과 후 커밋.
+10. 커밋 메시지: `phase-N: <요약>` + 본문 + Co-Authored-By/Claude-Session 줄.
+
+## 9. Phase별 코드 리뷰 체크리스트
+각 Phase 커밋 후 리뷰하고, **명백한 버그나 버그를 유발할 가능성이 큰 코드**를 고친 뒤 테스트·커밋한다.
+- [ ] 요구사항(FR/LR)과 HTML 동작이 일치하는가(숫자·순서·문구 키)
+- [ ] 경계값: 빈 목록, 마지막 카드, 0으로 나누기, 자정·시간대, 인덱스 범위
+- [ ] 불변성 위반, 공유 가변 상태, 코루틴 취소·예외 누락
+- [ ] 저장 누락(상태 변경 후 저장 호출), 저장 순서 경쟁
+- [ ] 의존 방향·포트 규칙 위반, 하드코딩 문구, 직접 시간/난수 호출
+- [ ] 리소스 누수(MediaPlayer 해제, TTS shutdown, 리스너 해제)
+- [ ] 테스트가 실제로 실패할 수 있는가(단언 없는 테스트 금지)
+- [ ] 접근성 라벨, 터치 영역
+
+## 10. 브랜치·커밋 전략
+- `main`: 항상 테스트 통과 상태.
+- Phase마다 `phase-N` 브랜치를 `main`에서 만들고, 구현 커밋 → 리뷰 수정 커밋 → `main`으로 `--no-ff` 머지.
+- 노트북 전달: 저장소 전체를 `sign-swipe.bundle`(git bundle)로 만들어 연결 폴더에 넣는다. Fork에서 이 파일을 원격(또는 Clone 주소)으로 지정해 받는다.
+
+## 11. 위험과 대응
+| 위험 | 대응 |
+|---|---|
+| Compose 제스처 감각이 HTML과 다름 | 수치는 테스트로 고정, 실기기 감각은 Phase 29에서 조정 |
+| Robolectric에서 애니메이션·제스처 테스트 불안정 | 판정 로직은 순수 함수로 분리해 JVM 테스트, UI 테스트는 결과(상태)만 검사, `mainClock` 수동 제어 |
+| 일본어 품질 | 원어민 검수 전까지 용어집 고정, 리뷰 체크리스트 |
+| 음성 파일 누락 | VoiceCatalog가 텍스트별 존재를 확인, 없으면 기기 TTS |

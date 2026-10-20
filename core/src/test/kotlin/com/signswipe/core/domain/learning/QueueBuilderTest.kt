@@ -116,4 +116,10 @@ class QueueBuilderTest {
         assertEquals((1..10).toSet(), a.toSet())
         assertEquals(a, SeededRandom(3).shuffle((1..10).toList()))
     }
+
+    @Test fun `review fix - zero or negative size never throws`() {
+        val signs = TestSigns.many(5)
+        assertTrue(builder.build(SessionMode.Normal, signs, emptyMap(), emptySet(), 0, now).isEmpty())
+        assertTrue(builder.build(SessionMode.Practice, signs, emptyMap(), emptySet(), -3, now).isEmpty())
+    }
 }

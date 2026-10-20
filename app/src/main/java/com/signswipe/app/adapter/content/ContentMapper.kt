@@ -1,0 +1,60 @@
+package com.signswipe.app.adapter.content
+
+import com.signswipe.core.domain.model.Box
+import com.signswipe.core.domain.model.Category
+import com.signswipe.core.domain.model.FinalRow
+import com.signswipe.core.domain.model.HangulChart
+import com.signswipe.core.domain.model.ImageCredit
+import com.signswipe.core.domain.model.JamoCell
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.Sign
+import com.signswipe.core.domain.model.SignId
+import com.signswipe.core.domain.model.SignText
+import com.signswipe.core.port.ContentFormatException
+import kotlinx.serialization.json.Json
+
+internal object ContentMapper {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun parseSigns(text: String): List<Sign> {
+        val dtos = runCatching { json.decodeFromString<List<SignDto>>(text) }
+            .getOrElse { throw ContentFormatException("signs.json is not valid", it) }
+        val signs = dtos.map { dto -> runCatching { dto.toDomain() }.getOrElse { throw ContentFormatException("sign '${dto.id}': ${it.message}", it) } }
+        val dup = signs.groupBy { it.id }.filterValues { it.size > 1 }.keys
+        if (dup.isNotEmpty()) throw ContentFormatException("duplicate sign ids: ${dup.map { it.value }}")
+        return signs
+    }
+
+    fun parseChart(text: String): HangulChart = runCatching {
+        val dto = json.decodeFromString<ChartDto>(text)
+        HangulChart(
+            consonants = dto.consonants.map { it.toDomain() },
+            vowels = dto.vowels.map { it.toDomain() },
+            finals = dto.finals.map { FinalRow(it.jamo, it.members, it.say) },
+        )
+    }.getOrElse { throw ContentFormatException("hangul_chart.json is not valid", it) }
+
+    fun parseLanguages(text: String): List<Lang> = runCatching {
+        json.decodeFromString<List<String>>(text).map(Lang::of)
+    }.getOrElse { throw ContentFormatException("locales.json is not valid", it) }
+        .also { if (Lang.EN !in it) throw ContentFormatException("English (fallback language) must be supported") }
+
+    private fun SignDto.toDomain(): Sign {
+        require(targetBox.size == 4) { "target_box needs 4 numbers" }
+        return Sign(
+            id = SignId(id),
+            hangul = text,
+            romanization = romanization,
+            pronunciation = pronunciation,
+            category = Category.fromKey(category),
+            difficulty = difficulty,
+            isLoanword = isLoanword,
+            image = image,
+            targetBox = Box(targetBox[0], targetBox[1], targetBox[2], targetBox[3]),
+            l10n = l10n.entries.associate { (k, v) -> Lang.of(k) to SignText(v.reading, v.meaning, v.description, v.tip) },
+            credit = ImageCredit(imageCredit.title, imageCredit.author, imageCredit.license, imageCredit.licenseUrl, imageCredit.sourceUrl, imageCredit.modified),
+        )
+    }
+
+    private fun JamoDto.toDomain() = JamoCell(jamo, say, reading.entries.associate { (k, v) -> Lang.of(k) to v })
+}

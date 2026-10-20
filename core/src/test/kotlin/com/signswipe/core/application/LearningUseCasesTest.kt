@@ -155,4 +155,13 @@ class LearningUseCasesTest {
         assertFalse(app.settingsRepo.value != null)
         assertNotNull(app.settings.current())
     }
+
+    @Test fun `review fix - finishing an unfinished session is refused`() = runTest {
+        val app = TestApp()
+        app.startSession()
+        app.answer(Answer.KNOWN)
+        assertNull(app.finish())
+        assertEquals(0, app.statsRepo.value.streak)
+        assertNotNull(app.sessionRepo.value)
+    }
 }

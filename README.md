@@ -7,12 +7,14 @@
 - 플랫폼: Flutter (Android / iOS)
 - 문서: [PRD + SRS](docs/PRD_SRS.md)
 - 디자인: [인터랙티브 프로토타입](design/prototype.html) — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
-- 간판 사진: 실제 한국 거리 사진 16장(CC0 / CC BY / CC BY-SA, `assets/signs/`). 출처는 `content/signs.json`의 `image_credit`과 앱 Credits 화면에 있습니다.
+- 간판 사진: 외국인이 많이 찾는 장소 20곳(명동역, 광장시장, 경복궁, 찜질방, 포장마차 등)의 거리 장면. 프로토타입용 AI 생성 이미지에 정확한 한글 간판 글자를 합성했습니다(`assets/signs/`).
 - 발음 음성: Typecast 성우 **필재** 음성을 개발자 PC에 **한 번만 내려받아** 재사용합니다(개인 학습용·비상업). 받아 둔 음성이 없으면 기기 TTS로 읽습니다.
 
 ## Typecast 음성 내려받기 (한 번만)
 
 한 번 내려받은 음성은 해시 기준으로 캐시되어, 다시 실행해도 API를 호출하지 않습니다(크레딧 0).
+
+Windows에서는 `tools\download_voices.bat`을 더블클릭하고 API 키를 붙여넣으면 됩니다(키는 저장되지 않음).
 
 ```bash
 python tools/typecast_tts.py --dry-run   # 받을 개수와 예상 크레딧만 확인 (API 호출 없음)

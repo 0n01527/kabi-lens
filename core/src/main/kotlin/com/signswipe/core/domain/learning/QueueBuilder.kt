@@ -22,6 +22,7 @@ class QueueBuilder(private val shuffle: Shuffler) {
         size: Int,
         now: Long,
     ): List<QueueItem> {
+        if (size <= 0) return emptyList()
         val p = { s: Sign -> progress[s.id] ?: CardProgress() }
         val topics: Set<Category> = when (mode) {
             is SessionMode.Topic -> setOf(mode.category)

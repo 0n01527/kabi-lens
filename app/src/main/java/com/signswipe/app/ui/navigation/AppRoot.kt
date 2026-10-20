@@ -1,0 +1,131 @@
+package com.signswipe.app.ui.navigation
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.signswipe.app.R
+import com.signswipe.app.di.AppContainer
+import com.signswipe.app.ui.components.BottomTabs
+import com.signswipe.app.ui.components.TabItem
+import com.signswipe.app.ui.components.ToastHost
+import com.signswipe.app.ui.components.ToastState
+import com.signswipe.app.ui.splash.SplashRoute
+import com.signswipe.app.ui.theme.SignSwipeTheme
+import com.signswipe.app.ui.theme.dottedBackground
+
+val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer not provided") }
+val LocalToast = staticCompositionLocalOf { ToastState() }
+
+/** Root of the UI: theme, DI, toast host and the navigation graph (PRD §12.2). */
+@Composable
+fun AppRoot(container: AppContainer, nav: NavHostController = rememberNavController()) {
+    val toast = remember { ToastState() }
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route?.substringBefore('?')?.substringBefore('/')
+    SignSwipeTheme {
+        CompositionLocalProvider(LocalAppContainer provides container, LocalToast provides toast) {
+            Box(Modifier.fillMaxSize().dottedBackground()) {
+                AppNavHost(nav)
+                // FR-123: above the tab bar on tab screens, above the buttons in a session.
+                val bottom = when (route) {
+                    in Routes.TABS -> 80.dp
+                    Routes.SESSION -> 150.dp
+                    else -> 24.dp
+                }
+                ToastHost(toast, bottom)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppNavHost(nav: NavHostController) {
+    NavHost(nav, startDestination = Routes.SPLASH) {
+        composable(Routes.SPLASH) {
+            SplashRoute(onDone = { onboardingDone ->
+                nav.navigate(if (onboardingDone) Routes.HOME else Routes.onboarding(false)) {
+                    popUpTo(Routes.SPLASH) { inclusive = true }
+                }
+            })
+        }
+        composable(
+            "${Routes.ONBOARDING}?fromSettings={fromSettings}",
+            arguments = listOf(navArgument("fromSettings") { type = NavType.BoolType; defaultValue = false }),
+        ) { Placeholder(Routes.ONBOARDING) }
+        composable(Routes.CATEGORIES) { Placeholder(Routes.CATEGORIES) }
+        composable(Routes.HOME) { TabScreen(nav, Routes.HOME) { Placeholder(Routes.HOME) } }
+        composable(Routes.SESSION) { Placeholder(Routes.SESSION) }
+        composable(Routes.RESULT) { Placeholder(Routes.RESULT) }
+        composable(Routes.SAVED) { TabScreen(nav, Routes.SAVED) { Placeholder(Routes.SAVED) } }
+        composable(
+            "${Routes.DETAIL}/{id}?from={from}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("from") { type = NavType.StringType; defaultValue = Routes.SAVED }),
+        ) { Placeholder(Routes.DETAIL) }
+        composable(Routes.PROGRESS) { TabScreen(nav, Routes.PROGRESS) { Placeholder(Routes.PROGRESS) } }
+        composable(Routes.SETTINGS) { TabScreen(nav, Routes.SETTINGS) { Placeholder(Routes.SETTINGS) } }
+        composable(Routes.CHART) { Placeholder(Routes.CHART) }
+        composable(Routes.TOPICS) { Placeholder(Routes.TOPICS) }
+        composable(Routes.CREDITS) { Placeholder(Routes.CREDITS) }
+    }
+}
+
+/** Switch tabs keeping Home at the bottom of the stack (FR-17, FR-122). */
+fun NavHostController.goTab(route: String) {
+    navigate(route) {
+        popUpTo(Routes.HOME) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+/** Tab screen frame: content + bottom tabs; system back on a non-home tab returns to Home (FR-122). */
+@Composable
+fun TabScreen(nav: NavHostController, route: String, content: @Composable ColumnScope.() -> Unit) {
+    BackHandler(enabled = route != Routes.HOME) { nav.goTab(Routes.HOME) }
+    Column(Modifier.fillMaxSize().statusBarsPadding().testTag("screen:$route")) {
+        Column(Modifier.weight(1f), content = content)
+        BottomTabs(
+            items = listOf(
+                TabItem(Routes.HOME, Icons.Rounded.Home, stringResource(R.string.tab_learn)),
+                TabItem(Routes.SAVED, Icons.Rounded.Bookmark, stringResource(R.string.tab_saved)),
+                TabItem(Routes.PROGRESS, Icons.Rounded.Insights, stringResource(R.string.tab_progress)),
+                TabItem(Routes.SETTINGS, Icons.Rounded.Person, stringResource(R.string.tab_profile)),
+            ),
+            current = route,
+            onSelect = { if (it != route) nav.goTab(it) },
+            modifier = Modifier.navigationBarsPadding(),
+        )
+    }
+}
+
+/** Temporary screen body until the real screen lands in its Phase. */
+@Composable
+private fun Placeholder(route: String) {
+    Box(Modifier.fillMaxSize().statusBarsPadding().testTag("placeholder:$route")) { Text(route) }
+}

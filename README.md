@@ -4,9 +4,10 @@
 간판 카드를 보고 읽을 수 있으면 오른쪽, 모르겠으면 왼쪽으로 스와이프합니다.
 
 - 대상: 한글 자모는 대략 아는(천천히 읽을 수 있는) 외국인
-- 플랫폼: Flutter (Android / iOS)
-- 문서: [PRD + SRS](docs/PRD_SRS.md)
-- 디자인: [인터랙티브 프로토타입](design/prototype.html) — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
+- 플랫폼: Android 네이티브 (Kotlin, Jetpack Compose)
+- 지원 언어: 영어, 일본어 (UI 문구는 `content/strings.json`, 간판 설명은 `content/signs.json`의 `l10n`)
+- 문서: [PRD + SRS v1.0](docs/PRD_SRS.md) · [구현 설계서](docs/DESIGN.md) · [구현 계획서](docs/IMPLEMENTATION_PLAN.md)
+- 디자인: [인터랙티브 프로토타입 v1.0](design/prototype.html) — 앱은 이 HTML대로 만든다. — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
 - 간판 사진: 외국인이 많이 찾는 장소 20곳(명동역, 광장시장, 경복궁, 찜질방, 포장마차 등)의 거리 장면. 프로토타입용 AI 생성 이미지에 정확한 한글 간판 글자를 합성했습니다(`assets/signs/`).
 - 발음 음성: Typecast 성우 **필재** 음성을 개발자 PC에 **한 번만 내려받아** 재사용합니다(개인 학습용·비상업). 받아 둔 음성이 없으면 기기 TTS로 읽습니다.
 

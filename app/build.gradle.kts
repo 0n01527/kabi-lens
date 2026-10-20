@@ -1,0 +1,106 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kover)
+}
+
+android {
+    namespace = "com.signswipe.app"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.signswipe.app"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { test ->
+                test.systemProperty("robolectric.logging", "stdout")
+                // Optional mirror for environments where Maven Central is rate-limited.
+                providers.gradleProperty("robolectricRepoUrl").orNull?.let {
+                    test.systemProperty("robolectric.dependency.repo.url", it)
+                }
+            }
+        }
+    }
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/contentAssets"))
+    androidResources { noCompress += listOf("mp3", "webp") }
+}
+
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+
+/** Copies the single-source content (repo root) into app assets. See DESIGN.md §5.1. */
+val copyContent by tasks.registering(Sync::class) {
+    from(rootProject.file("content")) {
+        include("signs.json", "hangul_chart.json", "locales.json")
+        into("content")
+    }
+    from(rootProject.file("assets/signs")) { into("signs") }
+    from(rootProject.file("voice_cache/gemini")) {
+        exclude("manifest.js")
+        into("voice/gemini")
+    }
+    from(rootProject.file("voice_cache/typecast")) {
+        exclude("manifest.js")
+        into("voice/typecast")
+    }
+    into(layout.buildDirectory.dir("generated/contentAssets"))
+}
+tasks.named("preBuild") { dependsOn(copyContent) }
+
+dependencies {
+    implementation(project(":core"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui.tooling.preview)
+    debugImplementation(libs.compose.ui.tooling)
+    debugImplementation(libs.compose.ui.test.manifest)
+
+    testImplementation(testFixtures(project(":core")))
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.androidx.work.testing)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+}

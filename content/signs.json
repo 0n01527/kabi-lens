@@ -4,11 +4,8 @@
   "text": "약국",
   "romanization": "yakguk",
   "pronunciation": "[약꾹]",
-  "meaning_en": "Pharmacy",
-  "description_en": "Where you buy medicine. Green-lit pharmacies are everywhere, and staff often speak some English.",
   "category": "health",
   "difficulty": 2,
-  "tip_en": "ㄱ batchim makes the next ㄱ tense: 국 → [꾹].",
   "is_loanword": false,
   "image": "signs/s01.webp",
   "target_box": [
@@ -17,6 +14,20 @@
    0.504,
    0.112
   ],
+  "l10n": {
+   "en": {
+    "reading": "yakguk",
+    "meaning": "Pharmacy",
+    "description": "Where you buy medicine. Green-lit pharmacies are everywhere, and staff often speak some English.",
+    "tip": "ㄱ batchim makes the next ㄱ tense: 국 → [꾹]."
+   },
+   "ja": {
+    "reading": "ヤックク",
+    "meaning": "薬局",
+    "description": "薬を買う場所。緑の十字の看板が目印です。風邪薬や胃腸薬など、市販薬もここで買います。",
+    "tip": "ㄱパッチムの後のㄱは濃音になります: 국→[꾹]。약=薬(やく)と音も似ています。"
+   }
+  },
   "image_credit": {
    "title": "Pharmacy street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -31,11 +42,8 @@
   "text": "화장실",
   "romanization": "hwajangsil",
   "pronunciation": "[화장실]",
-  "meaning_en": "Restroom",
-  "description_en": "Public restrooms are free and easy to find in every subway station.",
   "category": "public",
   "difficulty": 1,
-  "tip_en": "Three simple blocks: 화 + 장 + 실. ㅘ = ㅗ + ㅏ glides into 'wa'.",
   "is_loanword": false,
   "image": "signs/s02.webp",
   "target_box": [
@@ -44,6 +52,20 @@
    0.4907,
    0.124
   ],
+  "l10n": {
+   "en": {
+    "reading": "hwajangsil",
+    "meaning": "Restroom",
+    "description": "Public restrooms are free and easy to find in every subway station.",
+    "tip": "Three simple blocks: 화 + 장 + 실. ㅘ = ㅗ + ㅏ glides into 'wa'."
+   },
+   "ja": {
+    "reading": "ファジャンシル",
+    "meaning": "トイレ",
+    "description": "地下鉄の駅なら無料で使えます。駅の改札の中にあることが多いです。",
+    "tip": "화장실=化粧室。日本語の「化粧室」と同じ漢字です。"
+   }
+  },
   "image_credit": {
    "title": "Restroom street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -58,11 +80,8 @@
   "text": "명동역",
   "romanization": "Myeongdong-yeok",
   "pronunciation": "[명동녁]",
-  "meaning_en": "Myeongdong Station",
-  "description_en": "Line 4 stop for Myeongdong, Seoul's busiest shopping street for visitors.",
   "category": "transport",
   "difficulty": 2,
-  "tip_en": "역 means station. After ㅇ batchim, 역 is said [녁]: 명동역 → [명동녁].",
   "is_loanword": false,
   "image": "signs/s03.webp",
   "target_box": [
@@ -71,6 +90,20 @@
    0.3707,
    0.104
   ],
+  "l10n": {
+   "en": {
+    "reading": "Myeongdong-yeok",
+    "meaning": "Myeongdong Station",
+    "description": "Line 4 stop for Myeongdong, Seoul's busiest shopping street for visitors.",
+    "tip": "역 means station. After ㅇ batchim, 역 is said [녁]: 명동역 → [명동녁]."
+   },
+   "ja": {
+    "reading": "ミョンドンニョク",
+    "meaning": "明洞駅",
+    "description": "4号線の駅。コスメ店や屋台が集まる明洞の玄関口です。",
+    "tip": "역=駅(えき)。ㅇパッチムの後の역は[녁]と発音します: 명동역→[명동녁]。"
+   }
+  },
   "image_credit": {
    "title": "Myeongdong Station street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -85,11 +118,8 @@
   "text": "편의점",
   "romanization": "pyeonuijeom",
   "pronunciation": "[펴니점]",
-  "meaning_en": "Convenience store",
-  "description_en": "Open 24 hours: snacks, drinks, T-money top-up and even hot ramyeon.",
   "category": "shopping",
   "difficulty": 2,
-  "tip_en": "ㄴ batchim slides into ㅢ: 편의 → [펴니]. In 의점, 의 is said like 이.",
   "is_loanword": false,
   "image": "signs/s04.webp",
   "target_box": [
@@ -98,6 +128,20 @@
    0.5573,
    0.112
   ],
+  "l10n": {
+   "en": {
+    "reading": "pyeonuijeom",
+    "meaning": "Convenience store",
+    "description": "Open 24 hours: snacks, drinks, T-money top-up and even hot ramyeon.",
+    "tip": "ㄴ batchim slides into ㅢ: 편의 → [펴니]. In 의점, 의 is said like 이."
+   },
+   "ja": {
+    "reading": "ピョニジョム",
+    "meaning": "コンビニ",
+    "description": "24時間営業。三角キンパやカップラーメン、交通カードのチャージもできます。",
+    "tip": "편의=便宜、점=店。「便利なお店」という意味の漢字語です。편의は[펴니]とつなげて読みます。"
+   }
+  },
   "image_credit": {
    "title": "Convenience store street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -112,11 +156,8 @@
   "text": "냉면",
   "romanization": "naengmyeon",
   "pronunciation": "[냉면]",
-  "meaning_en": "Cold noodles",
-  "description_en": "Chewy buckwheat noodles in icy broth, a summer favourite.",
   "category": "food",
   "difficulty": 1,
-  "tip_en": "냉 = ㄴ+ㅐ+ㅇ. ㅐ sounds like 'e' in 'bed'.",
   "is_loanword": false,
   "image": "signs/s05.webp",
   "target_box": [
@@ -125,6 +166,20 @@
    0.6773,
    0.12
   ],
+  "l10n": {
+   "en": {
+    "reading": "naengmyeon",
+    "meaning": "Cold noodles",
+    "description": "Chewy buckwheat noodles in icy broth, a summer favourite.",
+    "tip": "냉 = ㄴ+ㅐ+ㅇ. ㅐ sounds like 'e' in 'bed'."
+   },
+   "ja": {
+    "reading": "ネンミョン",
+    "meaning": "冷麺",
+    "description": "氷が浮かぶ冷たいスープの麺。焼肉のシメにもよく食べます。",
+    "tip": "냉=冷、면=麺。漢字がそのまま韓国語の音になっています。"
+   }
+  },
   "image_credit": {
    "title": "Cold noodles street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -139,11 +194,8 @@
   "text": "떡볶이",
   "romanization": "tteokbokki",
   "pronunciation": "[떡뽀끼]",
-  "meaning_en": "Spicy rice cakes",
-  "description_en": "Chewy rice cakes in sweet-spicy red sauce, the classic street snack.",
   "category": "food",
   "difficulty": 3,
-  "tip_en": "ㄱ batchim makes ㅂ and ㄱ tense: 볶이 → [뽀끼].",
   "is_loanword": false,
   "image": "signs/s06.webp",
   "target_box": [
@@ -152,6 +204,20 @@
    0.2373,
    0.308
   ],
+  "l10n": {
+   "en": {
+    "reading": "tteokbokki",
+    "meaning": "Spicy rice cakes",
+    "description": "Chewy rice cakes in sweet-spicy red sauce, the classic street snack.",
+    "tip": "ㄱ batchim makes ㅂ and ㄱ tense: 볶이 → [뽀끼]."
+   },
+   "ja": {
+    "reading": "トッポッキ",
+    "meaning": "トッポッキ",
+    "description": "甘辛いタレで煮込んだ韓国のお餅。屋台の定番おやつです。",
+    "tip": "ㄱパッチムの後のㅂ・ㄱは濃音に: 볶이→[뽀끼]。"
+   }
+  },
   "image_credit": {
    "title": "Spicy rice cakes street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -166,11 +232,8 @@
   "text": "화장품",
   "romanization": "hwajangpum",
   "pronunciation": "[화장품]",
-  "meaning_en": "Cosmetics",
-  "description_en": "K-beauty shops line Myeongdong and hand out free samples.",
   "category": "shopping",
   "difficulty": 2,
-  "tip_en": "화장 is make-up, 품 is goods. Same 화장 as in 화장실!",
   "is_loanword": false,
   "image": "signs/s07.webp",
   "target_box": [
@@ -179,6 +242,20 @@
    0.784,
    0.128
   ],
+  "l10n": {
+   "en": {
+    "reading": "hwajangpum",
+    "meaning": "Cosmetics",
+    "description": "K-beauty shops line Myeongdong and hand out free samples.",
+    "tip": "화장 is make-up, 품 is goods. Same 화장 as in 화장실!"
+   },
+   "ja": {
+    "reading": "ファジャンプム",
+    "meaning": "化粧品",
+    "description": "明洞はコスメ店がずらり。サンプルをもらえるお店も多いです。",
+    "tip": "화장품=化粧品。화장실(化粧室)の화장と同じ「化粧」です。"
+   }
+  },
   "image_credit": {
    "title": "Cosmetics street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -193,11 +270,8 @@
   "text": "광장시장",
   "romanization": "Gwangjang Sijang",
   "pronunciation": "[광장시장]",
-  "meaning_en": "Gwangjang Market",
-  "description_en": "Seoul's famous food market: bindaetteok, mayak gimbap and yukhoe.",
   "category": "sights",
   "difficulty": 3,
-  "tip_en": "시장 means market. ㅘ in 광 = 'gwa'.",
   "is_loanword": false,
   "image": "signs/s08.webp",
   "target_box": [
@@ -206,6 +280,20 @@
    0.352,
    0.118
   ],
+  "l10n": {
+   "en": {
+    "reading": "Gwangjang Sijang",
+    "meaning": "Gwangjang Market",
+    "description": "Seoul's famous food market: bindaetteok, mayak gimbap and yukhoe.",
+    "tip": "시장 means market. ㅘ in 광 = 'gwa'."
+   },
+   "ja": {
+    "reading": "クァンジャンシジャン",
+    "meaning": "広蔵市場",
+    "description": "ピンデトック(緑豆のチヂミ)や麻薬キンパで有名な、食べ歩きの聖地です。",
+    "tip": "시장=市場(しじょう)。音も意味も日本語とよく似ています。"
+   }
+  },
   "image_credit": {
    "title": "Gwangjang Market street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -220,11 +308,8 @@
   "text": "노래방",
   "romanization": "noraebang",
   "pronunciation": "[노래방]",
-  "meaning_en": "Karaoke room",
-  "description_en": "Private karaoke rooms rented by the hour, open late.",
   "category": "service",
   "difficulty": 1,
-  "tip_en": "노래 = song, 방 = room. Spot 방 on many signs: 찜질방, PC방.",
   "is_loanword": false,
   "image": "signs/s09.webp",
   "target_box": [
@@ -233,6 +318,20 @@
    0.1387,
    0.428
   ],
+  "l10n": {
+   "en": {
+    "reading": "noraebang",
+    "meaning": "Karaoke room",
+    "description": "Private karaoke rooms rented by the hour, open late.",
+    "tip": "노래 = song, 방 = room. Spot 방 on many signs: 찜질방, PC방."
+   },
+   "ja": {
+    "reading": "ノレバン",
+    "meaning": "カラオケ",
+    "description": "日本のカラオケボックスとほぼ同じ。個室を時間単位で借ります。",
+    "tip": "노래=歌、방=部屋。PC방(ネットカフェ)など、방は「〜の部屋・店」によく使われます。"
+   }
+  },
   "image_credit": {
    "title": "Karaoke room street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -247,11 +346,8 @@
   "text": "찜질방",
   "romanization": "jjimjilbang",
   "pronunciation": "[찜질빵]",
-  "meaning_en": "Korean sauna",
-  "description_en": "24-hour bathhouse with hot rooms, sleeping halls and snacks.",
   "category": "service",
   "difficulty": 2,
-  "tip_en": "ㄹ batchim makes the next ㅂ tense here: 질방 → [질빵].",
   "is_loanword": false,
   "image": "signs/s10.webp",
   "target_box": [
@@ -260,6 +356,20 @@
    0.6507,
    0.168
   ],
+  "l10n": {
+   "en": {
+    "reading": "jjimjilbang",
+    "meaning": "Korean sauna",
+    "description": "24-hour bathhouse with hot rooms, sleeping halls and snacks.",
+    "tip": "ㄹ batchim makes the next ㅂ tense here: 질방 → [질빵]."
+   },
+   "ja": {
+    "reading": "チムジルバン",
+    "meaning": "韓国式サウナ",
+    "description": "日本のスーパー銭湯に近い24時間の温浴施設。館内着でくつろぎ、ゆで卵とシッケ(甘い米の飲み物)が定番です。",
+    "tip": "ㄹパッチムの後の방は濃く[빵]と発音します。"
+   }
+  },
   "image_credit": {
    "title": "Korean sauna street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -274,11 +384,8 @@
   "text": "한복대여",
   "romanization": "hanbok daeyeo",
   "pronunciation": "[한복때여]",
-  "meaning_en": "Hanbok rental",
-  "description_en": "Rent a traditional dress; palaces let you in free when you wear one.",
   "category": "service",
   "difficulty": 3,
-  "tip_en": "대여 = rental. After ㄱ batchim, ㄷ turns tense: 복대 → [복때].",
   "is_loanword": false,
   "image": "signs/s11.webp",
   "target_box": [
@@ -287,6 +394,20 @@
    0.7173,
    0.14
   ],
+  "l10n": {
+   "en": {
+    "reading": "hanbok daeyeo",
+    "meaning": "Hanbok rental",
+    "description": "Rent a traditional dress; palaces let you in free when you wear one.",
+    "tip": "대여 = rental. After ㄱ batchim, ㄷ turns tense: 복대 → [복때]."
+   },
+   "ja": {
+    "reading": "ハンボクテヨ",
+    "meaning": "韓服レンタル",
+    "description": "着物レンタルと同じ感覚で楽しめます。韓服を着ていると古宮の入場が無料に。",
+    "tip": "대여=貸与(たいよ)。ㄱパッチムの後の대は濃音に: 복대→[복때]。"
+   }
+  },
   "image_credit": {
    "title": "Hanbok rental street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -301,11 +422,8 @@
   "text": "김밥",
   "romanization": "gimbap",
   "pronunciation": "[김빱]",
-  "meaning_en": "Gimbap",
-  "description_en": "Rice and fillings rolled in seaweed, cheap and filling.",
   "category": "food",
   "difficulty": 1,
-  "tip_en": "Both [김밥] and [김빱] are standard pronunciations.",
   "is_loanword": false,
   "image": "signs/s12.webp",
   "target_box": [
@@ -314,6 +432,20 @@
    0.7307,
    0.124
   ],
+  "l10n": {
+   "en": {
+    "reading": "gimbap",
+    "meaning": "Gimbap",
+    "description": "Rice and fillings rolled in seaweed, cheap and filling.",
+    "tip": "Both [김밥] and [김빱] are standard pronunciations."
+   },
+   "ja": {
+    "reading": "キムパプ",
+    "meaning": "キンパ",
+    "description": "ごはんと具を海苔で巻いた、韓国の太巻き。安くて手軽な軽食の定番です。",
+    "tip": "[김밥]も[김빱]も、どちらも標準の発音です。"
+   }
+  },
   "image_credit": {
    "title": "Gimbap street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -328,11 +460,8 @@
   "text": "치킨",
   "romanization": "chikin",
   "pronunciation": "[치킨]",
-  "meaning_en": "Fried chicken",
-  "description_en": "Korean fried chicken, best with beer: 치맥 (chicken + maekju).",
   "category": "food",
   "difficulty": 1,
-  "tip_en": "An English loanword: 치킨 = chicken.",
   "is_loanword": true,
   "image": "signs/s13.webp",
   "target_box": [
@@ -341,6 +470,20 @@
    0.4187,
    0.278
   ],
+  "l10n": {
+   "en": {
+    "reading": "chikin",
+    "meaning": "Fried chicken",
+    "description": "Korean fried chicken, best with beer: 치맥 (chicken + maekju).",
+    "tip": "An English loanword: 치킨 = chicken."
+   },
+   "ja": {
+    "reading": "チキン",
+    "meaning": "フライドチキン",
+    "description": "ビールと一緒に「チメク」(チキン+メクチュ=ビール)が韓国の夜の楽しみ。",
+    "tip": "英語から来た外来語。カタカナ語と同じ考え方で読めます。"
+   }
+  },
   "image_credit": {
    "title": "Fried chicken street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -355,11 +498,8 @@
   "text": "삼겹살",
   "romanization": "samgyeopsal",
   "pronunciation": "[삼겹쌀]",
-  "meaning_en": "Pork belly BBQ",
-  "description_en": "Grill-it-yourself pork belly, wrapped in lettuce with garlic.",
   "category": "food",
   "difficulty": 3,
-  "tip_en": "삼 = three, 겹 = layers, 살 = meat. ㅂ batchim makes ㅅ tense: [쌀].",
   "is_loanword": false,
   "image": "signs/s14.webp",
   "target_box": [
@@ -368,6 +508,20 @@
    0.4907,
    0.178
   ],
+  "l10n": {
+   "en": {
+    "reading": "samgyeopsal",
+    "meaning": "Pork belly BBQ",
+    "description": "Grill-it-yourself pork belly, wrapped in lettuce with garlic.",
+    "tip": "삼 = three, 겹 = layers, 살 = meat. ㅂ batchim makes ㅅ tense: [쌀]."
+   },
+   "ja": {
+    "reading": "サムギョプサル",
+    "meaning": "サムギョプサル(豚バラ焼肉)",
+    "description": "自分で焼く厚切りの豚バラ肉。サンチュに包んでにんにくと一緒に食べます。",
+    "tip": "삼=三、겹=層、살=肉。日本の「三枚肉」と同じ発想です。ㅂパッチムの後の살は[쌀]。"
+   }
+  },
   "image_credit": {
    "title": "Pork belly BBQ street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -382,11 +536,8 @@
   "text": "카페",
   "romanization": "kape",
   "pronunciation": "[카페]",
-  "meaning_en": "Cafe",
-  "description_en": "Seoul has more cafes per street than almost anywhere; many open late.",
   "category": "food",
   "difficulty": 1,
-  "tip_en": "Loanword: 카페 = café. ㅋ is a strong k sound.",
   "is_loanword": true,
   "image": "signs/s15.webp",
   "target_box": [
@@ -395,6 +546,20 @@
    0.4373,
    0.11
   ],
+  "l10n": {
+   "en": {
+    "reading": "kape",
+    "meaning": "Cafe",
+    "description": "Seoul has more cafes per street than almost anywhere; many open late.",
+    "tip": "Loanword: 카페 = café. ㅋ is a strong k sound."
+   },
+   "ja": {
+    "reading": "カペ",
+    "meaning": "カフェ",
+    "description": "ソウルはカフェ天国。夜遅くまで開いているお店も多いです。",
+    "tip": "外来語ですが、韓国語にはfの音がないので「カペ」になります。"
+   }
+  },
   "image_credit": {
    "title": "Cafe street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -409,11 +574,8 @@
   "text": "호떡",
   "romanization": "hotteok",
   "pronunciation": "[호떡]",
-  "meaning_en": "Sweet pancake",
-  "description_en": "Hot pancake filled with brown sugar and nuts, a winter street treat.",
   "category": "food",
   "difficulty": 1,
-  "tip_en": "ㄸ is a tense 'tt' sound, no puff of air.",
   "is_loanword": false,
   "image": "signs/s16.webp",
   "target_box": [
@@ -422,6 +584,20 @@
    0.504,
    0.178
   ],
+  "l10n": {
+   "en": {
+    "reading": "hotteok",
+    "meaning": "Sweet pancake",
+    "description": "Hot pancake filled with brown sugar and nuts, a winter street treat.",
+    "tip": "ㄸ is a tense 'tt' sound, no puff of air."
+   },
+   "ja": {
+    "reading": "ホットク",
+    "meaning": "ホットク",
+    "description": "黒砂糖とナッツが入った、焼きおやきのようなおやつ。冬の屋台の味です。",
+    "tip": "ㄸは息をもらさない、つまった「ッタ」の音です。"
+   }
+  },
   "image_credit": {
    "title": "Sweet pancake street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -436,11 +612,8 @@
   "text": "포장마차",
   "romanization": "pojangmacha",
   "pronunciation": "[포장마차]",
-  "meaning_en": "Street tent bar",
-  "description_en": "Orange tents at night serving soju and snacks.",
   "category": "food",
   "difficulty": 3,
-  "tip_en": "포장 = cover/tarp, 마차 = cart. Each syllable is said as written.",
   "is_loanword": false,
   "image": "signs/s17.webp",
   "target_box": [
@@ -449,6 +622,20 @@
    0.5707,
    0.148
   ],
+  "l10n": {
+   "en": {
+    "reading": "pojangmacha",
+    "meaning": "Street tent bar",
+    "description": "Orange tents at night serving soju and snacks.",
+    "tip": "포장 = cover/tarp, 마차 = cart. Each syllable is said as written."
+   },
+   "ja": {
+    "reading": "ポジャンマチャ",
+    "meaning": "屋台",
+    "description": "夜に灯るオレンジ色のテント。焼酎とつまみで軽く一杯やる場所です。",
+    "tip": "포장=布帳(ほろ)、마차=馬車。「ほろ付きの車」が語源です。"
+   }
+  },
   "image_credit": {
    "title": "Street tent bar street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -463,11 +650,8 @@
   "text": "인사동",
   "romanization": "Insadong",
   "pronunciation": "[인사동]",
-  "meaning_en": "Insadong",
-  "description_en": "Street of tea houses, crafts and galleries near Jongno.",
   "category": "sights",
   "difficulty": 1,
-  "tip_en": "동 means neighbourhood. Look for it in place names: 명동, 인사동.",
   "is_loanword": false,
   "image": "signs/s18.webp",
   "target_box": [
@@ -476,6 +660,20 @@
    0.176,
    0.448
   ],
+  "l10n": {
+   "en": {
+    "reading": "Insadong",
+    "meaning": "Insadong",
+    "description": "Street of tea houses, crafts and galleries near Jongno.",
+    "tip": "동 means neighbourhood. Look for it in place names: 명동, 인사동."
+   },
+   "ja": {
+    "reading": "インサドン",
+    "meaning": "仁寺洞",
+    "description": "伝統茶のカフェや工芸品のお店が並ぶ通り。おみやげ探しにぴったりです。",
+    "tip": "동=洞。明洞(명동)の「洞」と同じで、地名によく使われます。"
+   }
+  },
   "image_credit": {
    "title": "Insadong street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -490,11 +688,8 @@
   "text": "경복궁",
   "romanization": "Gyeongbokgung",
   "pronunciation": "[경복꿍]",
-  "meaning_en": "Gyeongbokgung Palace",
-  "description_en": "The main royal palace of Joseon, with the guard changing ceremony.",
   "category": "sights",
   "difficulty": 2,
-  "tip_en": "궁 = palace. ㄱ batchim makes it tense: 복궁 → [복꿍].",
   "is_loanword": false,
   "image": "signs/s19.webp",
   "target_box": [
@@ -503,6 +698,20 @@
    0.3707,
    0.114
   ],
+  "l10n": {
+   "en": {
+    "reading": "Gyeongbokgung",
+    "meaning": "Gyeongbokgung Palace",
+    "description": "The main royal palace of Joseon, with the guard changing ceremony.",
+    "tip": "궁 = palace. ㄱ batchim makes it tense: 복궁 → [복꿍]."
+   },
+   "ja": {
+    "reading": "キョンボックン",
+    "meaning": "景福宮",
+    "description": "朝鮮王朝の正宮。守門将の交代式は必見です。",
+    "tip": "궁=宮。ㄱパッチムの後の궁は濃音に: 복궁→[복꿍]。"
+   }
+  },
   "image_credit": {
    "title": "Gyeongbokgung Palace street scene (prototype image)",
    "author": "AI-generated (Pollinations)",
@@ -517,11 +726,8 @@
   "text": "면세점",
   "romanization": "myeonsejeom",
   "pronunciation": "[면세점]",
-  "meaning_en": "Duty-free shop",
-  "description_en": "Tax-free shopping for travellers. Bring your passport.",
   "category": "shopping",
   "difficulty": 2,
-  "tip_en": "면세 = tax-exempt, 점 = store. 점 also ends 편의점!",
   "is_loanword": false,
   "image": "signs/s20.webp",
   "target_box": [
@@ -530,6 +736,20 @@
    0.704,
    0.168
   ],
+  "l10n": {
+   "en": {
+    "reading": "myeonsejeom",
+    "meaning": "Duty-free shop",
+    "description": "Tax-free shopping for travellers. Bring your passport.",
+    "tip": "면세 = tax-exempt, 점 = store. 점 also ends 편의점!"
+   },
+   "ja": {
+    "reading": "ミョンセジョム",
+    "meaning": "免税店",
+    "description": "旅行者向けの免税ショッピング。パスポートを忘れずに。",
+    "tip": "면세=免税、점=店。편의점(コンビニ)の점と同じ「店」です。"
+   }
+  },
   "image_credit": {
    "title": "Duty-free shop street scene (prototype image)",
    "author": "AI-generated (Pollinations)",

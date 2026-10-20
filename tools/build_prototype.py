@@ -17,8 +17,11 @@ def build(bundle: bool) -> str:
     tpl = (ROOT / "design" / "prototype.template.html").read_text(encoding="utf-8")
     signs = json.loads((ROOT / "content" / "signs.json").read_text(encoding="utf-8"))
     chart = json.loads((ROOT / "content" / "hangul_chart.json").read_text(encoding="utf-8"))
+    strings = json.loads((ROOT / "content" / "strings.json").read_text(encoding="utf-8"))
+    strings.pop("_comment", None)
     html = tpl.replace("/*SIGNS_JSON*/[]", json.dumps(signs, ensure_ascii=False)).replace(
-        "/*CHART_JSON*/{}", json.dumps(chart, ensure_ascii=False))
+        "/*CHART_JSON*/{}", json.dumps(chart, ensure_ascii=False)).replace(
+        "/*STRINGS_JSON*/{}", json.dumps(strings, ensure_ascii=False))
     if bundle:
         def inline(m):
             p = ROOT / "assets" / m.group(1)

@@ -57,7 +57,7 @@ def texts():
     seen = []
     signs = json.loads((ROOT / "content" / "signs.json").read_text(encoding="utf-8"))
     chart = json.loads((ROOT / "content" / "hangul_chart.json").read_text(encoding="utf-8"))
-    for t in [s["text"] for s in signs] + [r[2] for g in ("consonants", "vowels", "finals") for r in chart[g]]:
+    for t in [s["text"] for s in signs] + [r["say"] for g in ("consonants", "vowels", "finals") for r in chart[g]]:
         if t not in seen:
             seen.append(t)
     return seen

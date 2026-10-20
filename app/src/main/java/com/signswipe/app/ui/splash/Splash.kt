@@ -31,6 +31,7 @@ import com.signswipe.app.ui.theme.Palette
 import com.signswipe.app.ui.theme.popShadow
 import com.signswipe.core.application.SyncLanguage
 import com.signswipe.core.port.AppFlagsRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /** FR-01: sync the language, wait [splashMillis], then report whether onboarding is done. */
@@ -40,7 +41,13 @@ class SplashViewModel(
     private val splashMillis: Long,
 ) : ViewModel() {
     suspend fun run(): Boolean {
-        runCatching { syncLanguage() }
+        try {
+            syncLanguage()
+        } catch (e: CancellationException) {
+            throw e // never swallow cancellation
+        } catch (e: Exception) {
+            // A broken settings file must not block start-up; defaults are used.
+        }
         delay(splashMillis)
         return flags.load().onboardingDone
     }

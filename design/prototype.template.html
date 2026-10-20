@@ -6,7 +6,7 @@
 <title>Sign Swipe Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,0..1,0&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
@@ -377,7 +377,7 @@ a{color:var(--brandDk)}
   --text:#0F172A; --textSub:#64748B;
   --stage:#F8FAFC; --stageText:#0F172A;
   --page:#E2E8F0; --panel:#FFFFFF; --panelText:#0F172A; --panelSub:#64748B;
-  --ui:"Plus Jakarta Sans","Noto Sans KR",system-ui,sans-serif;
+  --ui:"Plus Jakarta Sans","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;
   --pop-sm:0 3px 0 0 var(--ink); --pop-md:0 5px 0 0 var(--ink);
   --dots:radial-gradient(rgba(148,163,184,.22) 1.2px,transparent 1.2px);
 }
@@ -410,7 +410,7 @@ a{color:var(--brandDk)}
 .scard.behind .face,.scard.behind2 .face,.scard.behind3 .face{box-shadow:0 3px 0 0 var(--ink)}
 .face .shade{background:linear-gradient(transparent,rgba(2,6,23,.6))}
 .target{border:2.5px solid #34D399;border-radius:16px;box-shadow:0 0 0 2.5px #10B981,0 0 16px rgba(16,185,129,.6);animation:ocrPulse 2s ease-in-out infinite alternate}
-.target::after{content:"● READ THIS";background:#34D399;color:#020617;border-radius:6px;font-size:9px;top:-26px}
+.target::after{content:"● " attr(data-label);background:#34D399;color:#020617;border-radius:6px;font-size:9px;top:-26px}
 .target.below::after{bottom:-26px}
 @keyframes ocrPulse{0%{box-shadow:0 0 0 2.5px #10B981,0 0 10px rgba(16,185,129,.4)}100%{box-shadow:0 0 0 3px #05F196,0 0 22px rgba(5,241,150,.8)}}
 .badge{background:#fff!important;color:var(--ink);border:2px solid var(--ink);box-shadow:var(--pop-sm);border-radius:999px;display:flex;align-items:center;gap:5px}
@@ -495,8 +495,10 @@ a{color:var(--brandDk)}
 <body>
 <div class="layout">
   <aside class="panel" id="panel">
-    <h1>Sign Swipe · Prototype v0.4</h1>
-    <p class="sub">Interactive design for PRD_SRS v0.4 §11. Real Korean street photos (CC licensed, see Settings › Credits). Swipe with mouse/finger.</p>
+    <h1>Sign Swipe · Prototype v1.0</h1>
+    <p class="sub">Interactive design for PRD_SRS v1.0 (Android, Kotlin). This HTML is the reference the app is built from. Swipe with mouse/finger.</p>
+    <h2>App language</h2>
+    <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button></div>
     <h2>Screens</h2>
     <div class="jump" id="jump"></div>
     <h2>Prototype tools</h2>
@@ -531,12 +533,20 @@ a{color:var(--brandDk)}
 /* Content: generated from content/signs.json + content/hangul_chart.json (see tools/build_prototype.py) */
 const RAW=/*SIGNS_JSON*/[];
 const CHART=/*CHART_JSON*/{};
+const STR=/*STRINGS_JSON*/{};
+const LANGS=['en','ja'];
 const IMG_DIR='../assets/';
-const CATS=[
-  {k:'food',l:'Food',e:'🍜'},{k:'transport',l:'Transport',e:'🚇'},{k:'shopping',l:'Shopping',e:'🛍️'},{k:'health',l:'Health',e:'💊'},
-  {k:'service',l:'Services',e:'✂️'},{k:'public',l:'Public',e:'🚻'},{k:'sights',l:'Sights',e:'🏯'}];
+/* i18n: UI strings from content/strings.json, sign text from signs.json l10n. Fallback: lang -> en -> key */
+const lang=()=>S.settings.lang;
+function t(key,params={}){let v=(STR[lang()]||{})[key];if(v===undefined)v=STR.en[key];if(v===undefined)return key;
+  if(typeof v==='object'){const n=params.n;v=(n===1&&v.one!==undefined)?v.one:(v.other??v.one)}
+  return String(v).replace(/\{(\w+)\}/g,(m,k)=>params[k]!==undefined?params[k]:m)}
+const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍️'},{k:'health',e:'💊'},{k:'service',e:'✂️'},{k:'public',e:'🚻'},{k:'sights',e:'🏯'}];
+CATS.forEach(c=>Object.defineProperty(c,'l',{get:()=>t('category.'+c.k)}));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
-const SIGNS=RAW.map(s=>({id:s.id,text:s.text,rom:s.romanization,pron:s.pronunciation||'',en:s.meaning_en,desc:s.description_en||'',tip:s.tip_en||'',cat:s.category,d:s.difficulty,img:IMG_DIR+s.image,box:s.target_box,credit:s.image_credit}));
+const L10N=(s,f)=>((s.l10n[lang()]||{})[f]??s.l10n.en[f]??'');
+const SIGNS=RAW.map(s=>{const o={id:s.id,text:s.text,romRR:s.romanization,pron:s.pronunciation||'',cat:s.category,d:s.difficulty,img:IMG_DIR+s.image,box:s.target_box,credit:s.image_credit};
+  ['reading:rom','meaning:en','description:desc','tip:tip'].forEach(x=>{const[f,k]=x.split(':');Object.defineProperty(o,k,{get:()=>L10N(s,f)})});return o});
 const BY=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 const catImg=k=>(SIGNS.find(s=>s.cat===k)||SIGNS[0]).img;
 const cons=CHART.consonants, vow=CHART.vowels, fin=CHART.finals;
@@ -547,13 +557,14 @@ const GEMINI_DIR='../voice_cache/gemini/';
 const TC=()=>window.TYPECAST_VOICE&&window.TYPECAST_VOICE.files||{};
 const GM=()=>window.GEMINI_VOICE&&window.GEMINI_VOICE.files||{};
 /* Voice choice (downloaded once, never streamed): typecast | gemini | device */
-const VOICES=[{k:'typecast',l:'Typecast',sub:'필재',has:()=>Object.keys(TC()).length>0,map:TC,dir:()=>VOICE_DIR},
-  {k:'gemini',l:'Gemini',sub:(window.GEMINI_VOICE&&window.GEMINI_VOICE.voice)||'Kore',has:()=>Object.keys(GM()).length>0,map:GM,dir:()=>GEMINI_DIR},
-  {k:'device',l:'Phone',sub:'device voice',has:()=>true}];
+const VOICES=[{k:'typecast',get l(){return t('voice.typecast')},sub:'필재',has:()=>Object.keys(TC()).length>0,map:TC,dir:()=>VOICE_DIR},
+  {k:'gemini',get l(){return t('voice.gemini')},sub:(window.GEMINI_VOICE&&window.GEMINI_VOICE.voice)||'Kore',has:()=>Object.keys(GM()).length>0,map:GM,dir:()=>GEMINI_DIR},
+  {k:'device',get l(){return t('voice.device')},get sub(){return t('voice.deviceSub')},has:()=>true}];
 const curVoice=()=>{const v=VOICES.find(x=>x.k===S.settings.voice);return v&&v.has()?v:(VOICES.find(x=>x.has()))};
-const voiceSwitch=()=>`<div class="vswitch" role="radiogroup" aria-label="Voice">${VOICES.map(v=>`<button data-act="voice" data-v="${v.k}" class="${curVoice().k===v.k?'on':''}" ${v.has()?'':'disabled'} role="radio" aria-checked="${curVoice().k===v.k}"><b>${esc(v.l)}</b><small>${v.has()?v.sub:'not downloaded'}</small></button>`).join('')}</div>`;
+const voiceSwitch=()=>`<div class="vswitch" role="radiogroup" aria-label="${t('voice.label')}">${VOICES.map(v=>`<button data-act="voice" data-v="${v.k}" class="${curVoice().k===v.k?'on':''}" ${v.has()?'':'disabled'} role="radio" aria-checked="${curVoice().k===v.k}"><b>${esc(v.l)}</b><small>${v.has()?v.sub:t('voice.notDownloaded')}</small></button>`).join('')}</div>`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const credit=s=>`📷 ${esc(s.credit.author)} · ${esc(s.credit.license)}`;
+const rd=r=>r[lang()]??r.en;
 
 /* Hangul helpers (FR-23) */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -562,7 +573,7 @@ function decompose(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return nu
 /* State */
 const DAY=864e5, INTERVAL={0:0,1:0,2:1,3:3,4:7,5:21};
 function freshState(){return{screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],
-  settings:{size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true},
+  settings:{lang:(navigator.language||'en').toLowerCase().startsWith('ja')?'ja':'en',size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true},
   progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null}}
 let S=freshState();
 const now=()=>Date.now()+S.dayOffset*DAY;
@@ -583,7 +594,7 @@ function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t
   const due=pool.filter(s=>{const p=S.progress[s.id];return p&&p.seen&&!p.mastered&&p.next<=t}).sort((a,b)=>P(a.id).next-P(b.id).next);
   const fresh=pool.filter(s=>!(S.progress[s.id]&&S.progress[s.id].seen)).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id));
   const q=due.slice(0,size).map(s=>({id:s.id,kind:'review'}));fresh.slice(0,Math.max(0,Math.min(10,size-q.length))).forEach(s=>q.push({id:s.id,kind:'new'}));return q}
-function startSession(o={}){const q=buildQueue(o);if(!q.length){toast('Nothing to study here yet');return false}
+function startSession(o={}){const q=buildQueue(o);if(!q.length){toast(t('toast.nothing'));return false}
   S.session={q,i:0,flipped:false,results:{},seenCount:{},missed:[],mastered:[],last:null,hint:3,enter:'up',combo:0,best:0};go('session');return true}
 function commitSwipe(dir){const s=S.session,id=s.q[s.i].id,p=P(id),known=dir==='right';
   const L={i:s.i,id,snap:JSON.parse(JSON.stringify(p)),insertAt:-1,prevRes:s.results[id],missedAdded:false,masteredAdded:false,day:today(),dir,combo:s.combo,best:s.best};
@@ -596,7 +607,7 @@ function commitSwipe(dir){const s=S.session,id=s.q[s.i].id,p=P(id),known=dir==='
   s.last=L;s.i++;s.flipped=false;if(s.hint>0)s.hint--}
 function undo(){const s=S.session;if(!s||!s.last)return;const L=s.last;S.progress[L.id]=L.snap;if(L.insertAt>=0)s.q.splice(L.insertAt,1);
   if(L.prevRes===undefined)delete s.results[L.id];else s.results[L.id]=L.prevRes;if(L.missedAdded)s.missed=s.missed.filter(x=>x!==L.id);if(L.masteredAdded)s.mastered.pop();
-  s.seenCount[L.id]--;S.stats.days[L.day]=Math.max(0,(S.stats.days[L.day]||1)-1);s.i=L.i;s.flipped=false;s.enter=L.dir;s.combo=L.combo;s.best=L.best;s.last=null;render();toast('Undone')}
+  s.seenCount[L.id]--;S.stats.days[L.day]=Math.max(0,(S.stats.days[L.day]||1)-1);s.i=L.i;s.flipped=false;s.enter=L.dir;s.combo=L.combo;s.best=L.best;s.last=null;render();toast(t('toast.undone'))}
 function finishSession(){const s=S.session,t=today(),first=S.stats.last!==t;
   if(first){const y=dkey(now()-DAY);S.stats.streak=(S.stats.last===y)?S.stats.streak+1:1;S.stats.last=t;S.stats.done[t]=1}
   S.stats.sessions++;const v=Object.values(s.results);
@@ -604,7 +615,7 @@ function finishSession(){const s=S.session,t=today(),first=S.stats.last!==t;
   S.session=null;go('result')}
 
 /* Router */
-const SCREEN_IDS={splash:'SCR-00 Splash',onboarding:'SCR-01 Onboarding',categories:'SCR-02 Categories',home:'SCR-10 Home',session:'SCR-20 Session',result:'SCR-24 Result',wordbook:'SCR-30 Wordbook',detail:'SCR-31 Sign detail',progress:'SCR-40 Progress',settings:'SCR-50 Settings',setcats:'SCR-50 · Categories',chart:'SCR-51 Hangul chart',credits:'SCR-50 · Credits'};
+const SCREEN_IDS={splash:'SCR-00 Splash',onboarding:'SCR-01 Onboarding',categories:'SCR-02 Categories',home:'SCR-10 Home',session:'SCR-20 Session',result:'SCR-24 Result',wordbook:'SCR-30 Wordbook',detail:'SCR-31 Sign detail',progress:'SCR-40 Progress',settings:'SCR-50 Settings',setcats:'SCR-52 Topics',chart:'SCR-51 Hangul chart',credits:'SCR-53 Credits'};
 const app=document.getElementById('app'),overlay=document.getElementById('overlay'),sbar=document.getElementById('sbar');
 function go(scr){S.screen=scr;closeOverlay();render(true)}
 function setId(t){document.getElementById('scrId').textContent=t}
@@ -614,55 +625,52 @@ function render(fade){app.innerHTML=VIEWS[S.screen]();const el=app.firstElementC
   if(S.screen==='session')bindDeck();
   if(S.screen==='splash')setTimeout(()=>{if(S.screen==='splash')go(S.onboardingDone?'home':'onboarding')},1000);
   markJump()}
-const tabs=on=>`<nav class="tabs">${[['home','home','Learn'],['wordbook','bookmark','Saved'],['progress','monitoring','Progress'],['settings','person','Profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${l}</button>`).join('')}</nav>`;
-const backbar=(t,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="Back"><span class="ms">arrow_back</span></button><h1>${t}</h1>${extra}</div>`;
+const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bookmark','tab.saved'],['progress','monitoring','tab.progress'],['settings','person','tab.profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${t(l)}</button>`).join('')}</nav>`;
+const backbar=(title,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="${t('common.back')}"><span class="ms">arrow_back</span></button><h1>${title}</h1>${extra}</div>`;
 const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b>${s.text}</b><span>${esc(s.en)}</span></div></button>`;
 const ctile=(c,on,attr)=>`<button class="ctile ${on?'on':''}" ${attr}><img src="${catImg(c.k)}" alt=""><span>${c.e} ${c.l}</span><i class="chk"><span class="ms">check</span></i></button>`;
-function weekRow(){const out=[];const t=new Date(now());const dow=(t.getDay()+6)%7;
-  for(let k=0;k<7;k++){const d=now()-(dow-k)*DAY,key=dkey(d),done=S.stats.done[key],isT=k===dow;out.push(`<div>${'MTWTFSS'[k]}<i class="${done?'done':''} ${isT&&!done?'today':''}">${done?'🔥':''}</i></div>`)}return `<div class="week">${out.join('')}</div>`}
+function weekRow(){const out=[];const td=new Date(now());const dow=(td.getDay()+6)%7;
+  for(let k=0;k<7;k++){const d=now()-(dow-k)*DAY,key=dkey(d),done=S.stats.done[key],isT=k===dow;out.push(`<div>${[...t('week.initials')][k]}<i class="${done?'done':''} ${isT&&!done?'today':''}">${done?'🔥':''}</i></div>`)}return `<div class="week">${out.join('')}</div>`}
 
-const OB=[
- {t:'Read the streets of Korea',d:'Real signs from Korean streets. Five minutes a day, one swipe at a time.'},
- {t:'Can you read it? Swipe right',d:'Swipe right if you can read the highlighted sign. Swipe left if not yet — we’ll teach it to you.'},
- {t:'Tap to peek, hear it, keep it',d:'Not sure? Tap to see the answer and hear a native voice. Signs you miss come back later.'}];
+const OB=[1,2,3].map(n=>({get t(){return t(`ob.${n}.title`)},get d(){return t(`ob.${n}.body`)}}));
 function obIllus(i){const a=SIGNS.find(s=>s.id==='s01')||SIGNS[0],b=SIGNS[1],c=SIGNS[4]||SIGNS[2],d=SIGNS[8]||SIGNS[3];
   if(i===0)return `<div class="collage">
    <div class="ph" style="left:10px;top:40px;transform:rotate(-10deg);animation:floaty 3s ease-in-out infinite"><img src="${b.img}" alt=""></div>
    <div class="ph" style="right:10px;top:30px;transform:rotate(9deg);animation:floaty 3.4s ease-in-out infinite .4s"><img src="${c.img}" alt=""></div>
    <div class="ph" style="left:50%;margin-left:-75px;top:110px;transform:rotate(-2deg);z-index:2;animation:floaty 3.2s ease-in-out infinite .2s"><img src="${a.img}" alt=""></div>
    <div class="ph" style="left:30px;top:170px;width:110px;height:146px;transform:rotate(6deg)"><img src="${d.img}" alt=""></div></div>`;
-  if(i===1)return `<div class="collage" style="padding-top:40px"><div class="demo"><div class="ph" style="animation:obSwipe 4s ease-in-out infinite"><img src="${a.img}" alt=""><div class="stamp yes" style="font-size:14px;top:14px;left:10px;animation:obYes 4s infinite">I CAN READ</div><div class="stamp no" style="font-size:14px;top:14px;right:10px;animation:obNo 4s infinite">NOT YET</div></div></div></div>`;
+  if(i===1)return `<div class="collage" style="padding-top:40px"><div class="demo"><div class="ph" style="animation:obSwipe 4s ease-in-out infinite"><img src="${a.img}" alt=""><div class="stamp yes" style="font-size:14px;top:14px;left:10px;animation:obYes 4s infinite">${t('session.stampYes')}</div><div class="stamp no" style="font-size:14px;top:14px;right:10px;animation:obNo 4s infinite">${t('session.stampNo')}</div></div></div></div>`;
   return `<div class="collage" style="padding-top:40px;perspective:900px"><div class="demo" style="transform-style:preserve-3d;animation:obFlip 4s ease-in-out infinite"><div class="ph" style="backface-visibility:hidden"><img src="${a.img}" alt=""></div><div class="ph" style="backface-visibility:hidden;transform:rotateY(180deg);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text)"><b class="ko" style="font-size:40px;font-weight:900">${a.text}</b><span class="muted" style="font-weight:800">${a.rom}</span><span style="font-weight:900;margin-top:8px">${esc(a.en)}</span></div></div></div>`}
 
 const VIEWS={
-splash:()=>`<div class="screen splash"><div class="logo"><b>간</b></div><h1>Sign Swipe</h1><p style="font-weight:800;opacity:.85">Read Korea, one sign at a time</p></div>`,
+splash:()=>`<div class="screen splash"><div class="logo"><b>간</b></div><h1>${t('app.name')}</h1><p style="font-weight:800;opacity:.85">${t('app.tagline')}</p></div>`,
 
 onboarding:()=>{const i=S.ob,o=OB[i];return `<div class="screen">
-  <div class="topbar" style="justify-content:flex-end">${i<2?`<button class="textbtn" style="width:auto;padding:0 12px" data-act="obSkip">Skip</button>`:''}</div>
+  <div class="topbar" style="justify-content:flex-end">${i<2?`<button class="textbtn" style="width:auto;padding:0 12px" data-act="obSkip">${t('ob.skip')}</button>`:''}</div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">${obIllus(i)}
   <h2 style="font-size:26px;font-weight:900;text-align:center;margin-top:18px;padding:0 24px;line-height:1.2">${o.t}</h2>
   <p class="muted" style="text-align:center;margin-top:10px;padding:0 32px;line-height:1.5;font-weight:700">${o.d}</p></div>
   <div class="ob-dots">${[0,1,2].map(k=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
-  <div class="pad" style="padding-bottom:30px"><button class="btn3d blue" data-act="obNext">${i<2?'Continue':'Get started'}</button></div></div>`},
+  <div class="pad" style="padding-bottom:30px"><button class="btn3d blue" data-act="obNext">${i<2?t('ob.continue'):t('ob.start')}</button></div></div>`},
 
 categories:()=>`<div class="screen"><div class="scroll" style="padding-top:24px">
-  <h2 class="pad" style="font-size:24px;font-weight:900;line-height:1.2">What do you want to read first?</h2>
-  <p class="pad muted" style="margin:8px 0 20px;font-weight:700">Pick any. You can change this later.</p>
+  <h2 class="pad" style="font-size:24px;font-weight:900;line-height:1.2">${t('cat.title')}</h2>
+  <p class="pad muted" style="margin:8px 0 20px;font-weight:700">${t('cat.sub')}</p>
   <div class="ctiles">${CATS.map(c=>ctile(c,S.selCats.includes(c.k),`data-selcat="${c.k}"`)).join('')}</div><div style="height:16px"></div></div>
   <div class="pad" style="padding:10px 16px 16px;display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--line)">
-  <button class="btn3d" data-act="catStart" ${S.selCats.length?'':'disabled'}>Start learning</button><button class="textbtn" data-act="catSkip">Skip for now</button></div></div>`,
+  <button class="btn3d" data-act="catStart" ${S.selCats.length?'':'disabled'}>${t('cat.start')}</button><button class="textbtn" data-act="catSkip">${t('cat.skip')}</button></div></div>`,
 
 home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.min(S.settings.size,c.due+Math.min(c.newc,Math.max(0,S.settings.size-c.due))),allDone=!c.due&&!c.newc;
   const preview=(S.session?S.session.q.slice(S.session.i):buildQueue()).slice(0,3).map(x=>BY[x.id]);const pv=preview.length===3?preview:shuffle(SIGNS).slice(0,3);
-  return `<div class="screen"><div class="topbar"><h1>Sign Swipe</h1><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
+  return `<div class="screen"><div class="topbar"><h1>${t('app.name')}</h1><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
   <div class="scroll">
-  <div class="hello"><h2>${allDone?'All caught up! 🎉':S.stats.sessions?'Ready for today’s signs?':'Let’s read your first Korean signs!'}</h2>${weekRow()}</div>
-  <div class="hero">${done?'<span class="done-badge">✓ DONE TODAY</span>':''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
-   <div class="txt"><h3>${allDone?'Come back tomorrow':S.session?'Continue your session':'Today’s street'}</h3><p>${allDone?'Practice anyway with signs you know':S.session?`${S.session.q.length-S.session.i} cards left`:`${c.due} review${c.due===1?'':'s'} · ${c.newc} new sign${c.newc===1?'':'s'} · ~${Math.max(1,Math.round(total*0.3))} min`}</p></div></div>
-  <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">Practice anyway</button>`:S.session?`<button class="btn3d" data-act="resume">Continue</button>`:`<button class="btn3d" data-act="start">Start · ${total} cards</button>`}</div>
-  <div class="sec">Your progress</div>
-  <div class="stats3"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>Mastered</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>Learning</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>New</span></div></div></div>
-  <div class="sec">Study by topic<small data-go="progress" style="cursor:pointer">See all</small></div>
+  <div class="hello"><h2>${allDone?t('home.hello.done'):S.stats.sessions?t('home.hello.back'):t('home.hello.first')}</h2>${weekRow()}</div>
+  <div class="hero">${done?`<span class="done-badge">${t('home.doneBadge')}</span>`:''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
+   <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):`${t('home.reviews',{n:c.due})} · ${t('home.newSigns',{n:c.newc})} · ${t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}`}</p></div></div>
+  <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
+  <div class="sec">${t('home.progress')}</div>
+  <div class="stats3"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>${t('stat.learning')}</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>${t('stat.new')}</span></div></div></div>
+  <div class="sec">${t('home.byTopic')}<small data-go="progress" style="cursor:pointer">${t('home.seeAll')}</small></div>
   <div class="ctiles" style="padding-bottom:24px">${CATS.slice(0,4).map(c=>ctile(c,false,`data-catstudy="${c.k}"`)).join('')}</div>
   </div>${tabs('home')}</div>`},
 
@@ -670,133 +678,134 @@ session:()=>{const s=S.session;if(!s)return VIEWS.home();
   const item=s.q[s.i],n1=s.q[s.i+1],n2=s.q[s.i+2],n3=s.q[s.i+3],sign=BY[item.id],total=s.q.length,b=sign.box||[0,0,0,0],tgt=S.settings.target;
   const card=(sg,cls)=>`<div class="scard ${cls}"><div class="inner"><div class="face front"><img class="photo" src="${sg.img}" alt=""><div class="shade"></div></div></div></div>`;
   return `<div class="screen dark">
-  <div class="sess-top"><button class="iconbtn" data-act="quit" aria-label="Close"><span class="ms">close</span></button>
+  <div class="sess-top"><button class="iconbtn" data-act="quit" aria-label="${t('common.close')}"><span class="ms">close</span></button>
    <div class="pbar"><i style="width:${Math.max(4,s.i/total*100)}%"></i></div>
-   <button class="iconbtn" data-act="mute" aria-label="Sound"><span class="ms">${S.settings.sound?'volume_up':'volume_off'}</span></button>
+   <button class="iconbtn" data-act="mute" aria-label="${t('session.sound')}"><span class="ms">${S.settings.sound?'volume_up':'volume_off'}</span></button>
    <div class="combo" title="Streak in this session">${s.combo>=2?`⚡${s.combo}`:''}</div></div>
   <div class="deck" id="deck">
    ${n3?card(BY[n3.id],'behind3'):''}${n2?card(BY[n2.id],'behind2'):''}${n1?card(BY[n1.id],'behind'):''}
-   <div class="scard ${s.flipped?'flipped':''}" id="topCard" data-id="${sign.id}" aria-label="Korean sign, card ${s.i+1} of ${total}. Double tap to reveal the answer.">
+   <div class="scard ${s.flipped?'flipped':''}" id="topCard" data-id="${sign.id}" aria-label="${t('session.cardA11y',{i:s.i+1,n:total})}">
     <div class="inner">
      <div class="face front"><img class="photo" src="${sign.img}" alt="Korean street sign">
-      ${tgt?`<div class="target ${b[1]<0.12?'below':''}" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${b[2]*100}%;height:${b[3]*100}%"></div>`:''}
+      ${tgt?`<div class="target ${b[1]<0.12?'below':''}" data-label="${t('session.highlight')}" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${b[2]*100}%;height:${b[3]*100}%"></div>`:''}
       <div class="topshade"></div><div class="shade"></div>
-      <span class="badge ${item.kind}">${item.kind.toUpperCase()}</span>
-      <div class="meta"><div><div class="cat">${CAT[sign.cat].e} ${CAT[sign.cat].l}</div><div class="loc">${'★'.repeat(sign.d)}${'☆'.repeat(3-sign.d)} difficulty</div></div><div class="credit">${credit(sign)}</div></div></div>
-     <div class="face back"><img class="bgimg" src="${sign.img}" alt=""><span class="peek">👀 PEEKED</span>
+      <span class="badge ${item.kind}">${t('session.badge.'+item.kind)}</span>
+      <div class="meta"><div><div class="cat">${CAT[sign.cat].e} ${CAT[sign.cat].l}</div><div class="loc">${'★'.repeat(sign.d)}${'☆'.repeat(3-sign.d)} ${t('session.difficulty')}</div></div><div class="credit">${credit(sign)}</div></div></div>
+     <div class="face back"><img class="bgimg" src="${sign.img}" alt=""><span class="peek">${t('session.peeked')}</span>
       <div class="bigko ${[...sign.text].length>4?'sm':''}">${sign.text}</div>
       ${S.settings.rom?`<div class="rom">${sign.rom}${sign.pron?' · '+sign.pron:''}</div>`:''}
-      <button class="speak" data-act="speak" data-id="${sign.id}" aria-label="Listen"><span class="ms">volume_up</span></button>
+      <button class="speak" data-act="speak" data-id="${sign.id}" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button>
       ${voiceSwitch()}
-      <div class="mean">${esc(sign.en)}</div><div class="flipnote">Tap to flip back</div></div>
+      <div class="mean">${esc(sign.en)}</div><div class="flipnote">${t('session.flipBack')}</div></div>
     </div>
-    <div class="stamp yes" id="stYes">I CAN READ</div><div class="stamp no" id="stNo">NOT YET</div>
+    <div class="stamp yes" id="stYes">${t('session.stampYes')}</div><div class="stamp no" id="stNo">${t('session.stampNo')}</div>
    </div></div>
-  ${s.hint>0?'<div class="hint"><span class="ms">touch_app</span>Tap the card to peek · swipe to answer</div>':''}
+  ${s.hint>0?`<div class="hint"><span class="ms">touch_app</span>${t('session.hint')}</div>`:''}
   <div class="actions">
-   <button class="act no" data-act="no" id="btnNo"><span class="circle"><span class="ms">close</span></span>Not yet</button>
-   <button class="act undo" data-act="undo" ${s.last?'':'disabled'}><span class="circle"><span class="ms">undo</span></span>Undo</button>
-   <button class="act yes" data-act="yes" id="btnYes"><span class="circle"><span class="ms">check</span></span>Can read</button>
+   <button class="act no" data-act="no" id="btnNo"><span class="circle"><span class="ms">close</span></span>${t('session.notYet')}</button>
+   <button class="act undo" data-act="undo" ${s.last?'':'disabled'}><span class="circle"><span class="ms">undo</span></span>${t('session.undo')}</button>
+   <button class="act yes" data-act="yes" id="btnYes"><span class="circle"><span class="ms">check</span></span>${t('session.canRead')}</button>
   </div></div>`},
 
 result:()=>{const r=S.lastResult||{read:0,no:0,mastered:0,best:0,missed:[],streakUp:false,streak:0},acc=Math.round(r.read/Math.max(1,r.read+r.no)*100),good=acc>=70;if(good)setTimeout(confetti,60);
   return `<div class="screen"><div class="scroll" style="padding-top:28px">
-   <div class="res-hero ${good?'':'meh'}"><div class="big">${good?'🎉':'💪'}</div><h2>${good?'Session complete!':'Nice effort!'}</h2><p>${good?'You’re reading Korea like a local.':'Every sign you miss comes back — that’s how it sticks.'}</p></div>
-   <div class="rtiles"><div class="rtile g"><div class="h">Read</div><b>✓ ${r.read}</b></div><div class="rtile o"><div class="h">Not yet</div><b>${r.no}</b></div><div class="rtile b"><div class="h">Accuracy</div><b>${acc}%</b></div></div>
-   ${r.streakUp?`<div class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px;border-color:var(--streak)"><span style="font-size:34px">🔥</span><div><b style="font-size:18px;font-weight:900;color:var(--streak)"><span id="cnt">${Math.max(0,r.streak-1)}</span> day streak!</b><div class="muted" style="font-weight:700;font-size:14px">Come back tomorrow to keep it going.</div></div></div>`:''}
-   <div class="sec">Review these</div>
-   ${r.missed.length?`<div class="grid2">${r.missed.map(id=>thumb(BY[id],`data-detail="${id}" data-from="result"`)).join('')}</div>`:`<p class="pad muted" style="font-weight:700">Perfect round — nothing to review!</p>`}
+   <div class="res-hero ${good?'':'meh'}"><div class="big">${good?'🎉':'💪'}</div><h2>${good?t('result.good.title'):t('result.meh.title')}</h2><p>${good?t('result.good.body'):t('result.meh.body')}</p></div>
+   <div class="rtiles"><div class="rtile g"><div class="h">${t('result.read')}</div><b>✓ ${r.read}</b></div><div class="rtile o"><div class="h">${t('result.notYet')}</div><b>${r.no}</b></div><div class="rtile b"><div class="h">${t('result.accuracy')}</div><b>${acc}%</b></div></div>
+   ${r.streakUp?`<div class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px;border-color:var(--streak)"><span style="font-size:34px">🔥</span><div><b style="font-size:18px;font-weight:900;color:var(--streak)">${t('result.streak',{n:r.streak}).replace(String(r.streak),`<span id="cnt">${Math.max(0,r.streak-1)}</span>`)}</b><div class="muted" style="font-weight:700;font-size:14px">${t('result.streakSub')}</div></div></div>`:''}
+   <div class="sec">${t('result.review')}</div>
+   ${r.missed.length?`<div class="grid2">${r.missed.map(id=>thumb(BY[id],`data-detail="${id}" data-from="result"`)).join('')}</div>`:`<p class="pad muted" style="font-weight:700">${t('result.perfect')}</p>`}
    <div style="height:16px"></div></div>
-  <div class="pad" style="display:flex;flex-direction:column;gap:12px;padding:12px 16px 22px;border-top:2px solid var(--line)"><button class="btn3d" data-go="home">Continue</button><button class="textbtn" data-act="again">Study again</button></div></div>`},
+  <div class="pad" style="display:flex;flex-direction:column;gap:12px;padding:12px 16px 22px;border-top:2px solid var(--line)"><button class="btn3d" data-go="home">${t('result.continue')}</button><button class="textbtn" data-act="again">${t('result.again')}</button></div></div>`},
 
 wordbook:()=>{let list=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter));
-  if(S.wb.sort==='recent')list.sort((a,b)=>P(b.id).savedAt-P(a.id).savedAt);else if(S.wb.sort==='az')list.sort((a,b)=>a.text.localeCompare(b.text,'ko'));else list.sort((a,b)=>P(b.id).unknown-P(a.id).unknown);
+  if(S.wb.sort==='recent')list.sort((a,b)=>P(b.id).savedAt-P(a.id).savedAt);else if(S.wb.sort==='az')list.sort((a,b)=>a.text.localeCompare(b.text,'ko'));else list.sort((a,b)=>P(b.id).unknown-P(a.id).unknown||a.text.localeCompare(b.text,'ko'));
   const any=SIGNS.some(s=>P(s.id).saved);
-  return `<div class="screen"><div class="topbar"><h1>Saved signs</h1><button class="iconbtn" data-act="sort" aria-label="Sort"><span class="ms">sort</span></button></div>
-  <div class="chips row" style="margin-bottom:12px"><button class="chip ${S.wb.filter==='all'?'on':''}" data-wbf="all">All</button>${CATS.map(c=>`<button class="chip ${S.wb.filter===c.k?'on':''}" data-wbf="${c.k}">${c.e} ${c.l}</button>`).join('')}</div>
-  <div class="scroll">${!any?`<div class="empty"><div class="ill">⭐</div><h3>No saved signs yet</h3><p>Tap ☆ on any answer to keep it here.</p></div>`:list.length?`<div class="grid2" style="padding-bottom:16px">${list.map(s=>thumb(s,`data-detail="${s.id}" data-from="wordbook"`)).join('')}</div>`:`<div class="empty"><p>No saved signs in this topic.</p></div>`}</div>
-  ${list.length?`<div class="pad" style="padding:10px 16px 12px"><button class="btn3d blue" data-act="studySaved">Practice these · ${list.length}</button></div>`:''}${tabs('wordbook')}</div>`},
+  return `<div class="screen"><div class="topbar"><h1>${t('saved.title')}</h1><button class="iconbtn" data-act="sort" aria-label="${t('saved.sort')}"><span class="ms">sort</span></button></div>
+  <div class="chips row" style="margin-bottom:12px"><button class="chip ${S.wb.filter==='all'?'on':''}" data-wbf="all">${t('saved.all')}</button>${CATS.map(c=>`<button class="chip ${S.wb.filter===c.k?'on':''}" data-wbf="${c.k}">${c.e} ${c.l}</button>`).join('')}</div>
+  <div class="scroll">${!any?`<div class="empty"><div class="ill">⭐</div><h3>${t('saved.empty.title')}</h3><p>${t('saved.empty.body')}</p></div>`:list.length?`<div class="grid2" style="padding-bottom:16px">${list.map(s=>thumb(s,`data-detail="${s.id}" data-from="wordbook"`)).join('')}</div>`:`<div class="empty"><p>${t('saved.emptyTopic')}</p></div>`}</div>
+  ${list.length?`<div class="pad" style="padding:10px 16px 12px"><button class="btn3d blue" data-act="studySaved">${t('saved.practice',{n:list.length})}</button></div>`:''}${tabs('wordbook')}</div>`},
 
-detail:()=>{const s=BY[S.detail],p=P(s.id),next=p.seen?(p.mastered?'Mastered':(p.next<=now()?'Today':new Date(p.next).toLocaleDateString('en',{month:'short',day:'numeric'}))):'Not studied yet';
-  return `<div class="screen">${backbar('',`<button class="iconbtn" data-act="star" data-id="${s.id}" aria-label="Save"><span class="ms ${p.saved?'fill':''}" style="${p.saved?'color:var(--xp)':''}">star</span></button>`)}
+detail:()=>{const s=BY[S.detail],p=P(s.id),next=p.seen?(p.mastered?t('detail.mastered'):(p.next<=now()?t('detail.today'):new Date(p.next).toLocaleDateString(lang(),{month:'short',day:'numeric'}))):t('detail.notStudied');
+  return `<div class="screen">${backbar('',`<button class="iconbtn" data-act="star" data-id="${s.id}" aria-label="${t('answer.save')}"><span class="ms ${p.saved?'fill':''}" style="${p.saved?'color:var(--xp)':''}">star</span></button>`)}
   <div class="scroll"><button style="display:block;width:100%;aspect-ratio:4/3;overflow:hidden;position:relative" data-act="fullphoto" data-id="${s.id}"><img src="${s.img}" alt="" style="width:100%;height:100%;object-fit:cover"></button>
   <div style="padding:16px 20px">${answerBody(s,false)}
-  <div class="card" style="margin:18px 0 24px"><div style="font-weight:800">Level <b>${p.box}</b>/5 · Seen ${p.seen}× · Next: <b>${next}</b></div>
+  <div class="card" style="margin:18px 0 24px"><div style="font-weight:800">${t('detail.level',{n:p.box})} · ${t('detail.seen',{n:p.seen})} · ${t('detail.next',{d:`<b>${next}</b>`})}</div>
    <div class="catrow" style="padding:0"><div class="r"><div class="bar"><i style="width:${p.seen?p.known/p.seen*100:0}%;background:var(--known)"></i></div></div></div>
-   <div class="muted" style="margin-top:6px;font-size:13px;font-weight:800">Read correctly ${p.seen?Math.round(p.known/p.seen*100):0}%</div></div>
-  <p class="muted" style="font-size:12px;margin-bottom:20px">${credit(s)} — <a href="${s.credit.source_url}" target="_blank" rel="noopener">source</a></p></div></div></div>`},
+   <div class="muted" style="margin-top:6px;font-size:13px;font-weight:800">${t('detail.accuracy',{n:p.seen?Math.round(p.known/p.seen*100):0})}</div></div>
+  <p class="muted" style="font-size:12px;margin-bottom:20px">${credit(s)} — <a href="${s.credit.source_url}" target="_blank" rel="noopener">${t('detail.source')}</a></p></div></div></div>`},
 
-progress:()=>{const o=overall(),studied=o.m+o.l,days=[];for(let k=6;k>=0;k--){const t=now()-k*DAY;days.push({d:new Date(t).toLocaleDateString('en',{weekday:'narrow'}),n:S.stats.days[dkey(t)]||0,today:k===0})}
+progress:()=>{const o=overall(),studied=o.m+o.l,days=[];for(let k=6;k>=0;k--){const tm=now()-k*DAY;days.push({d:[...t('week.initials')][(new Date(tm).getDay()+6)%7],n:S.stats.days[dkey(tm)]||0,today:k===0})}
   const max=Math.max(5,...days.map(x=>x.n));
-  return `<div class="screen"><div class="topbar"><h1>Progress</h1></div><div class="scroll">
-  <div class="stats3"><div class="stat"><span class="ms" style="color:var(--streak)">local_fire_department</span><div><b>${S.stats.streak}</b><span>Streak</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">visibility</span><div><b>${studied}</b><span>Studied</span></div></div><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>Mastered</span></div></div></div>
-  ${studied?`<div class="sec">This week</div><div class="card"><div class="bars7">${days.map(x=>`<button class="b ${x.today?'today':''}" data-bar="${x.n}"><i style="height:${x.n/max*100}%"></i>${x.d}</button>`).join('')}</div></div>
-  <div class="sec">By topic</div>
+  return `<div class="screen"><div class="topbar"><h1>${t('progress.title')}</h1></div><div class="scroll">
+  <div class="stats3"><div class="stat"><span class="ms" style="color:var(--streak)">local_fire_department</span><div><b>${S.stats.streak}</b><span>${t('stat.streak')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">visibility</span><div><b>${studied}</b><span>${t('stat.studied')}</span></div></div><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div></div>
+  ${studied?`<div class="sec">${t('progress.week')}</div><div class="card"><div class="bars7">${days.map(x=>`<button class="b ${x.today?'today':''}" data-bar="${x.n}"><i style="height:${x.n/max*100}%"></i>${x.d}</button>`).join('')}</div></div>
+  <div class="sec">${t('progress.byTopic')}</div>
   ${CATS.map(c=>{const all=SIGNS.filter(s=>s.cat===c.k);if(!all.length)return'';const m=all.filter(s=>P(s.id).mastered).length,l=all.filter(s=>P(s.id).seen&&!P(s.id).mastered).length;
     return `<button class="catrow" data-catstudy="${c.k}"><img src="${catImg(c.k)}" alt=""><div class="r"><div class="l"><span>${c.e} ${c.l}</span><small>${m+l}/${all.length}</small></div><div class="bar"><i style="width:${m/all.length*100}%;background:var(--known)"></i><i style="width:${l/all.length*100}%;background:var(--brand)"></i></div></div></button>`}).join('')}`:
-  `<div class="empty"><div class="ill">📈</div><h3>No stats yet</h3><p>Your progress shows up here after your first session.</p><div style="width:100%;margin-top:12px"><button class="btn3d" data-act="start">Start</button></div></div>`}
+  `<div class="empty"><div class="ill">📈</div><h3>${t('progress.empty.title')}</h3><p>${t('progress.empty.body')}</p><div style="width:100%;margin-top:12px"><button class="btn3d" data-act="start">${t('progress.start')}</button></div></div>`}
   <div style="height:16px"></div></div>${tabs('progress')}</div>`},
 
 settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></span>`;
-  return `<div class="screen"><div class="topbar"><h1>Profile</h1></div><div class="scroll">
-  <div class="set-h">Learning</div><div class="set-group">
-  <button class="set-row" data-act="pickSize"><span>Cards per session</span><span class="v">${st.size}<span class="ms">chevron_right</span></span></button>
-  <button class="set-row" data-toggle="target"><span>Highlight the sign to read</span>${sw(st.target)}</button>
-  <button class="set-row" data-toggle="rom"><span>Show romanization</span>${sw(st.rom)}</button>
-  <button class="set-row" data-go="setcats"><span>Topics</span><span class="v">${st.cats.length?st.cats.length+' selected':'All'}<span class="ms">chevron_right</span></span></button></div>
-  <div class="set-h">Sound</div><div class="set-group">
-  <button class="set-row" data-toggle="sound"><span>Sound effects & voice</span>${sw(st.sound)}</button>
-  <button class="set-row" data-toggle="auto"><span>Auto-play pronunciation</span>${sw(st.auto)}</button>
-  <button class="set-row" data-act="pickVoice"><span>Voice</span><span class="v">${esc(curVoice().l)} · ${curVoice().sub}<span class="ms">chevron_right</span></span></button>
-  <button class="set-row" data-act="pickRate"><span>Speech speed</span><span class="v">${st.rate}x<span class="ms">chevron_right</span></span></button></div>
-  <div class="set-h">Reminder</div><div class="set-group">
-  <button class="set-row" data-toggle="reminder"><span>Daily reminder</span>${sw(st.reminder)}</button>
-  <button class="set-row" data-act="pickTime" ${st.reminder?'':'disabled'}><span>Reminder time</span><span class="v">${st.time}<span class="ms">chevron_right</span></span></button></div>
-  <div class="set-h">Help</div><div class="set-group">
-  <button class="set-row" data-go="chart"><span>Hangul chart</span><span class="ms">chevron_right</span></button>
-  <button class="set-row" data-act="tutorial"><span>Show tutorial again</span><span class="ms">chevron_right</span></button></div>
-  <div class="set-h">About</div><div class="set-group">
-  <button class="set-row" data-go="credits"><span>Photo & voice credits</span><span class="ms">chevron_right</span></button>
-  <button class="set-row danger" data-act="resetDlg"><span>Reset progress</span><span class="ms">chevron_right</span></button>
-  <div class="set-row"><span>Version</span><span class="v">1.0.0 (prototype)</span></div></div><div style="height:20px"></div>
+  return `<div class="screen"><div class="topbar"><h1>${t('settings.title')}</h1></div><div class="scroll">
+  <div class="set-h">${t('settings.learning')}</div><div class="set-group">
+  <button class="set-row" data-act="pickLang"><span>${t('settings.language')}</span><span class="v">${t('lang.'+st.lang)}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-act="pickSize"><span>${t('settings.size')}</span><span class="v">${st.size}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-toggle="target"><span>${t('settings.target')}</span>${sw(st.target)}</button>
+  <button class="set-row" data-toggle="rom"><span>${t('settings.reading')}</span>${sw(st.rom)}</button>
+  <button class="set-row" data-go="setcats"><span>${t('settings.topics')}</span><span class="v">${st.cats.length?t('settings.topicsN',{n:st.cats.length}):t('settings.topicsAll')}<span class="ms">chevron_right</span></span></button></div>
+  <div class="set-h">${t('settings.sound')}</div><div class="set-group">
+  <button class="set-row" data-toggle="sound"><span>${t('settings.soundFx')}</span>${sw(st.sound)}</button>
+  <button class="set-row" data-toggle="auto"><span>${t('settings.auto')}</span>${sw(st.auto)}</button>
+  <button class="set-row" data-act="pickVoice"><span>${t('settings.voice')}</span><span class="v">${esc(curVoice().l)} · ${curVoice().sub}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-act="pickRate"><span>${t('settings.rate')}</span><span class="v">${st.rate}x<span class="ms">chevron_right</span></span></button></div>
+  <div class="set-h">${t('settings.reminder')}</div><div class="set-group">
+  <button class="set-row" data-toggle="reminder"><span>${t('settings.dailyReminder')}</span>${sw(st.reminder)}</button>
+  <button class="set-row" data-act="pickTime" ${st.reminder?'':'disabled'}><span>${t('settings.reminderTime')}</span><span class="v">${st.time}<span class="ms">chevron_right</span></span></button></div>
+  <div class="set-h">${t('settings.help')}</div><div class="set-group">
+  <button class="set-row" data-go="chart"><span>${t('settings.chart')}</span><span class="ms">chevron_right</span></button>
+  <button class="set-row" data-act="tutorial"><span>${t('settings.tutorial')}</span><span class="ms">chevron_right</span></button></div>
+  <div class="set-h">${t('settings.about')}</div><div class="set-group">
+  <button class="set-row" data-go="credits"><span>${t('settings.credits')}</span><span class="ms">chevron_right</span></button>
+  <button class="set-row danger" data-act="resetDlg"><span>${t('settings.reset')}</span><span class="ms">chevron_right</span></button>
+  <div class="set-row"><span>${t('settings.version')}</span><span class="v">1.0.0</span></div></div><div style="height:20px"></div>
   </div>${tabs('settings')}</div>`},
 
-setcats:()=>`<div class="screen">${backbar('Topics')}<div class="scroll"><p class="pad muted" style="margin-bottom:16px;font-weight:700">Choose at least one. Sessions only show these topics.</p>
+setcats:()=>`<div class="screen">${backbar(t('setcats.title'))}<div class="scroll"><p class="pad muted" style="margin-bottom:16px;font-weight:700">${t('setcats.body')}</p>
   <div class="ctiles">${CATS.map(c=>ctile(c,S.settings.cats.length?S.settings.cats.includes(c.k):true,`data-setcat="${c.k}"`)).join('')}</div></div></div>`,
 
-credits:()=>`<div class="screen">${backbar('Credits')}<div class="scroll pad" style="line-height:1.5">
-  <p class="muted" style="font-weight:700;margin-bottom:8px">Photos are used under Creative Commons licenses. They were cropped and resized for the app.</p>
-  ${SIGNS.map(s=>`<div style="display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0"><img src="${s.img}" alt="" style="width:44px;height:58px;border-radius:10px;object-fit:cover"><div style="font-size:13px;font-weight:700"><b class="ko" style="font-size:15px">${s.text}</b><br>${esc(s.credit.title||'Untitled')} — ${esc(s.credit.author)}<br><a href="${s.credit.license_url}" target="_blank" rel="noopener">${esc(s.credit.license)}</a> · <a href="${s.credit.source_url}" target="_blank" rel="noopener">source</a></div></div>`).join('')}
-  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px;line-height:1.6">Voices (downloaded once, played offline):<br>
-  · 필재 (Piljae) by <a href="https://typecast.ai" target="_blank" rel="noopener">Typecast</a> — personal, non-commercial learning use. ${Object.keys(TC()).length?'':'<i>(not downloaded yet: run tools/download_voices.bat)</i>'}<br>
-  · ${esc(VOICES[1].sub)} by Google Gemini TTS (${esc((window.GEMINI_VOICE&&window.GEMINI_VOICE.model)||'gemini-3.8-flash-tts')}) ${Object.keys(GM()).length?'':'<i>(not downloaded yet)</i>'}<br>
-  · Phone — your device’s Korean text-to-speech</p>
-  <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">Fonts: Nunito, Noto Sans KR (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</p></div></div>`,
+credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scroll pad" style="line-height:1.5">
+  <p class="muted" style="font-weight:700;margin-bottom:8px">${t('credits.photos')}</p>
+  ${SIGNS.map(s=>`<div style="display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0"><img src="${s.img}" alt="" style="width:44px;height:58px;border-radius:10px;object-fit:cover"><div style="font-size:13px;font-weight:700"><b class="ko" style="font-size:15px">${s.text}</b><br>${esc(s.en)} — ${esc(s.credit.author)}<br>${esc(s.credit.license)}</div></div>`).join('')}
+  <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px;line-height:1.6">${t('credits.voices')}<br>
+  · ${t('credits.typecast')} ${Object.keys(TC()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
+  · ${t('credits.gemini',{voice:esc(VOICES[1].sub),model:esc((window.GEMINI_VOICE&&window.GEMINI_VOICE.model)||'gemini-3.1-flash-tts-preview')})} ${Object.keys(GM()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
+  · ${t('credits.device')}</p>
+  <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">${t('credits.fonts')}</p></div></div>`,
 
-chart:()=>{const t=S.chartTab,list=t===0?cons:vow;
-  return `<div class="screen">${backbar('Hangul chart')}<div class="seg">${['Consonants','Vowels','Final consonants'].map((l,i)=>`<button class="${t===i?'on':''}" data-chart="${i}">${l}</button>`).join('')}</div>
-  <div class="scroll">${t<2?`<div class="jgrid">${list.map(([j,r,say])=>`<button class="jcell" data-say="${say}"><b>${j}</b><span>${r}</span></button>`).join('')}</div>`:
-   `<p class="pad muted" style="font-size:13px;font-weight:700;margin-bottom:10px">At the end of a syllable, these batchim all sound like one of 7 sounds.</p>${fin.map(([j,l,say])=>`<button class="frow" data-say="${say}"><b>${j}</b><span>← ${l}</span></button>`).join('')}`}</div></div>`},
+chart:()=>{const ct=S.chartTab,list=ct===0?cons:vow;
+  return `<div class="screen">${backbar(t('chart.title'))}<div class="seg">${[t('chart.consonants'),t('chart.vowels'),t('chart.finals')].map((l,i)=>`<button class="${ct===i?'on':''}" data-chart="${i}">${l}</button>`).join('')}</div>
+  <div class="scroll">${ct<2?`<div class="jgrid">${list.map(x=>`<button class="jcell" data-say="${x.say}"><b>${x.jamo}</b><span>${rd(x.reading)}</span></button>`).join('')}</div>`:
+   `<p class="pad muted" style="font-size:13px;font-weight:700;margin-bottom:10px">${t('chart.finalsNote')}</p>${fin.map(x=>`<button class="frow" data-say="${x.say}"><b>${x.jamo}</b><span>← ${x.members}</span></button>`).join('')}`}</div></div>`},
 };
 
 function answerBody(s,withStar=true){const p=P(s.id),c=CAT[s.cat];
   return `<div class="ans-head"><div class="ans-ko" id="ansKo">${[...s.text].map(ch=>ch===' '?'':`<span class="syl" data-syl="${ch}">${ch}</span>`).join('')}</div>
-   <button class="speak sm" data-act="speak" data-id="${s.id}" aria-label="Listen"><span class="ms">volume_up</span></button>
-   ${withStar?`<button class="iconbtn" data-act="star" data-id="${s.id}" aria-label="Save"><span class="ms ${p.saved?'fill':''}" style="font-size:30px;${p.saved?'color:var(--xp)':''}">star</span></button>`:''}</div>
+   <button class="speak sm" data-act="speak" data-id="${s.id}" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button>
+   ${withStar?`<button class="iconbtn" data-act="star" data-id="${s.id}" aria-label="${t('answer.save')}"><span class="ms ${p.saved?'fill':''}" style="font-size:30px;${p.saved?'color:var(--xp)':''}">star</span></button>`:''}</div>
   <div class="ans-sub">${[S.settings.rom?s.rom:'',s.pron].filter(Boolean).join(' · ')}</div>
   ${voiceSwitch()}
   <div class="ans-mean">${esc(s.en)}</div>${s.desc?`<div class="ans-desc">${esc(s.desc)}</div>`:''}
-  <div class="ans-meta"><span class="tag">${c.e} ${c.l.toUpperCase()}</span><span class="tag">${'★'.repeat(s.d)}${'☆'.repeat(3-s.d)}</span></div>
+  <div class="ans-meta"><span class="tag">${c.e} ${lang()==='en'?c.l.toUpperCase():c.l}</span><span class="tag">${'★'.repeat(s.d)}${'☆'.repeat(3-s.d)}</span></div>
   ${s.tip?`<div class="tipbox"><span class="ms">lightbulb</span><div>${esc(s.tip)}</div></div>`:''}
-  <div class="jamo" id="jamo">Tap a syllable block to break it down</div>`}
+  <div class="jamo" id="jamo">${t('answer.tapSyllable')}</div>`}
 
 /* Overlays */
 let sheetAfter=null,dlg=null;
 function closeOverlay(){overlay.innerHTML=''}
 function openSheet(id,after){const s=BY[id];sheetAfter=after;
   overlay.innerHTML=`<div class="scrim" data-act="sheetNext"></div><div class="photo-strip" data-act="fullphoto" data-id="${id}"><img src="${s.img}" alt=""></div>
-  <div class="sheet" id="sheet" role="dialog" aria-label="Answer"><div class="head" style="flex-direction:column;align-items:stretch;padding-top:0"><div class="handle"></div><div style="display:flex;align-items:center;gap:8px"><span class="ms">school</span>Let’s learn this one</div></div>
-  <div class="body">${answerBody(s)}</div><div class="foot"><button class="btn3d" data-act="sheetNext">Got it</button></div></div>`;
+  <div class="sheet" id="sheet" role="dialog" aria-label="${t('sheet.title')}"><div class="head" style="flex-direction:column;align-items:stretch;padding-top:0"><div class="handle"></div><div style="display:flex;align-items:center;gap:8px"><span class="ms">school</span>${t('sheet.title')}</div></div>
+  <div class="body">${answerBody(s)}</div><div class="foot"><button class="btn3d" data-act="sheetNext">${t('sheet.gotIt')}</button></div></div>`;
   bindSheetDrag();setId('SCR-22 Answer sheet');if(S.settings.auto)setTimeout(()=>speak(s.text,true),280)}
 function sheetNext(){closeOverlay();const f=sheetAfter;sheetAfter=null;if(f)f()}
 function bindSheetDrag(){const sh=document.getElementById('sheet');let y0=null,dy=0;
@@ -806,10 +815,10 @@ function bindSheetDrag(){const sh=document.getElementById('sheet');let y0=null,d
 function dialog({title,body,btns,opts}){overlay.innerHTML=`<div class="dialog-wrap"><div class="scrim" data-dlg="-1"></div><div class="dialog" role="dialog"><h3>${title}</h3>${body?`<p>${body}</p>`:''}
   ${opts?opts.map((o,i)=>`<button class="opt ${o.on?'on':''}" data-opt="${i}">${o.l}${o.on?'<span class="ms" style="margin-left:auto">check</span>':''}</button>`).join(''):''}
   <div class="btns">${btns.map((b,i)=>`<button data-dlg="${i}" class="${b.kind==='text'?'textbtn':'btn3d '+(b.kind||'blue')}" ${b.kind==='danger'?'style="--c:var(--danger);--d:#D33131"':''}>${b.l}</button>`).join('')}</div></div></div>`;dlg={btns,opts}}
-function quitDialog(){setId('DLG-01 Quit session');dialog({title:'Quit this session?',body:'Your progress so far is saved. You can continue later from Home.',btns:[{l:'Keep learning',kind:'blue',fn:closeOverlay},{l:'Quit',kind:'text',fn:()=>go('home')}]})}
-function resetDialog(){setId('DLG-02 Reset progress');dialog({title:'Reset all progress?',body:'This deletes your streak, stats and review schedule. Saved signs stay. This can’t be undone.',btns:[{l:'Reset',kind:'danger',fn:()=>{for(const id in S.progress){const p=S.progress[id];S.progress[id]={box:0,next:0,seen:0,known:0,unknown:0,mastered:false,saved:p.saved,savedAt:p.savedAt}}S.stats={streak:0,last:null,sessions:0,days:{},done:{}};S.session=null;closeOverlay();render();toast('Progress reset')}},{l:'Cancel',kind:'text',fn:closeOverlay}]})}
-function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:'Audio not available',body:'Your phone has no Korean voice yet. Install a Korean text-to-speech voice in system settings to hear pronunciations.',btns:[{l:'Open settings',kind:'blue',fn:()=>{S.ttsWarned=true;closeOverlay();toast('Would open system TTS settings')}},{l:'Not now',kind:'text',fn:()=>{S.ttsWarned=true;closeOverlay()}}]})}
-function choiceDialog(title,list,cur,apply){dialog({title,opts:list.map(v=>({l:String(v.l??v),on:(v.v??v)===cur,v:v.v??v})),btns:[{l:'Cancel',kind:'text',fn:closeOverlay}]});dlg.pick=v=>{apply(v);closeOverlay();render()}}
+function quitDialog(){setId('DLG-01 Quit session');dialog({title:t('dlg.quit.title'),body:t('dlg.quit.body'),btns:[{l:t('dlg.quit.keep'),kind:'blue',fn:closeOverlay},{l:t('dlg.quit.quit'),kind:'text',fn:()=>go('home')}]})}
+function resetDialog(){setId('DLG-02 Reset progress');dialog({title:t('dlg.reset.title'),body:t('dlg.reset.body'),btns:[{l:t('dlg.reset.reset'),kind:'danger',fn:()=>{for(const id in S.progress){const p=S.progress[id];S.progress[id]={box:0,next:0,seen:0,known:0,unknown:0,mastered:false,saved:p.saved,savedAt:p.savedAt}}S.stats={streak:0,last:null,sessions:0,days:{},done:{}};S.session=null;closeOverlay();render();toast(t('toast.reset'))}},{l:t('common.cancel'),kind:'text',fn:closeOverlay}]})}
+function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:t('dlg.tts.title'),body:t('dlg.tts.body'),btns:[{l:t('dlg.tts.open'),kind:'blue',fn:()=>{S.ttsWarned=true;closeOverlay();toast('→ Android TTS settings')}},{l:t('dlg.tts.notNow'),kind:'text',fn:()=>{S.ttsWarned=true;closeOverlay()}}]})}
+function choiceDialog(title,list,cur,apply){dialog({title,opts:list.map(v=>({l:String(v.l??v),on:(v.v??v)===cur,v:v.v??v})),btns:[{l:t('common.cancel'),kind:'text',fn:closeOverlay}]});dlg.pick=v=>{apply(v);closeOverlay();render()}}
 let toastT;function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;
   t.style.bottom=['home','wordbook','progress','settings'].includes(S.screen)?'80px':(S.screen==='session'?'150px':'24px');document.getElementById('phone').appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
 function confetti(){const box=document.createElement('div');box.className='confetti';const cols=['#58CC02','#1CB0F6','#FF9600','#FFC800','#FF4B4B','#CE82FF'];
@@ -824,7 +833,7 @@ function speak(text,auto){if(!S.settings.sound&&auto)return;if(cur){cur.pause();
   const v=curVoice(),f=v.map?v.map()[text]:null;if(f){const a=new Audio(v.dir()+f);cur=a;a.playbackRate=S.settings.rate;a.preservesPitch=true;let fell=false;const fb=()=>{if(fell)return;fell=true;setPlaying(false);deviceSpeak(text,auto)};
     a.onerror=fb;a.onended=()=>setPlaying(false);setPlaying(true);a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){setPlaying(false);return}fb()});return}
   deviceSpeak(text,auto)}
-function deviceSpeak(text,auto){if(!window.speechSynthesis||!koVoice()){if(!auto&&!S.ttsWarned)ttsDialog();else if(!auto)toast('Korean voice not available');return}
+function deviceSpeak(text,auto){if(!window.speechSynthesis||!koVoice()){if(!auto&&!S.ttsWarned)ttsDialog();else if(!auto)toast(t('toast.noKoVoice'));return}
   const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.voice=koVoice();u.rate=S.settings.rate;setPlaying(true);u.onend=u.onerror=()=>setPlaying(false);speechSynthesis.speak(u)}
 let actx;function blip(ok){if(!S.settings.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';
   o.frequency.setValueAtTime(ok?660:330,t);if(ok)o.frequency.exponentialRampToValueAtTime(990,t+.12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.25)}catch(e){}}
@@ -856,23 +865,23 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
   const st=document.getElementById(dir==='right'?'stYes':'stNo');if(st)st.style.opacity=1;stackEls().forEach(([el,l])=>{el.style.transition='transform 260ms cubic-bezier(.2,.9,.3,1.1)';el.style.transform=stackT(l,1)});
   if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}blip(dir==='right');
   setTimeout(()=>{busy=false;const s=S.session,id=s.q[s.i].id,wasPeek=s.flipped;commitSwipe(dir);
-    if(dir==='right'){if(s.i>=s.q.length){finishSession();return}s.enter=null;render();if(!wasPeek&&s.combo>=3&&s.combo%3===0)flash(`⚡ ${s.combo} in a row!`);else if(!wasPeek)flash(['Nice!','Great!','You got it!'][s.combo%3])}
+    if(dir==='right'){if(s.i>=s.q.length){finishSession();return}s.enter=null;render();if(!wasPeek&&s.combo>=3&&s.combo%3===0)flash(t('session.combo',{n:s.combo}));else if(!wasPeek)flash(t('session.flash.'+(s.combo%3)))}
     else{if(s.i<s.q.length){s.enter=null;render()}openSheet(id,()=>{if(s.i>=s.q.length)finishSession()})}},reduce()?150:260)}
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{
-  const t=e.target.closest('[data-act],[data-go],[data-selcat],[data-setcat],[data-catstudy],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!t)return;const d=t.dataset;
-  if(t.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===t));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
+  const tg=e.target.closest('[data-act],[data-go],[data-selcat],[data-setcat],[data-catstudy],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!tg)return;const d=tg.dataset;
+  if(tg.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===tg));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
   if(d.go){go(d.go);return}
   if(d.selcat){const k=d.selcat;S.selCats=S.selCats.includes(k)?S.selCats.filter(x=>x!==k):[...S.selCats,k];render();return}
-  if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast('Choose at least one topic');return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
+  if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast(t('toast.oneTopic'));return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
   if(d.catstudy){startSession({cats:[d.catstudy]});return}
   if(d.detail){S.detail=d.detail;S.detailFrom=d.from||'wordbook';go('detail');return}
-  if(d.toggle){const k=d.toggle;S.settings[k]=!S.settings[k];render();if(k==='reminder'&&S.settings.reminder)toast('Reminder set for '+S.settings.time);return}
+  if(d.toggle){const k=d.toggle;S.settings[k]=!S.settings[k];render();if(k==='reminder'&&S.settings.reminder)toast(t('toast.reminder',{t:S.settings.time}));return}
   if(d.wbf){S.wb.filter=d.wbf;render();return}
   if(d.chart!==undefined){S.chartTab=+d.chart;render();return}
   if(d.say){speak(d.say);return}
-  if(d.bar!==undefined){document.querySelectorAll('.bars7 .tip').forEach(x=>x.remove());const tip=document.createElement('span');tip.className='tip';tip.textContent=d.bar+' cards';t.appendChild(tip);setTimeout(()=>tip.remove(),1500);return}
+  if(d.bar!==undefined){document.querySelectorAll('.bars7 .tip').forEach(x=>x.remove());const tip=document.createElement('span');tip.className='tip';tip.textContent=t('progress.cards',{n:+d.bar});tg.appendChild(tip);setTimeout(()=>tip.remove(),1500);return}
   if(d.dlg!==undefined){const i=+d.dlg;if(i<0){closeOverlay();return}dlg.btns[i].fn();return}
   if(d.opt!==undefined){dlg.pick(dlg.opts[+d.opt].v);return}
   switch(d.act){
@@ -883,22 +892,23 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'start':case 'again':startSession();break;
     case 'resume':go('session');break;
     case 'practice':startSession({practice:true});break;
-    case 'streakTip':toast('Study every day to keep your streak 🔥');break;
+    case 'streakTip':toast(t('home.streakTip'));break;
     case 'quit':quitDialog();break;
-    case 'mute':S.settings.sound=!S.settings.sound;t.querySelector('.ms').textContent=S.settings.sound?'volume_up':'volume_off';toast(S.settings.sound?'Sound on':'Sound off');break;
+    case 'mute':S.settings.sound=!S.settings.sound;tg.querySelector('.ms').textContent=S.settings.sound?'volume_up':'volume_off';toast(S.settings.sound?t('toast.soundOn'):t('toast.soundOff'));break;
     case 'yes':fly('right');break;case 'no':fly('left');break;case 'undo':undo();break;
     case 'speak':e.stopPropagation();speak(BY[d.id].text);break;
     case 'sheetNext':sheetNext();break;
-    case 'star':{const p=P(d.id);p.saved=!p.saved;p.savedAt=Date.now();toast(p.saved?'Saved ⭐':'Removed from saved');const m=t.querySelector('.ms');m.classList.toggle('fill',p.saved);m.style.color=p.saved?'var(--xp)':'';break}
-    case 'fullphoto':{const s=BY[d.id],fp=document.createElement('div');fp.className='fullphoto';fp.innerHTML=`<img src="${s.img}" alt=""><button class="iconbtn" aria-label="Close"><span class="ms">close</span></button><div class="cr">${credit(s)} · ${esc(s.credit.title||'')}</div>`;fp.onclick=()=>fp.remove();document.getElementById('phone').appendChild(fp);break}
+    case 'star':{const p=P(d.id);p.saved=!p.saved;p.savedAt=Date.now();toast(p.saved?t('toast.saved'):t('toast.unsaved'));const m=tg.querySelector('.ms');m.classList.toggle('fill',p.saved);m.style.color=p.saved?'var(--xp)':'';break}
+    case 'fullphoto':{const s=BY[d.id],fp=document.createElement('div');fp.className='fullphoto';fp.innerHTML=`<img src="${s.img}" alt=""><button class="iconbtn" aria-label="${t('common.close')}"><span class="ms">close</span></button><div class="cr">${credit(s)}</div>`;fp.onclick=()=>fp.remove();document.getElementById('phone').appendChild(fp);break}
     case 'back':go(S.screen==='detail'?S.detailFrom:'settings');break;
-    case 'sort':choiceDialog('Sort by',[{l:'Recently saved',v:'recent'},{l:'A–Z (Hangul)',v:'az'},{l:'Hardest first',v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
+    case 'sort':choiceDialog(t('sort.title'),[{l:t('sort.recent'),v:'recent'},{l:t('sort.az'),v:'az'},{l:t('sort.hard'),v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
     case 'studySaved':{const ids=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter)).map(s=>s.id);startSession({ids,cats:CATS.map(c=>c.k)});break}
-    case 'pickSize':choiceDialog('Cards per session',[5,10,15],S.settings.size,v=>S.settings.size=v);break;
+    case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t('lang.'+l),v:l})),S.settings.lang,v=>setLang(v));break;
+    case 'pickSize':choiceDialog(t('settings.size'),[5,10,15],S.settings.size,v=>S.settings.size=v);break;
     case 'voice':e.stopPropagation();if(e.target.closest('[disabled]'))break;S.settings.voice=d.v;document.querySelectorAll('.vswitch button').forEach(b=>{const on=b.dataset.v===d.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});{const id=(document.querySelector('[data-act="speak"]')||{}).dataset;speak(id&&id.id?BY[id.id].text:SIGNS[0].text)}break;
-    case 'pickVoice':choiceDialog('Voice',VOICES.filter(v=>v.has()).map(v=>({l:`${v.l} · ${v.sub}`,v:v.k})),curVoice().k,v=>{S.settings.voice=v;render();setTimeout(()=>speak(SIGNS[0].text,true),100)});break;
-    case 'pickRate':choiceDialog('Speech speed',[{l:'Slow · 0.5x',v:.5},{l:'Relaxed · 0.75x',v:.75},{l:'Natural · 1.0x',v:1}],S.settings.rate,v=>{S.settings.rate=v;setTimeout(()=>speak(SIGNS[0].text,true),100)});break;
-    case 'pickTime':choiceDialog('Reminder time',['08:00','12:00','18:00','20:00','22:00'],S.settings.time,v=>S.settings.time=v);break;
+    case 'pickVoice':choiceDialog(t('settings.voice'),VOICES.filter(v=>v.has()).map(v=>({l:`${v.l} · ${v.sub}`,v:v.k})),curVoice().k,v=>{S.settings.voice=v;render();setTimeout(()=>speak(SIGNS[0].text,true),100)});break;
+    case 'pickRate':choiceDialog(t('settings.rate'),[{l:t('rate.slow'),v:.5},{l:t('rate.relaxed'),v:.75},{l:t('rate.natural'),v:1}],S.settings.rate,v=>{S.settings.rate=v;setTimeout(()=>speak(SIGNS[0].text,true),100)});break;
+    case 'pickTime':choiceDialog(t('settings.reminderTime'),['08:00','12:00','18:00','20:00','22:00'],S.settings.time,v=>S.settings.time=v);break;
     case 'tutorial':S.ob=0;S.obFromSettings=true;go('onboarding');break;
     case 'resetDlg':resetDialog();break;
   }});
@@ -927,14 +937,16 @@ document.querySelector('.tools').addEventListener('click',e=>{const t=e.target.c
   case 'nextday':S.dayOffset++;toast('Moved to the next day');if(S.screen!=='session')render();break;
   case 'sample':loadSample();break;
   case 'motion':document.body.classList.toggle('reduce-motion');toast('Reduce motion: '+(document.body.classList.contains('reduce-motion')?'on':'off'));break;
-  case 'reset':S=freshState();closeOverlay();render(true);break}});
+  case 'reset':S=freshState();closeOverlay();setLang(S.settings.lang);break}});
 function loadSample(){const t=now(),set=(id,box,days,seen,known,saved)=>{if(!BY[id])return;S.progress[id]={box,next:t+days*DAY,seen,known,unknown:seen-known,mastered:box>=5&&days>5,saved:!!saved,savedAt:saved?t-Math.random()*1e6:0}};
   set('s04',5,30,6,6);set('s14',5,25,5,5);set('s02',4,-1,4,4,1);set('s09',3,-1,3,3);set('s01',1,0,4,1,1);set('s05',2,-1,3,2,1);set('s08',1,0,3,0,1);set('s12',2,1,2,2);set('s06',1,0,2,0,1);
   S.onboardingDone=true;S.stats={streak:4,last:dkey(t-DAY),sessions:9,days:{},done:{}};for(let k=1;k<=4;k++){S.stats.done[dkey(t-k*DAY)]=1;S.stats.days[dkey(t-k*DAY)]=6+k*3}toast('Sample progress loaded');go('home')}
+function setLang(l){S.settings.lang=l;document.documentElement.lang=l;document.querySelectorAll('#langTools button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));render()}
+document.getElementById('langTools').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){closeOverlay();setLang(b.dataset.lang)}});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 document.getElementById('fab').onclick=()=>document.getElementById('panel').classList.toggle('open');
 function fit(){const w=document.getElementById('phoneWrap');if(innerWidth<=760){w.style.transform='';w.style.margin='';return}const k=Math.min(1,(innerHeight-80)/822);w.style.transform=`scale(${k})`;w.style.margin=`${-(1-k)*411}px ${-(1-k)*180}px`}
-addEventListener('resize',fit);fit();render(true);
+addEventListener('resize',fit);fit();setLang(S.settings.lang);
 </script>
 </body>
 </html>

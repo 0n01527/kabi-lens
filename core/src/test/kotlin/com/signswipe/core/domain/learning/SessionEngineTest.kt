@@ -137,4 +137,12 @@ class SessionEngineTest {
         assertEquals(0.04f, session(10).progressFraction)
         assertEquals(0.5f, session(10, index = 5).progressFraction)
     }
+
+    @Test fun `review fix - answering a finished session is a no-op`() {
+        val done = session(2, index = 2)
+        val t = step(done, Answer.KNOWN, st = Stats(days = mapOf(today to 3)))
+        assertEquals(done, t.session)
+        assertEquals(3, t.stats.answersOn(today))
+        assertNull(t.praise)
+    }
 }

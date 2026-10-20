@@ -99,6 +99,44 @@ object SessionEngine {
     /** HTML: `combo>=3 && combo%3===0` → combo flash, else message `combo%3`. */
     fun praiseFor(combo: Int): Praise = if (combo >= 3 && combo % 3 == 0) Praise.Combo(combo) else Praise.Message(combo % 3)
 
+    data class UndoResult(val session: Session, val id: com.signswipe.core.domain.model.SignId, val progress: CardProgress, val stats: Stats)
+
+    /**
+     * FR-38: revert the last answer (one step only). Port of the prototype's `undo`.
+     * Returns null when there is nothing to undo.
+     */
+    fun undo(session: Session, stats: Stats): UndoResult? {
+        val r = session.last ?: return null
+        val queue = if (r.insertAt >= 0 && r.insertAt < session.queue.size) session.queue.toMutableList().apply { removeAt(r.insertAt) } else session.queue
+        val results = if (r.previousResult == null) session.results - r.id else session.results + (r.id to r.previousResult)
+        val missed = if (r.missedAdded) session.missed - r.id else session.missed
+        val mastered = if (r.masteredAdded) {
+            val i = session.mastered.lastIndexOf(r.id)
+            if (i >= 0) session.mastered.toMutableList().apply { removeAt(i) } else session.mastered
+        } else {
+            session.mastered
+        }
+        val count = (session.seenCount[r.id] ?: 1) - 1
+        val seenCount = if (count <= 0) session.seenCount - r.id else session.seenCount + (r.id to count)
+        val restored = session.copy(
+            queue = queue,
+            index = r.index,
+            flipped = false,
+            results = results,
+            seenCount = seenCount,
+            missed = missed,
+            mastered = mastered,
+            last = null,
+            combo = r.combo,
+            best = r.best,
+            enterFrom = if (r.answer == Answer.KNOWN) EnterFrom.RIGHT else EnterFrom.LEFT,
+        )
+        // HTML: days[L.day] = max(0, (days[L.day] || 1) - 1)
+        val dayCount = ((stats.days[r.day] ?: 1) - 1).coerceAtLeast(0)
+        val newStats = stats.copy(days = stats.days + (r.day to dayCount))
+        return UndoResult(restored, r.id, r.snapshot, newStats)
+    }
+
     /** FR-24: flip the top card (peek). */
     fun flip(session: Session): Session = if (session.isFinished) session else session.copy(flipped = !session.flipped)
 }

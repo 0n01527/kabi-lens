@@ -1,0 +1,16 @@
+package com.signswipe.core.fakes
+
+import com.signswipe.core.domain.model.HangulChart
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.Sign
+import com.signswipe.core.port.ContentRepository
+
+class FakeContentRepository(
+    private val signs: List<Sign> = TestSigns.many(20),
+    private val chart: HangulChart = HangulChart(emptyList(), emptyList(), emptyList()),
+    private val languages: List<Lang> = listOf(Lang.EN, Lang.JA),
+) : ContentRepository {
+    override fun signs() = signs
+    override fun chart() = chart
+    override fun languages() = languages
+}

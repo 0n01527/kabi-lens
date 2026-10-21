@@ -112,4 +112,21 @@ class SettingsUseCasesTest {
         assertEquals("m-xx", signs[1].text(xx).meaning)
         assertEquals("meaning-a", signs[0].text(xx).meaning) // falls back to English
     }
+
+    @Test fun `FR-110~112 the reminder job books the next one and notifies only before today's session`() = runTest {
+        val app = TestApp()
+        app.settingsRepo.value = Settings(lang = Lang.EN, reminder = true, reminderTime = LocalTime.of(20, 0))
+        assertTrue(app.runDailyReminder())
+        assertEquals(listOf(LocalTime.of(20, 0)), app.reminders.scheduled)
+        app.statsRepo.value = app.statsRepo.value.copy(lastDoneDay = app.clock.today())
+        assertFalse(app.runDailyReminder()) // FR-111
+        assertEquals(2, app.reminders.scheduled.size)
+    }
+
+    @Test fun `a reminder switched off neither notifies nor reschedules`() = runTest {
+        val app = TestApp()
+        app.settingsRepo.value = Settings(lang = Lang.EN, reminder = false)
+        assertFalse(app.runDailyReminder())
+        assertTrue(app.reminders.scheduled.isEmpty())
+    }
 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -84,6 +85,7 @@ fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
     Box(
         modifier
             .heightIn(min = Dimens.minTouch)
+            .widthIn(min = Dimens.minTouch)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -259,7 +261,7 @@ fun StatTile(icon: ImageVector, tint: Color, value: Int, label: String, modifier
         Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
             Text("$value", style = MaterialTheme.typography.titleMedium)
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            com.signswipe.app.ui.common.AutoSizeText(label.uppercase(), MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, minFontSize = 7.sp)
         }
     }
 }

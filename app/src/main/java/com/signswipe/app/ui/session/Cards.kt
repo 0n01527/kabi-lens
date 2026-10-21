@@ -163,7 +163,9 @@ fun CardBack(sign: Sign, showReading: Boolean, modifier: Modifier = Modifier, au
             color = Palette.amberText,
             modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Palette.amberSoft, RoundedCornerShape(9.dp)).border(2.dp, Palette.ink, RoundedCornerShape(9.dp)).padding(horizontal = 9.dp, vertical = 5.dp),
         )
-        Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        // Shrinks to fit on small phones / large fonts instead of pushing the voice switch out of the card.
+        com.signswipe.app.ui.common.FitToHeight(Modifier.fillMaxSize().padding(start = 24.dp, end = 24.dp, top = 48.dp, bottom = 40.dp).testTag("card:backContent")) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             val big = sign.hangul.codePointCount(0, sign.hangul.length) > 4
             Text(sign.hangul, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (big) 40.sp else 52.sp), maxLines = 1, overflow = TextOverflow.Visible)
             if (showReading) {
@@ -171,6 +173,7 @@ fun CardBack(sign: Sign, showReading: Boolean, modifier: Modifier = Modifier, au
             }
             Box(Modifier.padding(top = 14.dp)) { audio() }
             Text(text.meaning, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp))
+        }
         }
         Text(stringResource(R.string.session_flipBack), style = MaterialTheme.typography.bodySmall, color = Palette.textSub, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
     }

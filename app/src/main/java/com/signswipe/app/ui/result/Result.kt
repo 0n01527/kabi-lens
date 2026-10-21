@@ -195,11 +195,11 @@ private fun Tile(label: String, value: String, color: Color, dark: Color, modifi
         modifier.popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(2.5.dp, Palette.ink, shape).semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
+        com.signswipe.app.ui.common.AutoSizeText(
             label.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 0.6.sp),
-            color = Palette.ink, textAlign = TextAlign.Center, maxLines = 1,
-            modifier = Modifier.fillMaxWidth().background(color, RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)).padding(vertical = 4.dp),
+            MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 0.6.sp),
+            color = Palette.ink, textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().background(color, RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)).padding(horizontal = 4.dp, vertical = 4.dp),
         )
         Text(value, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Black), color = dark, modifier = Modifier.padding(vertical = 10.dp))
     }

@@ -73,7 +73,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
     val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession) } })
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
-    val signs = c.content.signs()
+    val signs = androidx.compose.runtime.remember(c) { c.content.signs().associateBy { it.id } }
     val res = androidx.compose.ui.platform.LocalContext.current.resources
     val open by androidx.compose.runtime.rememberUpdatedState(onOpenSession)
     LaunchedEffect(Unit) { vm.refresh() }
@@ -85,7 +85,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
             }
         }
     }
-    state?.let { HomeScreen(it, signs.associateBy { s -> s.id }, vm::onAction, onSeeAll) }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll) }
 }
 
 @Composable

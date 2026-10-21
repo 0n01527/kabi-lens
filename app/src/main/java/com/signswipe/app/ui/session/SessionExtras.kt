@@ -58,8 +58,10 @@ fun BoxScope.PraiseFlash(shot: PraiseShot?) {
         p < 0.7f -> 1f
         else -> 1f - (p - 0.7f) / 0.3f
     }
-    val scale = if (p < 0.2f) 0.8f + 0.25f * (p / 0.2f) else 1.05f - 0.05f * ((p - 0.2f) / 0.8f)
-    val dy = if (p < 0.2f) 20f * (1 - p / 0.2f) else if (p < 0.7f) 0f else -30f * ((p - 0.7f) / 0.3f)
+    // FR-29b: with animations removed the pill only fades in and out — no pop or float.
+    val still = rememberReducedMotion()
+    val scale = if (still) 1f else if (p < 0.2f) 0.8f + 0.25f * (p / 0.2f) else 1.05f - 0.05f * ((p - 0.2f) / 0.8f)
+    val dy = if (still) 0f else if (p < 0.2f) 20f * (1 - p / 0.2f) else if (p < 0.7f) 0f else -30f * ((p - 0.7f) / 0.3f)
     Text(
         shot.text,
         style = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp),

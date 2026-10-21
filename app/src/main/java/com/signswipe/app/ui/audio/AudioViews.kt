@@ -136,9 +136,10 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                         },
                     )
                     .selectable(selected = on, enabled = o.available, role = Role.RadioButton) { onPick(o.voice) }
-                    .defaultMinSize(minWidth = 76.dp, minHeight = 40.dp)
+                    .defaultMinSize(minWidth = 76.dp, minHeight = Dimens.minTouch) // 48dp touch target (NFR-04)
                     .padding(horizontal = 10.dp, vertical = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
             ) {
                 Text(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = Palette.ink)
                 Text(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.knownText else Palette.textSub)

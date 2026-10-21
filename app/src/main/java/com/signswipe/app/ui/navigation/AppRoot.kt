@@ -38,6 +38,7 @@ import com.signswipe.app.ui.components.ToastState
 import com.signswipe.app.ui.splash.SplashRoute
 import com.signswipe.app.ui.onboarding.CategoriesRoute
 import com.signswipe.app.ui.home.HomeRoute
+import com.signswipe.app.ui.session.SessionRoute
 import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
 import com.signswipe.app.ui.theme.dottedBackground
@@ -100,7 +101,12 @@ private fun AppNavHost(nav: NavHostController) {
         composable(Routes.HOME) {
             TabScreen(nav, Routes.HOME) { HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }) }
         }
-        composable(Routes.SESSION) { Placeholder(Routes.SESSION) }
+        composable(Routes.SESSION) {
+            SessionRoute(
+                onFinished = { nav.navigate(Routes.RESULT) { popUpTo(Routes.SESSION) { inclusive = true } } },
+                onClose = { nav.leaveTo(Routes.HOME) },
+            )
+        }
         composable(Routes.RESULT) { Placeholder(Routes.RESULT) }
         composable(Routes.SAVED) { TabScreen(nav, Routes.SAVED) { Placeholder(Routes.SAVED) } }
         composable(
@@ -113,6 +119,11 @@ private fun AppNavHost(nav: NavHostController) {
         composable(Routes.TOPICS) { Placeholder(Routes.TOPICS) }
         composable(Routes.CREDITS) { Placeholder(Routes.CREDITS) }
     }
+}
+
+/** Go to [route], dropping everything above it (or the whole stack when it is not there). */
+fun NavHostController.leaveTo(route: String) {
+    if (!popBackStack(route, inclusive = false)) navigate(route) { popUpTo(graph.id) { inclusive = true } }
 }
 
 /** Switch tabs keeping Home at the bottom of the stack (FR-17, FR-122). */

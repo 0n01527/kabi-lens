@@ -57,6 +57,7 @@ data class Overrides(
     val appLocale: AppLocale? = null,
     val reminders: ReminderScheduler? = null,
     val splashMillis: Long? = null,
+    val feedback: com.signswipe.core.port.Feedback? = null,
 )
 
 /**
@@ -77,6 +78,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val appLocale: AppLocale by lazy { o.appLocale ?: AppCompatAppLocale() }
     val reminders: ReminderScheduler by lazy { o.reminders ?: NoReminders }
     val splashMillis: Long = o.splashMillis ?: 1_000L
+    val feedback: com.signswipe.core.port.Feedback by lazy { o.feedback ?: com.signswipe.app.adapter.platform.AndroidFeedback(app) }
     val lock = StateLock()
     val images by lazy { AssetImageLoader(app.assets) }
     val lastResult = com.signswipe.app.ui.session.LastResult()

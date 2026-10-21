@@ -26,11 +26,12 @@ class TestContainer(onboardingDone: Boolean = true, splashMillis: Long = 1_000) 
     val flags = InMemoryAppFlagsRepository(AppFlags(onboardingDone = onboardingDone))
     val locale = FakeAppLocale()
     val reminders = FakeReminderScheduler()
+    val feedback = com.signswipe.core.fakes.FakeFeedback()
     val container = AppContainer(
         ApplicationProvider.getApplicationContext<Context>(),
         Overrides(
             clock = clock, random = IdentityShuffle, settings = settings, progress = progress, stats = stats, session = session,
-            flags = flags, appLocale = locale, reminders = reminders, splashMillis = splashMillis,
+            flags = flags, appLocale = locale, reminders = reminders, splashMillis = splashMillis, feedback = feedback,
         ),
     )
 }

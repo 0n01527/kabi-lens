@@ -1,0 +1,19 @@
+package com.signswipe.app.ui.common
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.signswipe.app.R
+import com.signswipe.core.domain.model.Category
+
+fun categoryLabelRes(c: Category): Int = when (c) {
+    Category.FOOD -> R.string.category_food
+    Category.TRANSPORT -> R.string.category_transport
+    Category.SHOPPING -> R.string.category_shopping
+    Category.HEALTH -> R.string.category_health
+    Category.SERVICE -> R.string.category_service
+    Category.PUBLIC -> R.string.category_public
+    Category.SIGHTS -> R.string.category_sights
+}
+
+@Composable
+fun categoryLabel(c: Category): String = stringResource(categoryLabelRes(c))

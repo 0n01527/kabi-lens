@@ -2,6 +2,7 @@ package com.signswipe.app.di
 
 import android.content.Context
 import com.signswipe.app.adapter.content.AssetContentRepository
+import com.signswipe.app.adapter.image.AssetImageLoader
 import com.signswipe.app.adapter.platform.AppCompatAppLocale
 import com.signswipe.app.adapter.store.JsonAppFlagsRepository
 import com.signswipe.app.adapter.store.JsonFileStore
@@ -77,6 +78,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val reminders: ReminderScheduler by lazy { o.reminders ?: NoReminders }
     val splashMillis: Long = o.splashMillis ?: 1_000L
     val lock = StateLock()
+    val images by lazy { AssetImageLoader(app.assets) }
 
     val settings by lazy {
         SettingsSource(settingsRepo) { LocaleResolver.resolve(null, appLocale.deviceLanguageTags(), content.languages()) }

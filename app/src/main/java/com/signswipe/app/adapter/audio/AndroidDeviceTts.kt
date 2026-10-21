@@ -20,7 +20,7 @@ class AndroidDeviceTts(private val context: Context) : DeviceTts {
     private var tts: TextToSpeech? = null
     private var ready = false
     private val pending = ConcurrentHashMap<String, (PlayResult) -> Unit>()
-    private var counter = 0L
+    private val counter = java.util.concurrent.atomic.AtomicLong(0)
 
     private suspend fun engine(): TextToSpeech? = initLock.withLock {
         tts?.let { return@withLock if (ready) it else null }
@@ -52,7 +52,7 @@ class AndroidDeviceTts(private val context: Context) : DeviceTts {
 
     override suspend fun speak(text: String, rate: Float): PlayResult {
         val t = engine() ?: return PlayResult.FAILED
-        val id = "u${++counter}"
+        val id = "u${counter.incrementAndGet()}"
         return suspendCancellableCoroutine { cont ->
             pending[id] = { r -> if (cont.isActive) cont.resume(r) }
             cont.invokeOnCancellation { pending.remove(id); runCatching { t.stop() } }

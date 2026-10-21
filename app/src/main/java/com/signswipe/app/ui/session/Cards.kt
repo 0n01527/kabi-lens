@@ -92,7 +92,12 @@ fun CardFront(sign: Sign, kind: CardKind, highlight: Boolean, modifier: Modifier
 /** Mint glowing box over the sign to read, with the "READ THIS" tag (FR-23, HTML `.target`). */
 @Composable
 private fun HighlightBox(sign: Sign) {
-    val pulse by rememberInfiniteTransition(label = "ocr").animateFloat(0.4f, 0.85f, infiniteRepeatable(tween(2000), RepeatMode.Reverse), label = "glow")
+    // FR-29b: with "Remove animations" the glow stays still at its brightest.
+    val pulse = if (rememberReducedMotion()) {
+        0.85f
+    } else {
+        rememberInfiniteTransition(label = "ocr").animateFloat(0.4f, 0.85f, infiniteRepeatable(tween(2000), RepeatMode.Reverse), label = "glow").value
+    }
     val label = stringResource(R.string.session_highlight)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val d = LocalDensity.current

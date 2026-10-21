@@ -138,9 +138,12 @@ private fun Collage(signs: List<Sign>) {
     val b = signs.getOrNull(1)
     val c = signs.getOrNull(4) ?: signs.getOrNull(2)
     val d = signs.getOrNull(8) ?: signs.getOrNull(3)
+    val still = com.signswipe.app.ui.session.rememberReducedMotion() // FR-29b: no floating
     val t = rememberInfiniteTransition(label = "floaty")
-    val f1 by t.animateFloat(0f, -8f, infiniteRepeatable(tween(1500, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "f1")
-    val f2 by t.animateFloat(0f, -8f, infiniteRepeatable(tween(1700, 400, FastOutSlowInEasing), RepeatMode.Reverse), label = "f2")
+    val f1a by t.animateFloat(0f, -8f, infiniteRepeatable(tween(1500, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "f1")
+    val f2a by t.animateFloat(0f, -8f, infiniteRepeatable(tween(1700, 400, FastOutSlowInEasing), RepeatMode.Reverse), label = "f2")
+    val f1 = if (still) 0f else f1a
+    val f2 = if (still) 0f else f2a
     Box(Modifier.width(320.dp).height(340.dp)) {
         Photo(b, Modifier.offset(10.dp, (40f + f1).dp).rotate(-10f).size(150.dp, 200.dp))
         Photo(c, Modifier.offset(160.dp, (30f + f2).dp).rotate(9f).size(150.dp, 200.dp))
@@ -153,12 +156,17 @@ private fun Collage(signs: List<Sign>) {
 @Composable
 private fun SwipeDemo(sign: Sign?) {
     val t = rememberInfiniteTransition(label = "swipe")
-    val x by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes {
+    val xa by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes {
         durationMillis = 4000
         0f at 400; 150f at 1200; 150f at 1600; 0f at 1640; 0f at 2400; -150f at 3200; -150f at 3600; 0f at 3640
     }), label = "x")
-    val yes by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 400; 1f at 1000; 1f at 1600; 0f at 1640 }), label = "yes")
-    val no by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 2400; 1f at 3000; 1f at 3600; 0f at 3640 }), label = "no")
+    val yesA by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 400; 1f at 1000; 1f at 1600; 0f at 1640 }), label = "yes")
+    val noA by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 2400; 1f at 3000; 1f at 3600; 0f at 3640 }), label = "no")
+    // FR-29b: with animations removed the card stays put and both stamps show what the swipes mean.
+    val still = com.signswipe.app.ui.session.rememberReducedMotion()
+    val x = if (still) 0f else xa
+    val yes = if (still) 1f else yesA
+    val no = if (still) 1f else noA
     Box(Modifier.size(180.dp, 240.dp).graphicsLayer { translationX = x * density; rotationZ = x / 150f * 16f; alpha = 1f - (kotlin.math.abs(x) / 150f) * 0.6f }) {
         Photo(sign, Modifier.fillMaxSize())
         DemoStamp(stringResource(R.string.session_stampYes), Palette.stampYes, Modifier.align(Alignment.TopStart).padding(10.dp).graphicsLayer { alpha = yes; rotationZ = -14f })
@@ -180,7 +188,8 @@ private fun DemoStamp(text: String, color: androidx.compose.ui.graphics.Color, m
 @Composable
 private fun FlipDemo(sign: Sign?) {
     val t = rememberInfiniteTransition(label = "flip")
-    val r by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 1000; 180f at 1600; 180f at 3000; 360f at 3600 }), label = "r")
+    val ra by t.animateFloat(0f, 0f, infiniteRepeatable(keyframes { durationMillis = 4000; 0f at 1000; 180f at 1600; 180f at 3000; 360f at 3600 }), label = "r")
+    val r = if (com.signswipe.app.ui.session.rememberReducedMotion()) 180f else ra // FR-29b: show the answer side, no spinning
     val lang = currentLang()
     Box(Modifier.size(180.dp, 240.dp).graphicsLayer { rotationY = r; cameraDistance = 12f * density }) {
         val back = (r % 360f) in 90f..270f

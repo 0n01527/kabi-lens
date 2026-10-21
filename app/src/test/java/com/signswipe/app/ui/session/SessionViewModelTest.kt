@@ -1,0 +1,120 @@
+package com.signswipe.app.ui.session
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.signswipe.core.domain.model.Answer
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.Praise
+import com.signswipe.core.domain.model.Settings
+import com.signswipe.core.fakes.TestApp
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34])
+class SessionViewModelTest {
+    private val app = TestApp().apply { settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5) }
+    private val last = LastResult()
+    private val vm = SessionViewModel(app.content.signs(), app.activeSession, app.answer, app.peek, app.undo, app.finish, app.settings, app.updateSettings, last)
+    private fun idle() = ShadowLooper.idleMainLooper()
+
+    private suspend fun started() {
+        app.startSession()
+        vm.load(); idle()
+    }
+
+    @Test fun `loads the running session with the stack behind`() = runTest {
+        started()
+        val s = assertNotNull(vm.state.value)
+        assertEquals("s01", s.top.sign.id.value)
+        assertEquals(3, s.behind.size)
+        assertEquals(5, s.total)
+        assertFalse(s.canUndo)
+    }
+
+    @Test fun `no session means leave`() = runTest {
+        vm.load(); idle()
+        assertEquals(SessionEffect.Missing, vm.effect.first())
+    }
+
+    @Test fun `can read moves on and praises`() = runTest {
+        started()
+        val second = app.sessionRepo.value!!.queue[1].id
+        vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        assertEquals(second, vm.state.value!!.top.sign.id)
+        assertEquals(SessionEffect.Praised(Praise.Message(1)), vm.effect.first())
+        assertTrue(vm.state.value!!.canUndo)
+    }
+
+    @Test fun `not yet opens the sheet and the deck already shows the next card`() = runTest {
+        started()
+        val second = app.sessionRepo.value!!.queue[1].id
+        vm.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        assertIs<SessionEffect.OpenSheet>(vm.effect.first())
+        assertEquals(second, vm.state.value!!.top.sign.id)
+        vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() // ignored while the sheet is open
+        assertEquals(1, app.sessionRepo.value!!.index)
+        vm.onAction(SessionAction.SheetClosed); idle()
+        vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        assertEquals(2, app.sessionRepo.value!!.index)
+    }
+
+    @Test fun `the last card finishes and hands over the result`() = runTest {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        started()
+        repeat(5) { vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() }
+        val effects = mutableListOf<SessionEffect>()
+        repeat(5) { effects += vm.effect.first() }
+        val f = effects.last()
+        assertIs<SessionEffect.Finished>(f)
+        assertEquals(5, f.result.read)
+        assertEquals(f.result, last.value)
+    }
+
+    @Test fun `a second appearance answered not-yet at the end finishes after the sheet`() = runTest {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        started()
+        // s01 not yet (comes back at the end), then four known, then s01 not yet again (second time: no re-insert)
+        vm.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle(); vm.onAction(SessionAction.SheetClosed); idle()
+        repeat(4) { vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() }
+        vm.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        vm.onAction(SessionAction.SheetClosed); idle()
+        assertNotNull(last.value)
+        assertEquals(1, last.value!!.notYet) // a repeated card counts once (its last answer)
+        assertEquals(4, last.value!!.read)
+    }
+
+    @Test fun `undo restores the previous card`() = runTest {
+        started()
+        vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        vm.onAction(SessionAction.Undo); idle()
+        assertEquals("s01", vm.state.value!!.top.sign.id.value)
+        assertFalse(vm.state.value!!.canUndo)
+    }
+
+    @Test fun `flip and sound toggle`() = runTest {
+        started()
+        vm.onAction(SessionAction.Flip); idle()
+        assertTrue(vm.state.value!!.flipped)
+        vm.onAction(SessionAction.ToggleSound); idle()
+        assertFalse(vm.state.value!!.settings.sound)
+        assertFalse(app.settingsRepo.value!!.sound)
+    }
+
+    @Test fun `review fix - reopening after the app died on the last sheet shows the result`() = runTest {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        app.startSession()
+        repeat(5) { app.answer(Answer.KNOWN) } // finished but FinishSession never ran
+        vm.load(); idle()
+        assertIs<SessionEffect.Finished>(vm.effect.first())
+        assertEquals(1, app.statsRepo.value.streak)
+    }
+}

@@ -111,10 +111,13 @@ class LearningUseCasesTest {
         assertNull(app.sessionRepo.value)
     }
 
-    @Test fun `a finished leftover session is not resumable`() = runTest {
+    @Test fun `a finished leftover session is not resumable but can still be finished`() = runTest {
         val app = TestApp()
-        app.sessionRepo.value = Session(listOf(QueueItem(SignId("s01"), CardKind.NEW)), index = 1)
+        app.sessionRepo.value = Session(listOf(QueueItem(SignId("s01"), CardKind.NEW)), index = 1, results = mapOf(SignId("s01") to Answer.KNOWN))
         assertNull(app.activeSession())
+        val r = assertNotNull(app.finish())
+        assertEquals(1, r.read)
+        assertEquals(1, app.statsRepo.value.streak)
     }
 
     @Test fun `topic session uses only that topic`() = runTest {

@@ -27,7 +27,11 @@ sealed interface HomeEffect {
 }
 
 /** SCR-10 (FR-10~16). */
-class HomeViewModel(private val summary: GetHomeSummary, private val startSession: StartSession) : ViewModel() {
+class HomeViewModel(
+    private val summary: GetHomeSummary,
+    private val startSession: StartSession,
+    private val finishLeftover: com.signswipe.core.application.FinishSession? = null,
+) : ViewModel() {
     private val _state = MutableStateFlow<HomeSummary?>(null)
     val state: StateFlow<HomeSummary?> = _state.asStateFlow()
     private val effects = Channel<HomeEffect>(Channel.BUFFERED)
@@ -35,7 +39,11 @@ class HomeViewModel(private val summary: GetHomeSummary, private val startSessio
     private var busy = false
 
     fun refresh() {
-        viewModelScope.launch { _state.value = summary() }
+        viewModelScope.launch {
+            // A session finished but never closed (app killed on the last sheet) still counts toward the streak.
+            finishLeftover?.invoke()
+            _state.value = summary()
+        }
     }
 
     fun onAction(a: HomeAction) {

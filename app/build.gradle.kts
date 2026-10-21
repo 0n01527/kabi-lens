@@ -41,6 +41,8 @@ android {
             isIncludeAndroidResources = true
             all { test ->
                 test.systemProperty("robolectric.logging", "stdout")
+                test.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                test.systemProperty("shots.dir", rootProject.file("build/shots").absolutePath)
                 // Optional mirror for environments where Maven Central is rate-limited.
                 providers.gradleProperty("robolectricRepoUrl").orNull?.let {
                     test.systemProperty("robolectric.dependency.repo.url", it)

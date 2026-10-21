@@ -42,6 +42,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -70,7 +71,7 @@ import com.signswipe.core.domain.stats.WeekDay
 @Composable
 fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
     val c = LocalAppContainer.current
-    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession) } })
+    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession) } })
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val signs = androidx.compose.runtime.remember(c) { c.content.signs().associateBy { it.id } }
@@ -222,9 +223,9 @@ private fun Stat(icon: ImageVector, tint: Color, value: Int, label: String, modi
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
-        Column {
+        Column(Modifier.weight(1f)) {
             Text("$value", style = MaterialTheme.typography.titleMedium)
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(80.dp))
+            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

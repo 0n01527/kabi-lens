@@ -41,6 +41,8 @@ import com.signswipe.app.ui.home.HomeRoute
 import com.signswipe.app.ui.session.SessionRoute
 import com.signswipe.app.ui.result.ResultRoute
 import com.signswipe.app.ui.saved.SavedRoute
+import com.signswipe.app.ui.help.ChartRoute
+import com.signswipe.app.ui.help.CreditsRoute
 import com.signswipe.app.ui.settings.SettingsNav
 import com.signswipe.app.ui.settings.SettingsRoute
 import com.signswipe.app.ui.settings.TopicsRoute
@@ -146,9 +148,9 @@ private fun AppNavHost(nav: NavHostController) {
                 )
             }
         }
-        composable(Routes.CHART) { Placeholder(Routes.CHART) }
+        composable(Routes.CHART) { ChartRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.TOPICS) { TopicsRoute(onBack = { nav.popBackStack() }) }
-        composable(Routes.CREDITS) { Placeholder(Routes.CREDITS) }
+        composable(Routes.CREDITS) { CreditsRoute(onBack = { nav.popBackStack() }) }
     }
 }
 
@@ -184,10 +186,4 @@ fun TabScreen(nav: NavHostController, route: String, content: @Composable Column
             modifier = Modifier.navigationBarsPadding(),
         )
     }
-}
-
-/** Temporary screen body until the real screen lands in its Phase. */
-@Composable
-private fun Placeholder(route: String) {
-    Box(Modifier.fillMaxSize().statusBarsPadding().testTag("placeholder:$route")) { Text(route) }
 }

@@ -40,6 +40,8 @@ import com.signswipe.app.ui.onboarding.CategoriesRoute
 import com.signswipe.app.ui.home.HomeRoute
 import com.signswipe.app.ui.session.SessionRoute
 import com.signswipe.app.ui.result.ResultRoute
+import com.signswipe.app.ui.saved.SavedRoute
+import com.signswipe.app.ui.detail.DetailRoute
 import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
 import com.signswipe.app.ui.theme.dottedBackground
@@ -115,11 +117,18 @@ private fun AppNavHost(nav: NavHostController) {
                 onOpenDetail = { id -> nav.navigate(Routes.detail(id.value, Routes.RESULT)) },
             )
         }
-        composable(Routes.SAVED) { TabScreen(nav, Routes.SAVED) { Placeholder(Routes.SAVED) } }
+        composable(Routes.SAVED) {
+            TabScreen(nav, Routes.SAVED) {
+                SavedRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onOpenDetail = { nav.navigate(Routes.detail(it.value, Routes.SAVED)) })
+            }
+        }
         composable(
             "${Routes.DETAIL}/{id}?from={from}",
             arguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("from") { type = NavType.StringType; defaultValue = Routes.SAVED }),
-        ) { Placeholder(Routes.DETAIL) }
+        ) { entry ->
+            // FR-63: back goes to where the detail was opened from (saved list or result), which is the previous entry.
+            DetailRoute(entry.arguments?.getString("id").orEmpty(), onBack = { if (!nav.popBackStack()) nav.leaveTo(Routes.HOME) })
+        }
         composable(Routes.PROGRESS) { TabScreen(nav, Routes.PROGRESS) { Placeholder(Routes.PROGRESS) } }
         composable(Routes.SETTINGS) { TabScreen(nav, Routes.SETTINGS) { Placeholder(Routes.SETTINGS) } }
         composable(Routes.CHART) { Placeholder(Routes.CHART) }

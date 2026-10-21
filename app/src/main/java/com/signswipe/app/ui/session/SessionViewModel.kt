@@ -80,6 +80,7 @@ class SessionViewModel(
     private val settingsSource: SettingsSource,
     private val updateSettings: UpdateSettings,
     private val lastResult: LastResult,
+    private val feedback: com.signswipe.core.port.Feedback? = null,
 ) : ViewModel() {
     private val byId = signs.associateBy { it.id }
     private val _state = MutableStateFlow<SessionUiState?>(null)
@@ -131,6 +132,9 @@ class SessionViewModel(
     private suspend fun swipe(a: Answer) {
         if (awaitingSheet) return
         val out = answer(a) ?: return
+        // FR-29: haptic tick always, blip only with sound on.
+        feedback?.haptic()
+        if (settings?.sound == true) feedback?.sound(if (a == Answer.KNOWN) com.signswipe.core.port.SoundCue.KNOWN else com.signswipe.core.port.SoundCue.UNKNOWN)
         if (a == Answer.UNKNOWN) {
             // FR-29: the answer sheet opens; the next card (or the result) follows when it closes.
             awaitingSheet = true

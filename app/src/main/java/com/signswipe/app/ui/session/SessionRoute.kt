@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -31,5 +33,19 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
             }
         }
     }
-    state?.let { SessionScreen(it, vm::onAction, onClose = onClose) }
+    val deck = rememberDeckController()
+    val scope = rememberCoroutineScope()
+    state?.let { st ->
+        val v = deck.visuals
+        SessionScreen(
+            st,
+            onAction = { a ->
+                // Buttons fly the card exactly like a swipe before the answer is committed.
+                if (a is SessionAction.Swiped) scope.launch { commit(deck, a.answer) { vm.onAction(SessionAction.Swiped(it)) } } else vm.onAction(a)
+            },
+            onClose = onClose,
+            buttonScale = ButtonScale(no = v.noScale, yes = v.yesScale),
+            deck = { GestureDeck(st, deck, onAnswer = { vm.onAction(SessionAction.Swiped(it)) }, onFlip = { vm.onAction(SessionAction.Flip) }) },
+        )
+    }
 }

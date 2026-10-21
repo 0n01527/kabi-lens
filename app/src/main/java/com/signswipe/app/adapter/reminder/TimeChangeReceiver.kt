@@ -17,13 +17,13 @@ class TimeChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
         val container = (context.applicationContext as? SignSwipeApp)?.container ?: return
-        val pending = goAsync()
+        val pending: PendingResult? = goAsync() // null when invoked directly (tests)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val s = container.settings.current()
                 if (s.reminder) container.reminders.schedule(s.reminderTime)
             } finally {
-                pending.finish()
+                pending?.finish()
             }
         }
     }

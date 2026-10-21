@@ -33,6 +33,9 @@ interface VoiceCatalog {
 
     /** Speaker name shown under the voice button ("필재", "Kore"); null for the phone voice. */
     fun speakerName(voice: com.signswipe.core.domain.model.Voice): String? = null
+
+    /** Model that generated the clips, for the credits ("gemini-3.1-flash-tts-preview"); null when unknown. */
+    fun modelName(voice: com.signswipe.core.domain.model.Voice): String? = null
 }
 
 enum class PlayResult { COMPLETED, FAILED, STOPPED }

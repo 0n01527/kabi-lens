@@ -93,4 +93,13 @@ class CoreScreensShots : Shots() {
         val d = com.signswipe.core.domain.stats.SignDetail(sign, p, com.signswipe.core.domain.stats.NextReview.On(java.time.LocalDate.of(2026, 10, 24)))
         com.signswipe.app.ui.detail.DetailScreen(com.signswipe.app.ui.detail.DetailUiState(d, Settings(lang = Lang.EN)), {}, {})
     }
+
+    @Test fun progress() = render("40-progress") {
+        val today = LocalDate.of(2026, 10, 21)
+        val prog = signs.take(6).associate { it.id to com.signswipe.core.domain.model.CardProgress(box = 2, seen = 2, known = 1, mastered = it == signs[0]) }
+        val st = com.signswipe.core.domain.stats.ProgressCalculator.compute(
+            signs, prog, com.signswipe.core.domain.model.Stats(streak = 3, lastDoneDay = today, days = mapOf(today to 9, today.minusDays(1) to 4, today.minusDays(3) to 12)), today,
+        )
+        com.signswipe.app.ui.progress.ProgressScreen(st, signs.groupBy { it.category }.mapValues { it.value.first() }) {}
+    }
 }

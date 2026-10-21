@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -25,6 +26,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing: the key and its passwords stay OUTSIDE the repository. Put them in key.properties
+    // (git-ignored) next to settings.gradle.kts: storeFile=, storePassword=, keyAlias=, keyPassword=.
+    // Without that file the release build is simply left unsigned.
+    val keyProps = rootProject.file("key.properties").takeIf { it.exists() }?.let { f ->
+        Properties().apply { f.inputStream().use { load(it) } }
+    }
+    if (keyProps != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = rootProject.file(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // LR-09: en-XA / ar-XB pseudo-locales to catch truncation with longer text.
@@ -34,6 +52,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (keyProps != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

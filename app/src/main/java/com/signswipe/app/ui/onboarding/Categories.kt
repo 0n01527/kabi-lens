@@ -60,13 +60,28 @@ fun CategoriesRoute(onStarted: (sessionStarted: Boolean) -> Unit) {
     val toast = LocalToast.current
     val scope = rememberCoroutineScope()
     val nothing = stringResource(R.string.toast_nothing)
-    fun begin(topics: Set<Category>) = scope.launch {
+    var busy by rememberSaveable { mutableStateOf(false) }
+    fun begin(topics: Set<Category>) {
+        if (busy) return // a double tap must not start two sessions or navigate twice
+        busy = true
+        scope.launch { start(c, topics, toast, nothing, onStarted) }
+    }
+    CategoriesScreen(c.content.signs(), onStart = { begin(it) }, onSkip = { begin(emptySet()) })
+}
+
+private suspend fun start(
+    c: com.signswipe.app.di.AppContainer,
+    topics: Set<Category>,
+    toast: com.signswipe.app.ui.components.ToastState,
+    nothing: String,
+    onStarted: (Boolean) -> Unit,
+) {
+    run {
         c.completeOnboarding(topics)
         val started = c.startSession() != null
         if (!started) toast.show(nothing)
         onStarted(started)
     }
-    CategoriesScreen(c.content.signs(), onStart = { begin(it) }, onSkip = { begin(emptySet()) })
 }
 
 @Composable

@@ -2,6 +2,7 @@ package com.signswipe.app.ui.answer
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -98,17 +100,18 @@ fun AnswerSheet(
     val density = LocalDensity.current
     val dismissPx = with(density) { SHEET_DISMISS_DP.toPx() }
     val scope = rememberCoroutineScope()
-    val drag = remember(sign.id) { Animatable(0f) }
+    // Drag offset is plain state updated synchronously (a pending snapTo would make deltas read a stale value).
+    var drag by remember(sign.id) { mutableFloatStateOf(0f) }
     val enter = remember(sign.id) { Animatable(1f) } // fraction of own height still below the screen
     LaunchedEffect(sign.id) { enter.animateTo(0f, tween(260)) }
 
     fun release() {
         scope.launch {
-            if (drag.value > dismissPx) {
-                drag.animateTo(drag.value + 2_000f, tween(180))
+            if (drag > dismissPx) {
+                animate(drag, drag + 2_000f, animationSpec = tween(180)) { v, _ -> drag = v }
                 done()
             } else {
-                drag.animateTo(0f, tween(200))
+                animate(drag, 0f, animationSpec = tween(200)) { v, _ -> drag = v }
             }
         }
     }
@@ -116,9 +119,9 @@ fun AnswerSheet(
         // Pulling down while the body is scrolled to the top drags the sheet (HTML: only when scrollTop == 0).
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (drag.value > 0f && available.y < 0f) {
-                    val used = maxOf(available.y, -drag.value)
-                    scope.launch { drag.snapTo(drag.value + used) }
+                if (drag > 0f && available.y < 0f) {
+                    val used = maxOf(available.y, -drag)
+                    drag += used
                     return Offset(0f, used)
                 }
                 return Offset.Zero
@@ -126,14 +129,14 @@ fun AnswerSheet(
 
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
                 if (available.y > 0f && source == NestedScrollSource.UserInput) {
-                    scope.launch { drag.snapTo(drag.value + available.y) }
+                    drag += available.y
                     return Offset(0f, available.y)
                 }
                 return Offset.Zero
             }
 
             override suspend fun onPreFling(available: Velocity): Velocity {
-                if (drag.value > 0f) {
+                if (drag > 0f) {
                     release()
                     return available
                 }
@@ -141,7 +144,7 @@ fun AnswerSheet(
             }
         }
     }
-    val dragState = rememberDraggableState { d -> scope.launch { drag.snapTo((drag.value + d).coerceAtLeast(0f)) } }
+    val dragState = rememberDraggableState { d -> drag = (drag + d).coerceAtLeast(0f) }
 
     Box(Modifier.fillMaxSize().testTag("sheet:root")) {
         // Scrim: tap = next card.
@@ -174,7 +177,7 @@ fun AnswerSheet(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .heightIn(max = maxH)
-                    .offset { IntOffset(0, (drag.value + enter.value * enterPx).roundToInt()) }
+                    .offset { IntOffset(0, (drag + enter.value * enterPx).roundToInt()) }
                     .testTag("sheet")
                     // No clip layer here: a clipping layer that starts off-screen broke hit testing of the body
                     // (taps fell through to the photo/scrim). Rounded top = shaped backgrounds + an outline drawn on top.

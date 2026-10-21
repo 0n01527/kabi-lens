@@ -95,7 +95,11 @@ class SessionViewModel(
         viewModelScope.launch {
             settings = settingsSource.current()
             val s = active()
-            if (s == null) effects.send(SessionEffect.Missing) else publish(s)
+            when {
+                s != null -> publish(s)
+                // The app was closed on the last answer sheet: show that session's result now.
+                else -> finish()?.let { lastResult.value = it; effects.send(SessionEffect.Finished(it)) } ?: effects.send(SessionEffect.Missing)
+            }
         }
     }
 

@@ -13,7 +13,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * A missing or broken manifest just means the voice is not downloaded.
  */
 class AssetVoiceCatalog(private val assets: AssetManager) : VoiceCatalog {
-    private class Manifest(val files: Map<String, String>, val speaker: String?)
+    private class Manifest(val files: Map<String, String>, val speaker: String?, val model: String? = null)
 
     private val manifests = HashMap<Voice, Manifest>()
 
@@ -25,11 +25,14 @@ class AssetVoiceCatalog(private val assets: AssetManager) : VoiceCatalog {
             val files = (root["files"] as? JsonObject).orEmpty().mapNotNull { (k, v) ->
                 runCatching { v.jsonPrimitive.content }.getOrNull()?.takeIf { it.isNotBlank() && '/' !in it }?.let { k to it }
             }.toMap()
-            Manifest(files, runCatching { root["voice"]?.jsonPrimitive?.content }.getOrNull()?.takeIf { it.isNotBlank() })
+            fun text(key: String) = runCatching { root[key]?.jsonPrimitive?.content }.getOrNull()?.takeIf { it.isNotBlank() }
+            Manifest(files, text("voice"), text("model"))
         }.getOrDefault(Manifest(emptyMap(), null))
     }
 
     private fun files(voice: Voice) = manifest(voice).files
+
+    override fun modelName(voice: Voice): String? = if (voice == Voice.DEVICE) null else manifest(voice).model
 
     override fun speakerName(voice: Voice): String? = when (voice) {
         Voice.DEVICE -> null

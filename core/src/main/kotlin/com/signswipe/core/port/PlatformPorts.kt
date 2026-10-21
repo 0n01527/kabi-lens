@@ -15,3 +15,11 @@ interface ReminderScheduler {
     fun schedule(at: LocalTime)
     fun cancel()
 }
+
+enum class SoundCue { KNOWN, UNKNOWN }
+
+/** Haptic + short UI sounds after an answer (FR-29). */
+interface Feedback {
+    fun haptic()
+    fun sound(cue: SoundCue)
+}

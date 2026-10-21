@@ -92,4 +92,17 @@ class OnboardingTest {
         assertEquals(emptySet(), runBlocking { t.settings.load() }!!.topics)
         assertEquals(10, t.session.value!!.queue.size)
     }
+
+    @Test fun `review fix - double tapping Start starts one session`() {
+        var calls = 0
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { calls++ }) } }
+        }
+        compose.onNodeWithText("SKIP FOR NOW").performClick()
+        compose.onNodeWithText("SKIP FOR NOW").performClick()
+        compose.waitUntil(3_000) { calls > 0 }
+        compose.waitForIdle()
+        assertEquals(1, calls)
+        assertEquals(1, t.session.saves)
+    }
 }

@@ -79,7 +79,8 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val sessionRepo: SessionRepository by lazy { o.session ?: JsonSessionRepository(store) }
     val flagsRepo: AppFlagsRepository by lazy { o.flags ?: JsonAppFlagsRepository(store) }
     val appLocale: AppLocale by lazy { o.appLocale ?: AppCompatAppLocale() }
-    val reminders: ReminderScheduler by lazy { o.reminders ?: NoReminders }
+    val reminders: ReminderScheduler by lazy { o.reminders ?: com.signswipe.app.adapter.reminder.WorkManagerReminderScheduler(app, clock) }
+    val notifier by lazy { com.signswipe.app.adapter.reminder.ReminderNotifier(app) }
     val splashMillis: Long = o.splashMillis ?: 1_000L
     val feedback: com.signswipe.core.port.Feedback by lazy { o.feedback ?: com.signswipe.app.adapter.platform.AndroidFeedback(app) }
     private val assetVoices by lazy { com.signswipe.app.adapter.audio.AssetVoiceCatalog(app.assets) }
@@ -109,11 +110,6 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val updateSettings by lazy { UpdateSettings(settings, content, reminders, appLocale, lock) }
     val syncLanguage by lazy { SyncLanguage(settings, { settingsRepo.load() != null }, content, appLocale, lock) }
     val pronounce by lazy { com.signswipe.core.application.Pronounce(settings, voices, clips, tts, flagsRepo, lock) }
+    val runDailyReminder by lazy { com.signswipe.core.application.RunDailyReminder(settings, statsRepo, clock, reminders) }
     val shouldNotifyToday by lazy { ShouldNotifyToday(statsRepo, clock) }
-}
-
-/** Placeholder until Phase 25 wires WorkManager. */
-private object NoReminders : ReminderScheduler {
-    override fun schedule(at: LocalTime) = Unit
-    override fun cancel() = Unit
 }

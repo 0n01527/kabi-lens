@@ -108,4 +108,13 @@ class SessionViewModelTest {
         assertFalse(vm.state.value!!.settings.sound)
         assertFalse(app.settingsRepo.value!!.sound)
     }
+
+    @Test fun `review fix - reopening after the app died on the last sheet shows the result`() = runTest {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        app.startSession()
+        repeat(5) { app.answer(Answer.KNOWN) } // finished but FinishSession never ran
+        vm.load(); idle()
+        assertIs<SessionEffect.Finished>(vm.effect.first())
+        assertEquals(1, app.statsRepo.value.streak)
+    }
 }

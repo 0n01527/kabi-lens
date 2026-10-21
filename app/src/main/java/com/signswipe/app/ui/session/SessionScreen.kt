@@ -74,11 +74,11 @@ fun SessionScreen(
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:session")) {
         SessionTopBar(state, onClose, onToggleSound = { onAction(SessionAction.ToggleSound) })
         Box(Modifier.weight(1f).fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 44.dp), content = deck)
-        Box(Modifier.fillMaxWidth().height(28.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             if (state.hintsLeft > 0) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(Icons.Rounded.TouchApp, null, tint = Palette.textSub, modifier = Modifier.size(18.dp))
-                    Text(stringResource(R.string.session_hint), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+                    Text(stringResource(R.string.session_hint), style = MaterialTheme.typography.bodySmall, color = Palette.textSub, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
         }

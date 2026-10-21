@@ -119,3 +119,21 @@ class SyncLanguage(
 class ShouldNotifyToday(private val stats: StatsRepository, private val clock: Clock) {
     suspend operator fun invoke(): Boolean = ReminderPolicy.shouldNotify(stats.load().lastDoneDay, clock.today())
 }
+
+/**
+ * FR-110~112: what the daily reminder job does when it wakes up — book the next one, then say whether to notify
+ * (reminder still on and today's session not done yet).
+ */
+class RunDailyReminder(
+    private val settings: SettingsSource,
+    private val stats: StatsRepository,
+    private val clock: Clock,
+    private val reminders: ReminderScheduler,
+) {
+    suspend operator fun invoke(): Boolean {
+        val s = settings.current()
+        if (!s.reminder) return false
+        reminders.schedule(s.reminderTime)
+        return ReminderPolicy.shouldNotify(stats.load().lastDoneDay, clock.today())
+    }
+}

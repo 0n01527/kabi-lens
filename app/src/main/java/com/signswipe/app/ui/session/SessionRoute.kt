@@ -28,6 +28,12 @@ import com.signswipe.app.ui.components.DialogButton
 import com.signswipe.app.ui.components.PopDialog
 import com.signswipe.app.ui.components.PopStyle
 import com.signswipe.app.ui.answer.AnswerSheet
+import com.signswipe.app.ui.audio.SpeakButton
+import com.signswipe.app.ui.audio.Speaker
+import com.signswipe.app.ui.audio.TtsMissingDialog
+import com.signswipe.app.ui.audio.VoiceSwitch
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import com.signswipe.app.ui.answer.FullPhoto
 import com.signswipe.app.ui.navigation.LocalAppContainer
 import com.signswipe.app.ui.navigation.LocalToast
@@ -42,7 +48,7 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
         initializer {
             SessionViewModel(
                 c.content.signs(), c.activeSession, c.answerCard, c.peekCard, c.undo, c.finishSession, c.settings, c.updateSettings, c.lastResult,
-                c.feedback, c.signDetail, c.toggleSaved,
+                c.feedback, c.signDetail, c.toggleSaved, c.pronounce, c.voices,
             )
         }
     })
@@ -55,6 +61,19 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
     val res = LocalContext.current.resources
     var quitOpen by rememberSaveable { mutableStateOf(false) }
     var praise by remember { mutableStateOf<PraiseShot?>(null) }
+    var ttsDialog by rememberSaveable { mutableStateOf(false) }
+    val speaker = vm.speaker
+    val playing by (speaker?.playing ?: remember { kotlinx.coroutines.flow.MutableStateFlow(false) }).collectAsStateWithLifecycle()
+    if (speaker != null) {
+        LaunchedEffect(speaker) {
+            speaker.event.collect { e ->
+                when (e) {
+                    com.signswipe.app.ui.audio.SpeakerEvent.NeedsTtsInstall -> ttsDialog = true
+                    com.signswipe.app.ui.audio.SpeakerEvent.TtsUnavailable -> toast.show(res.getString(R.string.toast_noKoVoice))
+                }
+            }
+        }
+    }
     LaunchedEffect(Unit) { vm.load() }
     LaunchedEffect(vm) {
         vm.effect.collect { e ->
@@ -85,7 +104,7 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 .focusable()
                 .onPreviewKeyEvent { ev ->
                     when {
-                        quitOpen || photoOpen -> false
+                        quitOpen || photoOpen || ttsDialog -> false
                         // HTML: Enter/Escape close the answer sheet; other keys wait until it is closed.
                         sheet != null -> SessionKeys.handleSheet(ev) { vm.onAction(SessionAction.SheetClosed) }
                         else -> SessionKeys.handle(ev, fly) { vm.onAction(it) }
@@ -100,7 +119,12 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 },
                 onClose = { quitOpen = true },
                 buttonScale = ButtonScale(no = v.noScale, yes = v.yesScale),
-                deck = { GestureDeck(st, deck, onAnswer = { vm.onAction(SessionAction.Swiped(it)) }, onFlip = { vm.onAction(SessionAction.Flip) }) },
+                deck = {
+                    GestureDeck(
+                        st, deck, onAnswer = { vm.onAction(SessionAction.Swiped(it)) }, onFlip = { vm.onAction(SessionAction.Flip) },
+                        backAudio = { if (speaker != null) AudioControls(speaker, st.settings.voice, playing, vm::onAction) },
+                    )
+                },
             )
             PraiseFlash(praise)
             sheet?.let { sh ->
@@ -109,6 +133,12 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                     onClose = { vm.onAction(SessionAction.SheetClosed) },
                     onToggleSave = { vm.onAction(SessionAction.ToggleSave) },
                     onOpenPhoto = { photoOpen = true },
+                    speak = { if (speaker != null) SpeakButton(playing, { vm.onAction(SessionAction.Speak) }, small = true) },
+                    voices = {
+                        if (speaker != null) {
+                            VoiceSwitch(speaker.options, speaker.effective(st.settings.voice), { vm.onAction(SessionAction.PickVoice(it)) }, center = false)
+                        }
+                    },
                 )
                 if (photoOpen) FullPhoto(sh.sign) { photoOpen = false }
             }
@@ -116,6 +146,7 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
         LaunchedEffect(sheet == null) { if (sheet == null) photoOpen = false }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     }
+    if (ttsDialog) TtsMissingDialog(onDismiss = { ttsDialog = false })
     if (quitOpen) {
         PopDialog(
             title = stringResource(R.string.dlg_quit_title),
@@ -129,6 +160,15 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 },
             ),
         )
+    }
+}
+
+/** Card back: big speak button over the voice switch (SCR-21). */
+@Composable
+private fun AudioControls(speaker: Speaker, selected: com.signswipe.core.domain.model.Voice, playing: Boolean, act: (SessionAction) -> Unit) {
+    androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        SpeakButton(playing, { act(SessionAction.Speak) })
+        VoiceSwitch(speaker.options, speaker.effective(selected), { act(SessionAction.PickVoice(it)) }, Modifier.padding(top = 14.dp))
     }
 }
 

@@ -36,6 +36,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.semantics
 import com.signswipe.app.ui.theme.Dimens
 import com.signswipe.app.ui.theme.Palette
 import com.signswipe.app.ui.theme.popShadow
@@ -240,3 +242,24 @@ fun HSpacer(width: Dp) = androidx.compose.foundation.layout.Spacer(Modifier.widt
 
 @Composable
 fun BadgeIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier) = Icon(icon, null, tint = tint, modifier = modifier.size(22.dp))
+
+/** `.stat`: icon, number and an uppercase label in a small card (Home / Progress). */
+@Composable
+fun StatTile(icon: ImageVector, tint: Color, value: Int, label: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .popShadow(Dimens.popSm, 16.dp)
+            .background(Palette.surface, RoundedCornerShape(16.dp))
+            .border(Dimens.border, Palette.ink, RoundedCornerShape(16.dp))
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+        Column(Modifier.weight(1f)) {
+            Text("$value", style = MaterialTheme.typography.titleMedium)
+            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}

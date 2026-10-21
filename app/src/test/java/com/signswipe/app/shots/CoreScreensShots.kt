@@ -102,4 +102,11 @@ class CoreScreensShots : Shots() {
         )
         com.signswipe.app.ui.progress.ProgressScreen(st, signs.groupBy { it.category }.mapValues { it.value.first() }) {}
     }
+
+    @Test fun settings() = render("50-settings") {
+        val st = com.signswipe.app.ui.settings.SettingsUiState(
+            Settings(lang = Lang.EN), com.signswipe.app.ui.settings.VoiceRow(Voice.GEMINI, "Kore"), listOf(com.signswipe.app.ui.settings.VoiceRow(Voice.GEMINI, "Kore")),
+        )
+        com.signswipe.app.ui.settings.SettingsScreen(st, listOf(Lang.EN, Lang.JA), "1.0.0", {}, {}, {}, com.signswipe.app.ui.settings.SettingsNav({}, {}, {}, {}))
+    }
 }

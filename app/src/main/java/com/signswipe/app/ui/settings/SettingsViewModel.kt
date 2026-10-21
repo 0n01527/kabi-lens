@@ -79,6 +79,10 @@ class SettingsViewModel(
         }
     }
 
+    override fun onCleared() {
+        pronounce?.stop() // the voice/speed preview must not outlive the screen
+    }
+
     private suspend fun toastReminder(s: Settings) =
         effects.send(SettingsEffect.Toast(UiText.res(R.string.toast_reminder, "%02d:%02d".format(s.reminderTime.hour, s.reminderTime.minute))))
 

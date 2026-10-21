@@ -109,4 +109,8 @@ class CoreScreensShots : Shots() {
         )
         com.signswipe.app.ui.settings.SettingsScreen(st, listOf(Lang.EN, Lang.JA), "1.0.0", {}, {}, {}, com.signswipe.app.ui.settings.SettingsNav({}, {}, {}, {}))
     }
+
+    @Test fun chart() = render("51-chart") { com.signswipe.app.ui.help.ChartScreen(t.container.content.chart(), {}, {}) }
+
+    @Test fun credits() = render("53-credits") { com.signswipe.app.ui.help.CreditsScreen(signs, t.voices) {} }
 }

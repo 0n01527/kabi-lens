@@ -39,17 +39,21 @@ class StartSession(
     }
 }
 
-/** The running session, or null. A saved session that no longer matches the content (or is finished) is discarded. */
+/**
+ * The running session, or null. A saved session that no longer matches the content is discarded.
+ * A finished session is not "running" but is kept so [FinishSession] can still count it
+ * (e.g. the app was closed while the last answer sheet was open).
+ */
 class GetActiveSession(private val content: ContentRepository, private val sessions: SessionRepository) {
     suspend operator fun invoke(): Session? {
         val s = sessions.load() ?: return null
         val known = content.signs().map { it.id }.toSet()
-        val valid = s.queue.isNotEmpty() && !s.isFinished && s.queue.all { it.id in known }
+        val valid = s.queue.isNotEmpty() && s.queue.all { it.id in known }
         if (!valid) {
             sessions.save(null)
             return null
         }
-        return s
+        return if (s.isFinished) null else s
     }
 }
 

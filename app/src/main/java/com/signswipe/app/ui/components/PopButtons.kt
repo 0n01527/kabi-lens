@@ -84,7 +84,7 @@ fun PopButton(
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 12.dp)) {
                 if (icon != null) Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
-                Text(text.uppercase(), style = MaterialTheme.typography.labelLarge, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                com.signswipe.app.ui.common.AutoSizeText(text.uppercase(), MaterialTheme.typography.labelLarge, color = content, textAlign = TextAlign.Center)
             }
         }
     }
@@ -97,7 +97,7 @@ fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
         modifier.fillMaxWidth().height(Dimens.minTouch).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text.uppercase(), style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        com.signswipe.app.ui.common.AutoSizeText(text.uppercase(), MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center)
     }
 }
 

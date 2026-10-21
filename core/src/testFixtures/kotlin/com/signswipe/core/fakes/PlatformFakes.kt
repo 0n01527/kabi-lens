@@ -18,3 +18,10 @@ class FakeAppLocale(var lang: Lang? = null, var device: List<String> = listOf("e
     override fun apply(lang: Lang) { applied += lang; this.lang = lang }
     override fun deviceLanguageTags() = device
 }
+
+class FakeFeedback : com.signswipe.core.port.Feedback {
+    var haptics = 0
+    val sounds = mutableListOf<com.signswipe.core.port.SoundCue>()
+    override fun haptic() { haptics++ }
+    override fun sound(cue: com.signswipe.core.port.SoundCue) { sounds += cue }
+}

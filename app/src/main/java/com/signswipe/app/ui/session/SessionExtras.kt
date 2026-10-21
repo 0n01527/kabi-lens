@@ -84,6 +84,8 @@ const val FLASH_MS = 700
 object SessionKeys {
     fun handle(ev: KeyEvent, fly: (Answer) -> Unit, act: (SessionAction) -> Unit): Boolean {
         if (ev.type != KeyEventType.KeyDown) return false
+        // Holding a key must not answer a run of cards: only the first press counts (still consumed).
+        if (ev.nativeKeyEvent.repeatCount > 0) return ev.key in KEYS
         when (ev.key) {
             Key.DirectionRight -> fly(Answer.KNOWN)
             Key.DirectionLeft -> fly(Answer.UNKNOWN)
@@ -93,4 +95,6 @@ object SessionKeys {
         }
         return true
     }
+
+    private val KEYS = setOf(Key.DirectionRight, Key.DirectionLeft, Key.Spacebar, Key.Z, Key.Backspace)
 }

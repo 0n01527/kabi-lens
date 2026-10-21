@@ -41,6 +41,7 @@ import com.signswipe.app.ui.home.HomeRoute
 import com.signswipe.app.ui.session.SessionRoute
 import com.signswipe.app.ui.result.ResultRoute
 import com.signswipe.app.ui.saved.SavedRoute
+import com.signswipe.app.ui.progress.ProgressRoute
 import com.signswipe.app.ui.detail.DetailRoute
 import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
@@ -129,7 +130,7 @@ private fun AppNavHost(nav: NavHostController) {
             // FR-63: back goes to where the detail was opened from (saved list or result), which is the previous entry.
             DetailRoute(entry.arguments?.getString("id").orEmpty(), onBack = { if (!nav.popBackStack()) nav.leaveTo(Routes.HOME) })
         }
-        composable(Routes.PROGRESS) { TabScreen(nav, Routes.PROGRESS) { Placeholder(Routes.PROGRESS) } }
+        composable(Routes.PROGRESS) { TabScreen(nav, Routes.PROGRESS) { ProgressRoute(onOpenSession = { nav.navigate(Routes.SESSION) }) } }
         composable(Routes.SETTINGS) { TabScreen(nav, Routes.SETTINGS) { Placeholder(Routes.SETTINGS) } }
         composable(Routes.CHART) { Placeholder(Routes.CHART) }
         composable(Routes.TOPICS) { Placeholder(Routes.TOPICS) }

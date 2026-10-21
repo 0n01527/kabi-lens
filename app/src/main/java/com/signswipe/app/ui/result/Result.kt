@@ -219,9 +219,9 @@ private fun StreakCard(streak: Int) {
             .padding(start = 16.dp, end = 16.dp, top = 14.dp)
             .fillMaxWidth()
             .testTag("result:streak")
-            .popShadow(Dimens.popMd, 20.dp)
+            .popShadow(Dimens.popMd, 20.dp, Palette.amberDeep) // HTML: border-color var(--streak)
             .background(Palette.surface, shape)
-            .border(3.dp, Palette.ink, shape)
+            .border(3.dp, Palette.amber, shape)
             .padding(16.dp)
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,

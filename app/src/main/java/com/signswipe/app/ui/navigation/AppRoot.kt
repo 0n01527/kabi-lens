@@ -39,6 +39,7 @@ import com.signswipe.app.ui.splash.SplashRoute
 import com.signswipe.app.ui.onboarding.CategoriesRoute
 import com.signswipe.app.ui.home.HomeRoute
 import com.signswipe.app.ui.session.SessionRoute
+import com.signswipe.app.ui.result.ResultRoute
 import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
 import com.signswipe.app.ui.theme.dottedBackground
@@ -107,7 +108,13 @@ private fun AppNavHost(nav: NavHostController) {
                 onClose = { nav.leaveTo(Routes.HOME) },
             )
         }
-        composable(Routes.RESULT) { Placeholder(Routes.RESULT) }
+        composable(Routes.RESULT) {
+            ResultRoute(
+                onContinue = { nav.leaveTo(Routes.HOME) },
+                onAgain = { nav.navigate(Routes.SESSION) { popUpTo(Routes.RESULT) { inclusive = true } } },
+                onOpenDetail = { id -> nav.navigate(Routes.detail(id.value, Routes.RESULT)) },
+            )
+        }
         composable(Routes.SAVED) { TabScreen(nav, Routes.SAVED) { Placeholder(Routes.SAVED) } }
         composable(
             "${Routes.DETAIL}/{id}?from={from}",

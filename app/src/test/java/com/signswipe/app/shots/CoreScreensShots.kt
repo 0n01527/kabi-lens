@@ -1,0 +1,40 @@
+package com.signswipe.app.shots
+
+import com.signswipe.app.ui.home.HomeScreen
+import com.signswipe.app.ui.session.SessionCard
+import com.signswipe.app.ui.session.SessionScreen
+import com.signswipe.app.ui.session.SessionUiState
+import com.signswipe.core.domain.model.CardKind
+import com.signswipe.core.domain.model.Category
+import com.signswipe.core.domain.model.EnterFrom
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.Settings
+import com.signswipe.core.domain.stats.Greeting
+import com.signswipe.core.domain.stats.HeroMode
+import com.signswipe.core.domain.stats.HomeSummary
+import com.signswipe.core.domain.stats.Overall
+import com.signswipe.core.domain.stats.WeekDay
+import org.junit.Test
+import java.time.LocalDate
+
+class CoreScreensShots : Shots() {
+    private val signs by lazy { t.container.content.signs() }
+
+    @Test fun home() {
+        val today = LocalDate.of(2026, 10, 21)
+        val s = HomeSummary(
+            Greeting.BACK, 3, (0..6).map { WeekDay(today.minusDays(2L - it), it < 2, it == 2) },
+            HeroMode.Start(10, 3, 10, 3), false, signs.take(3).map { it.id }, Overall(2, 5, 13), Category.entries.take(4),
+        )
+        render("10-home") { HomeScreen(s, signs.associateBy { it.id }, {}, {}) }
+    }
+
+    private fun session(flipped: Boolean) = SessionUiState(
+        SessionCard(signs[1], CardKind.NEW), signs.drop(2).take(3).map { SessionCard(it, CardKind.NEW) }, flipped, 0, 10, 0.04f, 0, 3, false,
+        EnterFrom.BEHIND, Settings(lang = Lang.EN),
+    )
+
+    @Test fun sessionFront() = render("20-session") { SessionScreen(session(false), {}, {}) }
+
+    @Test fun sessionBack() = render("21-card-back") { SessionScreen(session(true), {}, {}) }
+}

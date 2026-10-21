@@ -4,6 +4,7 @@ import com.signswipe.app.ui.home.HomeScreen
 import com.signswipe.app.ui.session.SessionCard
 import com.signswipe.app.ui.session.SessionScreen
 import com.signswipe.app.ui.session.SessionUiState
+import com.signswipe.app.ui.session.GestureDeck
 import com.signswipe.core.domain.model.CardKind
 import com.signswipe.core.domain.model.Category
 import com.signswipe.core.domain.model.EnterFrom
@@ -37,4 +38,14 @@ class CoreScreensShots : Shots() {
     @Test fun sessionFront() = render("20-session") { SessionScreen(session(false), {}, {}) }
 
     @Test fun sessionBack() = render("21-card-back") { SessionScreen(session(true), {}, {}) }
+
+    @Test fun sessionDragging() = render("20b-dragging", settle = 900) {
+        val st = session(false)
+        val deck = com.signswipe.app.ui.session.rememberDeckController()
+        androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(300); deck.dragTo(deck.widthPx * 0.22f, 40f) }
+        val v = deck.visuals
+        SessionScreen(st, {}, {}, com.signswipe.app.ui.session.ButtonScale(v.noScale, v.yesScale)) {
+            GestureDeck(st, deck, {}, {})
+        }
+    }
 }

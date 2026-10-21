@@ -216,4 +216,77 @@ class SessionViewModelTest {
         assertNotNull(last.value)
         assertEquals(null, v.sheet.value)
     }
+
+    private val clips = com.signswipe.core.fakes.FakeClipPlayer()
+    private val tts = com.signswipe.core.fakes.FakeDeviceTts()
+    private val catalog = com.signswipe.core.fakes.FakeVoiceCatalog(mapOf(com.signswipe.core.domain.model.Voice.GEMINI to setOf("간판s01", "간판s02")))
+
+    private fun withAudio(settings: Settings = Settings(lang = Lang.EN, sessionSize = 5, voice = com.signswipe.core.domain.model.Voice.GEMINI)): SessionViewModel {
+        app.settingsRepo.value = settings
+        val p = com.signswipe.core.application.Pronounce(app.settings, catalog, clips, tts, app.flagsRepo, app.lock)
+        return SessionViewModel(app.content.signs(), app.activeSession, app.answer, app.peek, app.undo, app.finish, app.settings, app.updateSettings, last, null, app.signDetail, app.toggleSaved, p, catalog)
+    }
+
+    private fun later(ms: Long) = ShadowLooper.idleMainLooper(ms, java.util.concurrent.TimeUnit.MILLISECONDS)
+
+    @Test fun `FR-24 flipping to the back auto-plays after 0_3 s`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Flip); idle()
+        assertTrue(clips.plays.isEmpty())
+        later(320)
+        assertEquals("간판s01", clips.plays.single().second)
+    }
+
+    @Test fun `flipping back before 0_3 s cancels the auto play`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Flip); idle()
+        later(100)
+        v.onAction(SessionAction.Flip); idle()
+        later(400)
+        assertTrue(clips.plays.isEmpty())
+    }
+
+    @Test fun `auto play off - flip stays silent, the button still plays`() = runTest {
+        val v = withAudio(Settings(lang = Lang.EN, sessionSize = 5, voice = com.signswipe.core.domain.model.Voice.GEMINI, autoPlay = false, sound = false))
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Flip); idle(); later(400)
+        assertTrue(clips.plays.isEmpty())
+        v.onAction(SessionAction.Speak); idle()
+        assertEquals(1, clips.plays.size)
+    }
+
+    @Test fun `FR-43 the sheet auto-plays the missed sign after 0_28 s`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        later(300)
+        assertEquals("간판s01", clips.plays.single().second)
+    }
+
+    @Test fun `FR-101 picking a voice saves it and plays with it`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.PickVoice(com.signswipe.core.domain.model.Voice.DEVICE)); idle()
+        assertEquals(com.signswipe.core.domain.model.Voice.DEVICE, app.settingsRepo.value!!.voice)
+        assertEquals(com.signswipe.core.domain.model.Voice.DEVICE, v.state.value!!.settings.voice)
+        assertEquals(listOf("간판s01" to 0.75f), tts.spoken)
+    }
+
+    @Test fun `a voice without clips cannot be picked`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.PickVoice(com.signswipe.core.domain.model.Voice.TYPECAST)); idle()
+        assertEquals(com.signswipe.core.domain.model.Voice.GEMINI, app.settingsRepo.value!!.voice)
+        assertTrue(clips.plays.isEmpty() && tts.spoken.isEmpty())
+    }
+
+    @Test fun `answering stops the sound`() = runTest {
+        val v = withAudio()
+        app.startSession(); v.load(); idle()
+        val before = clips.stops
+        v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        assertTrue(clips.stops > before)
+    }
 }

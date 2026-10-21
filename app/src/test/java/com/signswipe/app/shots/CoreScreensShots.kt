@@ -15,6 +15,9 @@ import com.signswipe.core.domain.stats.HeroMode
 import com.signswipe.core.domain.stats.HomeSummary
 import com.signswipe.core.domain.stats.Overall
 import com.signswipe.core.domain.stats.WeekDay
+import com.signswipe.core.domain.model.Voice
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import org.junit.Test
 import java.time.LocalDate
 
@@ -37,7 +40,19 @@ class CoreScreensShots : Shots() {
 
     @Test fun sessionFront() = render("20-session") { SessionScreen(session(false), {}, {}) }
 
-    @Test fun sessionBack() = render("21-card-back") { SessionScreen(session(true), {}, {}) }
+    @Test fun sessionBack() = render("21-card-back", settle = 900) {
+        val st = session(true)
+        val deck = com.signswipe.app.ui.session.rememberDeckController()
+        val options = Voice.entries.map { com.signswipe.app.ui.audio.VoiceOption(it, it != Voice.TYPECAST, t.voices.speakerName(it)) }
+        SessionScreen(st, {}, {}) {
+            GestureDeck(st, deck, {}, {}, backAudio = {
+                androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                    com.signswipe.app.ui.audio.SpeakButton(false, {})
+                    com.signswipe.app.ui.audio.VoiceSwitch(options, Voice.GEMINI, {}, androidx.compose.ui.Modifier.padding(top = 14.dp))
+                }
+            })
+        }
+    }
 
     @Test fun sessionDragging() = render("20b-dragging", settle = 900) {
         val st = session(false)
@@ -53,7 +68,12 @@ class CoreScreensShots : Shots() {
         val sign = signs.first { "약" in it.hangul }
         androidx.compose.foundation.layout.Box {
             SessionScreen(session(false), {}, {})
-            com.signswipe.app.ui.answer.AnswerSheet(sign, saved = true, showReading = true, onClose = {}, onToggleSave = {}, onOpenPhoto = {})
+            val options = Voice.entries.map { com.signswipe.app.ui.audio.VoiceOption(it, it != Voice.TYPECAST, t.voices.speakerName(it)) }
+            com.signswipe.app.ui.answer.AnswerSheet(
+                sign, saved = true, showReading = true, onClose = {}, onToggleSave = {}, onOpenPhoto = {},
+                speak = { com.signswipe.app.ui.audio.SpeakButton(true, {}, small = true) },
+                voices = { com.signswipe.app.ui.audio.VoiceSwitch(options, Voice.GEMINI, {}, center = false) },
+            )
         }
     }
 }

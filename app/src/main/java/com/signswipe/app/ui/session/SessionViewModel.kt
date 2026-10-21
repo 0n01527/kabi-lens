@@ -54,6 +54,12 @@ sealed interface SessionAction {
 
     /** ☆ on the answer sheet. */
     data object ToggleSave : SessionAction
+
+    /** Speak button on the card back or the sheet (manual play, FR-102). */
+    data object Speak : SessionAction
+
+    /** Voice switch (FR-101). */
+    data class PickVoice(val voice: com.signswipe.core.domain.model.Voice) : SessionAction
 }
 
 /** SCR-22: the sign being explained and its ☆ state. */
@@ -90,7 +96,13 @@ class SessionViewModel(
     private val feedback: com.signswipe.core.port.Feedback? = null,
     private val signDetail: com.signswipe.core.application.GetSignDetail? = null,
     private val toggleSaved: com.signswipe.core.application.ToggleSaved? = null,
+    pronounce: com.signswipe.core.application.Pronounce? = null,
+    voices: com.signswipe.core.port.VoiceCatalog? = null,
 ) : ViewModel() {
+    /** Audio for the card back and the sheet; null in tests that do not care. */
+    val speaker: com.signswipe.app.ui.audio.Speaker? =
+        if (pronounce != null && voices != null) com.signswipe.app.ui.audio.Speaker(pronounce, voices, updateSettings, viewModelScope) else null
+
     private val byId = signs.associateBy { it.id }
     private val _state = MutableStateFlow<SessionUiState?>(null)
     val state: StateFlow<SessionUiState?> = _state.asStateFlow()
@@ -118,9 +130,28 @@ class SessionViewModel(
     fun onAction(a: SessionAction) {
         when (a) {
             is SessionAction.Swiped -> act { swipe(a.answer) }
-            SessionAction.Flip -> act { peek()?.let(::publish) }
+            SessionAction.Flip -> act {
+                peek()?.let { s ->
+                    publish(s)
+                    // FR-24: flipping to the back auto-plays after 0.3 s; flipping back cuts it.
+                    val top = _state.value?.top?.sign
+                    if (s.flipped && top != null) speaker?.speak(top.hangul, manual = false, delayMs = 300) else speaker?.stop()
+                }
+            }
+            SessionAction.Speak -> {
+                val text = _sheet.value?.sign?.hangul ?: _state.value?.top?.sign?.hangul
+                if (text != null) speaker?.speak(text, manual = true)
+            }
+            is SessionAction.PickVoice -> act {
+                val text = _sheet.value?.sign?.hangul ?: _state.value?.top?.sign?.hangul ?: return@act
+                speaker?.pick(a.voice, text)?.let { saved ->
+                    settings = saved
+                    _state.value = _state.value?.copy(settings = saved)
+                }
+            }
             SessionAction.Undo -> act {
                 undo()?.let {
+                    speaker?.stop()
                     publish(it)
                     effects.send(SessionEffect.Undone)
                 }
@@ -135,6 +166,7 @@ class SessionViewModel(
                 if (!awaitingSheet) return@act
                 awaitingSheet = false
                 _sheet.value = null
+                speaker?.stop()
                 // Note: GetActiveSession discards finished sessions, so the finished case must not go through it.
                 if (finishAfterSheet) finishNow() else active.invoke()?.let(::publish)
             }
@@ -150,6 +182,7 @@ class SessionViewModel(
     private suspend fun swipe(a: Answer) {
         if (awaitingSheet) return
         val out = answer(a) ?: return
+        speaker?.stop()
         // FR-29: haptic tick always, blip only with sound on.
         feedback?.haptic()
         if (settings?.sound == true) feedback?.sound(if (a == Answer.KNOWN) com.signswipe.core.port.SoundCue.KNOWN else com.signswipe.core.port.SoundCue.UNKNOWN)
@@ -160,6 +193,7 @@ class SessionViewModel(
             finishAfterSheet = out.finished
             if (!out.finished) publish(out.session)
             _sheet.value = SheetState(missed, signDetail?.invoke(missed.id)?.progress?.saved ?: false)
+            speaker?.speak(missed.hangul, manual = false, delayMs = 280) // FR-43
             effects.send(SessionEffect.OpenSheet(out.answeredId))
             return
         }
@@ -169,6 +203,10 @@ class SessionViewModel(
             publish(out.session)
             out.praise?.let { effects.send(SessionEffect.Praised(it)) }
         }
+    }
+
+    override fun onCleared() {
+        speaker?.stop()
     }
 
     private suspend fun finishNow() {

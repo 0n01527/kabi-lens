@@ -172,7 +172,13 @@ fun rememberDeckController(): DeckController {
  * Answers are committed only after the fly-out animation, through [onAnswer].
  */
 @Composable
-fun BoxScope.GestureDeck(state: SessionUiState, deck: DeckController, onAnswer: (Answer) -> Unit, onFlip: () -> Unit) {
+fun BoxScope.GestureDeck(
+    state: SessionUiState,
+    deck: DeckController,
+    onAnswer: (Answer) -> Unit,
+    onFlip: () -> Unit,
+    backAudio: @Composable () -> Unit = {},
+) {
     val scope = rememberCoroutineScope()
     val answer by rememberUpdatedState(onAnswer)
     val flipAction by rememberUpdatedState(onFlip)
@@ -249,7 +255,7 @@ fun BoxScope.GestureDeck(state: SessionUiState, deck: DeckController, onAnswer: 
             val rot = deck.flip.value
             val back = rot > 90f
             Box(Modifier.fillMaxSize().graphicsLayer { rotationY = if (back) rot - 180f else rot; cameraDistance = 14f * density }) {
-                if (back) CardBack(state.top.sign, state.settings.showReading) else CardFront(state.top.sign, state.top.kind, state.settings.highlight)
+                if (back) CardBack(state.top.sign, state.settings.showReading, audio = backAudio) else CardFront(state.top.sign, state.top.kind, state.settings.highlight)
             }
             val v = deck.visuals
             Stamp(stringResource(R.string.session_stampYes), Palette.stampYes, Palette.knownDark, -14f, v.yesAlpha, Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 56.dp))

@@ -4,6 +4,8 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -151,5 +153,37 @@ class SessionRouteTest {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitUntil(3_000) { !compose.onAllTag("sheet") }
         compose.onNodeWithText("Quit this session?").assertDoesNotExist()
+    }
+
+    @Config(qualifiers = "w360dp-h780dp")
+    @Test fun `DLG-03 no Korean voice - dialog on the first tap, toast after`() {
+        t.tts.korean = false
+        t.settings.value = Settings(lang = Lang.EN, sessionSize = 5, voice = com.signswipe.core.domain.model.Voice.DEVICE)
+        runBlocking { t.container.startSession() }
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container, LocalToast provides toast) {
+                SignSwipeTheme { SessionRoute(onFinished = {}, onClose = {}) }
+            }
+        }
+        compose.waitUntil(3_000) { compose.onAllTag("screen:session") }
+        compose.onNodeWithTag("card:top").performClick() // peek
+        compose.waitUntil(3_000) { compose.onAllTag("btn:speak") }
+        compose.onNodeWithTag("btn:speak").performClick()
+        compose.waitUntil(3_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Audio not available")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("NOT NOW").performClick()
+        compose.onNodeWithTag("btn:speak").performClick()
+        compose.waitUntil(3_000) { toast.message == "Korean voice not available" }
+    }
+
+    @Config(qualifiers = "w360dp-h780dp") // a phone-sized card fits the whole back
+    @Test fun `FR-101 card back voice switch shows the bundled voices`() {
+        show()
+        compose.onNodeWithTag("card:top").performClick()
+        compose.waitUntil(3_000) { compose.onAllTag("voice:gemini") }
+        compose.onNodeWithTag("voice:typecast").assertIsNotEnabled()
+        compose.onNodeWithTag("voice:gemini").assertIsSelected()
+        compose.onNodeWithTag("voice:device").performClick()
+        compose.waitUntil(3_000) { t.settings.value?.voice == com.signswipe.core.domain.model.Voice.DEVICE }
+        compose.waitUntil(3_000) { t.tts.spoken.isNotEmpty() }
     }
 }

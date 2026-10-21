@@ -58,6 +58,9 @@ data class Overrides(
     val reminders: ReminderScheduler? = null,
     val splashMillis: Long? = null,
     val feedback: com.signswipe.core.port.Feedback? = null,
+    val voices: com.signswipe.core.port.VoiceCatalog? = null,
+    val clips: com.signswipe.core.port.ClipPlayer? = null,
+    val tts: com.signswipe.core.port.DeviceTts? = null,
 )
 
 /**
@@ -79,6 +82,10 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val reminders: ReminderScheduler by lazy { o.reminders ?: NoReminders }
     val splashMillis: Long = o.splashMillis ?: 1_000L
     val feedback: com.signswipe.core.port.Feedback by lazy { o.feedback ?: com.signswipe.app.adapter.platform.AndroidFeedback(app) }
+    private val assetVoices by lazy { com.signswipe.app.adapter.audio.AssetVoiceCatalog(app.assets) }
+    val voices: com.signswipe.core.port.VoiceCatalog by lazy { o.voices ?: assetVoices }
+    val clips: com.signswipe.core.port.ClipPlayer by lazy { o.clips ?: com.signswipe.app.adapter.audio.MediaPlayerClipPlayer(app.assets, assetVoices) }
+    val tts: com.signswipe.core.port.DeviceTts by lazy { o.tts ?: com.signswipe.app.adapter.audio.AndroidDeviceTts(app) }
     val lock = StateLock()
     val images by lazy { AssetImageLoader(app.assets) }
     val lastResult = com.signswipe.app.ui.session.LastResult()
@@ -101,6 +108,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val resetProgress by lazy { ResetProgress(progressRepo, statsRepo, sessionRepo, lock) }
     val updateSettings by lazy { UpdateSettings(settings, content, reminders, appLocale, lock) }
     val syncLanguage by lazy { SyncLanguage(settings, { settingsRepo.load() != null }, content, appLocale, lock) }
+    val pronounce by lazy { com.signswipe.core.application.Pronounce(settings, voices, clips, tts, flagsRepo, lock) }
     val shouldNotifyToday by lazy { ShouldNotifyToday(statsRepo, clock) }
 }
 

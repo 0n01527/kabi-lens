@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -49,7 +50,7 @@ import com.signswipe.core.domain.model.Sign
 
 /**
  * FR-41 answer body shared by the answer sheet (SCR-22) and the sign detail (SCR-31).
- * [saved] null hides ☆ (detail has it in the top bar). [audio] holds the listen button / voice switch (Phase 19).
+ * [saved] null hides ☆ (detail has it in the top bar). [speak] is the listen button, [voices] the voice switch.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -59,7 +60,8 @@ fun AnswerBody(
     modifier: Modifier = Modifier,
     saved: Boolean? = null,
     onToggleSave: () -> Unit = {},
-    audio: @Composable () -> Unit = {},
+    speak: @Composable () -> Unit = {},
+    voices: @Composable () -> Unit = {},
 ) {
     val lang = currentLang()
     val text = sign.text(lang)
@@ -71,7 +73,7 @@ fun AnswerBody(
                     Syllable(ch, picked == "$i:$ch") { picked = "$i:$ch" }
                 }
             }
-            audio()
+            speak()
             if (saved != null) {
                 PopIconButton(
                     if (saved) Icons.Rounded.Star else Icons.Rounded.StarBorder,
@@ -86,6 +88,7 @@ fun AnswerBody(
         if (sub.isNotEmpty()) {
             Text(sub.joinToString(" · "), style = MaterialTheme.typography.titleMedium, color = Palette.textSub, modifier = Modifier.padding(top = 8.dp))
         }
+        Box(Modifier.padding(top = 10.dp)) { voices() }
         if (text.meaning.isNotBlank()) Text(text.meaning, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Black), modifier = Modifier.padding(top = 16.dp))
         if (text.description.isNotBlank()) Text(text.description, style = MaterialTheme.typography.bodyLarge, color = Palette.ink, modifier = Modifier.padding(top = 6.dp))
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -8,6 +8,10 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+composeCompiler {
+    stabilityConfigurationFile = rootProject.layout.projectDirectory.file("app/compose-stability.conf")
+}
+
 android {
     namespace = "com.signswipe.app"
     compileSdk = 35

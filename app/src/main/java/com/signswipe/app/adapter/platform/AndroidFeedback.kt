@@ -28,7 +28,8 @@ class AndroidFeedback(context: Context) : Feedback {
         @Suppress("DEPRECATION")
         context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
     }
-    private val executor = Executors.newSingleThreadExecutor()
+    // A small pool so quick answers do not queue their blips behind each other.
+    private val executor = Executors.newFixedThreadPool(2)
     private val known by lazy { tone(660.0, 990.0) }
     private val unknown by lazy { tone(330.0, 330.0) }
 
@@ -46,10 +47,13 @@ class AndroidFeedback(context: Context) : Feedback {
                     .setTransferMode(AudioTrack.MODE_STATIC)
                     .setBufferSizeInBytes(pcm.size * 2)
                     .build()
-                track.write(pcm, 0, pcm.size)
-                track.play()
-                Thread.sleep(300)
-                track.release()
+                try {
+                    track.write(pcm, 0, pcm.size)
+                    track.play()
+                    Thread.sleep(300)
+                } finally {
+                    track.release()
+                }
             }
         }
     }

@@ -20,6 +20,13 @@ sealed interface UiText {
     }
 }
 
+/** For effects handled outside composition (e.g. a toast from a Flow). */
+fun UiText.asString(res: android.content.res.Resources): String = when (this) {
+    is UiText.Res -> res.getString(id, *args.toTypedArray())
+    is UiText.Plural -> res.getQuantityString(id, count, *args.toTypedArray())
+    is UiText.Raw -> text
+}
+
 @Composable
 fun UiText.resolve(): String = when (this) {
     is UiText.Res -> stringResource(id, *args.toTypedArray())

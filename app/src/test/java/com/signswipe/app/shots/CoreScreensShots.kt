@@ -17,6 +17,8 @@ import com.signswipe.core.domain.stats.Overall
 import com.signswipe.core.domain.stats.WeekDay
 import com.signswipe.core.domain.model.Voice
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.ui.unit.dp
 import org.junit.Test
 import java.time.LocalDate
@@ -113,7 +115,15 @@ open class CoreScreensShots : Shots() {
     @Test fun chart() = render("51-chart") { com.signswipe.app.ui.help.ChartScreen(t.container.content.chart(), {}, {}) }
 
     @Test fun credits() = render("53-credits") { com.signswipe.app.ui.help.CreditsScreen(signs, t.voices) {} }
+
+    @Test fun icon() = render("99-icon") {
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.size(216.dp).iconBg()) {
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.signswipe.app.R.drawable.ic_launcher_foreground), null, androidx.compose.ui.Modifier.size(216.dp))
+        }
+    }
 }
+
+private fun androidx.compose.ui.Modifier.iconBg() = this.then(androidx.compose.ui.Modifier.background(com.signswipe.app.ui.theme.Palette.known, androidx.compose.foundation.shape.RoundedCornerShape(48.dp)))
 
 /** LR-09 / TC-I10: the same screens in Japanese. */
 @org.robolectric.annotation.Config(sdk = [34], qualifiers = "ja-w360dp-h800dp-xhdpi")

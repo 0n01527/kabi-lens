@@ -1,15 +1,72 @@
 # Sign Swipe (간판 스와이프)
 
-한국을 방문했거나 방문할 외국인이 **실제 한국 간판을 읽으며** 한국어 읽기에 익숙해지도록 돕는 모바일 앱입니다.
-간판 카드를 보고 읽을 수 있으면 오른쪽, 모르겠으면 왼쪽으로 스와이프합니다.
+한국을 방문했거나 방문할 외국인이 **실제 한국 간판을 읽으며** 한국어 읽기에 익숙해지도록 돕는 Android 앱이에요.
+- 간판 카드를 보고 읽을 수 있으면 오른쪽, 모르겠으면 왼쪽으로 스와이프해요.
+- 모르는 간판은 음절 분해·발음·뜻과 함께 바로 배우고, 나중에 다시 나와요(Leitner 복습).
 
-- 대상: 한글 자모는 대략 아는(천천히 읽을 수 있는) 외국인
-- 플랫폼: Android 네이티브 (Kotlin, Jetpack Compose)
-- 지원 언어: 영어, 일본어 (UI 문구는 `content/strings.json`, 간판 설명은 `content/signs.json`의 `l10n`)
-- 문서: [PRD + SRS v1.0](docs/PRD_SRS.md) · [구현 설계서](docs/DESIGN.md) · [구현 계획서](docs/IMPLEMENTATION_PLAN.md)
-- 디자인: [인터랙티브 프로토타입 v1.0](design/prototype.html) — 앱은 이 HTML대로 만든다. — 브라우저로 열면 모든 화면을 직접 눌러 볼 수 있습니다. Duolingo·Tinder·Drops의 검증된 UX 패턴을 참고했습니다.
-- 간판 사진: 외국인이 많이 찾는 장소 20곳(명동역, 광장시장, 경복궁, 찜질방, 포장마차 등)의 거리 장면. 프로토타입용 AI 생성 이미지에 정확한 한글 간판 글자를 합성했습니다(`assets/signs/`).
-- 발음 음성: Typecast 성우 **필재** 음성을 개발자 PC에 **한 번만 내려받아** 재사용합니다(개인 학습용·비상업). 받아 둔 음성이 없으면 기기 TTS로 읽습니다.
+| 항목 | 내용 |
+|---|---|
+| 버전 | 1.0.0 (versionCode 1) |
+| 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음) |
+| 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
+| 언어 | 영어, 일본어. UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 417개(core 184 · app 233). 커버리지: core 줄 96.9%, app 줄 94.0% |
+
+## 문서
+
+- [PRD + SRS v1.0](docs/PRD_SRS.md)
+- [구현 설계서](docs/DESIGN.md)
+- [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
+- [Phase별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
+- [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
+- [HTML 대조 체크리스트](docs/HTML_PARITY.md)
+- 디자인 기준: [인터랙티브 프로토타입 v1.0](design/prototype.html). 앱은 이 HTML대로 만들었어요.
+
+## 실행하기 (Android Studio)
+
+Android Studio 하나면 돼요. SDK, 에뮬레이터, JDK가 모두 들어 있어요.
+
+1. 이 폴더를 **Open** → Gradle Sync. 필요한 SDK(API 35)는 자동으로 받아요.
+2. 기기를 고르고 **Run 'app'**을 눌러요.
+   - **에뮬레이터:** Device Manager → Create Virtual Device → Pixel 7, API 34/35(x86_64, Google APIs)
+   - **실제 휴대폰:** 개발자 옵션 → USB 디버깅 ON → USB 연결 → "허용"
+     - 무선으로 연결하려면 Device Manager → Pair Devices Using Wi‑Fi를 써요.
+3. debug 빌드에서는 설정의 **Version을 길게 누르면** 개발 메뉴가 열려요(다음 날로 이동, 샘플 진도). release 빌드에는 들어 있지 않아요.
+
+## 명령줄
+
+```bash
+./gradlew :core:test :app:testDebugUnitTest   # 모든 테스트
+./gradlew :app:testDebugUnitTest --tests '*Shots*'   # 화면 캡처 → build/shots/ (en, ja, 글자 130%, 의사 로캘)
+./gradlew koverXmlReport koverLog              # 커버리지
+./gradlew :app:assembleRelease                 # R8 릴리스 APK(서명 설정이 없으면 unsigned)
+python tools/gen_android_strings.py            # content/strings.json → res/values*/strings.xml
+```
+
+## 릴리스 서명 (키는 저장소 밖에)
+
+1. 키 만들기 (한 번만). 키 파일은 저장소 **밖**에 보관하세요.
+   ```bash
+   keytool -genkey -v -keystore C:\keys\signswipe.jks -alias signswipe -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. 프로젝트 루트에 `key.properties`를 만들어요. 이 파일은 `.gitignore`에 있어 커밋되지 않아요.
+   ```properties
+   storeFile=C:/keys/signswipe.jks
+   storePassword=비밀번호
+   keyAlias=signswipe
+   keyPassword=비밀번호
+   ```
+3. `./gradlew :app:bundleRelease`를 실행하면 Play Console에 올릴 `.aab`가 나와요. `assembleRelease`는 서명된 APK를 만들어요.
+- 키 파일이나 비밀번호를 잃어버리면 같은 앱으로 업데이트할 수 없으니 따로 백업해 두세요.
+- Play 앱 서명을 쓰면 위 키는 "업로드 키"가 돼요.
+
+## 콘텐츠
+
+- **간판 사진:** 외국인이 많이 찾는 장소 20곳(명동역, 광장시장, 경복궁, 찜질방, 포장마차 등)의 거리 장면이에요. 프로토타입용 AI 생성 이미지에 정확한 한글 간판 글자를 합성했어요(`assets/signs/`).
+- **발음 음성:** Typecast 성우 **필재**, Gemini TTS **Kore**, 기기 TTS 중에서 골라요.
+  - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요.
+  - 실행 중에는 네트워크를 쓰지 않아요.
+  - 해당 음성 파일이 없으면 기기 TTS로 읽어요.
 
 ## Typecast 음성 내려받기 (한 번만)
 

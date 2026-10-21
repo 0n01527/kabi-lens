@@ -407,21 +407,24 @@ consonants[19], vowels[21]: `{jamo, say, reading:{en, ja}}`, finals[7]: `{jamo, 
 | 수동 | HTML과 나란히 비교, 실기기 스와이프 감각, TalkBack | 체크리스트 |
 
 #### 14.2 추적 매트릭스 (요약)
-| 요구사항 | 화면 | 테스트 |
+| 요구사항 | 화면 | 테스트 (실제 클래스, v1.0 구현 기준) |
 |---|---|---|
-| FR-01~04 | SCR-00~02 | OnboardingFlowTest, CategorySelectTest |
-| FR-10~17 | SCR-10 | HomeStateTest, HomeScreenTest |
-| FR-20~29b | SCR-20/21 | SwipeDecisionTest, DeckLayoutTest, SessionScreenTest |
-| FR-30~39b | — | LeitnerSchedulerTest, QueueBuilderTest, SessionEngineTest, UndoTest, StreakTest |
-| FR-40~43 | SCR-22 | HangulDecomposerTest, AnswerSheetTest |
-| FR-50~54 | SCR-24 | ResultSummaryTest, ResultScreenTest |
-| FR-60~64 | SCR-30/31 | SavedListTest, DetailScreenTest |
-| FR-70~73 | SCR-40 | ProgressStatsTest, ProgressScreenTest |
-| FR-80~94 | SCR-50~53 | SettingsUseCaseTest, SettingsScreenTest |
-| FR-100~104 | 공통 | PronunciationServiceTest |
-| FR-110~112 | — | ReminderSchedulerTest |
-| FR-120~124 | — | JsonStateStoreTest, BackNavigationTest |
-| LR-01~11 | 전체 | StringsCompletenessTest, LocaleResolverTest, ContentL10nTest |
+| FR-01~04 | SCR-00~02 | OnboardingTest, NavigationTest, ScenariosE2ETest(TC-E01) |
+| FR-10~17 | SCR-10 | StatsCalculatorsTest, HomeTest, NavigationTest |
+| FR-20~29b | SCR-20/21 | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-30~39b | — | LeitnerPolicyTest, QueueBuilderTest, SessionEngineTest, UndoTest, StreakPolicyTest, LearningUseCasesTest, RecoveryE2ETest |
+| FR-40~43 | SCR-22 | HangulDecomposerTest, AnswerSheetTest, SessionRouteTest |
+| FR-50~54 | SCR-24 | ResultTest, NavigationTest |
+| FR-60~64 | SCR-30/31 | StatsCalculatorsTest, SavedTest, DetailTest |
+| FR-70~73 | SCR-40 | StatsCalculatorsTest, ProgressTest |
+| FR-80~94 | SCR-50~53 | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
+| FR-100~104 | 공통 | PronounceTest, AssetVoiceCatalogTest, SessionViewModelTest |
+| FR-110~112 | — | LocaleAndReminderTest, SettingsUseCasesTest, ReminderTest |
+| FR-120~124 | — | JsonFileStoreTest, JsonRepositoriesContractTest, RecoveryE2ETest, ScenariosE2ETest(TC-UI15), ComponentsTest, DevToolsTest |
+| LR-01~11 | 전체 | StringsResourcesTest, LocaleAndReminderTest, AssetContentRepositoryTest, L10nTest, LocaleTabsTest, JaScreensShots, PseudoLocaleShots |
+| NFR-01~09 | 전체 | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
+
+세부 항목별 표는 `docs/TRACEABILITY.md`, HTML 대조 결과는 `docs/HTML_PARITY.md`에 있어요. 커버리지(Kover, v1.0): core 줄 96.9%, app 줄 94.0%.
 
 ### 15. 미결 사항과 위험
 | ID | 내용 | 대응 |

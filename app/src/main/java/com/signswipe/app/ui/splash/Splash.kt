@@ -33,6 +33,8 @@ import com.signswipe.core.application.SyncLanguage
 import com.signswipe.core.port.AppFlagsRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** FR-01: sync the language, wait [splashMillis], then report whether onboarding is done. */
 class SplashViewModel(
@@ -58,7 +60,11 @@ fun SplashRoute(onDone: (onboardingDone: Boolean) -> Unit) {
     val c = LocalAppContainer.current
     val vm: SplashViewModel = viewModel(factory = viewModelFactory { initializer { SplashViewModel(c.syncLanguage, c.flagsRepo, c.splashMillis) } })
     val done = rememberUpdatedState(onDone)
-    LaunchedEffect(Unit) { done.value(vm.run()) }
+    LaunchedEffect(Unit) {
+        val onboardingDone = vm.run()
+        // Navigation must happen on the main thread even if the work above resumed elsewhere.
+        withContext(Dispatchers.Main.immediate) { done.value(onboardingDone) }
+    }
     SplashScreen()
 }
 

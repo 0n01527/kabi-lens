@@ -97,6 +97,9 @@
     <string name="answer_tapSyllable">Tap a syllable block to break it down</string>
     <string name="answer_listen">Listen</string>
     <string name="answer_save">Save</string>
+    <string name="answer_unsave">Remove from saved</string>
+    <string name="answer_difficulty">Difficulty %1$d of 3</string>
+    <string name="photo_open">View full photo</string>
     <string name="voice_label">Voice</string>
     <string name="voice_typecast">Typecast</string>
     <string name="voice_gemini">Gemini</string>

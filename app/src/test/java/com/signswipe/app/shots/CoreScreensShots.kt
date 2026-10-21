@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import org.junit.Test
 import java.time.LocalDate
 
-class CoreScreensShots : Shots() {
+open class CoreScreensShots : Shots() {
     private val signs by lazy { t.container.content.signs() }
 
     @Test fun home() {
@@ -113,4 +113,22 @@ class CoreScreensShots : Shots() {
     @Test fun chart() = render("51-chart") { com.signswipe.app.ui.help.ChartScreen(t.container.content.chart(), {}, {}) }
 
     @Test fun credits() = render("53-credits") { com.signswipe.app.ui.help.CreditsScreen(signs, t.voices) {} }
+}
+
+/** LR-09 / TC-I10: the same screens in Japanese. */
+@org.robolectric.annotation.Config(sdk = [34], qualifiers = "ja-w360dp-h800dp-xhdpi")
+class JaScreensShots : CoreScreensShots() {
+    override val prefix = "ja-"
+}
+
+/** TC-UI18: the same screens at 130% font size on a small phone. */
+@org.robolectric.annotation.Config(sdk = [34], qualifiers = "w320dp-h640dp-xhdpi", fontScale = 1.3f)
+class LargeFontShots : CoreScreensShots() {
+    override val prefix = "font130-"
+}
+
+/** LR-09: pseudo-locale with longer, accented text (debug builds generate values-en-rXA). */
+@org.robolectric.annotation.Config(sdk = [34], qualifiers = "en-rXA-w360dp-h800dp-xhdpi")
+class PseudoLocaleShots : CoreScreensShots() {
+    override val prefix = "xa-"
 }

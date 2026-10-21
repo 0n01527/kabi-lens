@@ -27,6 +27,9 @@ abstract class Shots {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     val t = TestContainer()
 
+    /** Prefix for file names, so locale/font variants of the same screens do not overwrite each other. */
+    open val prefix: String = ""
+
     fun render(name: String, settle: Long = 600, content: @Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -45,7 +48,7 @@ abstract class Shots {
             val v = compose.activity.window.decorView
             val bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
             v.draw(android.graphics.Canvas(bmp))
-            File(out, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            File(out, "$prefix$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
 }

@@ -63,7 +63,7 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
     var praise by remember { mutableStateOf<PraiseShot?>(null) }
     var ttsDialog by rememberSaveable { mutableStateOf(false) }
     val speaker = vm.speaker
-    val playing by (speaker?.playing ?: remember { kotlinx.coroutines.flow.MutableStateFlow(false) }).collectAsStateWithLifecycle()
+    val playing by (speaker?.playing ?: NotPlaying).collectAsStateWithLifecycle()
     if (speaker != null) {
         LaunchedEffect(speaker) {
             speaker.event.collect { e ->
@@ -162,6 +162,8 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
         )
     }
 }
+
+private val NotPlaying = kotlinx.coroutines.flow.MutableStateFlow(false)
 
 /** Card back: big speak button over the voice switch (SCR-21). */
 @Composable

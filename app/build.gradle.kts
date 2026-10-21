@@ -22,6 +22,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // LR-09: en-XA / ar-XB pseudo-locales to catch truncation with longer text.
+            isPseudoLocalesEnabled = true
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

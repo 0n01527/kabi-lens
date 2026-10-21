@@ -117,4 +117,45 @@ class SessionViewModelTest {
         assertIs<SessionEffect.Finished>(vm.effect.first())
         assertEquals(1, app.statsRepo.value.streak)
     }
+
+    private fun withFeedback(sound: Boolean): Pair<SessionViewModel, com.signswipe.core.fakes.FakeFeedback> {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5, sound = sound)
+        val fb = com.signswipe.core.fakes.FakeFeedback()
+        return SessionViewModel(app.content.signs(), app.activeSession, app.answer, app.peek, app.undo, app.finish, app.settings, app.updateSettings, last, fb) to fb
+    }
+
+    @Test fun `TC-UI07 FR-29 sound on gives a tick and the matching blip`() = runTest {
+        val (v, fb) = withFeedback(sound = true)
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        assertEquals(2, fb.haptics)
+        assertEquals(listOf(com.signswipe.core.port.SoundCue.KNOWN, com.signswipe.core.port.SoundCue.UNKNOWN), fb.sounds)
+    }
+
+    @Test fun `TC-UI07 sound off still ticks but stays silent`() = runTest {
+        val (v, fb) = withFeedback(sound = false)
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        assertEquals(1, fb.haptics)
+        assertTrue(fb.sounds.isEmpty())
+    }
+
+    @Test fun `ignored answers give no feedback`() = runTest {
+        val (v, fb) = withFeedback(sound = true)
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() // sheet open: ignored
+        assertEquals(1, fb.haptics)
+        assertEquals(1, fb.sounds.size)
+    }
+
+    @Test fun `toggling sound mid-session silences the next answer`() = runTest {
+        val (v, fb) = withFeedback(sound = true)
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.ToggleSound); idle()
+        v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
+        assertTrue(fb.sounds.isEmpty())
+        assertEquals(1, fb.haptics)
+    }
 }

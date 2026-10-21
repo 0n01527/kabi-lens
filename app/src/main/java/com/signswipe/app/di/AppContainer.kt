@@ -79,6 +79,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val splashMillis: Long = o.splashMillis ?: 1_000L
     val lock = StateLock()
     val images by lazy { AssetImageLoader(app.assets) }
+    val lastResult = com.signswipe.app.ui.session.LastResult()
 
     val settings by lazy {
         SettingsSource(settingsRepo) { LocaleResolver.resolve(null, appLocale.deviceLanguageTags(), content.languages()) }

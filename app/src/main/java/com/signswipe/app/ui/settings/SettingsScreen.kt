@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,7 +68,7 @@ import com.signswipe.core.domain.model.Settings
 import com.signswipe.core.domain.model.Voice
 
 /** Navigation out of the settings screen. */
-data class SettingsNav(val topics: () -> Unit, val chart: () -> Unit, val tutorial: () -> Unit, val credits: () -> Unit)
+data class SettingsNav(val topics: () -> Unit, val chart: () -> Unit, val tutorial: () -> Unit, val credits: () -> Unit, val home: () -> Unit = {})
 
 @Composable
 fun settingsViewModel(): SettingsViewModel {
@@ -101,6 +103,7 @@ fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel())
 
 private enum class Picker { LANG, SIZE, VOICE, RATE, TIME }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SettingsScreen(
     s: SettingsUiState,
@@ -114,6 +117,7 @@ fun SettingsScreen(
     val st = s.settings
     var picker by rememberSaveable { mutableStateOf<Picker?>(null) }
     var resetOpen by rememberSaveable { mutableStateOf(false) }
+    var devOpen by rememberSaveable { mutableStateOf(false) }
     val chevron: @Composable (String?) -> Unit = { v ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (v != null) Text(v, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = Palette.textSub, maxLines = 1)
@@ -169,7 +173,13 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(stringResource(R.string.settings_reset), danger = true, onClick = { resetOpen = true }) { chevron(null) }
                 Divider()
-                Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
+                // Long-press opens the developer menu in debug builds (FR-124).
+                val versionRow = if (com.signswipe.app.dev.DevTools.ENABLED) {
+                    Modifier.combinedClickable(onClick = {}, onLongClick = { devOpen = true }).testTag("row:version")
+                } else {
+                    Modifier
+                }
+                Row(Modifier.fillMaxWidth().then(versionRow).height(56.dp).padding(horizontal = 16.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.settings_version), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     Text(version, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub)
                 }
@@ -193,6 +203,7 @@ fun SettingsScreen(
         )
         null -> Unit
     }
+    if (devOpen) com.signswipe.app.dev.DevTools.Menu(onClose = { devOpen = false }, onSampleLoaded = nav.home)
     if (resetOpen) {
         // DLG-02 (FR-93): saved ☆ signs stay.
         PopDialog(

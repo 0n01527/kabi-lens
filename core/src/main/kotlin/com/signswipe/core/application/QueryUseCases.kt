@@ -80,3 +80,22 @@ class ResetProgress(
         sessions.save(null)
     }
 }
+
+/** FR-124 (debug builds only): replace the learning state with the prototype's sample and skip onboarding. */
+class LoadSampleProgress(
+    private val content: ContentRepository,
+    private val progress: ProgressRepository,
+    private val stats: StatsRepository,
+    private val sessions: SessionRepository,
+    private val flags: com.signswipe.core.port.AppFlagsRepository,
+    private val clock: Clock,
+    private val lock: StateLock,
+) {
+    suspend operator fun invoke() = lock.write {
+        val sample = com.signswipe.core.domain.dev.SampleProgress.build(clock.nowMillis(), clock.zone(), content.signs().map { it.id }.toSet())
+        progress.saveAll(sample.progress)
+        stats.save(sample.stats)
+        sessions.save(null)
+        flags.save(flags.load().copy(onboardingDone = true))
+    }
+}

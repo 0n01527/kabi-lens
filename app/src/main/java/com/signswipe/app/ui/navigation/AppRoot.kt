@@ -144,6 +144,7 @@ private fun AppNavHost(nav: NavHostController) {
                         chart = { nav.navigate(Routes.CHART) },
                         tutorial = { nav.navigate(Routes.onboarding(fromSettings = true)) },
                         credits = { nav.navigate(Routes.CREDITS) },
+                        home = { nav.goTab(Routes.HOME) },
                     ),
                 )
             }

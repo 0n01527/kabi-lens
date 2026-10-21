@@ -127,6 +127,7 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             .popShadow(Dimens.popMd, 18.dp)
             .clip(shape)
             .border(3.dp, Palette.ink, shape)
+            .testTag("tile:${category.key}")
             .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() }),
     ) {
         if (sample != null) AssetImage(sample.image, null, Modifier.fillMaxSize())

@@ -69,7 +69,8 @@ data class Overrides(
 class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     private val app = context.applicationContext
 
-    val clock: Clock = o.clock ?: SystemClockAdapter()
+    val devClock = com.signswipe.app.adapter.system.DevClock(SystemClockAdapter())
+    val clock: Clock = o.clock ?: devClock
     val random: RandomSource = o.random ?: KotlinRandomSource()
     val content: ContentRepository by lazy { o.content ?: AssetContentRepository(app.assets) }
     private val store by lazy { JsonFileStore(File(app.filesDir, "state")) }
@@ -111,5 +112,6 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val syncLanguage by lazy { SyncLanguage(settings, { settingsRepo.load() != null }, content, appLocale, lock) }
     val pronounce by lazy { com.signswipe.core.application.Pronounce(settings, voices, clips, tts, flagsRepo, lock) }
     val runDailyReminder by lazy { com.signswipe.core.application.RunDailyReminder(settings, statsRepo, clock, reminders) }
+    val loadSampleProgress by lazy { com.signswipe.core.application.LoadSampleProgress(content, progressRepo, statsRepo, sessionRepo, flagsRepo, clock, lock) }
     val shouldNotifyToday by lazy { ShouldNotifyToday(statsRepo, clock) }
 }

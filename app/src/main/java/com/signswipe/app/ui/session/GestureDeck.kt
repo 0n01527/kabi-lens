@@ -84,8 +84,11 @@ class DeckController internal constructor(private val reduceMotion: Boolean) {
     val rotation = Animatable(0f)
     val alpha = Animatable(1f)
     val flip = Animatable(0f)
-    /** 0..1: how far the cards behind have been pulled forward. */
-    var pull by mutableFloatStateOf(0f)
+    /** True from the start of a fly-out until the next card arrives: the stack stays pulled forward. */
+    private var flying by mutableStateOf(false)
+
+    /** 0..1: how far the cards behind are pulled forward; follows the card so a settle animates back smoothly. */
+    val pull: Float get() = if (flying) 1f else visuals.progress
     var widthPx by mutableFloatStateOf(1f)
     var density by mutableFloatStateOf(1f)
     var busy by mutableStateOf(false)
@@ -99,20 +102,18 @@ class DeckController internal constructor(private val reduceMotion: Boolean) {
         x.snapTo(dx)
         y.snapTo(dy * 0.3f)
         rotation.snapTo(visuals.rotationDeg)
-        pull = visuals.progress
     }
 
     suspend fun settle() = coroutineScope {
         launch { x.animateTo(0f, tween(300, easing = SettleEasing)) }
         launch { y.animateTo(0f, tween(300, easing = SettleEasing)) }
         launch { rotation.animateTo(0f, tween(300, easing = SettleEasing)) }
-        pull = 0f
     }
 
     /** Fly the card out (260 ms) and pull the stack forward; the caller then commits the answer. */
     suspend fun fly(answer: Answer) = coroutineScope {
         val s = if (answer == Answer.KNOWN) 1f else -1f
-        pull = 1f
+        flying = true
         if (reduceMotion) {
             alpha.animateTo(0f, tween(150))
         } else {
@@ -124,7 +125,7 @@ class DeckController internal constructor(private val reduceMotion: Boolean) {
 
     /** A new top card arrived: enter from behind (normal) or from the side it flew to (after Undo). */
     suspend fun enter(from: EnterFrom) = coroutineScope {
-        pull = 0f
+        flying = false
         alpha.snapTo(1f)
         flip.snapTo(0f)
         if (reduceMotion) {
@@ -154,6 +155,7 @@ class DeckController internal constructor(private val reduceMotion: Boolean) {
 
     /** Puts the card back when the answer was not taken (e.g. ignored while another one was being saved). */
     suspend fun reset() {
+        flying = false
         alpha.snapTo(1f)
         settle()
     }

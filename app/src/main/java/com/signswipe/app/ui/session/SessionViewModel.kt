@@ -51,7 +51,13 @@ sealed interface SessionAction {
 
     /** The answer sheet was closed (Got it / scrim / drag / back). */
     data object SheetClosed : SessionAction
+
+    /** ☆ on the answer sheet. */
+    data object ToggleSave : SessionAction
 }
+
+/** SCR-22: the sign being explained and its ☆ state. */
+data class SheetState(val sign: Sign, val saved: Boolean)
 
 sealed interface SessionEffect {
     data class Praised(val praise: Praise) : SessionEffect
@@ -59,6 +65,7 @@ sealed interface SessionEffect {
     data class Finished(val result: SessionResult) : SessionEffect
     data object Undone : SessionEffect
     data class SoundChanged(val on: Boolean) : SessionEffect
+    data class SavedChanged(val saved: Boolean) : SessionEffect
 
     /** No running session (e.g. it was discarded): leave the screen. */
     data object Missing : SessionEffect
@@ -81,10 +88,14 @@ class SessionViewModel(
     private val updateSettings: UpdateSettings,
     private val lastResult: LastResult,
     private val feedback: com.signswipe.core.port.Feedback? = null,
+    private val signDetail: com.signswipe.core.application.GetSignDetail? = null,
+    private val toggleSaved: com.signswipe.core.application.ToggleSaved? = null,
 ) : ViewModel() {
     private val byId = signs.associateBy { it.id }
     private val _state = MutableStateFlow<SessionUiState?>(null)
     val state: StateFlow<SessionUiState?> = _state.asStateFlow()
+    private val _sheet = MutableStateFlow<SheetState?>(null)
+    val sheet: StateFlow<SheetState?> = _sheet.asStateFlow()
     private val effects = Channel<SessionEffect>(Channel.BUFFERED)
     val effect = effects.receiveAsFlow()
     private var settings: Settings? = null
@@ -123,8 +134,15 @@ class SessionViewModel(
             SessionAction.SheetClosed -> act {
                 if (!awaitingSheet) return@act
                 awaitingSheet = false
+                _sheet.value = null
                 // Note: GetActiveSession discards finished sessions, so the finished case must not go through it.
                 if (finishAfterSheet) finishNow() else active.invoke()?.let(::publish)
+            }
+            SessionAction.ToggleSave -> act {
+                val sh = _sheet.value ?: return@act
+                val now = toggleSaved?.invoke(sh.sign.id) ?: return@act
+                if (_sheet.value?.sign?.id == sh.sign.id) _sheet.value = sh.copy(saved = now)
+                effects.send(SessionEffect.SavedChanged(now))
             }
         }
     }
@@ -135,11 +153,13 @@ class SessionViewModel(
         // FR-29: haptic tick always, blip only with sound on.
         feedback?.haptic()
         if (settings?.sound == true) feedback?.sound(if (a == Answer.KNOWN) com.signswipe.core.port.SoundCue.KNOWN else com.signswipe.core.port.SoundCue.UNKNOWN)
-        if (a == Answer.UNKNOWN) {
-            // FR-29: the answer sheet opens; the next card (or the result) follows when it closes.
+        val missed = if (a == Answer.UNKNOWN) byId[out.answeredId] else null
+        if (missed != null) {
+            // FR-29/40: the answer sheet opens; the next card (or the result) follows when it closes.
             awaitingSheet = true
             finishAfterSheet = out.finished
             if (!out.finished) publish(out.session)
+            _sheet.value = SheetState(missed, signDetail?.invoke(missed.id)?.progress?.saved ?: false)
             effects.send(SessionEffect.OpenSheet(out.answeredId))
             return
         }

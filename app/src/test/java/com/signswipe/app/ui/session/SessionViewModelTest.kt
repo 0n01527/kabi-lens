@@ -158,4 +158,62 @@ class SessionViewModelTest {
         assertTrue(fb.sounds.isEmpty())
         assertEquals(1, fb.haptics)
     }
+
+    private fun withSheet(): SessionViewModel =
+        SessionViewModel(app.content.signs(), app.activeSession, app.answer, app.peek, app.undo, app.finish, app.settings, app.updateSettings, last, null, app.signDetail, app.toggleSaved)
+
+    @Test fun `FR-40 not yet fills the sheet with the missed sign and closing clears it`() = runTest {
+        val v = withSheet()
+        app.startSession(); v.load(); idle()
+        val first = v.state.value!!.top.sign
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        assertEquals(SheetState(first, saved = false), v.sheet.value)
+        v.onAction(SessionAction.SheetClosed); idle()
+        assertEquals(null, v.sheet.value)
+    }
+
+    @Test fun `FR-41 star toggles the saved state with a toast effect`() = runTest {
+        val v = withSheet()
+        app.startSession(); v.load(); idle()
+        val id = v.state.value!!.top.sign.id
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        v.onAction(SessionAction.ToggleSave); idle()
+        assertTrue(v.sheet.value!!.saved)
+        assertTrue(app.progressRepo.loadAll()[id]!!.saved)
+        v.onAction(SessionAction.ToggleSave); idle()
+        assertFalse(v.sheet.value!!.saved)
+        val effects = mutableListOf<SessionEffect>()
+        repeat(3) { effects += v.effect.first() }
+        assertEquals(listOf(SessionEffect.SavedChanged(true), SessionEffect.SavedChanged(false)), effects.drop(1))
+    }
+
+    @Test fun `a sign saved earlier shows a filled star`() = runTest {
+        val v = withSheet()
+        app.startSession(); v.load(); idle()
+        app.toggleSaved(v.state.value!!.top.sign.id)
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
+        assertTrue(v.sheet.value!!.saved)
+    }
+
+    @Test fun `star without an open sheet does nothing`() = runTest {
+        val v = withSheet()
+        app.startSession(); v.load(); idle()
+        v.onAction(SessionAction.ToggleSave); idle()
+        assertTrue(app.progressRepo.loadAll().values.none { it.saved })
+    }
+
+    @Test fun `FR-42 not yet on the last card shows the sheet, then the result`() = runTest {
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        val v = withSheet()
+        app.startSession(); v.load(); idle()
+        repeat(4) { v.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() }
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle() // comes back once at the end
+        v.onAction(SessionAction.SheetClosed); idle()
+        v.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle() // second miss: the round is over
+        assertNotNull(v.sheet.value)
+        assertEquals(null, last.value)
+        v.onAction(SessionAction.SheetClosed); idle()
+        assertNotNull(last.value)
+        assertEquals(null, v.sheet.value)
+    }
 }

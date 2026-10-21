@@ -44,6 +44,9 @@ object Palette {
     val scrim = Color(0x73000000)
     val stampYes = Color(0xFF059669)
     val stampNo = Color(0xFFE11D48)
+    val tagFill = Color(0xFFECFDF5)
+    val tagLine = Color(0xFF6EE7B7)
+    val jamoFill = Color(0xFFECFEFF)
 }
 
 object Dimens {

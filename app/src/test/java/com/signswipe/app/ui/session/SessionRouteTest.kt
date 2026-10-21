@@ -116,6 +116,40 @@ class SessionRouteTest {
         compose.onRoot().performKeyInput { pressKey(Key.Z) }
         compose.waitUntil(3_000) { index() == 0 }
         compose.onRoot().performKeyInput { pressKey(Key.DirectionLeft) }
-        compose.waitUntil(3_000) { index() == 1 } // not-yet goes on once the (Phase 18) sheet closes
+        compose.waitUntil(3_000) { index() == 1 }
+    }
+
+    @Test fun `TC-UI10 not yet opens the sheet, star toasts, got it moves on`() {
+        show()
+        compose.onNodeWithTag("btn:no").performClick()
+        compose.waitUntil(3_000) { compose.onAllTag("sheet") }
+        compose.onNodeWithTag("btn:star").performClick()
+        compose.waitUntil(3_000) { toast.message == "Saved ⭐" }
+        compose.onNodeWithTag("btn:gotIt").performClick()
+        compose.waitUntil(3_000) { !compose.onAllTag("sheet") }
+        assertEquals(1, index())
+        compose.onNodeWithTag("btn:yes").performClick()
+        compose.waitUntil(3_000) { index() == 2 }
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun `sheet keys - arrows wait, Enter closes`() {
+        show()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionLeft) }
+        compose.waitUntil(3_000) { compose.onAllTag("sheet") }
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionRight) }
+        compose.waitForIdle()
+        assertEquals(1, index())
+        compose.onRoot().performKeyInput { pressKey(Key.Enter) }
+        compose.waitUntil(3_000) { !compose.onAllTag("sheet") }
+    }
+
+    @Test fun `back on the sheet closes it instead of asking to quit`() {
+        show()
+        compose.onNodeWithTag("btn:no").performClick()
+        compose.waitUntil(3_000) { compose.onAllTag("sheet") }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitUntil(3_000) { !compose.onAllTag("sheet") }
+        compose.onNodeWithText("Quit this session?").assertDoesNotExist()
     }
 }

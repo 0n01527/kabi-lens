@@ -48,4 +48,12 @@ class CoreScreensShots : Shots() {
             GestureDeck(st, deck, {}, {})
         }
     }
+
+    @Test fun answerSheet() = render("22-answer-sheet", settle = 900) {
+        val sign = signs.first { "약" in it.hangul }
+        androidx.compose.foundation.layout.Box {
+            SessionScreen(session(false), {}, {})
+            com.signswipe.app.ui.answer.AnswerSheet(sign, saved = true, showReading = true, onClose = {}, onToggleSave = {}, onOpenPhoto = {})
+        }
+    }
 }

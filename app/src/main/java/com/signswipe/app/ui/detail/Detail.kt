@@ -113,13 +113,13 @@ class DetailViewModel(
     }
 
     fun toggleStar() {
-        val cur = _state.value ?: return
-        if (busy) return
+        if (_state.value == null || busy) return
         busy = true
         viewModelScope.launch {
             try {
                 val now = toggleSaved(id)
-                _state.value = cur.copy(detail = cur.detail.copy(progress = cur.detail.progress.copy(saved = now)))
+                // Copy from the latest state: a voice pick may have changed the settings meanwhile.
+                _state.value = _state.value?.let { it.copy(detail = it.detail.copy(progress = it.detail.progress.copy(saved = now))) }
                 effects.send(DetailEffect.SavedChanged(now))
             } finally {
                 busy = false

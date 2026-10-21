@@ -57,6 +57,7 @@ import com.signswipe.app.ui.components.StreakPill
 import com.signswipe.app.ui.components.TopBar
 import com.signswipe.app.ui.navigation.LocalAppContainer
 import com.signswipe.app.ui.navigation.LocalToast
+import com.signswipe.app.ui.components.StatTile
 import com.signswipe.app.ui.onboarding.CategoryTile
 import com.signswipe.app.ui.theme.Dimens
 import com.signswipe.app.ui.theme.Palette
@@ -124,9 +125,9 @@ fun HomeScreen(
             }
             SectionHeader(stringResource(R.string.home_progress))
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Stat(Icons.Rounded.Verified, Palette.known, s.overall.mastered, stringResource(R.string.stat_mastered), Modifier.weight(1f))
-                Stat(Icons.Rounded.School, Palette.brand, s.overall.learning, stringResource(R.string.stat_learning), Modifier.weight(1f))
-                Stat(Icons.Rounded.AutoAwesome, Palette.amber, s.overall.fresh, stringResource(R.string.stat_new), Modifier.weight(1f))
+                StatTile(Icons.Rounded.Verified, Palette.known, s.overall.mastered, stringResource(R.string.stat_mastered), Modifier.weight(1f))
+                StatTile(Icons.Rounded.School, Palette.brand, s.overall.learning, stringResource(R.string.stat_learning), Modifier.weight(1f))
+                StatTile(Icons.Rounded.AutoAwesome, Palette.amber, s.overall.fresh, stringResource(R.string.stat_new), Modifier.weight(1f))
             }
             SectionHeader(stringResource(R.string.home_byTopic), action = stringResource(R.string.home_seeAll), onAction = onSeeAll)
             Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -207,25 +208,6 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
             }
             Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
             Text(sub, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
-
-@Composable
-private fun Stat(icon: ImageVector, tint: Color, value: Int, label: String, modifier: Modifier) {
-    Row(
-        modifier
-            .popShadow(Dimens.popSm, 16.dp)
-            .background(Palette.surface, RoundedCornerShape(16.dp))
-            .border(Dimens.border, Palette.ink, RoundedCornerShape(16.dp))
-            .padding(horizontal = 8.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
-        Column(Modifier.weight(1f)) {
-            Text("$value", style = MaterialTheme.typography.titleMedium)
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

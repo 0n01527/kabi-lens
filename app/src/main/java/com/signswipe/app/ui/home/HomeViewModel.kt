@@ -1,0 +1,64 @@
+package com.signswipe.app.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.signswipe.app.R
+import com.signswipe.app.ui.common.UiText
+import com.signswipe.core.application.GetHomeSummary
+import com.signswipe.core.application.StartSession
+import com.signswipe.core.domain.model.SessionMode
+import com.signswipe.core.domain.stats.HomeSummary
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+
+sealed interface HomeAction {
+    data object Primary : HomeAction
+    data class Topic(val category: com.signswipe.core.domain.model.Category) : HomeAction
+    data object StreakTip : HomeAction
+}
+
+sealed interface HomeEffect {
+    data object OpenSession : HomeEffect
+    data class Toast(val text: UiText) : HomeEffect
+}
+
+/** SCR-10 (FR-10~16). */
+class HomeViewModel(private val summary: GetHomeSummary, private val startSession: StartSession) : ViewModel() {
+    private val _state = MutableStateFlow<HomeSummary?>(null)
+    val state: StateFlow<HomeSummary?> = _state.asStateFlow()
+    private val effects = Channel<HomeEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+    private var busy = false
+
+    fun refresh() {
+        viewModelScope.launch { _state.value = summary() }
+    }
+
+    fun onAction(a: HomeAction) {
+        when (a) {
+            HomeAction.StreakTip -> effects.trySend(HomeEffect.Toast(UiText.res(R.string.home_streakTip)))
+            HomeAction.Primary -> when (_state.value?.hero) {
+                is com.signswipe.core.domain.stats.HeroMode.Continue -> effects.trySend(HomeEffect.OpenSession)
+                is com.signswipe.core.domain.stats.HeroMode.Practice -> start(SessionMode.Practice)
+                else -> start(SessionMode.Normal)
+            }
+            is HomeAction.Topic -> start(SessionMode.Topic(a.category))
+        }
+    }
+
+    private fun start(mode: SessionMode) {
+        if (busy) return
+        busy = true
+        viewModelScope.launch {
+            try {
+                if (startSession(mode) != null) effects.send(HomeEffect.OpenSession) else effects.send(HomeEffect.Toast(UiText.res(R.string.toast_nothing)))
+            } finally {
+                busy = false
+            }
+        }
+    }
+}

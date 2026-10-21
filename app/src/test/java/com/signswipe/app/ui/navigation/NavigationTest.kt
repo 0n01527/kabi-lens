@@ -63,4 +63,24 @@ class NavigationTest {
         compose.runOnUiThread { nav.popBackStack() }
         compose.onNodeWithTag("screen:home").assertExists()
     }
+
+    @Config(qualifiers = "w360dp-h780dp")
+    @Test fun `SCR-20 to SCR-24 - finishing a session shows the result, continue returns home`() {
+        val t = com.signswipe.app.testing.TestContainer()
+        t.settings.value = com.signswipe.core.domain.model.Settings(lang = com.signswipe.core.domain.model.Lang.EN, sessionSize = 5)
+        kotlinx.coroutines.runBlocking { t.container.startSession() }
+        compose.setContent { AppRoot(t.container) }
+        fun has(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+        compose.waitUntil(5_000) { has("screen:home") }
+        compose.onNodeWithText("CONTINUE").performClick()
+        compose.waitUntil(3_000) { has("screen:session") }
+        repeat(5) { i ->
+            compose.onNodeWithTag("btn:yes").performClick()
+            compose.waitUntil(3_000) { has("screen:result") || t.session.value?.index == i + 1 }
+        }
+        compose.waitUntil(3_000) { has("screen:result") }
+        compose.onNodeWithText("Session complete!").assertExists()
+        compose.onNodeWithText("CONTINUE").performClick()
+        compose.waitUntil(3_000) { has("screen:home") }
+    }
 }

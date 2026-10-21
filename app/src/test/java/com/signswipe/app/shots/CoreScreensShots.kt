@@ -76,4 +76,9 @@ class CoreScreensShots : Shots() {
             )
         }
     }
+
+    @Test fun result() = render("24-result", settle = 1_200) {
+        val r = com.signswipe.core.domain.model.SessionResult(7, 3, 1, 4, signs.take(3).map { it.id }, true, 3)
+        com.signswipe.app.ui.result.ResultScreen(r, signs.associateBy { it.id }, {}, {}, {})
+    }
 }

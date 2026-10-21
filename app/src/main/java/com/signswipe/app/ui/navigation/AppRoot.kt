@@ -37,6 +37,7 @@ import com.signswipe.app.ui.components.ToastHost
 import com.signswipe.app.ui.components.ToastState
 import com.signswipe.app.ui.splash.SplashRoute
 import com.signswipe.app.ui.onboarding.CategoriesRoute
+import com.signswipe.app.ui.home.HomeRoute
 import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
 import com.signswipe.app.ui.theme.dottedBackground
@@ -96,7 +97,9 @@ private fun AppNavHost(nav: NavHostController) {
                 }
             })
         }
-        composable(Routes.HOME) { TabScreen(nav, Routes.HOME) { Placeholder(Routes.HOME) } }
+        composable(Routes.HOME) {
+            TabScreen(nav, Routes.HOME) { HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }) }
+        }
         composable(Routes.SESSION) { Placeholder(Routes.SESSION) }
         composable(Routes.RESULT) { Placeholder(Routes.RESULT) }
         composable(Routes.SAVED) { TabScreen(nav, Routes.SAVED) { Placeholder(Routes.SAVED) } }

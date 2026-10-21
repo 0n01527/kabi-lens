@@ -27,6 +27,8 @@ import com.signswipe.app.R
 import com.signswipe.app.ui.components.DialogButton
 import com.signswipe.app.ui.components.PopDialog
 import com.signswipe.app.ui.components.PopStyle
+import com.signswipe.app.ui.answer.AnswerSheet
+import com.signswipe.app.ui.answer.FullPhoto
 import com.signswipe.app.ui.navigation.LocalAppContainer
 import com.signswipe.app.ui.navigation.LocalToast
 import com.signswipe.core.domain.model.Answer
@@ -40,11 +42,13 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
         initializer {
             SessionViewModel(
                 c.content.signs(), c.activeSession, c.answerCard, c.peekCard, c.undo, c.finishSession, c.settings, c.updateSettings, c.lastResult,
-                c.feedback,
+                c.feedback, c.signDetail, c.toggleSaved,
             )
         }
     })
     val state by vm.state.collectAsStateWithLifecycle()
+    val sheet by vm.sheet.collectAsStateWithLifecycle()
+    var photoOpen by rememberSaveable { mutableStateOf(false) }
     val finished by rememberUpdatedState(onFinished)
     val close by rememberUpdatedState(onClose)
     val toast = LocalToast.current
@@ -60,8 +64,8 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 is SessionEffect.Praised -> praise = PraiseShot(praiseText(res, e.praise), (praise?.id ?: 0) + 1)
                 SessionEffect.Undone -> toast.show(res.getString(R.string.toast_undone))
                 is SessionEffect.SoundChanged -> toast.show(res.getString(if (e.on) R.string.toast_soundOn else R.string.toast_soundOff))
-                // The answer sheet arrives in Phase 18; until then the flow just moves on.
-                is SessionEffect.OpenSheet -> vm.onAction(SessionAction.SheetClosed)
+                is SessionEffect.SavedChanged -> toast.show(res.getString(if (e.saved) R.string.toast_saved else R.string.toast_unsaved))
+                is SessionEffect.OpenSheet -> Unit // the sheet follows vm.sheet; audio auto-play hooks in here (Phase 19)
             }
         }
     }
@@ -79,7 +83,14 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 .fillMaxSize()
                 .focusRequester(focus)
                 .focusable()
-                .onPreviewKeyEvent { ev -> !quitOpen && SessionKeys.handle(ev, fly) { vm.onAction(it) } },
+                .onPreviewKeyEvent { ev ->
+                    when {
+                        quitOpen || photoOpen -> false
+                        // HTML: Enter/Escape close the answer sheet; other keys wait until it is closed.
+                        sheet != null -> SessionKeys.handleSheet(ev) { vm.onAction(SessionAction.SheetClosed) }
+                        else -> SessionKeys.handle(ev, fly) { vm.onAction(it) }
+                    }
+                },
         ) {
             SessionScreen(
                 st,
@@ -92,7 +103,17 @@ fun SessionRoute(onFinished: () -> Unit, onClose: () -> Unit) {
                 deck = { GestureDeck(st, deck, onAnswer = { vm.onAction(SessionAction.Swiped(it)) }, onFlip = { vm.onAction(SessionAction.Flip) }) },
             )
             PraiseFlash(praise)
+            sheet?.let { sh ->
+                AnswerSheet(
+                    sh.sign, sh.saved, st.settings.showReading,
+                    onClose = { vm.onAction(SessionAction.SheetClosed) },
+                    onToggleSave = { vm.onAction(SessionAction.ToggleSave) },
+                    onOpenPhoto = { photoOpen = true },
+                )
+                if (photoOpen) FullPhoto(sh.sign) { photoOpen = false }
+            }
         }
+        LaunchedEffect(sheet == null) { if (sheet == null) photoOpen = false }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     }
     if (quitOpen) {

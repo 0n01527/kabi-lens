@@ -96,5 +96,12 @@ object SessionKeys {
         return true
     }
 
+    /** While the answer sheet is open: Enter or Escape closes it; everything else is swallowed. */
+    fun handleSheet(ev: KeyEvent, close: () -> Unit): Boolean {
+        if (ev.key != Key.Enter && ev.key != Key.Escape && ev.key != Key.NumPadEnter) return ev.key in KEYS
+        if (ev.type == KeyEventType.KeyDown && ev.nativeKeyEvent.repeatCount == 0) close()
+        return true
+    }
+
     private val KEYS = setOf(Key.DirectionRight, Key.DirectionLeft, Key.Spacebar, Key.Z, Key.Backspace)
 }

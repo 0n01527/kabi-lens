@@ -39,7 +39,7 @@ class NavigationTest {
         compose.mainClock.advanceTimeBy(1_200)
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(500)
-        compose.onNodeWithTag("placeholder:onboarding").assertExists()
+        compose.onNodeWithTag("screen:onboarding").assertExists()
     }
 
     @Test fun `TC-UI01 returning user goes to home with tabs`() {

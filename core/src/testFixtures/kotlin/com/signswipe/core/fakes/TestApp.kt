@@ -56,4 +56,5 @@ class TestApp(
     val updateSettings = UpdateSettings(settings, content, reminders, appLocale, lock)
     val syncLanguage = SyncLanguage(settings, { settingsRepo.value != null }, content, appLocale, lock)
     val shouldNotifyToday = ShouldNotifyToday(statsRepo, clock)
+    val runDailyReminder = com.signswipe.core.application.RunDailyReminder(settings, statsRepo, clock, reminders)
 }

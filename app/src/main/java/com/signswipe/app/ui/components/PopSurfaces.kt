@@ -181,7 +181,7 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
 @Composable
 fun EmptyState(emoji: String, title: String?, body: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(emoji, style = MaterialTheme.typography.displayLarge)
+        if (emoji.isNotBlank()) Text(emoji, style = MaterialTheme.typography.displayLarge)
         if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Text(body, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, textAlign = TextAlign.Center)
         if (action != null) Box(Modifier.padding(top = 12.dp)) { action() }

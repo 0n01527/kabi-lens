@@ -81,4 +81,16 @@ class CoreScreensShots : Shots() {
         val r = com.signswipe.core.domain.model.SessionResult(7, 3, 1, 4, signs.take(3).map { it.id }, true, 3)
         com.signswipe.app.ui.result.ResultScreen(r, signs.associateBy { it.id }, {}, {}, {})
     }
+
+    @Test fun saved() = render("30-saved") {
+        val list = com.signswipe.core.domain.stats.SavedList(signs.take(5), true)
+        com.signswipe.app.ui.saved.SavedScreen(com.signswipe.app.ui.saved.SavedUiState(null, com.signswipe.core.domain.stats.SavedSort.RECENT, list), {}, {}, {}, {})
+    }
+
+    @Test fun detail() = render("31-detail") {
+        val sign = signs.first { it.hangul == "약국" }
+        val p = com.signswipe.core.domain.model.CardProgress(box = 2, next = 0, seen = 4, known = 3, unknown = 1, saved = true)
+        val d = com.signswipe.core.domain.stats.SignDetail(sign, p, com.signswipe.core.domain.stats.NextReview.On(java.time.LocalDate.of(2026, 10, 24)))
+        com.signswipe.app.ui.detail.DetailScreen(com.signswipe.app.ui.detail.DetailUiState(d, Settings(lang = Lang.EN)), {}, {})
+    }
 }

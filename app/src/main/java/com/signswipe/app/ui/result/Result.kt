@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -241,10 +242,15 @@ private class Piece(val x: Float, val delay: Float, val duration: Float, val col
 /** FR-50: 46 pieces falling for 0.7–1.2 s (delay up to 0.3 s); skipped with reduced motion. */
 @Composable
 private fun Confetti() {
-    if (rememberReducedMotion()) return
+    // Plays once per result: not again after rotation or coming back from a sign detail.
+    var played by rememberSaveable { mutableStateOf(false) }
+    if (rememberReducedMotion() || played) return
     val pieces = remember { List(46) { i -> Piece(Random.nextFloat(), Random.nextFloat() * 0.3f, 0.7f + Random.nextFloat() * 0.5f, CONFETTI[i % 6], Random.nextFloat() * 360f) } }
     val t = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { t.animateTo(1.6f, tween(1_600, easing = LinearEasing)) }
+    LaunchedEffect(Unit) {
+        t.animateTo(1.6f, tween(1_600, easing = LinearEasing))
+        played = true
+    }
     if (t.value >= 1.6f) return
     Canvas(Modifier.fillMaxSize().testTag("confetti")) {
         val w = 9.dp.toPx()

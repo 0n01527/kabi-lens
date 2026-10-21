@@ -71,7 +71,7 @@ import com.signswipe.core.domain.stats.WeekDay
 @Composable
 fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
     val c = LocalAppContainer.current
-    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession) } })
+    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession) } })
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val signs = androidx.compose.runtime.remember(c) { c.content.signs().associateBy { it.id } }

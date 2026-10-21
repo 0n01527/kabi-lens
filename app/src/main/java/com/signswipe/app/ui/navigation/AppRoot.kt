@@ -36,6 +36,8 @@ import com.signswipe.app.ui.components.TabItem
 import com.signswipe.app.ui.components.ToastHost
 import com.signswipe.app.ui.components.ToastState
 import com.signswipe.app.ui.splash.SplashRoute
+import com.signswipe.app.ui.onboarding.CategoriesRoute
+import com.signswipe.app.ui.onboarding.OnboardingRoute
 import com.signswipe.app.ui.theme.SignSwipeTheme
 import com.signswipe.app.ui.theme.dottedBackground
 
@@ -77,8 +79,23 @@ private fun AppNavHost(nav: NavHostController) {
         composable(
             "${Routes.ONBOARDING}?fromSettings={fromSettings}",
             arguments = listOf(navArgument("fromSettings") { type = NavType.BoolType; defaultValue = false }),
-        ) { Placeholder(Routes.ONBOARDING) }
-        composable(Routes.CATEGORIES) { Placeholder(Routes.CATEGORIES) }
+        ) { entry ->
+            val fromSettings = entry.arguments?.getBoolean("fromSettings") ?: false
+            OnboardingRoute(onFinish = {
+                if (fromSettings) {
+                    nav.popBackStack()
+                } else {
+                    nav.navigate(Routes.CATEGORIES) { popUpTo(Routes.ONBOARDING + "?fromSettings={fromSettings}") { inclusive = true } }
+                }
+            })
+        }
+        composable(Routes.CATEGORIES) {
+            CategoriesRoute(onStarted = { started ->
+                nav.navigate(if (started) Routes.SESSION else Routes.HOME) {
+                    popUpTo(Routes.CATEGORIES) { inclusive = true }
+                }
+            })
+        }
         composable(Routes.HOME) { TabScreen(nav, Routes.HOME) { Placeholder(Routes.HOME) } }
         composable(Routes.SESSION) { Placeholder(Routes.SESSION) }
         composable(Routes.RESULT) { Placeholder(Routes.RESULT) }

@@ -90,7 +90,8 @@ fun AnswerSheet(
     onClose: () -> Unit,
     onToggleSave: () -> Unit,
     onOpenPhoto: () -> Unit,
-    audio: @Composable () -> Unit = {},
+    speak: @Composable () -> Unit = {},
+    voices: @Composable () -> Unit = {},
 ) {
     val close by rememberUpdatedState(onClose)
     var closing by remember(sign.id) { mutableStateOf(false) }
@@ -212,7 +213,7 @@ fun AnswerSheet(
                         .verticalScroll(rememberScrollState())
                         .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
                 ) {
-                    AnswerBody(sign, showReading, saved = saved, onToggleSave = onToggleSave, audio = audio)
+                    AnswerBody(sign, showReading, saved = saved, onToggleSave = onToggleSave, speak = speak, voices = voices)
                 }
                 Box(
                     Modifier

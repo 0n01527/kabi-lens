@@ -136,3 +136,7 @@ dependencies {
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
 }
+
+// Compose UI tests need ComponentActivity from the debug-only ui-test-manifest, so they cannot run
+// against the release variant. Unit tests run on debug; release is checked by assembleRelease (R8).
+tasks.configureEach { if (name == "testReleaseUnitTest") enabled = false }

@@ -90,7 +90,7 @@ fun SpeakButton(playing: Boolean, onClick: () -> Unit, modifier: Modifier = Modi
                 .offset(y = sink)
                 .popShadow(Dimens.popSm - sink, radius)
                 .background(Palette.brand, RoundedCornerShape(radius))
-                .border(Dimens.border, Palette.ink, RoundedCornerShape(radius)),
+                .border(Dimens.border, Palette.outline, RoundedCornerShape(radius)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, tint = Palette.ink, modifier = Modifier.size(if (small) 26.dp else 32.dp).scale(pulse))
@@ -127,10 +127,10 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                 Modifier
                     .testTag("voice:${o.voice.key}")
                     .then(if (o.available) Modifier.popShadow(Dimens.popSm, 12.dp) else Modifier.alpha(0.45f))
-                    .background(if (on) Palette.known else Palette.surface, shape)
+                    .background(if (on) Palette.brand else Palette.surface, shape)
                     .then(
                         if (o.available) {
-                            Modifier.border(2.dp, Palette.ink, shape)
+                            Modifier.border(2.dp, Palette.outline, shape)
                         } else {
                             Modifier.dashedBorder(shape)
                         },
@@ -142,7 +142,7 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = Palette.ink)
-                Text(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.knownText else Palette.textSub)
+                Text(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.brandDark else Palette.textSub)
             }
         }
     }
@@ -153,7 +153,7 @@ private fun Modifier.dashedBorder(shape: RoundedCornerShape): Modifier = drawWit
     val stroke = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
     onDrawWithContent {
         drawContent()
-        drawOutline(outline, Palette.ink, style = stroke)
+        drawOutline(outline, Palette.outline, style = stroke)
     }
 }
 

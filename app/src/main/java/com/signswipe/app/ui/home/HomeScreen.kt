@@ -160,10 +160,10 @@ fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
                         .then(
                             if (d.isToday && !d.done) {
                                 Modifier.drawBehind {
-                                    drawCircle(Palette.ink, style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
+                                    drawCircle(Palette.outline, style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
                                 }
                             } else {
-                                Modifier.border(2.dp, Palette.ink, CircleShape)
+                                Modifier.border(2.dp, Palette.outline, CircleShape)
                             },
                         )
                         .testTag("day:$i:${if (d.done) "done" else if (d.isToday) "today" else "none"}"),
@@ -178,7 +178,7 @@ fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
 private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
     val shape = RoundedCornerShape(Dimens.cardRadius)
     val imgs = s.previews.mapNotNull { signs[it] }
-    Box(modifier.fillMaxWidth().height(250.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(3.dp, Palette.ink, shape).background(Palette.ink)) {
+    Box(modifier.fillMaxWidth().height(250.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(2.dp, Palette.outline, shape).background(Palette.ink)) {
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             imgs.getOrNull(0)?.let { AssetImage(it.image, null, Modifier.weight(2f).fillMaxHeight()) }
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -193,7 +193,7 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
                 style = MaterialTheme.typography.labelMedium,
                 color = Palette.ink,
                 modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).popShadow(Dimens.popSm, 10.dp)
-                    .background(Palette.known, RoundedCornerShape(10.dp)).border(2.dp, Palette.ink, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
+                    .background(Palette.known, RoundedCornerShape(10.dp)).border(2.dp, Palette.outline, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
             )
         }
         Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {

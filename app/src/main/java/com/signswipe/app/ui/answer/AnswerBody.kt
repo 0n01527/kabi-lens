@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -118,17 +119,20 @@ fun AnswerBody(
 @Composable
 private fun Syllable(ch: String, on: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(10.dp)
-    Text(
-        ch,
-        style = MaterialTheme.typography.displayLarge.copy(fontSize = 44.sp, lineHeight = 52.sp),
-        modifier = Modifier
+    // The block keeps a 48dp touch target (NFR-04) even with the lighter, smaller glyph.
+    androidx.compose.foundation.layout.Box(
+        Modifier
             .testTag("syl:$ch")
             .semantics { selected = on }
             .clickable(role = Role.Button, onClick = onClick)
             .background(if (on) Palette.brandSoft else Palette.surface, shape)
-            .border(2.dp, Palette.ink, shape)
-            .padding(start = 4.dp, end = 4.dp, bottom = 2.dp),
-    )
+            .border(2.dp, Palette.outline, shape)
+            .defaultMinSize(minWidth = 48.dp, minHeight = 52.dp)
+            .padding(horizontal = 6.dp),
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        Text(ch, style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 42.sp, fontWeight = FontWeight.Bold))
+    }
 }
 
 /** "약 = ㅇ + ㅑ + ㄱ", or the hint until a block is tapped. */
@@ -147,12 +151,12 @@ private fun JamoLine(syllable: String?) {
             if (i > 0) Text(" + ", style = MaterialTheme.typography.titleMedium, color = Palette.textSub, modifier = Modifier.align(Alignment.CenterVertically))
             Text(
                 j,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.Black),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
                 color = Palette.brandDark,
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
                     .background(Palette.jamoFill, RoundedCornerShape(10.dp))
-                    .border(2.dp, Palette.ink, RoundedCornerShape(10.dp))
+                    .border(2.dp, Palette.outline, RoundedCornerShape(10.dp))
                     .padding(horizontal = 8.dp),
             )
         }

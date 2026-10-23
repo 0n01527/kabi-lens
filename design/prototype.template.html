@@ -490,6 +490,42 @@ a{color:var(--brandDk)}
 .vswitch button:active{transform:translateY(3px);box-shadow:none}
 .vswitch button[disabled]{opacity:.45;box-shadow:none;border-style:dashed}
 .ans-sub+.vswitch{justify-content:flex-start;margin-top:10px}
+
+/* =========================================================
+   v1.1 polish — pastel sky accent, cleaner outlines, calmer Hangul
+   (feedback: Korean text too big/heavy, colours too plain, outlines rough, switch knob off-size)
+   ========================================================= */
+:root{
+  --brand:#8FD3F8; --brandDk:#1F78B4; --brandSoft:#DDF1FD;
+  --bg:#EEF8FE; --bg2:#E3F2FC; --stage:#EEF8FE;
+  --outline:#2B3D5C;
+  --pop-sm:0 2px 0 0 var(--outline); --pop-md:0 4px 0 0 var(--outline);
+  --dots:radial-gradient(rgba(137,191,224,.20) 1.2px,transparent 1.2px);
+}
+.btn3d,.iconbtn,.pill,.face,.badge,.speak,.act .circle,.sheet,.syl,.jamo .j,.dialog,.dialog .opt,.card,.stat,.set-group,.frow,.jcell,.chip,.hero,.thumb,.ctile,.done-badge,.week i,.rtile,.tabs button.on,.seg,.switch,.switch::after,.vswitch button,.collage .ph,.demo .ph,.logo,.ob-dots i{border-color:var(--outline)!important}
+.btn3d,.act .circle,.face,.speak,.dialog,.syl{border-width:2px}
+.card,.stat,.set-group,.frow,.jcell,.hero,.thumb,.ctile,.rtile{border-width:2px!important}
+.chip,.vswitch button,.badge,.iconbtn,.pill{border-width:1.5px}
+.btn3d:active{transform:translateY(4px)}
+/* selected states: pastel sky instead of mint */
+.chip.on,.dialog .opt.on{background:var(--brandSoft);color:var(--brandDk)}
+.tabs button.on{background:var(--brandSoft)}
+.seg button.on,.vswitch button.on{background:var(--brand);color:#0F172A}
+.vswitch button.on small{color:var(--brandDk)}
+.ob-dots i.on{background:var(--brand)}
+.ctile.on{outline-color:var(--brand)} .ctile.on .chk{background:var(--brand)}
+.btn3d.blue{--c:var(--brand)}
+/* Korean text: bold (700), a step smaller */
+.face.back .bigko{font-weight:700;font-size:44px}
+.face.back .bigko.sm{font-size:34px}
+.ans-ko{font-weight:700;font-size:34px}
+.thumb .t b{font-weight:700;font-size:19px}
+.jcell b,.frow b{font-weight:700;font-size:24px}
+.jamo .j{font-weight:700;font-size:18px}
+/* switch: 46x28 track, 20px knob kept 4px inside the track */
+.switch{width:46px;height:28px;border-radius:14px;border:1.5px solid var(--outline);background:var(--line)}
+.switch::after{left:2.5px;top:2.5px;width:20px;height:20px;border-radius:10px;border:1.5px solid var(--outline);box-sizing:border-box;box-shadow:none}
+.switch.on{background:var(--brand)} .switch.on::after{transform:translateX(18px)}
 </style>
 </head>
 <body>

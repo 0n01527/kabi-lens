@@ -116,13 +116,13 @@ fun ChartScreen(chart: HangulChart, onBack: () -> Unit, onSay: (String) -> Unit)
                             .testTag("jamo:${cell.jamo}")
                             .popShadow(Dimens.popSm, 16.dp)
                             .background(Palette.surface, RoundedCornerShape(16.dp))
-                            .border(Dimens.border, Palette.ink, RoundedCornerShape(16.dp))
+                            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
                             .semantics(mergeDescendants = true) { contentDescription = "${cell.jamo}, ${cell.say}, $reading" }
                             .clickable(role = Role.Button) { onSay(cell.say) },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text(cell.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, fontWeight = FontWeight.Black, lineHeight = 31.sp))
+                        Text(cell.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 28.sp))
                         Text(reading, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp), color = Palette.textSub, maxLines = 1, textAlign = TextAlign.Center)
                     }
                 }
@@ -143,14 +143,14 @@ fun ChartScreen(chart: HangulChart, onBack: () -> Unit, onSay: (String) -> Unit)
                             .testTag("final:${row.jamo}")
                             .popShadow(Dimens.popSm, 16.dp)
                             .background(Palette.surface, RoundedCornerShape(16.dp))
-                            .border(Dimens.border, Palette.ink, RoundedCornerShape(16.dp))
+                            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
                             .semantics(mergeDescendants = true) { contentDescription = "${row.jamo} ← ${row.members}" }
                             .clickable(role = Role.Button) { onSay(row.say) }
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Text(row.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, fontWeight = FontWeight.Black), textAlign = TextAlign.Center, modifier = Modifier.width(40.dp))
+                        Text(row.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center, modifier = Modifier.width(40.dp))
                         Text("← ${row.members}", style = MaterialTheme.typography.titleMedium, color = Palette.textSub)
                     }
                 }

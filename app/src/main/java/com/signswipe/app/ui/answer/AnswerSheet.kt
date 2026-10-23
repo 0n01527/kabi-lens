@@ -187,7 +187,7 @@ fun AnswerSheet(
                         drawContent()
                         val w = 3.dp.toPx()
                         val o = shape.createOutline(androidx.compose.ui.geometry.Size(size.width - w, size.height), layoutDirection, this)
-                        translate(w / 2, w / 2) { drawOutline(o, Palette.ink, style = androidx.compose.ui.graphics.drawscope.Stroke(w)) }
+                        translate(w / 2, w / 2) { drawOutline(o, Palette.outline, style = androidx.compose.ui.graphics.drawscope.Stroke(w)) }
                     },
             ) {
                 val title = stringResource(R.string.sheet_title)

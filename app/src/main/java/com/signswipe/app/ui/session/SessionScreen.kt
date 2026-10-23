@@ -95,7 +95,7 @@ private fun SessionTopBar(state: SessionUiState, onClose: () -> Unit, onToggleSo
                 .weight(1f)
                 .height(12.dp)
                 .background(Palette.line, RoundedCornerShape(6.dp))
-                .border(1.5.dp, Palette.ink.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                .border(1.5.dp, Palette.outline.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
                 .padding(2.dp)
                 .testTag("progress:${(state.progress * 100).toInt()}"),
         ) {
@@ -135,7 +135,7 @@ fun BehindCards(state: SessionUiState, progress: Float = 0f) {
                     rotationZ = t.rotationDeg
                 }
                 .popShadow(Dimens.popSm, Dimens.cardRadius)
-                .border(3.dp, Palette.ink, CardShape),
+                .border(2.dp, Palette.outline, CardShape),
         ) {
             CardFront(card.sign, card.kind, highlight = false)
             Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = t.veil), CardShape))
@@ -151,7 +151,7 @@ fun BoxScope.StaticDeck(state: SessionUiState, onAction: (SessionAction) -> Unit
         Modifier
             .fillMaxSize()
             .popShadow(Dimens.popMd, Dimens.cardRadius)
-            .border(3.dp, Palette.ink, CardShape)
+            .border(2.dp, Palette.outline, CardShape)
             .clickable { onAction(SessionAction.Flip) },
     ) {
         if (state.flipped) CardBack(state.top.sign, state.settings.showReading) else CardFront(state.top.sign, state.top.kind, state.settings.highlight)

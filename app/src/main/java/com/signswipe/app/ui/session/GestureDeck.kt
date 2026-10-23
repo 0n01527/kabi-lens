@@ -250,7 +250,7 @@ fun BoxScope.GestureDeck(
                     }
                 }
                 .popShadow(Dimens.popMd, Dimens.cardRadius)
-                .border(3.dp, Palette.ink, CardShape),
+                .border(2.dp, Palette.outline, CardShape),
         ) {
             val rot = deck.flip.value
             val back = rot > 90f

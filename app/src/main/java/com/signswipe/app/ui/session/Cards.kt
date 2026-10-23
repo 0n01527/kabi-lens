@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -146,7 +147,7 @@ fun KindBadge(kind: CardKind, modifier: Modifier = Modifier) {
     Row(
         modifier
             .background(Color.White, RoundedCornerShape(50))
-            .border(2.dp, Palette.ink, RoundedCornerShape(50))
+            .border(2.dp, Palette.outline, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -166,13 +167,13 @@ fun CardBack(sign: Sign, showReading: Boolean, modifier: Modifier = Modifier, au
             stringResource(R.string.session_peeked),
             style = MaterialTheme.typography.labelSmall,
             color = Palette.amberText,
-            modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Palette.amberSoft, RoundedCornerShape(9.dp)).border(2.dp, Palette.ink, RoundedCornerShape(9.dp)).padding(horizontal = 9.dp, vertical = 5.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Palette.amberSoft, RoundedCornerShape(9.dp)).border(2.dp, Palette.outline, RoundedCornerShape(9.dp)).padding(horizontal = 9.dp, vertical = 5.dp),
         )
         // Shrinks to fit on small phones / large fonts instead of pushing the voice switch out of the card.
         com.signswipe.app.ui.common.FitToHeight(Modifier.fillMaxSize().padding(start = 24.dp, end = 24.dp, top = 48.dp, bottom = 40.dp).testTag("card:backContent")) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             val big = sign.hangul.codePointCount(0, sign.hangul.length) > 4
-            Text(sign.hangul, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (big) 40.sp else 52.sp), maxLines = 1, overflow = TextOverflow.Visible)
+            Text(sign.hangul, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (big) 34.sp else 44.sp, fontWeight = FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Visible)
             if (showReading) {
                 Text(listOf(text.reading, sign.pronunciation).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.titleMedium, color = Palette.textSub, modifier = Modifier.padding(top = 6.dp))
             }

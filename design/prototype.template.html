@@ -961,7 +961,7 @@ const JUMPS=[
  ['SCR-00','Splash',()=>{S.screen='splash';render(true)}],['SCR-01','Onboarding',()=>{S.ob=0;go('onboarding')}],['SCR-02','Category select',()=>go('categories')],
  ['SCR-10','Home',()=>{S.onboardingDone=true;go('home')}],['SCR-20','Swipe session',()=>{ensureSession();S.session.flipped=false;go('session')}],
  ['SCR-21','Card back (peek)',()=>{ensureSession();S.session.flipped=true;go('session')}],['SCR-22','Answer sheet',()=>{ensureSession();go('session');openSheet(S.session.q[S.session.i].id,()=>{})}],
- ['SCR-24','Session result',()=>{if(!S.lastResult)S.lastResult={read:7,no:3,mastered:1,best:4,missed:['s01','s08','s06'],streakUp:true,streak:Math.max(1,S.stats.streak)};go('result')}],
+ ['SCR-24','Session result',()=>{if(!S.lastResult)S.lastResult={read:7,no:3,mastered:1,best:4,missed:['s01','s08','s157'],streakUp:true,streak:Math.max(1,S.stats.streak)};go('result')}],
  ['SCR-30','Saved signs',()=>go('wordbook')],['SCR-31','Sign detail',()=>{S.detail='s01';S.detailFrom='wordbook';go('detail')}],['SCR-40','Progress',()=>go('progress')],
  ['SCR-50','Profile / Settings',()=>go('settings')],['SCR-51','Hangul chart',()=>go('chart')],
  ['DLG-01','Quit session',()=>{ensureSession();go('session');quitDialog()}],['DLG-02','Reset progress',()=>{go('settings');resetDialog()}],['DLG-03','Audio unavailable',()=>ttsDialog()]];
@@ -975,7 +975,7 @@ document.querySelector('.tools').addEventListener('click',e=>{const t=e.target.c
   case 'motion':document.body.classList.toggle('reduce-motion');toast('Reduce motion: '+(document.body.classList.contains('reduce-motion')?'on':'off'));break;
   case 'reset':S=freshState();closeOverlay();setLang(S.settings.lang);break}});
 function loadSample(){const t=now(),set=(id,box,days,seen,known,saved)=>{if(!BY[id])return;S.progress[id]={box,next:t+days*DAY,seen,known,unknown:seen-known,mastered:box>=5&&days>5,saved:!!saved,savedAt:saved?t-Math.random()*1e6:0}};
-  set('s04',5,30,6,6);set('s14',5,25,5,5);set('s02',4,-1,4,4,1);set('s09',3,-1,3,3);set('s01',1,0,4,1,1);set('s05',2,-1,3,2,1);set('s08',1,0,3,0,1);set('s12',2,1,2,2);set('s06',1,0,2,0,1);
+  set('s04',5,30,6,6);set('s143',5,25,5,5);set('s02',4,-1,4,4,1);set('s09',3,-1,3,3);set('s01',1,0,4,1,1);set('s144',2,-1,3,2,1);set('s08',1,0,3,0,1);set('s12',2,1,2,2);set('s157',1,0,2,0,1);
   S.onboardingDone=true;S.stats={streak:4,last:dkey(t-DAY),sessions:9,days:{},done:{}};for(let k=1;k<=4;k++){S.stats.done[dkey(t-k*DAY)]=1;S.stats.days[dkey(t-k*DAY)]=6+k*3}toast('Sample progress loaded');go('home')}
 function setLang(l){S.settings.lang=l;document.documentElement.lang=l;document.querySelectorAll('#langTools button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));render()}
 document.getElementById('langTools').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){closeOverlay();setLang(b.dataset.lang)}});

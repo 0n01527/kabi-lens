@@ -43,14 +43,14 @@ fun SignThumb(sign: Sign, onClick: () -> Unit, modifier: Modifier = Modifier) {
             .popShadow(Dimens.popMd, 18.dp)
             .clip(shape)
             .background(Color(0xFF222222))
-            .border(3.dp, Palette.ink, shape)
+            .border(2.dp, Palette.outline, shape)
             .semantics(mergeDescendants = true) { contentDescription = "${sign.hangul}, $meaning" }
             .clickable(role = Role.Button, onClick = onClick),
     ) {
         AssetImage(sign.image, null, Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
         Column(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
-            Text(sign.hangul, style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(sign.hangul, style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(meaning, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp), color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

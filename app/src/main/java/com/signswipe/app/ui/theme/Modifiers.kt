@@ -32,11 +32,11 @@ fun Modifier.dottedBackground(color: Color = Palette.bg, dot: Color = Palette.do
  * Neo-pop "hard shadow": a solid copy of the shape drawn [depth] below, no blur
  * (HTML `box-shadow: 0 5px 0 0 #0F172A`). Draw before the background.
  */
-fun Modifier.popShadow(depth: Dp, radius: Dp, color: Color = Palette.ink): Modifier = if (depth <= 0.dp) this else drawBehind {
+fun Modifier.popShadow(depth: Dp, radius: Dp, color: Color = Palette.outline): Modifier = if (depth <= 0.dp) this else drawBehind {
     val d = depth.toPx()
     drawRoundRect(color, topLeft = Offset(0f, d), size = size, cornerRadius = CornerRadius(radius.toPx()))
 }
 
 /** Outline + fill + hard shadow, the common neo-pop surface. */
-fun Modifier.popSurface(shape: Shape, radius: Dp, fill: Color = Palette.surface, border: Color = Palette.ink, borderWidth: Dp = Dimens.border, shadow: Dp = Dimens.popSm) =
+fun Modifier.popSurface(shape: Shape, radius: Dp, fill: Color = Palette.surface, border: Color = Palette.outline, borderWidth: Dp = Dimens.border, shadow: Dp = Dimens.popSm) =
     this.popShadow(shadow, radius, border).background(fill, shape).border(borderWidth, border, shape)

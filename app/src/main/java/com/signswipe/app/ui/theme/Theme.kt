@@ -25,36 +25,39 @@ object Palette {
     val unknown = Color(0xFFF43F5E)
     val unknownDark = Color(0xFFBE123C)
     val unknownSoft = Color(0xFFFFF1F2)
-    val brand = Color(0xFF22D3EE)
-    val brandDark = Color(0xFF0E7490)
-    val brandSoft = Color(0xFFCFFAFE)
+    // v1.1: pastel sky blue is the main accent (was bright cyan)
+    val brand = Color(0xFF8FD3F8)
+    val brandDark = Color(0xFF1F78B4)
+    val brandSoft = Color(0xFFDDF1FD)
     val amber = Color(0xFFF59E0B)
     val amberSoft = Color(0xFFFEF3C7)
     val amberText = Color(0xFF78350F)
     val amberDeep = Color(0xFFB45309)
-    val bg = Color(0xFFF8FAFC)
-    val bg2 = Color(0xFFF1F5F9)
+    val bg = Color(0xFFEEF8FE) // pastel sky page background
+    val bg2 = Color(0xFFE3F2FC)
     val surface = Color(0xFFFFFFFF)
     val line = Color(0xFFE2E8F0)
     val lineStrong = Color(0xFFCBD5E1)
     val text = Color(0xFF0F172A)
     val textSub = Color(0xFF64748B)
     val textBody = Color(0xFF334155)
-    val dots = Color(0x38949FB8) // rgba(148,163,184,.22)
+    val dots = Color(0x3389BFE0) // soft sky dots
+    /** Outlines and hard shadows: a soft navy instead of pure ink, so edges read clean rather than heavy. */
+    val outline = Color(0xFF2B3D5C)
     val scrim = Color(0x73000000)
     val stampYes = Color(0xFF059669)
     val stampNo = Color(0xFFE11D48)
     val tagFill = Color(0xFFECFDF5)
     val tagLine = Color(0xFF6EE7B7)
-    val jamoFill = Color(0xFFECFEFF)
+    val jamoFill = Color(0xFFEAF6FE)
 }
 
 object Dimens {
     val gutter = 16.dp
-    val border = 2.5.dp
-    val borderThin = 2.dp
-    val popSm = 3.dp
-    val popMd = 5.dp
+    val border = 2.dp
+    val borderThin = 1.5.dp
+    val popSm = 2.dp
+    val popMd = 4.dp
     val buttonHeight = 50.dp
     val buttonRadius = 16.dp
     val cardRadius = 24.dp
@@ -72,7 +75,7 @@ val Jakarta = FontFamily(
 private val base = TextStyle(fontFamily = Jakarta, color = Palette.text)
 
 val SignSwipeTypography = Typography(
-    displayLarge = base.copy(fontSize = 52.sp, fontWeight = FontWeight.Black, lineHeight = 60.sp),
+    displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 52.sp),
     headlineLarge = base.copy(fontSize = 28.sp, fontWeight = FontWeight.Black, lineHeight = 34.sp),
     headlineMedium = base.copy(fontSize = 24.sp, fontWeight = FontWeight.Black, lineHeight = 30.sp),
     headlineSmall = base.copy(fontSize = 22.sp, fontWeight = FontWeight.Black, lineHeight = 28.sp),

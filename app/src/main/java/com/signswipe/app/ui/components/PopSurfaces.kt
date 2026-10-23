@@ -49,7 +49,7 @@ fun PopCard(
     modifier: Modifier = Modifier,
     radius: Dp = 18.dp,
     fill: Color = Palette.surface,
-    border: Color = Palette.ink,
+    border: Color = Palette.outline,
     shadow: Dp = Dimens.popSm,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     content: @Composable ColumnScope.() -> Unit,
@@ -73,7 +73,7 @@ fun StreakPill(streak: Int, onClick: () -> Unit, contentDescription: String, mod
             modifier = Modifier
                 .popShadow(Dimens.popSm, 16.dp)
                 .background(if (zero) Palette.surface else Palette.amberSoft, RoundedCornerShape(50))
-                .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(50))
+                .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
                 .padding(horizontal = 12.dp, vertical = 5.dp),
         )
     }
@@ -92,33 +92,40 @@ fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (selected) Palette.knownText else Palette.ink,
+            color = if (selected) Palette.brandDark else Palette.ink,
             maxLines = 1,
             modifier = Modifier
                 .popShadow(Dimens.popSm, 19.dp)
-                .background(if (selected) Palette.knownSoft else Palette.surface, RoundedCornerShape(50))
-                .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(50))
+                .background(if (selected) Palette.brandSoft else Palette.surface, RoundedCornerShape(50))
+                .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
                 .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }
 }
 
-/** `.switch`: 50×30 track, knob slides right when on (mint). */
+/**
+ * `.switch`: 46×28 track with a 20dp knob kept 4dp inside the track on every side, so the knob never touches or
+ * overlaps the outline. Pastel sky when on.
+ */
 @Composable
 fun PopSwitch(checked: Boolean, modifier: Modifier = Modifier) {
-    val x by animateDpAsState(if (checked) 22.dp else 2.dp, label = "knob")
+    val trackW = 46.dp
+    val knob = 20.dp
+    val inset = 4.dp
+    val x by animateDpAsState(if (checked) trackW - knob - inset else inset, label = "knob")
     Box(
         modifier
-            .size(width = 50.dp, height = 30.dp)
-            .background(if (checked) Palette.known else Palette.line, RoundedCornerShape(15.dp))
-            .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(15.dp)),
+            .size(width = trackW, height = 28.dp)
+            .background(if (checked) Palette.brand else Palette.line, RoundedCornerShape(14.dp))
+            .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(14.dp)),
+        contentAlignment = Alignment.CenterStart,
     ) {
         Box(
             Modifier
-                .offset(x = x, y = 2.dp)
-                .size(22.dp)
+                .offset(x = x)
+                .size(knob)
                 .background(Palette.surface, CircleShape)
-                .border(Dimens.borderThin, Palette.ink, CircleShape),
+                .border(Dimens.borderThin, Palette.outline, CircleShape),
         )
     }
 }
@@ -162,7 +169,7 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
         modifier
             .fillMaxWidth()
             .background(Palette.surface, RoundedCornerShape(14.dp))
-            .border(Dimens.borderThin, Palette.ink, RoundedCornerShape(14.dp))
+            .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(14.dp))
             .padding(3.dp),
     ) {
         labels.forEachIndexed { i, l ->
@@ -171,7 +178,7 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
                 Modifier
                     .weight(1f)
                     .heightIn(min = Dimens.minTouch)
-                    .background(if (on) Palette.known else Color.Transparent, RoundedCornerShape(10.dp))
+                    .background(if (on) Palette.brand else Color.Transparent, RoundedCornerShape(10.dp))
                     .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) }),
                 contentAlignment = Alignment.Center,
             ) {
@@ -211,7 +218,7 @@ fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .then(if (on) Modifier.popShadow(Dimens.popSm, 12.dp).background(Palette.knownSoft, RoundedCornerShape(12.dp)).border(Dimens.borderThin, Palette.ink, RoundedCornerShape(12.dp)) else Modifier)
+                        .then(if (on) Modifier.popShadow(Dimens.popSm, 12.dp).background(Palette.brandSoft, RoundedCornerShape(12.dp)).border(Dimens.borderThin, Palette.outline, RoundedCornerShape(12.dp)) else Modifier)
                         .padding(vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -252,7 +259,7 @@ fun StatTile(icon: ImageVector, tint: Color, value: Int, label: String, modifier
         modifier
             .popShadow(Dimens.popSm, 16.dp)
             .background(Palette.surface, RoundedCornerShape(16.dp))
-            .border(Dimens.border, Palette.ink, RoundedCornerShape(16.dp))
+            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = 8.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

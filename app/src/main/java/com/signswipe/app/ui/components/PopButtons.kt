@@ -38,10 +38,10 @@ import com.signswipe.app.ui.theme.popShadow
 
 /** `.btn3d` variants (HTML). */
 enum class PopStyle(val fill: Color, val content: Color, val border: Color, val shadow: Color, val shadowDepth: Dp) {
-    Mint(Palette.known, Palette.ink, Palette.ink, Palette.ink, Dimens.popMd),
-    Cyan(Palette.brand, Palette.ink, Palette.ink, Palette.ink, Dimens.popMd),
+    Mint(Palette.known, Palette.ink, Palette.outline, Palette.outline, Dimens.popMd),
+    Cyan(Palette.brand, Palette.ink, Palette.outline, Palette.outline, Dimens.popMd),
     CoralOutline(Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Dimens.popMd),
-    Ghost(Palette.surface, Palette.ink, Palette.ink, Palette.ink, Dimens.popSm),
+    Ghost(Palette.surface, Palette.ink, Palette.outline, Palette.outline, Dimens.popSm),
     Danger(Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Dimens.popMd),
 }
 
@@ -127,7 +127,7 @@ fun PopIconButton(
                 .size(38.dp)
                 .popShadow(Dimens.popSm - sink, 19.dp)
                 .background(fill, CircleShape)
-                .border(Dimens.borderThin, Palette.ink, CircleShape),
+                .border(Dimens.borderThin, Palette.outline, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))

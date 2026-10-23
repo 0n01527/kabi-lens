@@ -126,13 +126,13 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             .height(96.dp)
             .popShadow(Dimens.popMd, 18.dp)
             .clip(shape)
-            .border(3.dp, Palette.ink, shape)
+            .border(2.dp, Palette.outline, shape)
             .testTag("tile:${category.key}")
             .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() }),
     ) {
         if (sample != null) AssetImage(sample.image, null, Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.2f to Color.Transparent, 1f to Color(0xB3000000))))
-        if (selected) Box(Modifier.fillMaxSize().padding(4.dp).border(3.dp, Palette.known, RoundedCornerShape(14.dp)))
+        if (selected) Box(Modifier.fillMaxSize().padding(4.dp).border(3.dp, Palette.brand, RoundedCornerShape(14.dp)))
         Text(
             "${category.emoji} ${categoryLabel(category)}",
             style = MaterialTheme.typography.titleSmall,
@@ -144,7 +144,7 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
                 .align(Alignment.TopEnd)
                 .padding(8.dp)
                 .size(28.dp)
-                .background(if (selected) Palette.known else Color.White.copy(alpha = 0.85f), CircleShape),
+                .background(if (selected) Palette.brand else Color.White.copy(alpha = 0.85f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             if (selected) Icon(Icons.Rounded.Check, null, tint = Palette.ink, modifier = Modifier.size(20.dp))

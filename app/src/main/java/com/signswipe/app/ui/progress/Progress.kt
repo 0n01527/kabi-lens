@@ -183,7 +183,7 @@ private fun WeekBars(week: List<DayBar>) {
             .fillMaxWidth()
             .popShadow(Dimens.popSm, 20.dp)
             .background(Palette.surface, shape)
-            .border(Dimens.border, Palette.ink, shape)
+            .border(Dimens.border, Palette.outline, shape)
             .padding(16.dp)
             .height(130.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -210,7 +210,7 @@ private fun WeekBars(week: List<DayBar>) {
                             .fillMaxHeight(d.height.coerceIn(0f, 1f))
                             .then(
                                 if (d.isToday) {
-                                    Modifier.background(Brush.verticalGradient(listOf(Palette.known, Palette.brand)), barShape).border(2.dp, Palette.ink, barShape)
+                                    Modifier.background(Brush.verticalGradient(listOf(Palette.known, Palette.brand)), barShape).border(2.dp, Palette.outline, barShape)
                                 } else {
                                     Modifier.background(Palette.line, barShape)
                                 },
@@ -250,14 +250,14 @@ private fun TopicRow(t: TopicProgress, cover: Sign?, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val img = RoundedCornerShape(14.dp)
-        Box(Modifier.size(52.dp).clip(img).border(2.dp, Palette.ink, img)) { if (cover != null) AssetImage(cover.image, null, Modifier.fillMaxSize()) }
+        Box(Modifier.size(52.dp).clip(img).border(2.dp, Palette.outline, img)) { if (cover != null) AssetImage(cover.image, null, Modifier.fillMaxSize()) }
         Column(Modifier.weight(1f)) {
             Row {
                 Text(name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1)
                 Text("${t.mastered + t.learning}/${t.total}", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Palette.textSub)
             }
             val barShape = RoundedCornerShape(6.dp)
-            Row(Modifier.padding(top = 8.dp).fillMaxWidth().height(12.dp).clip(barShape).background(Palette.line).border(1.5.dp, Palette.ink, barShape)) {
+            Row(Modifier.padding(top = 8.dp).fillMaxWidth().height(12.dp).clip(barShape).background(Palette.line).border(1.5.dp, Palette.outline, barShape)) {
                 if (t.mastered > 0) Box(Modifier.fillMaxHeight().weight(t.masteredFraction).background(Palette.known))
                 if (t.learning > 0) Box(Modifier.fillMaxHeight().weight(t.learningFraction).background(Palette.brand))
                 val rest = 1f - t.masteredFraction - t.learningFraction

@@ -252,7 +252,7 @@ private fun Header(text: String) = Text(
 private fun Group(content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(Dimens.border, Palette.ink, shape),
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth().popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(Dimens.border, Palette.outline, shape),
     ) { content() }
 }
 

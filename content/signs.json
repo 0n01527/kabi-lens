@@ -152,82 +152,6 @@
     }
   },
   {
-    "id": "s05",
-    "text": "냉면",
-    "romanization": "naengmyeon",
-    "pronunciation": "[냉면]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s05.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "naengmyeon",
-        "meaning": "Cold noodles",
-        "description": "Chewy buckwheat noodles in icy broth (물냉면) or spicy sauce (비빔냉면). Staff may cut the long noodles with scissors.",
-        "tip": "냉 = cold (冷), 면 = noodles (麵)."
-      },
-      "ja": {
-        "reading": "ネンミョン",
-        "meaning": "冷麺",
-        "description": "シャキッと冷たいスープの水冷麺と、辛いタレの混ぜ冷麺があります。長い麺はハサミで切ってくれます。",
-        "tip": "냉=冷、면=麺。漢字で読むと「冷麺」そのものです。"
-      }
-    },
-    "image_credit": {
-      "title": "준비한 다대기와 냉면.jpg",
-      "author": "Hj03064",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=64464131",
-      "modified": "cropped; Korean sign \"냉면\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s06",
-    "text": "떡볶이",
-    "romanization": "tteokbokki",
-    "pronunciation": "[떡뽀끼]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s06.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "tteokbokki",
-        "meaning": "Spicy rice cakes",
-        "description": "Chewy rice cakes in a sweet-spicy red sauce — the king of Korean street snacks. Ask for 덜 맵게 (less spicy) if needed.",
-        "tip": "ㄱ batchim makes the next ㅂ tense: 볶 → [뽀]. The double ㄲ in 끼 is a tense 'kk'."
-      },
-      "ja": {
-        "reading": "トッポッキ",
-        "meaning": "トッポッキ",
-        "description": "甘辛い赤いソースで煮たもちもちの餅。屋台や分食店の定番で、日本でもおなじみの味です。",
-        "tip": "떡=餅。ㄱパッチムの後は濃音になり、볶は[뽀]と発音します。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-04-09 14.48.23 엄청난떡볶이 떡볶이",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89058647",
-      "modified": "cropped; Korean sign \"떡볶이\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s07",
     "text": "화장품",
     "romanization": "hwajangpum",
@@ -436,7 +360,7 @@
       "en": {
         "reading": "Gimbap Cheonguk",
         "meaning": "Gimbap Cheonguk (diner chain)",
-        "description": "A cheap, cheerful 24-hour-style diner chain. Gimbap, ramyeon and dozens of rice dishes on one wall menu, usually under ₩10,000.",
+        "description": "A cheap, cheerful diner chain. Gimbap, ramyeon and dozens of rice dishes on one wall menu, usually under ₩10,000.",
         "tip": "천국 means 'heaven' — literally 'Gimbap Heaven'. 김밥 is said [김빱]."
       },
       "ja": {
@@ -452,82 +376,6 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=94108767",
-      "modified": "cropped"
-    }
-  },
-  {
-    "id": "s13",
-    "text": "치킨",
-    "romanization": "chikin",
-    "pronunciation": "[치킨]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": true,
-    "image": "signs/s13.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "chikin",
-        "meaning": "Fried chicken",
-        "description": "Korean fried chicken: extra crispy, often glazed in sweet-spicy 양념. Ordering 반반 (half-half) gets you two flavours.",
-        "tip": "A loanword from English 'chicken' — sound it out and you already know it."
-      },
-      "ja": {
-        "reading": "チキン",
-        "meaning": "フライドチキン",
-        "description": "外はカリカリ、甘辛ダレのヤンニョムチキンが人気。「半々(パンバン)」で2種類の味を楽しめます。",
-        "tip": "英語の chicken から来た外来語。読めればそのまま分かります。"
-      }
-    },
-    "image_credit": {
-      "title": "Iksan City 48 Korean Style Fried chicken",
-      "author": "KOREA.NET",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=39756910",
-      "modified": "cropped; Korean sign \"치킨\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s14",
-    "text": "삼겹살",
-    "romanization": "samgyeopsal",
-    "pronunciation": "[삼겹쌀]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s14.webp",
-    "target_box": [
-      0.26,
-      0.37,
-      0.4133,
-      0.08
-    ],
-    "l10n": {
-      "en": {
-        "reading": "samgyeopsal",
-        "meaning": "Pork belly BBQ",
-        "description": "Thick pork belly grilled at your table, wrapped in lettuce with garlic and ssamjang. Usually ordered for two or more.",
-        "tip": "삼 = three, 겹 = layers, 살 = flesh: 'three-layer meat'. ㅂ batchim makes 살 tense [쌀]."
-      },
-      "ja": {
-        "reading": "サムギョプサル",
-        "meaning": "豚バラ焼肉",
-        "description": "厚切りの豚バラを卓上で焼き、サンチュで包んで食べる焼肉。2人前からの注文が一般的です。",
-        "tip": "삼=三、겹=重なり。「三枚肉」と同じ発想です。살は[쌀]と濃音に。"
-      }
-    },
-    "image_credit": {
-      "title": "청주 삼겹살 거리",
-      "author": "Byhisword",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=132630761",
       "modified": "cropped"
     }
   },
@@ -567,44 +415,6 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=167859072",
       "modified": "cropped; Korean sign \"카페\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s16",
-    "text": "호떡",
-    "romanization": "hotteok",
-    "pronunciation": "[호떡]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s16.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hotteok",
-        "meaning": "Sweet pancake",
-        "description": "A griddled pancake filled with brown sugar and nuts — careful, the syrup inside is very hot.",
-        "tip": "호 once meant 'foreign (Chinese)', 떡 = rice cake."
-      },
-      "ja": {
-        "reading": "ホットク",
-        "meaning": "ホットク(甘いおやき)",
-        "description": "黒砂糖とナッツが入った焼き菓子。中の蜜はとても熱いので気をつけて。",
-        "tip": "떡は「餅」。屋台で冬によく見かけます。"
-      }
-    },
-    "image_credit": {
-      "title": "Korean snack-Hotteok-01",
-      "author": "by yearofeats",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=3750901",
-      "modified": "cropped; Korean sign \"호떡\" added by Sign Swipe"
     }
   },
   {
@@ -757,462 +567,6 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=89222813",
       "modified": "cropped; Korean sign \"올리브영\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s021",
-    "text": "비빔밥",
-    "romanization": "bibimbap",
-    "pronunciation": "[비빔빱]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s021.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bibimbap",
-        "meaning": "Mixed rice bowl",
-        "description": "Rice topped with vegetables, egg and gochujang that you mix together. The sizzling stone-bowl 돌솥 version gets a crispy crust.",
-        "tip": "비빔 = mixing, 밥 = rice. After ㅁ the ㅂ often sounds tense: [빱]."
-      },
-      "ja": {
-        "reading": "ピビンパプ",
-        "meaning": "ビビンバ",
-        "description": "ご飯にナムルや卵をのせ、コチュジャンで混ぜて食べます。石焼き(トルソッ)はおこげが香ばしい。",
-        "tip": "비빔=混ぜる、밥=ご飯。日本の「ビビンバ」の元の発音です。"
-      }
-    },
-    "image_credit": {
-      "title": "North Korean Bibimbap 비빔밥 (12330376074)",
-      "author": "Uri Tours",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=31632626",
-      "modified": "cropped; Korean sign \"비빔밥\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s022",
-    "text": "불고기",
-    "romanization": "bulgogi",
-    "pronunciation": "[불고기]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s022.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bulgogi",
-        "meaning": "Marinated beef",
-        "description": "Thin slices of beef in a sweet soy marinade, grilled or simmered. A safe, non-spicy favourite.",
-        "tip": "불 = fire, 고기 = meat: 'fire meat'."
-      },
-      "ja": {
-        "reading": "プルゴギ",
-        "meaning": "プルコギ",
-        "description": "甘い醤油ダレに漬けた薄切り牛肉。辛くないので初めての韓国料理にもぴったりです。",
-        "tip": "불=火、고기=肉。「火の肉」という意味です。"
-      }
-    },
-    "image_credit": {
-      "title": "Korean.food-Bulgogi-01",
-      "author": "brappy! (a flickr user)",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=1660958",
-      "modified": "cropped; Korean sign \"불고기\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s023",
-    "text": "닭한마리",
-    "romanization": "dakhanmari",
-    "pronunciation": "[다칸마리]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s023.webp",
-    "target_box": [
-      0.2,
-      0.06,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "dakhanmari",
-        "meaning": "Whole chicken hot pot",
-        "description": "A whole chicken boiled at your table, then noodles go in the broth. The alley near Dongdaemun is famous for it.",
-        "tip": "닭 + 한 merges into [다칸]: the ㄱ in 닭 meets ㅎ and becomes a strong 'k'."
-      },
-      "ja": {
-        "reading": "タッカンマリ",
-        "meaning": "鶏一羽鍋",
-        "description": "鶏を丸ごと一羽、卓上の鍋で煮込み、最後に麺を入れます。東大門の路地が有名です。",
-        "tip": "닭=鶏、한 마리=一羽。発音は[다칸마리]とつながります。"
-      }
-    },
-    "image_credit": {
-      "title": "Dalghanmali (닭한마리) at Baegbujangjib (백부장집)",
-      "author": "Kaeru",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/51035756584@N01/15173390224",
-      "modified": "cropped; Korean sign \"닭한마리\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s024",
-    "text": "칼국수",
-    "romanization": "kalguksu",
-    "pronunciation": "[칼국쑤]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s024.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "kalguksu",
-        "meaning": "Knife-cut noodles",
-        "description": "Hand-cut wheat noodles in a warm broth, often with clams. Myeongdong has long-running kalguksu spots.",
-        "tip": "칼 = knife, 국수 = noodles. 국수 is said [국쑤]."
-      },
-      "ja": {
-        "reading": "カルグクス",
-        "meaning": "手打ちうどん風の麺",
-        "description": "包丁で切った小麦麺を温かいスープで。アサリ入りが定番で、明洞の老舗が有名です。",
-        "tip": "칼=包丁、국수=麺。日本のうどんに近い食感です。"
-      }
-    },
-    "image_credit": {
-      "title": "닭칼국수",
-      "author": "Tmannya",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=31956750",
-      "modified": "cropped; Korean sign \"칼국수\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s025",
-    "text": "순두부",
-    "romanization": "sundubu",
-    "pronunciation": "[순두부]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s025.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "sundubu",
-        "meaning": "Soft tofu stew",
-        "description": "Silky tofu in a bubbling spicy stew; crack the raw egg in while it is still boiling.",
-        "tip": "순 = pure/soft, 두부 = tofu (豆腐)."
-      },
-      "ja": {
-        "reading": "スンドゥブ",
-        "meaning": "おぼろ豆腐チゲ",
-        "description": "ふるふるの豆腐を煮立った辛いスープで。熱いうちに生卵を落とすのが定番です。",
-        "tip": "두부=豆腐(とうふ)。音もよく似ています。"
-      }
-    },
-    "image_credit": {
-      "title": "Korean.food-Sundubu.jjigae-01",
-      "author": "titanium22 (a flickr user)",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=1645049",
-      "modified": "cropped; Korean sign \"순두부\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s026",
-    "text": "삼계탕",
-    "romanization": "samgyetang",
-    "pronunciation": "[삼계탕]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s026.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "samgyetang",
-        "meaning": "Ginseng chicken soup",
-        "description": "A small whole chicken stuffed with rice and ginseng. Koreans eat it on the hottest summer days for stamina.",
-        "tip": "삼 = ginseng (蔘), 계 = chicken (鷄), 탕 = soup (湯)."
-      },
-      "ja": {
-        "reading": "サムゲタン",
-        "meaning": "参鶏湯",
-        "description": "もち米と高麗人参を詰めた丸鶏のスープ。夏バテ防止に食べる滋養料理です。",
-        "tip": "삼=参、계=鶏、탕=湯。漢字の読みとそっくりです。"
-      }
-    },
-    "image_credit": {
-      "title": "Samgyetang in Korea",
-      "author": "Manju Shakya",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=55144212",
-      "modified": "cropped; Korean sign \"삼계탕\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s027",
-    "text": "붕어빵",
-    "romanization": "bungeoppang",
-    "pronunciation": "[붕어빵]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s027.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bungeoppang",
-        "meaning": "Fish-shaped bread",
-        "description": "A crispy fish-shaped pastry filled with red bean, sold from winter street carts.",
-        "tip": "붕어 = crucian carp, 빵 = bread. It is the cousin of Japanese taiyaki."
-      },
-      "ja": {
-        "reading": "プンオッパン",
-        "meaning": "たい焼き",
-        "description": "冬の屋台の定番。形はたい焼きそっくりで、中身はあんこやカスタードです。",
-        "tip": "붕어=フナ、빵=パン。日本の「たい焼き」の韓国版です。"
-      }
-    },
-    "image_credit": {
-      "title": "한국기행 김장 음식 붕어빵",
-      "author": "Korea Education and Broadcasting Corporation",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=114384532",
-      "modified": "cropped; Korean sign \"붕어빵\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s028",
-    "text": "분식",
-    "romanization": "bunsik",
-    "pronunciation": "[분식]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s028.webp",
-    "target_box": [
-      0.2867,
-      0.3,
-      0.4267,
-      0.11
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bunsik",
-        "meaning": "Snack bar food",
-        "description": "Cheap snack-bar food: tteokbokki, gimbap, fried bits (튀김) and sundae. 분식집 are everywhere near schools.",
-        "tip": "분 = flour (粉), 식 = food (食): originally 'flour food'."
-      },
-      "ja": {
-        "reading": "プンシク",
-        "meaning": "軽食(粉食)",
-        "description": "トッポッキやキンパ、揚げ物などの手頃な軽食。学校の近くによくある店です。",
-        "tip": "분=粉、식=食。「粉食」と書きます。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-03-11 12.24.50 분식집",
-      "author": "MatthieuRicard",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754458",
-      "modified": "cropped; Korean sign \"분식\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s029",
-    "text": "국밥",
-    "romanization": "gukbap",
-    "pronunciation": "[국빱]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s029.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gukbap",
-        "meaning": "Rice soup",
-        "description": "Hearty soup with rice in it, from pork (돼지국밥) to beef bone. A warm, filling meal for one.",
-        "tip": "국 = soup, 밥 = rice. ㄱ batchim makes 밥 tense: [빱]."
-      },
-      "ja": {
-        "reading": "クッパプ",
-        "meaning": "クッパ",
-        "description": "スープにご飯が入った一人用の食事。豚骨スープの釜山名物テジクッパも有名です。",
-        "tip": "국=スープ、밥=ご飯。日本の「クッパ」の元の発音です。"
-      }
-    },
-    "image_credit": {
-      "title": "돼지국밥1",
-      "author": "Tmannya",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=32057009",
-      "modified": "cropped; Korean sign \"국밥\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s030",
-    "text": "감자탕",
-    "romanization": "gamjatang",
-    "pronunciation": "[감자탕]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s030.webp",
-    "target_box": [
-      0.28,
-      0.34,
-      0.24,
-      0.35
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gamjatang",
-        "meaning": "Pork bone stew",
-        "description": "Spicy stew of pork spine and potato, shared at the table. A favourite late-night meal.",
-        "tip": "감자 = potato, 탕 = soup (湯)."
-      },
-      "ja": {
-        "reading": "カムジャタン",
-        "meaning": "豚背骨鍋",
-        "description": "豚の背骨とじゃがいもを煮込んだ辛い鍋。みんなで取り分けて食べます。",
-        "tip": "감자=じゃがいも、탕=湯(スープ)。"
-      }
-    },
-    "image_credit": {
-      "title": "2007-11-20 감자탕",
-      "author": "acoustic.mind",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/19135130@N02/2049691667",
-      "modified": "cropped"
-    }
-  },
-  {
-    "id": "s031",
-    "text": "빙수",
-    "romanization": "bingsu",
-    "pronunciation": "[빙수]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s031.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bingsu",
-        "meaning": "Shaved ice dessert",
-        "description": "Fluffy milk ice topped with red bean, fruit or mango. One bowl is big enough to share.",
-        "tip": "빙 = ice (氷), 수 = water (水)."
-      },
-      "ja": {
-        "reading": "ピンス",
-        "meaning": "かき氷",
-        "description": "ミルク氷にあずきやマンゴーをのせた韓国風かき氷。大きいので2人でシェアが定番です。",
-        "tip": "빙=氷、수=水。「氷水」と書きます。"
-      }
-    },
-    "image_credit": {
-      "title": "September 1, 2017",
-      "author": "osseous",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/10787737@N02/38794531314",
-      "modified": "cropped; Korean sign \"빙수\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s032",
-    "text": "간장게장",
-    "romanization": "ganjang gejang",
-    "pronunciation": "[간장게장]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s032.webp",
-    "target_box": [
-      0.2,
-      0.06,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "ganjang gejang",
-        "meaning": "Soy-marinated raw crab",
-        "description": "Raw crab marinated in soy sauce — rub rice into the shell. Often called the 'rice thief' (밥도둑).",
-        "tip": "간장 = soy sauce, 게 = crab, 장 = preserved/sauce."
-      },
-      "ja": {
-        "reading": "カンジャンケジャン",
-        "meaning": "カニの醤油漬け",
-        "description": "生のカニを醤油ダレに漬けたもの。甲羅にご飯を入れて混ぜて食べる「ご飯泥棒」です。",
-        "tip": "간장=醤油、게=カニ。"
-      }
-    },
-    "image_credit": {
-      "title": "KORAIL_Gangjin_Gun_06",
-      "author": "KOREA.NET - Official page of the Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/42438955@N05/17033992337",
-      "modified": "cropped; Korean sign \"간장게장\" added by Sign Swipe"
     }
   },
   {
@@ -5317,6 +4671,652 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source_url": "https://www.flickr.com/photos/7788419@N05/21462970884",
       "modified": "cropped; Korean sign \"감천문화마을\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s141",
+    "text": "분식집",
+    "romanization": "bunsikjip",
+    "pronunciation": "[분식찝]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s141.webp",
+    "target_box": [
+      0.2867,
+      0.3,
+      0.4267,
+      0.11
+    ],
+    "l10n": {
+      "en": {
+        "reading": "bunsikjip",
+        "meaning": "Snack bar",
+        "description": "Cheap snack shop for tteokbokki, gimbap, fried bits (튀김) and fish cakes. You'll find one near every school.",
+        "tip": "분식 = flour food (粉食), 집 = house/shop. After ㄱ, 집 sounds tense: [찝]."
+      },
+      "ja": {
+        "reading": "プンシクチプ",
+        "meaning": "軽食屋",
+        "description": "トッポッキやキンパ、天ぷら、おでんが安く食べられる店。学校の近くには必ずあります。",
+        "tip": "분식=粉食、집=家・店。「〇〇집」は「〇〇屋」という意味です。"
+      }
+    },
+    "image_credit": {
+      "title": "2020-03-11 12.24.50 분식집",
+      "author": "MatthieuRicard",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754458",
+      "modified": "cropped; Korean sign \"분식집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s142",
+    "text": "치킨집",
+    "romanization": "chikinjip",
+    "pronunciation": "[치킨찝]",
+    "category": "food",
+    "difficulty": 1,
+    "is_loanword": true,
+    "image": "signs/s142.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "chikinjip",
+        "meaning": "Fried chicken place",
+        "description": "Korean fried chicken with beer (치맥) — order 반반 (half-half) to try two flavours. Most also deliver late at night.",
+        "tip": "치킨 (chicken) + 집 (shop). Learn 집 once and you can read dozens of signs."
+      },
+      "ja": {
+        "reading": "チキンチプ",
+        "meaning": "チキン屋",
+        "description": "ビールと一緒に食べる「チメク」が定番。「半々(パンバン)」で2種類の味を楽しめます。夜遅くまで出前もOK。",
+        "tip": "치킨=チキン、집=店。「〇〇집」を覚えると看板がぐっと読めます。"
+      }
+    },
+    "image_credit": {
+      "title": "Bon Chon Korean Fried Chicken",
+      "author": "arnold | inuyaki",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/58819758@N00/1435410013",
+      "modified": "cropped; Korean sign \"치킨집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s143",
+    "text": "고깃집",
+    "romanization": "gogitjip",
+    "pronunciation": "[고기찝]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s143.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gogitjip",
+        "meaning": "Korean BBQ restaurant",
+        "description": "Meat grilled at your table — pork belly, marinated ribs and more. Usually ordered for two or more people.",
+        "tip": "고기 = meat, 집 = shop. The ㅅ between them (사이시옷) makes 집 tense: [고기찝]."
+      },
+      "ja": {
+        "reading": "コギッチプ",
+        "meaning": "焼肉屋",
+        "description": "テーブルで肉を焼くお店。サムギョプサルやカルビが定番で、注文は2人前からが一般的です。",
+        "tip": "고기=肉、집=店。間のㅅで집が濃音[찝]になります。"
+      }
+    },
+    "image_credit": {
+      "title": "Gas + charcoal BBQ - Sydney Madang Restaurant",
+      "author": "avlxyz",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/10559879@N00/3902025934",
+      "modified": "cropped; Korean sign \"고깃집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s144",
+    "text": "냉면집",
+    "romanization": "naengmyeonjip",
+    "pronunciation": "[냉면찝]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s144.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "naengmyeonjip",
+        "meaning": "Cold noodle restaurant",
+        "description": "Specialist shops for icy buckwheat noodles — order 물냉면 (in broth) or 비빔냉면 (spicy sauce).",
+        "tip": "냉면 = cold noodles (冷麵) + 집 = shop."
+      },
+      "ja": {
+        "reading": "ネンミョンチプ",
+        "meaning": "冷麺屋",
+        "description": "冷たいスープの水冷麺(ムルネンミョン)と辛いタレの混ぜ冷麺(ビビムネンミョン)を選べます。",
+        "tip": "냉면=冷麺、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "준비한 다대기와 냉면.jpg",
+      "author": "Hj03064",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=64464131",
+      "modified": "cropped; Korean sign \"냉면집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s145",
+    "text": "국밥집",
+    "romanization": "gukbapjip",
+    "pronunciation": "[국빱찝]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s145.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gukbapjip",
+        "meaning": "Rice soup restaurant",
+        "description": "Hearty soup with rice for one, from Busan pork soup (돼지국밥) to beef bone broth. Often open early and late.",
+        "tip": "국 = soup, 밥 = rice, 집 = shop. Two tense sounds: [국빱찝]."
+      },
+      "ja": {
+        "reading": "クッパプチプ",
+        "meaning": "クッパ屋",
+        "description": "一人でも入りやすいスープご飯の店。釜山名物のテジクッパなど、朝早くから夜遅くまで営業する店も。",
+        "tip": "국=スープ、밥=ご飯、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "돼지국밥1",
+      "author": "Tmannya",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=32057009",
+      "modified": "cropped; Korean sign \"국밥집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s146",
+    "text": "횟집",
+    "romanization": "hoetjip",
+    "pronunciation": "[회찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s146.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "hoetjip",
+        "meaning": "Raw fish restaurant",
+        "description": "Pick a live fish from the tank and it's sliced as sashimi (회). Common by the sea in Busan and at fish markets.",
+        "tip": "회 = raw fish (膾), 집 = shop. The ㅅ under 회 makes 집 tense: [회찝]."
+      },
+      "ja": {
+        "reading": "フェッチプ",
+        "meaning": "刺身屋",
+        "description": "水槽から魚を選ぶと刺身(フェ)にしてくれます。釜山の海辺や魚市場に多いお店です。",
+        "tip": "회=刺身(膾)、집=店。発音は[회찝]。"
+      }
+    },
+    "image_credit": {
+      "title": "Giant rabs Jagalchi fish market Busan Korea",
+      "author": "amanderson2",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/49399018@N00/15004145955",
+      "modified": "cropped; Korean sign \"횟집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s147",
+    "text": "빵집",
+    "romanization": "ppangjip",
+    "pronunciation": "[빵찝]",
+    "category": "food",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s147.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "ppangjip",
+        "meaning": "Bakery",
+        "description": "Korean bakeries sell sweet breads, cream buns and cakes. Grab a tray and tongs, pick what you like and pay at the counter.",
+        "tip": "빵 = bread (from Portuguese 'pão'), 집 = shop."
+      },
+      "ja": {
+        "reading": "パンチプ",
+        "meaning": "パン屋",
+        "description": "甘いパンやクリームパン、ケーキが並びます。トレーとトングで選んでレジへ。",
+        "tip": "빵=パン(ポルトガル語由来)、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "Tous les Jours",
+      "author": "debbietingzon",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/32031278@N03/6333303041",
+      "modified": "cropped; Korean sign \"빵집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s148",
+    "text": "호프",
+    "romanization": "hopeu",
+    "pronunciation": "[호프]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": true,
+    "image": "signs/s148.webp",
+    "target_box": [
+      0.2333,
+      0.06,
+      0.5333,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "hopeu",
+        "meaning": "Pub (hof)",
+        "description": "A casual beer pub serving draft beer with fried chicken or dried snacks. Often written 호프집.",
+        "tip": "From German 'Hof' (as in Hofbräuhaus) — it means a beer hall in Korea, not 'hope'."
+      },
+      "ja": {
+        "reading": "ホプ",
+        "meaning": "ビアホール",
+        "description": "生ビールとチキンや乾き物を楽しむ気軽な居酒屋。「호프집」とも書きます。",
+        "tip": "ドイツ語の Hof から。韓国では「ビアホール」の意味です。"
+      }
+    },
+    "image_credit": {
+      "title": "Seoul by night",
+      "author": "doegox",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/8034873@N07/478469027",
+      "modified": "cropped; Korean sign \"호프\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s149",
+    "text": "한식뷔페",
+    "romanization": "hansik bwipe",
+    "pronunciation": "[한식뿨페]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": true,
+    "image": "signs/s149.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "hansik bwipe",
+        "meaning": "Korean buffet",
+        "description": "All-you-can-eat Korean home cooking at a fixed price, popular with office workers at lunch.",
+        "tip": "한식 = Korean food (韓食) + 뷔페 = buffet."
+      },
+      "ja": {
+        "reading": "ハンシクブィペ",
+        "meaning": "韓国料理ビュッフェ",
+        "description": "定額で家庭料理が食べ放題。昼休みの会社員に人気です。",
+        "tip": "한식=韓食、뷔페=ビュッフェ。"
+      }
+    },
+    "image_credit": {
+      "title": "Banchan, fermented soy paste, shrimp sauce - Sydney Madang Restaurant",
+      "author": "avlxyz",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/10559879@N00/3902026094",
+      "modified": "cropped; Korean sign \"한식뷔페\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s150",
+    "text": "기사식당",
+    "romanization": "gisa sikdang",
+    "pronunciation": "[기사식땅]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s150.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gisa sikdang",
+        "meaning": "Drivers' diner",
+        "description": "Restaurants for taxi drivers: fast, filling and cheap, with easy parking. Locals trust them for good food.",
+        "tip": "기사 = driver (技士), 식당 = restaurant (食堂)."
+      },
+      "ja": {
+        "reading": "キサシクタン",
+        "meaning": "運転手食堂",
+        "description": "タクシー運転手向けの食堂。早い・安い・おいしいので地元の人にも人気です。",
+        "tip": "기사=運転手、식당=食堂。"
+      }
+    },
+    "image_credit": {
+      "title": "기사식당",
+      "author": "mirrors are more fun",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/39824398@N06/52393442269",
+      "modified": "cropped; Korean sign \"기사식당\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s151",
+    "text": "중국집",
+    "romanization": "junggukjip",
+    "pronunciation": "[중국찝]",
+    "category": "food",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s151.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "junggukjip",
+        "meaning": "Korean-Chinese restaurant",
+        "description": "Serves jjajangmyeon (black bean noodles), jjamppong and sweet-and-sour pork, and delivers almost anywhere.",
+        "tip": "중국 = China (中國), 집 = shop."
+      },
+      "ja": {
+        "reading": "チュングクチプ",
+        "meaning": "中華料理屋",
+        "description": "ジャジャン麺やチャンポン、酢豚が定番。ほぼどこへでも出前してくれます。",
+        "tip": "중국=中国、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "Jjampon with handmade noodles - Hello Cook AUD8",
+      "author": "avlxyz",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/10559879@N00/3475062829",
+      "modified": "cropped; Korean sign \"중국집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s152",
+    "text": "칼국수집",
+    "romanization": "kalguksujip",
+    "pronunciation": "[칼국쑤찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s152.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "kalguksujip",
+        "meaning": "Knife-cut noodle shop",
+        "description": "Hand-cut noodles in warm broth, often with clams. Myeongdong has famous long-running ones.",
+        "tip": "칼 = knife, 국수 = noodles, 집 = shop."
+      },
+      "ja": {
+        "reading": "カルグクスチプ",
+        "meaning": "カルグクス屋",
+        "description": "包丁で切った麺を温かいスープで。アサリ入りが定番で、明洞の老舗が有名です。",
+        "tip": "칼=包丁、국수=麺、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "닭칼국수",
+      "author": "Tmannya",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=31956750",
+      "modified": "cropped; Korean sign \"칼국수집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s153",
+    "text": "족발집",
+    "romanization": "jokbaljip",
+    "pronunciation": "[족빨찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s153.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "jokbaljip",
+        "meaning": "Braised pork trotter restaurant",
+        "description": "Soy-braised pig's trotters sliced and wrapped in lettuce — a classic late-night meal shared with friends.",
+        "tip": "족 = foot (足), 발 = foot (native word), 집 = shop."
+      },
+      "ja": {
+        "reading": "チョクパルチプ",
+        "meaning": "豚足屋",
+        "description": "醤油で煮込んだ豚足をサンチュで包んで食べます。夜に友達とつまむ定番メニューです。",
+        "tip": "족=足、발=足、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "JOKBAL, pigs' trotters",
+      "author": "KOREA.NET - Official page of the Republic of Korea",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/42438955@N05/4618277706",
+      "modified": "cropped; Korean sign \"족발집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s154",
+    "text": "곱창집",
+    "romanization": "gopchangjip",
+    "pronunciation": "[곱창찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s154.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gopchangjip",
+        "meaning": "Grilled intestines restaurant",
+        "description": "Chewy grilled beef or pork intestines cooked at your table — a favourite with soju.",
+        "tip": "곱창 = small intestines, 집 = shop."
+      },
+      "ja": {
+        "reading": "コプチャンチプ",
+        "meaning": "ホルモン焼き屋",
+        "description": "牛や豚の小腸を卓上で焼くお店。焼酎のお供に人気です。",
+        "tip": "곱창=ホルモン(小腸)、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "sonukjung gopchang",
+      "author": "lazy fri13th",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/73479994@N00/52128854128",
+      "modified": "cropped; Korean sign \"곱창집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s155",
+    "text": "백반집",
+    "romanization": "baekbanjip",
+    "pronunciation": "[백빤찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s155.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "baekbanjip",
+        "meaning": "Home-style set meal diner",
+        "description": "One price gets you rice, soup and a spread of side dishes (반찬) that changes daily.",
+        "tip": "백반 = plain rice meal (白飯), 집 = shop."
+      },
+      "ja": {
+        "reading": "ペクパンチプ",
+        "meaning": "定食屋",
+        "description": "ご飯・スープ・日替わりのおかず(パンチャン)がセットの家庭料理の店。",
+        "tip": "백반=白飯(定食)、집=店。"
+      }
+    },
+    "image_credit": {
+      "title": "Soon Du Boo - Food & Tea Gallery Korean Restaurant",
+      "author": "avlxyz",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/10559879@N00/786238129",
+      "modified": "cropped; Korean sign \"백반집\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s156",
+    "text": "한정식",
+    "romanization": "hanjeongsik",
+    "pronunciation": "[한정식]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s156.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "hanjeongsik",
+        "meaning": "Korean full-course restaurant",
+        "description": "A table covered with many small dishes served in courses — great for a special meal.",
+        "tip": "한 = Korean (韓), 정식 = set meal (定食)."
+      },
+      "ja": {
+        "reading": "ハンジョンシク",
+        "meaning": "韓定食",
+        "description": "小皿料理がテーブルいっぱいに並ぶコース料理。特別な日の食事にぴったりです。",
+        "tip": "한=韓、정식=定食。「韓定食」です。"
+      }
+    },
+    "image_credit": {
+      "title": "IMG_1860 copy",
+      "author": "NamuLim",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/94455631@N04/8691953984",
+      "modified": "cropped; Korean sign \"한정식\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s157",
+    "text": "떡볶이집",
+    "romanization": "tteokbokkijip",
+    "pronunciation": "[떡뽀끼찝]",
+    "category": "food",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s157.webp",
+    "target_box": [
+      0.1,
+      0.06,
+      0.8,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "tteokbokkijip",
+        "meaning": "Tteokbokki shop",
+        "description": "Specialist shops for spicy rice cakes — ask for 덜 맵게 (less spicy) if needed.",
+        "tip": "ㄱ batchim makes the next ㅂ tense: 볶 → [뽀]. Then 집 → [찝]."
+      },
+      "ja": {
+        "reading": "トッポッキチプ",
+        "meaning": "トッポッキ屋",
+        "description": "甘辛いトッポッキの専門店。辛いのが苦手なら「덜 맵게(辛さ控えめ)」と頼みましょう。",
+        "tip": "떡=餅。볶は[뽀]、집は[찝]と発音します。"
+      }
+    },
+    "image_credit": {
+      "title": "2020-04-09 14.48.23 엄청난떡볶이 떡볶이",
+      "author": "Choi Kwang-mo",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89058647",
+      "modified": "cropped; Korean sign \"떡볶이집\" added by Sign Swipe"
     }
   }
 ]

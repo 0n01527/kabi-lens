@@ -21,7 +21,9 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A06 bundled signs are complete and consistent`() {
         val signs = repo.signs()
-        assertEquals(20, signs.size)
+        assertEquals(140, signs.size)
+        // v1.1: every topic has 20 signs to study.
+        assertTrue(signs.groupingBy { it.category }.eachCount().values.all { it == 20 })
         assertEquals(signs.size, signs.map { it.id }.toSet().size)
         val images = ctx.assets.list("signs").orEmpty().toSet()
         signs.forEach { s ->

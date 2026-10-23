@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
 
 class SampleProgressTest {
     @Test fun `FR-124 same data as the prototype tool`() {
-        val ids = (1..20).map { SignId("s%02d".format(it)) }.toSet()
+        val ids = ((1..20).map { "s%02d".format(it) } + (141..157).map { "s$it" }).map(::SignId).toSet()
         val s = SampleProgress.build(1_792_540_800_000, ZoneId.of("Asia/Seoul"), ids)
         assertEquals(9, s.progress.size)
         assertEquals(2, s.progress.values.count { it.mastered })

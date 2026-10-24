@@ -110,6 +110,7 @@ fun PopIconButton(
     modifier: Modifier = Modifier,
     tint: Color = Palette.ink,
     fill: Color = Palette.surface,
+    visual: Dp = 38.dp,
 ) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -124,8 +125,8 @@ fun PopIconButton(
         Box(
             Modifier
                 .offset(y = sink)
-                .size(38.dp)
-                .popShadow(Dimens.popSm - sink, 19.dp)
+                .size(visual)
+                .popShadow(Dimens.popSm - sink, visual / 2)
                 .background(fill, CircleShape)
                 .border(Dimens.borderThin, Palette.outline, CircleShape),
             contentAlignment = Alignment.Center,

@@ -43,8 +43,8 @@ class SessionScreenTest {
         show(state())
         (1..3).forEach { compose.onNodeWithTag("behind:$it", useUnmergedTree = true).assertExists() }
         compose.onNodeWithTag("highlight", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("● READ THIS").assertExists()
-        assertEquals(4, compose.onAllNodesWithText("NEW").fetchSemanticsNodes().size) // top + 3 behind
+        compose.onNodeWithText("READ THIS").assertExists()
+        assertEquals(0, compose.onAllNodesWithText("NEW").fetchSemanticsNodes().size) // v1.2: new cards carry no badge
     }
 
     @Test fun `TC-UI05 fewer cards left and highlight off`() {

@@ -178,15 +178,10 @@ fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
 private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
     val shape = RoundedCornerShape(Dimens.cardRadius)
     val imgs = s.previews.mapNotNull { signs[it] }
-    Box(modifier.fillMaxWidth().height(250.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(2.dp, Palette.outline, shape).background(Palette.ink)) {
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            imgs.getOrNull(0)?.let { AssetImage(it.image, null, Modifier.weight(2f).fillMaxHeight()) }
-            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                imgs.getOrNull(1)?.let { AssetImage(it.image, null, Modifier.weight(1f).fillMaxWidth()) }
-                imgs.getOrNull(2)?.let { AssetImage(it.image, null, Modifier.weight(1f).fillMaxWidth()) }
-            }
-        }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Color(0x0D000000), 1f to Color(0xCC000000))))
+    Box(modifier.fillMaxWidth().height(220.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(2.dp, Palette.outline, shape).background(Palette.ink)) {
+        // v1.2: one clear photo instead of a three-photo collage, so the card reads at a glance.
+        imgs.firstOrNull()?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color(0x00000000), 1f to Color(0xD1020617))))
         if (s.doneToday) {
             Text(
                 stringResource(R.string.home_doneBadge),
@@ -200,14 +195,11 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
             val (title, sub) = when (val h = s.hero) {
                 HeroMode.Practice -> stringResource(R.string.home_hero_done) to stringResource(R.string.home_hero_practiceSub)
                 is HeroMode.Continue -> stringResource(R.string.home_hero_continue) to pluralStringResource(R.plurals.home_hero_cardsLeft, h.cardsLeft, h.cardsLeft)
-                is HeroMode.Start -> stringResource(R.string.home_hero_today) to listOf(
-                    pluralStringResource(R.plurals.home_reviews, h.reviews, h.reviews),
-                    pluralStringResource(R.plurals.home_newSigns, h.news, h.news),
-                    stringResource(R.string.home_minutes, h.minutes),
-                ).joinToString(" · ")
+                // v1.2: only the time it takes; review/new counts are on the progress tiles below.
+                is HeroMode.Start -> stringResource(R.string.home_hero_today) to stringResource(R.string.home_minutes, h.minutes)
             }
             Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
-            Text(sub, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

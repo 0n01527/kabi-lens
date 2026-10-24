@@ -327,37 +327,37 @@
   {
    "jamo": "ㄱ",
    "members": "ㄱ ㄲ ㅋ ㄳ ㄺ",
-   "say": "윽"
+   "say": "부엌", "example": "부엌 [부억]"
   },
   {
    "jamo": "ㄴ",
    "members": "ㄴ ㄵ ㄶ",
-   "say": "은"
+   "say": "산", "example": "산 [산]"
   },
   {
    "jamo": "ㄷ",
    "members": "ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ",
-   "say": "읃"
+   "say": "옷", "example": "옷 [옫]"
   },
   {
    "jamo": "ㄹ",
    "members": "ㄹ ㄼ ㄽ ㄾ ㅀ",
-   "say": "을"
+   "say": "여덟", "example": "여덟 [여덜]"
   },
   {
    "jamo": "ㅁ",
    "members": "ㅁ ㄻ",
-   "say": "음"
+   "say": "삶", "example": "삶 [삼]"
   },
   {
    "jamo": "ㅂ",
    "members": "ㅂ ㅍ ㅄ ㄿ",
-   "say": "읍"
+   "say": "앞", "example": "앞 [압]"
   },
   {
    "jamo": "ㅇ",
    "members": "ㅇ",
-   "say": "응"
+   "say": "강", "example": "강 [강]"
   }
  ]
 }

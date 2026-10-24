@@ -178,7 +178,7 @@
     <string name="setcats_title">テーマ</string>
     <string name="setcats_body">1つ以上選んでください。選んだテーマの看板だけが出題されます。</string>
     <string name="credits_title">クレジット</string>
-    <string name="credits_photos">写真はAIで作った試作用の街並みです。看板のハングルはSign Swipeが合成しているので、つづりは正確です。</string>
+    <string name="credits_photos">写真はウィキメディア・コモンズとFlickrの実際の街の写真(クリエイティブ・コモンズ)です。看板が読みにくい写真には、Sign Swipeが韓国語の看板パネルを加えています。</string>
     <string name="credits_voices">音声(一度だけダウンロードし、オフラインで再生):</string>
     <string name="credits_typecast">필재(ピルジェ)/Typecast — 個人の学習目的(非商用)で使用しています。</string>
     <string name="credits_gemini">%1$s/Google Gemini TTS(%2$s)</string>
@@ -189,7 +189,7 @@
     <string name="chart_consonants">子音</string>
     <string name="chart_vowels">母音</string>
     <string name="chart_finals">パッチム</string>
-    <string name="chart_finalsNote">音節の最後にくるパッチムは、発音すると次の7つの音のどれかになります。</string>
+    <string name="chart_finalsNote">音節の最後では、これらのパッチムは7つの音のどれかで発音されます。行をタップすると例の単語が聞けます。</string>
     <string name="dlg_quit_title">学習を中断しますか?</string>
     <string name="dlg_quit_body">ここまでの記録は保存されています。ホームからいつでも続きができます。</string>
     <string name="dlg_quit_keep">続ける</string>

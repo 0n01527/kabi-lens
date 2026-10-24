@@ -244,7 +244,8 @@ fun FullPhoto(sign: Sign, onClose: () -> Unit) {
             AssetImage(sign.image, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
             com.signswipe.app.ui.components.PopIconButton(
                 Icons.Rounded.Close, stringResource(R.string.common_close), onClose,
-                Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 18.dp, end = 10.dp),
+                // v1.2: close sits top-left like every back button.
+                Modifier.align(Alignment.TopStart).statusBarsPadding().padding(top = 18.dp, start = 10.dp),
             )
             Text(
                 "📷 ${sign.credit.author} · ${sign.credit.license}",

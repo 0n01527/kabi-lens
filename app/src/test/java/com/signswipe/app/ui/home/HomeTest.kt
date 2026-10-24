@@ -50,7 +50,7 @@ class HomeTest {
         show(summary(HeroMode.Start(10, 3, 10, 3)))
         compose.onNodeWithText("Ready for today’s signs?").assertExists()
         compose.onNodeWithText("Today’s street").assertExists()
-        compose.onNodeWithText("3 reviews · 10 new signs · ~3 min").assertExists()
+        compose.onNodeWithText("~3 min").assertExists()
         compose.onNodeWithText("START · 10 CARDS").assertExists()
         compose.onNodeWithText("🔥 3").assertExists()
     }

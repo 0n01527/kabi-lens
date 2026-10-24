@@ -1,5 +1,7 @@
 package com.signswipe.app.ui.help
 
+import androidx.compose.ui.text.font.FontWeight
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,13 +62,14 @@ fun CreditsScreen(signs: List<Sign>, voices: VoiceCatalog, onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     AssetImage(s.image, null, Modifier.size(44.dp, 58.dp).clip(RoundedCornerShape(10.dp)))
+                    // v1.2: the sign text leads; meaning and credit follow in smaller print.
                     Column {
-                        Text(s.hangul, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp))
-                        Text("${s.text(lang).meaning} — ${s.credit.author}", style = body)
-                        Text(s.credit.license, style = body, color = Palette.textSub)
+                        Text(s.hangul, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold))
+                        Text(s.text(lang).meaning, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold))
+                        Text("📷 ${s.credit.author} · ${s.credit.license}", style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp), color = Palette.textSub)
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(2.dp).background(Palette.line))
+                Box(Modifier.fillMaxWidth().height(1.5.dp).background(Palette.line))
             }
             item {
                 val missing = stringResource(R.string.credits_notDownloaded)

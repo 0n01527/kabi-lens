@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,7 +74,10 @@ fun SessionScreen(
 ) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:session")) {
         SessionTopBar(state, onClose, onToggleSound = { onAction(SessionAction.ToggleSound) })
-        Box(Modifier.weight(1f).fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 44.dp), content = deck)
+        // v1.2: the deck keeps the photo's 3:4 shape and sits centred, so the whole photo is visible.
+        Box(Modifier.weight(1f).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 10.dp, bottom = 40.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.aspectRatio(3f / 4f, matchHeightConstraintsFirst = true).testTag("deck"), content = deck)
+        }
         Box(Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             if (state.hintsLeft > 0) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -89,7 +93,7 @@ fun SessionScreen(
 @Composable
 private fun SessionTopBar(state: SessionUiState, onClose: () -> Unit, onToggleSound: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PopIconButton(Icons.Rounded.Close, stringResource(R.string.common_close), onClose)
+        PopIconButton(Icons.Rounded.Close, stringResource(R.string.common_close), onClose, visual = 34.dp)
         Box(
             Modifier
                 .weight(1f)
@@ -110,10 +114,9 @@ private fun SessionTopBar(state: SessionUiState, onClose: () -> Unit, onToggleSo
             if (state.settings.sound) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
             stringResource(R.string.session_sound),
             onToggleSound,
+            visual = 34.dp,
         )
-        Box(Modifier.width(34.dp), contentAlignment = Alignment.CenterEnd) {
-            if (state.combo >= 2) Text("⚡${state.combo}", style = MaterialTheme.typography.titleSmall, color = Palette.amberDeep)
-        }
+        if (state.combo >= 2) Text("⚡${state.combo}", style = MaterialTheme.typography.titleSmall, color = Palette.amberDeep)
     }
 }
 
@@ -160,17 +163,17 @@ fun BoxScope.StaticDeck(state: SessionUiState, onAction: (SessionAction) -> Unit
 
 @Composable
 fun ActionButtons(canUndo: Boolean, scale: ButtonScale, onAction: (SessionAction) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
         RoundAction(
-            Icons.Rounded.Close, stringResource(R.string.session_notYet), 72.dp, Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Palette.stampNo,
+            Icons.Rounded.Close, stringResource(R.string.session_notYet), 62.dp, Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Palette.stampNo,
             scale.no, enabled = true, tag = "btn:no",
         ) { onAction(SessionAction.Swiped(Answer.UNKNOWN)) }
         RoundAction(
-            Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.session_undo), 50.dp, Palette.surface, Palette.ink, Palette.ink, Palette.ink, Palette.ink,
+            Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.session_undo), 48.dp, Palette.surface, Palette.ink, Palette.ink, Palette.ink, Palette.ink,
             1f, enabled = canUndo, tag = "btn:undo", shadow = Dimens.popSm,
         ) { onAction(SessionAction.Undo) }
         RoundAction(
-            Icons.Rounded.Check, stringResource(R.string.session_canRead), 72.dp, Palette.known, Palette.ink, Palette.ink, Palette.ink, Palette.knownDark,
+            Icons.Rounded.Check, stringResource(R.string.session_canRead), 62.dp, Palette.known, Palette.ink, Palette.ink, Palette.ink, Palette.knownDark,
             scale.yes, enabled = true, tag = "btn:yes",
         ) { onAction(SessionAction.Swiped(Answer.KNOWN)) }
     }

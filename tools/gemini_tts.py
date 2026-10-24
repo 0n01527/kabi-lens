@@ -122,7 +122,7 @@ def save_audio(raw, stem):
         mp3 = OUT_DIR / f"{stem}.mp3"
         # trim leading/trailing silence, normalise loudness, 64 kbps mono mp3
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af",
-                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=60,loudnorm=I=-16:TP=-1.5",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=60,apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5",
                         "-ac", "1", "-b:a", "64k", str(mp3)], check=True)
         wav.unlink()
         return mp3.name
@@ -190,7 +190,7 @@ def main():
                 continue
             for (t, stem), (st, en) in zip(group, spans):
                 a0 = max(0, int((st - 0.06) * SAMPLE_RATE)) * 2
-                a1 = min(len(pcm), int((en + 0.08) * SAMPLE_RATE) * 2)
+                a1 = min(len(pcm), int((en + 0.15) * SAMPLE_RATE) * 2)
                 files[t] = save_audio(pcm[a0:a1], stem)
         for t, _ in group:
             print(f"  {files[t]}  {t}", flush=True)

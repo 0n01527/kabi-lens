@@ -11,12 +11,12 @@ import kotlin.math.max
 object DeckStack {
     data class Transform(val translateYDp: Float, val scale: Float, val rotationDeg: Float, val veil: Float)
 
-    // HTML: STACK=[[0,1,0],[14,.95,-2],[27,.90,2.5],[39,.85,-1]] and veil opacity .18/.32/.45
+    // HTML v1.2: STACK=[[0,1,0],[12,.95,0],[23,.90,0],[33,.85,0]] — straight, centred stack; veil .18/.32/.45
     private val LEVELS = listOf(
         Transform(0f, 1f, 0f, 0f),
-        Transform(14f, 0.95f, -2f, 0.18f),
-        Transform(27f, 0.90f, 2.5f, 0.32f),
-        Transform(39f, 0.85f, -1f, 0.45f),
+        Transform(12f, 0.95f, 0f, 0.18f),
+        Transform(23f, 0.90f, 0f, 0.32f),
+        Transform(33f, 0.85f, 0f, 0.45f),
     )
     const val MAX_BEHIND = 3
 

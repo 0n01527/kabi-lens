@@ -92,12 +92,13 @@ fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (selected) Palette.brandDark else Palette.ink,
+            color = Palette.ink,
             maxLines = 1,
             modifier = Modifier
                 .popShadow(Dimens.popSm, 19.dp)
-                .background(if (selected) Palette.brandSoft else Palette.surface, RoundedCornerShape(50))
-                .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
+                .background(if (selected) Palette.brand else Palette.surface, RoundedCornerShape(50))
+                // v1.2: every chip has the outline stroke; the selected one is a little stronger.
+                .border(if (selected) Dimens.border else Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
                 .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }
@@ -182,7 +183,7 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
                     .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) }),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(l, style = MaterialTheme.typography.labelMedium, color = if (on) Palette.ink else Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                com.signswipe.app.ui.common.AutoSizeText(l, style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp), color = if (on) Palette.ink else Palette.textSub, modifier = Modifier.padding(horizontal = 4.dp))
             }
         }
     }

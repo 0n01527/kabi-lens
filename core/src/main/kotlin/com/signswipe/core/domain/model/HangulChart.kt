@@ -6,6 +6,7 @@ data class JamoCell(val jamo: String, val say: String, val reading: Map<Lang, St
 }
 
 /** One final-consonant row: representative sound ← batchim that sound like it. */
-data class FinalRow(val jamo: String, val members: String, val say: String)
+/** [say] is an example word ending in this sound (e.g. 부엌); [example] shows how it is pronounced ("부엌 [부억]"). */
+data class FinalRow(val jamo: String, val members: String, val say: String, val example: String = "")
 
 data class HangulChart(val consonants: List<JamoCell>, val vowels: List<JamoCell>, val finals: List<FinalRow>)

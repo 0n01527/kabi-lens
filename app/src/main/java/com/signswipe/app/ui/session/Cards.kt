@@ -67,7 +67,8 @@ fun CardFront(sign: Sign, kind: CardKind, highlight: Boolean, modifier: Modifier
         if (highlight) HighlightBox(sign)
         Box(Modifier.fillMaxWidth().fillMaxHeight(0.14f).background(Brush.verticalGradient(listOf(Color(0x59000000), Color.Transparent))))
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.26f).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99020617)))))
-        KindBadge(kind, Modifier.align(Alignment.TopStart).padding(14.dp))
+        // v1.2: NEW is the default, so only REVIEW / AGAIN get a badge.
+        if (kind != CardKind.NEW) KindBadge(kind, Modifier.align(Alignment.TopStart).padding(14.dp))
         Row(
             Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.Bottom,
@@ -109,16 +110,19 @@ private fun HighlightBox(sign: Sign) {
                 .offset(with(d) { r.left.toDp() }, with(d) { r.top.toDp() })
                 .size(with(d) { r.width.toDp() }, with(d) { r.height.toDp() })
                 .drawBehind {
-                    val rad = CornerRadius(16.dp.toPx())
-                    val glow = 10.dp.toPx() * pulse
-                    drawRoundRect(Palette.known.copy(alpha = 0.35f * pulse), Offset(-glow, -glow), Size(size.width + glow * 2, size.height + glow * 2), CornerRadius(rad.x + glow))
-                    drawRoundRect(Color(0xFF10B981), style = Stroke(5.dp.toPx()), cornerRadius = rad)
-                    drawRoundRect(Palette.known, style = Stroke(2.5.dp.toPx()), cornerRadius = rad)
+                    // v1.2: a thin frame 6dp outside the sign, so it never covers the letters.
+                    val gap = 6.dp.toPx()
+                    val rad = CornerRadius(10.dp.toPx())
+                    val o = Offset(-gap, -gap)
+                    val sz = Size(size.width + gap * 2, size.height + gap * 2)
+                    drawRoundRect(Palette.known.copy(alpha = 0.30f * pulse), o - Offset(3f, 3f), Size(sz.width + 6f, sz.height + 6f), CornerRadius(rad.x + 3f), style = Stroke(6.dp.toPx()))
+                    drawRoundRect(Color(0x8C020617), o, sz, rad, style = Stroke(3.dp.toPx()))
+                    drawRoundRect(Palette.known, o, sz, rad, style = Stroke(2.dp.toPx()))
                 },
         )
         val below = CropMapper.labelBelow(sign.targetBox)
         Text(
-            "● $label",
+            label,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
             color = Color(0xFF020617),
             modifier = Modifier
@@ -126,12 +130,12 @@ private fun HighlightBox(sign: Sign) {
                     val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
                     layout(p.width, p.height) {
                         val x = (r.left + r.width / 2 - p.width / 2).toInt()
-                        val y = if (below) (r.top + r.height + 6.dp.toPx()).toInt() else (r.top - p.height - 6.dp.toPx()).toInt()
+                        val y = if (below) (r.top + r.height + 12.dp.toPx()).toInt() else (r.top - p.height - 12.dp.toPx()).toInt()
                         p.place(x, y)
                     }
                 }
-                .background(Palette.known, RoundedCornerShape(6.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .background(Palette.known, RoundedCornerShape(50))
+                .padding(horizontal = 7.dp, vertical = 2.dp),
         )
     }
 }

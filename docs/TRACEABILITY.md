@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.0의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.2의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -13,19 +13,19 @@ PRD_SRS v1.0의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-10 | 상단: 앱 이름, 연속 학습일 알약(🔥 n, 0이면 흐리게). 마지막 완료일이 오늘·어제가 아니면 연속이 끊 | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-11 | 인사말 3종: 오늘 학습 대상 없음 → "All caught up! 🎉", 세션을 한 번이라도 했으면 → " | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-12 | 주간 행: 월~일 7칸, 학습을 끝낸 날은 🔥 채움, 오늘이 미완료면 점선 테두리. 요일 머리글은 언어별 문 | HomeScreen, HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
-| FR-13 | 오늘의 거리 카드: 사진 3장 모자이크(진행 중 세션의 다음 카드 3장 → 없으면 다음 세션 큐 앞 3장 → | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
+| FR-13 | 오늘의 거리 카드: 사진 1장(진행 중 세션의 다음 카드 → 없으면 다음 세션 큐 첫 장 → 없으면 무작위) | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-14 | 카드 문구와 버튼은 상태별로: (a) 학습 대상 없음: "Come back tomorrow" / "Pract | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
-| FR-15 | 진도 요약 3칸: Mastered / Learning / New(전체 20장 기준). | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
+| FR-15 | 진도 요약 3칸: Mastered / Learning / New(전체 140장 기준). | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-16 | "Study by topic": 주제 타일 앞 4개, 탭하면 그 주제만으로 세션 시작. "See all" → | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-17 | 하단 탭 4개: Learn(홈) · Saved · Progress · Profile. 현재 탭 강조. | AppRoot | NavigationTest | StatsCalculatorsTest, HomeTest, NavigationTest |
-| FR-20 | 상단 바: 닫기(X) → DLG-01, 진행 막대(완료 장수/전체, 최소 4%), 소리 켜기/끄기 토글(토스 | Session, SessionScreen, SessionViewModel | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
-| FR-21 | **카드 더미**: 맨 위 카드 뒤에 다음 카드 최대 3장이 겹쳐 보인다. 아래쪽 기준으로 (14dp, 0. | DeckGeometry, GestureDeck, SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
-| FR-22 | **전체 사진 카드(앞면)**: 간판이 있는 거리 사진이 카드 전체를 채운다(3:4, centerCrop). | Cards, GestureDeck, Session, SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
-| FR-23 | **읽을 간판 강조**: 설정이 켜져 있으면 `target_box`(사진 대비 비율) 위치에 민트 테두리 박 | Cards, DeckGeometry, GestureDeck, SessionScreen, Sign | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-20 | 상단 바: 닫기(X, 보이는 크기 34dp·터치 48dp) → DLG-01, 진행 막대(완료 장수/전체, 최 | Session, SessionScreen, SessionViewModel | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-21 | **카드 더미**: 맨 위 카드 뒤에 다음 카드 최대 3장이 겹쳐 보인다. 아래쪽 기준으로 (12dp, 0. | DeckGeometry, GestureDeck, SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-22 | **전체 사진 카드(앞면)**: 카드 자체가 사진과 같은 3:4 비율로 화면 가운데에 놓여 사진 전체가 보인 | Cards, GestureDeck, Session, SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-23 | **읽을 간판 강조**: 설정이 켜져 있으면 `target_box`(사진 대비 비율) 위치에서 6dp 바깥에 | Cards, DeckGeometry, GestureDeck, SessionScreen, Sign | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-24 | **탭 = 뒤집기(엿보기)**: 8dp 미만 이동·300ms 미만 터치는 카드를 Y축으로 뒤집는다(0.4초) | Cards, GestureDeck, LearningUseCases, SessionEngine, SessionScreen | SessionViewModelTest | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-25 | **스와이프**: 드래그하면 카드가 손가락을 따라 이동(세로는 0.3배), 회전 = 가로이동/카드폭×15°( | GestureDeck, SessionScreen, Swipe | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-26 | 판정: | GestureDeck, SessionScreen, Swipe | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
-| FR-27 | 버튼 3개: Not yet(흰 바탕 코랄 테두리 원, 왼쪽과 동일), Undo(작은 원, 되돌릴 것이 없으면 | SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
+| FR-27 | 버튼 3개: Not yet(지름 62dp, 흰 바탕 코랄 테두리 원, 왼쪽과 동일), Undo(48dp, 되 | SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-28 | 처음 3장 동안 카드 아래 힌트 "Tap the card to peek · swipe to answer"(장 | Session, SessionScreen | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-29 | 판정 직후: 짧은 햅틱(10ms), 소리 켜짐이면 효과음(오른쪽 660→990Hz 상승음, 왼쪽 330Hz) | AndroidFeedback, PlatformPorts, Session, SessionExtras, SessionViewModel | SessionViewModelTest | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
 | FR-29a | 하드웨어 키보드(접근성·에뮬레이터): → 읽음, ← 아직, Space 뒤집기, Z/Backspace Undo | SessionExtras | SessionKeysTest, SessionRouteTest | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
@@ -55,7 +55,7 @@ PRD_SRS v1.0의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-61 | 썸네일 2열(사진, 한글, 뜻) → 상세. 저장이 하나도 없으면 ⭐ 빈 화면, 필터 결과만 없으면 "No s | Saved, SavedQuery | SavedTest | StatsCalculatorsTest, SavedTest, DetailTest |
 | FR-62 | 목록이 있으면 하단 "Practice these · n" → 해당 목록으로 연습 세션(FR-36c). | Saved, SavedQuery | — | StatsCalculatorsTest, SavedTest, DetailTest |
 | FR-63 | 상세: 뒤로(온 곳으로: 저장/결과), ☆ 토글, 4:3 사진(탭 → 전체 사진), 정답 본문(FR-41,  | AppRoot, CardProgress, Detail, SignDetail | DetailTest | StatsCalculatorsTest, SavedTest, DetailTest |
-| FR-64 | 전체 사진 보기: 검은 배경에 사진 전체(비율 유지), 닫기, 출처. 아무 곳이나 탭하면 닫힘. | AnswerSheet | AnswerSheetTest, DetailTest | StatsCalculatorsTest, SavedTest, DetailTest |
+| FR-64 | 전체 사진 보기: 검은 배경에 사진 전체(비율 유지), 왼쪽 위 닫기(모든 뒤로 가기·닫기 버튼은 왼쪽 위로 | AnswerSheet | AnswerSheetTest, DetailTest | StatsCalculatorsTest, SavedTest, DetailTest |
 | FR-70 | 3칸 통계: Streak · Studied(마스터+학습 중) · Mastered. | Progress, ProgressStats, Stats | ProgressTest | StatsCalculatorsTest, ProgressTest |
 | FR-71 | 학습 기록이 있으면: "This week" 막대 7개(오늘 포함 최근 7일, 높이 = 그날 판정 수 / ma | Progress, ProgressStats | ProgressTest | StatsCalculatorsTest, ProgressTest |
 | FR-72 | "By topic": 주제마다 대표 사진, 이름, (마스터+학습 중)/전체, 2색 막대(마스터 초록 + 학습 | Progress, ProgressStats | ProgressTest | StatsCalculatorsTest, ProgressTest |
@@ -72,7 +72,7 @@ PRD_SRS v1.0의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-89 | Daily reminder 토글 + Reminder time(08:00/12:00/18:00/20:00/22 | PlatformPorts, Settings, SettingsScreen, SettingsUseCases, SettingsViewModel | ReminderTest, SettingsTest | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
 | FR-90 | Hangul chart → SCR-51: 탭 3개(Consonants 19 / Vowels 21 / Fina | Chart, HangulChart | HelpScreensTest, SettingsTest | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
 | FR-91 | Show tutorial again → 온보딩 1장부터, 끝나면 설정으로 복귀. | — | SettingsTest | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
-| FR-92 | Photo & voice credits → SCR-53: 사진 설명 문단, 간판 20개 목록(썸네일, 한글, | Credits | HelpScreensTest, SettingsTest | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
+| FR-92 | Photo & voice credits → SCR-53: 사진 설명 문단(실사 출처·한글 패널 안내), 간판 | Credits | HelpScreensTest, SettingsTest | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
 | FR-93 | Reset progress → DLG-02 → 학습 상태(box·next·seen·known·unknown· | QueryUseCases, SettingsScreen, SettingsViewModel | — | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
 | FR-94 | Version 표시(빌드 versionName). | — | — | SettingsUseCasesTest, SettingsTest, HelpScreensTest, ScenariosE2ETest(TC-E05) |
 | FR-100 | 음성 3종: Typecast(필재), Gemini(Kore), Phone(기기 TTS). 앱 안의 음성 파일 | AudioUseCases, PlatformPorts, Settings | — | PronounceTest, AssetVoiceCatalogTest, SessionViewModelTest |
@@ -107,4 +107,4 @@ PRD_SRS v1.0의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | NFR-06 | 데이터는 기기 내부에만 저장, 수집·전송 없음. 백업 시 학습 기록만 Android 자동 백업 허용. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
 | NFR-07 | 경량 헥사고날 구조, 의존성 주입, TDD(`docs/DESIGN.md`). 도메인 로직 테스트 커버리지 9 | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
 | NFR-08 | Android 8.0~15, 화면 폭 320~480dp(세로 고정), 제스처·3버튼 내비게이션 모두. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
-| NFR-09 | v1.0은 HTML 기본(밝은 네오팝) 테마만. 시스템 다크 모드에서도 밝은 테마 유지. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
+| NFR-09 | v1.x는 HTML 기본(밝은 파스텔 하늘색 네오팝) 테마만. 시스템 다크 모드에서도 밝은 테마 유지. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |

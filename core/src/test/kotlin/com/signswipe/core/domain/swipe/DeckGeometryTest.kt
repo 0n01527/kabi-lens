@@ -10,15 +10,19 @@ class DeckGeometryTest {
     private fun assertNear(expected: Float, actual: Float) = assertTrue(kotlin.math.abs(expected - actual) < 1e-4f, "expected $expected, was $actual")
 
     @Test fun `TC-G10 level one at rest and fully pulled forward`() {
-        assertEquals(DeckStack.Transform(14f, 0.95f, -2f, 0.18f), DeckStack.at(1, 0f))
+        assertEquals(DeckStack.Transform(12f, 0.95f, 0f, 0.18f), DeckStack.at(1, 0f))
         assertEquals(DeckStack.Transform(0f, 1f, 0f, 0f), DeckStack.at(1, 1f))
     }
 
     @Test fun `TC-G11 level three halfway`() {
         val t = DeckStack.at(3, 0.5f)
-        assertNear(33f, t.translateYDp)
+        assertNear(28f, t.translateYDp)
         assertNear(0.875f, t.scale)
-        assertNear(0.75f, t.rotationDeg)
+        assertNear(0f, t.rotationDeg)
+    }
+
+    @Test fun `v1_2 the stack is straight so the deck stays centred`() {
+        (1..DeckStack.MAX_BEHIND).forEach { assertEquals(0f, DeckStack.at(it).rotationDeg) }
     }
 
     @Test fun `progress is clamped`() {

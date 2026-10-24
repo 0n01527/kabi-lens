@@ -526,12 +526,67 @@ a{color:var(--brandDk)}
 .switch{width:46px;height:28px;border-radius:14px;border:1.5px solid var(--outline);background:var(--line)}
 .switch::after{left:2.5px;top:2.5px;width:20px;height:20px;border-radius:10px;border:1.5px solid var(--outline);box-sizing:border-box;box-shadow:none}
 .switch.on{background:var(--brand)} .switch.on::after{transform:translateX(18px)}
+
+/* =========================================================
+   v1.2 review feedback — centred deck, whole photo visible, highlight that never covers the text,
+   calmer home, equal chart tabs, back buttons always top-left, readable credits
+   ========================================================= */
+/* session: smaller top buttons, straight centred deck with the photo's own 3:4 shape */
+.sess-top{height:52px;padding:0 14px}
+.sess-top .iconbtn{width:34px;height:34px}.sess-top .iconbtn .ms{font-size:20px}
+.deck{left:24px;right:24px;top:86px;height:416px}
+.scard.behind{transform:translateY(12px) scale(.95)}
+.scard.behind2{transform:translateY(23px) scale(.90)}
+.scard.behind3{transform:translateY(33px) scale(.85)}
+.face img.photo{object-fit:cover;object-position:center}
+.badge.new{display:none}
+/* highlight: drawn just outside the sign (6px gap) so the letters stay fully visible */
+.target{border:2px solid #34D399;border-radius:10px;box-shadow:0 0 0 1px rgba(2,6,23,.55),0 0 10px rgba(52,211,153,.45);animation:none;margin:-6px;box-sizing:content-box;padding:4px}
+.target::after{content:attr(data-label);top:auto;bottom:calc(100% + 6px);font-size:9px;padding:2px 7px;border-radius:999px;background:#34D399;color:#020617;letter-spacing:.08em}
+.target.below::after{bottom:auto;top:calc(100% + 6px)}
+.hint{top:560px}
+.actions{bottom:40px;gap:32px}
+.act .circle{width:62px;height:62px;border-radius:31px}.act .circle .ms{font-size:32px}
+.act.undo .circle{width:48px;height:48px}.act.undo .circle .ms{font-size:22px}
+/* home: one clear photo, strong caption, less on screen */
+.hero{height:220px}
+.hero .done-badge{z-index:3}
+.hero .imgs{display:block}
+.hero .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .imgs img:not(:first-child){display:none}
+.hero::after{background:linear-gradient(rgba(0,0,0,0) 35%,rgba(2,6,23,.82))}
+.hero .txt h3{font-size:24px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hero .txt p{font-size:14px;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hello h2{font-size:22px}
+/* saved: selected chip gets the same outline stroke as the others, a little stronger */
+.chip{border:1.5px solid var(--outline)!important;box-shadow:var(--pop-sm)}
+.chip.on{border-width:2px!important;background:var(--brand);color:#0F172A}
+/* hangul chart: three equal tabs, aligned rows */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg button{min-width:0;padding:0 2px;white-space:nowrap;font-size:11.5px;letter-spacing:-.01em}
+.jgrid{gap:10px}
+.frow{display:grid;grid-template-columns:36px 1fr 32px;align-items:center;column-gap:14px;min-height:64px;padding:10px 14px;margin-bottom:10px}
+.frow b{width:auto;text-align:center}
+.frow .mid{display:flex;flex-direction:column;gap:3px;min-width:0}
+.frow .mem{font:700 20px var(--ko);color:var(--textSub);letter-spacing:.14em;white-space:nowrap}
+.frow .ex{font:700 15px var(--ko);color:var(--text);white-space:nowrap}
+.frow .snd{width:32px;height:32px;border-radius:16px;background:var(--brandSoft);display:flex;align-items:center;justify-content:center}
+.frow .snd .ms{font-family:"Material Symbols Rounded";font-weight:600;font-size:18px;color:var(--brandDk);letter-spacing:0}
+.credits-note{font-size:13px;line-height:1.5;font-weight:700;color:var(--textSub);margin:4px 0 8px}
+/* full photo: close button top-left like every other back button */
+.fullphoto .iconbtn{right:auto;left:12px;top:34px}
+/* credits: the sign is the hero, the rest is small print */
+.cred{display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line);padding:10px 0}
+.cred img{width:44px;height:58px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.cred b{font:700 18px var(--ko);display:block;line-height:1.2}
+.cred .m{font-size:12px;font-weight:700;color:var(--text);margin-top:2px}
+.cred .a{font-size:11px;font-weight:600;color:var(--textSub)}
 </style>
 </head>
 <body>
 <div class="layout">
   <aside class="panel" id="panel">
-    <h1>Sign Swipe · Prototype v1.0</h1>
+    <h1>Sign Swipe · Prototype v1.2</h1>
     <p class="sub">Interactive design for PRD_SRS v1.0 (Android, Kotlin). This HTML is the reference the app is built from. Swipe with mouse/finger.</p>
     <h2>App language</h2>
     <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button></div>
@@ -702,7 +757,7 @@ home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.mi
   <div class="scroll">
   <div class="hello"><h2>${allDone?t('home.hello.done'):S.stats.sessions?t('home.hello.back'):t('home.hello.first')}</h2>${weekRow()}</div>
   <div class="hero">${done?`<span class="done-badge">${t('home.doneBadge')}</span>`:''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
-   <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):`${t('home.reviews',{n:c.due})} · ${t('home.newSigns',{n:c.newc})} · ${t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}`}</p></div></div>
+   <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
   <div class="sec">${t('home.progress')}</div>
   <div class="stats3"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>${t('stat.learning')}</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>${t('stat.new')}</span></div></div></div>
@@ -803,15 +858,15 @@ settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></s
   <div class="set-h">${t('settings.about')}</div><div class="set-group">
   <button class="set-row" data-go="credits"><span>${t('settings.credits')}</span><span class="ms">chevron_right</span></button>
   <button class="set-row danger" data-act="resetDlg"><span>${t('settings.reset')}</span><span class="ms">chevron_right</span></button>
-  <div class="set-row"><span>${t('settings.version')}</span><span class="v">1.0.0</span></div></div><div style="height:20px"></div>
+  <div class="set-row"><span>${t('settings.version')}</span><span class="v">1.2.0</span></div></div><div style="height:20px"></div>
   </div>${tabs('settings')}</div>`},
 
 setcats:()=>`<div class="screen">${backbar(t('setcats.title'))}<div class="scroll"><p class="pad muted" style="margin-bottom:16px;font-weight:700">${t('setcats.body')}</p>
   <div class="ctiles">${CATS.map(c=>ctile(c,S.settings.cats.length?S.settings.cats.includes(c.k):true,`data-setcat="${c.k}"`)).join('')}</div></div></div>`,
 
 credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scroll pad" style="line-height:1.5">
-  <p class="muted" style="font-weight:700;margin-bottom:8px">${t('credits.photos')}</p>
-  ${SIGNS.map(s=>`<div style="display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0"><img src="${s.img}" alt="" style="width:44px;height:58px;border-radius:10px;object-fit:cover"><div style="font-size:13px;font-weight:700"><b class="ko" style="font-size:15px">${s.text}</b><br>${esc(s.en)} — ${esc(s.credit.author)}<br>${esc(s.credit.license)}</div></div>`).join('')}
+  <p class="credits-note">${t('credits.photos')}</p>
+  ${SIGNS.map(s=>`<div class="cred"><img src="${s.img}" alt="" loading="lazy"><div><b>${s.text}</b><div class="m">${esc(s.en)}</div><div class="a">📷 ${esc(s.credit.author)} · ${esc(s.credit.license)}</div></div></div>`).join('')}
   <p class="muted" style="font-size:13px;font-weight:700;margin:16px 0 4px;line-height:1.6">${t('credits.voices')}<br>
   · ${t('credits.typecast')} ${Object.keys(TC()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
   · ${t('credits.gemini',{voice:esc(VOICES[1].sub),model:esc((window.GEMINI_VOICE&&window.GEMINI_VOICE.model)||'gemini-3.1-flash-tts-preview')})} ${Object.keys(GM()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
@@ -821,7 +876,7 @@ credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scrol
 chart:()=>{const ct=S.chartTab,list=ct===0?cons:vow;
   return `<div class="screen">${backbar(t('chart.title'))}<div class="seg">${[t('chart.consonants'),t('chart.vowels'),t('chart.finals')].map((l,i)=>`<button class="${ct===i?'on':''}" data-chart="${i}">${l}</button>`).join('')}</div>
   <div class="scroll">${ct<2?`<div class="jgrid">${list.map(x=>`<button class="jcell" data-say="${x.say}"><b>${x.jamo}</b><span>${rd(x.reading)}</span></button>`).join('')}</div>`:
-   `<p class="pad muted" style="font-size:13px;font-weight:700;margin-bottom:10px">${t('chart.finalsNote')}</p>${fin.map(x=>`<button class="frow" data-say="${x.say}"><b>${x.jamo}</b><span>← ${x.members}</span></button>`).join('')}`}</div></div>`},
+   `<p class="pad muted" style="font-size:13px;font-weight:700;margin-bottom:10px">${t('chart.finalsNote')}</p>${fin.map(x=>`<button class="frow" data-say="${x.say}"><b>${x.jamo}</b><span class="mid"><span class="mem">${x.members}</span>${x.example?`<span class="ex">${esc(x.example)}</span>`:''}</span><span class="snd"><span class="ms">volume_up</span></span></button>`).join('')}`}</div></div>`},
 };
 
 function answerBody(s,withStar=true){const p=P(s.id),c=CAT[s.cat];
@@ -877,7 +932,7 @@ let actx;function blip(ok){if(!S.settings.sound)return;try{actx=actx||new (windo
 /* Swipe deck (FR-11~18) */
 let busy=false;const reduce=()=>document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function scale(){const m=getComputedStyle(document.getElementById('phoneWrap')).transform;return(!m||m==='none')?1:new DOMMatrix(m).a}
-const STACK=[[0,1,0],[14,.95,-2],[27,.90,2.5],[39,.85,-1]];
+const STACK=[[0,1,0],[12,.95,0],[23,.90,0],[33,.85,0]];
 const stackT=(lvl,pr)=>{const a=STACK[lvl],b=STACK[lvl-1],m=(i)=>a[i]+(b[i]-a[i])*pr;return `translateY(${m(0)}px) scale(${m(1)}) rotate(${m(2)}deg)`};
 const stackEls=()=>[...document.querySelectorAll('.scard.behind,.scard.behind2,.scard.behind3')].map(el=>[el,el.classList.contains('behind')?1:el.classList.contains('behind2')?2:3]);
 function bindDeck(){const card=document.getElementById('topCard');if(!card)return;const s=S.session,W=card.offsetWidth,nx=card.previousElementSibling&&card.previousElementSibling.classList.contains('behind')?card.previousElementSibling:null;

@@ -1,5 +1,10 @@
 package com.signswipe.app.ui.help
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -144,14 +149,23 @@ fun ChartScreen(chart: HangulChart, onBack: () -> Unit, onSay: (String) -> Unit)
                             .popShadow(Dimens.popSm, 16.dp)
                             .background(Palette.surface, RoundedCornerShape(16.dp))
                             .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
-                            .semantics(mergeDescendants = true) { contentDescription = "${row.jamo} ← ${row.members}" }
+                            .semantics(mergeDescendants = true) { contentDescription = "${row.jamo} ← ${row.members}. ${row.example}" }
                             .clickable(role = Role.Button) { onSay(row.say) }
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .heightIn(min = 64.dp)
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Text(row.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center, modifier = Modifier.width(40.dp))
-                        Text("← ${row.members}", style = MaterialTheme.typography.titleMedium, color = Palette.textSub)
+                        Text(row.jamo, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center, modifier = Modifier.width(36.dp))
+                        // v1.2: members on top, an example word with its pronunciation below, and a sound icon —
+                        // tapping plays the example word (a real word is clearer than a bare batchim sound).
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(row.members, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, letterSpacing = 2.sp), color = Palette.textSub, maxLines = 1)
+                            if (row.example.isNotBlank()) Text(row.example, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+                        }
+                        Box(Modifier.size(32.dp).background(Palette.brandSoft, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.VolumeUp, null, tint = Palette.brandDark, modifier = Modifier.size(18.dp))
+                        }
                     }
                 }
             }

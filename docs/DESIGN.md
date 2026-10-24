@@ -1,8 +1,8 @@
-# Sign Swipe — Android 구현 설계서 v1.0
+# Sign Swipe — Android 구현 설계서 v1.2
 
 | 항목 | 내용 |
 |---|---|
-| 입력 문서 | `docs/PRD_SRS.md` v1.0, `design/prototype.html` v1.0 (화면·동작 최우선 기준) |
+| 입력 문서 | `docs/PRD_SRS.md` v1.2, `design/prototype.html` v1.2 (화면·동작 최우선 기준) |
 | 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
 | 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
 | 다국어 | 영어(기본), 일본어. 이후 언어는 데이터만 추가 (§6) |
@@ -194,7 +194,7 @@ class AppContainer(private val context: Context, overrides: Overrides = Override
 |---|---|
 | `:root` 토큰 | `SignSwipeColors`, `SignSwipeTypography`, `Dimens` (PRD §12.1 값 그대로) |
 | 점 무늬 배경 `.grid-bg-pattern` | `Modifier.dottedBackground()` (DrawScope에서 16dp 간격 점) |
-| `.btn3d` | `PopButton(style = Mint/Cyan/CoralOutline/Ghost/Disabled)` — 외곽선 2.5dp, 아래 그림자 5dp, 누르면 offset 5dp |
+| `.btn3d` | `PopButton(style = Mint/Cyan/CoralOutline/Ghost/Disabled)` — 외곽선 2dp(`Palette.outline` 남색), 아래 그림자 4dp, 누르면 offset 4dp. Cyan 스타일은 v1.1부터 파스텔 하늘색(`Palette.brand`) |
 | `.iconbtn`, `.pill`, `.chip`, `.card`, `.switch`, `.seg` | `PopIconButton`, `StreakPill`, `PopChip`, `PopCard`, `PopSwitch`, `SegmentedTabs` |
 | `.toast` | `ToastHost` (CompositionLocal, 1.8초) |
 | `.dialog`, choiceDialog | `PopDialog`, `ChoiceDialog` |
@@ -436,7 +436,7 @@ SessionRoute (ViewModel: SessionViewModel)
 | TC-A03 | 깨진 JSON | load | 기본값 + `.corrupt-*` 백업 파일 |
 | TC-A04 | 쓰기 중 예외(가짜 파일시스템) | save | 이전 파일 보존 |
 | TC-A05 | schemaVersion 1 파일 | load(현재 2) | 마이그레이션 적용 |
-| TC-A06 | 실제 assets signs.json | parse | 20장, 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
+| TC-A06 | 실제 assets signs.json | parse | 140장, 주제별 20장, 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
 | TC-A07 | 모든 간판 | l10n | en·ja 모두 meaning/reading 비어 있지 않음 |
 | TC-A08 | category 문자열 오류 | parse | 명확한 예외(ContentFormatException) |
 | TC-A09 | Gemini manifest | has("약국") | true, 파일 존재 |
@@ -536,3 +536,18 @@ SessionRoute (ViewModel: SessionViewModel)
 | Robolectric에서 애니메이션·제스처 테스트 불안정 | 판정 로직은 순수 함수로 분리해 JVM 테스트, UI 테스트는 결과(상태)만 검사, `mainClock` 수동 제어 |
 | 일본어 품질 | 원어민 검수 전까지 용어집 고정, 리뷰 체크리스트 |
 | 음성 파일 누락 | VoiceCatalog가 텍스트별 존재를 확인, 없으면 기기 TTS |
+
+## 부록: v1.1~v1.2 설계 변경
+
+| 영역 | 변경 | 위치 |
+|---|---|---|
+| 테마 | brand #8FD3F8(파스텔 하늘색)·brandSoft·outline #2B3D5C 토큰 추가, 외곽선 2dp/1.5dp, 팝 그림자 2/4dp, 한글 글씨 Bold·한 단계 작게 | `ui/theme/Theme.kt`, `Modifiers.kt` |
+| 콘텐츠 | 간판 140장. 기존 간판은 id 유지, 새 간판은 s021~s157. 지운 id의 저장 기록은 화면에서 무시(`mapNotNull`) | `content/signs.json` |
+| 카드 더미 | `DeckStack` 회전 0°(12/23/33dp, .95/.90/.85). 덱은 `aspectRatio(3/4)`로 가운데 정렬 | `core/.../DeckGeometry.kt`, `SessionScreen.kt` |
+| 카드 앞면 | NEW 배지 생략, 강조 테두리는 `target_box`에서 6dp 바깥에 2dp | `Cards.kt` |
+| 버튼 | `PopIconButton(visual = 34.dp)`로 보이는 크기만 줄이고 터치 영역 48dp 유지, 답 버튼 62dp·Undo 48dp | `PopButtons.kt`, `SessionScreen.kt` |
+| 홈 | 히어로 사진 1장, 부제는 예상 시간만 | `HomeScreen.kt` |
+| 자모표 | `FinalRow.example` 추가, 받침 행은 예시 단어 재생. 탭 글자 `AutoSizeText` | `HangulChart.kt`, `ContentDtos.kt`, `Chart.kt`, `PopSurfaces.kt` |
+| 사진 확대 | 닫기 버튼 왼쪽 위(모든 뒤로 가기·닫기와 통일) | `AnswerSheet.kt` |
+| 크레딧 | 한글 18sp Bold, 뜻 12sp, 출처 11sp | `Credits.kt` |
+| 음성 도구 | 클립 끝 여유 0.15초 + apad, `--batch 20` | `tools/gemini_tts.py` |

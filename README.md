@@ -6,21 +6,22 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.0.0 (versionCode 1) |
+| 버전 | 1.2.0 (versionCode 4) |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어. UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 419개(core 184 · app 235). 커버리지: core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 420개(core 185 · app 235). 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
-- [PRD + SRS v1.0](docs/PRD_SRS.md)
+- [PRD + SRS v1.2](docs/PRD_SRS.md)
+- [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
-- [Phase별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
+- [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
 - [HTML 대조 체크리스트](docs/HTML_PARITY.md)
-- 디자인 기준: [인터랙티브 프로토타입 v1.0](design/prototype.html). 앱은 이 HTML대로 만들었어요.
+- 디자인 기준: [인터랙티브 프로토타입 v1.2](design/prototype.html). 앱은 이 HTML대로 만들었어요.
 
 ## 실행하기 (Android Studio)
 
@@ -64,6 +65,8 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
 
 - **간판 사진:** 7개 주제마다 20장, 모두 140장이에요(`assets/signs/`).
   - 외국인 방문 통계 상위 장소와 가게(명동, 경복궁, 광장시장, 올리브영, 다이소 등)를 골랐어요.
+  - 음식 주제는 음식 이름이 아니라 간판에 쓰이는 음식점 이름(분식집, 고깃집, 횟집 등)이에요.
+  - 간판이 작게 찍힌 사진은 고해상도 원본에서 간판 쪽을 확대해 잘랐어요.
   - 위키미디어 공용·플리커의 CC 라이선스 실사 사진을 썼어요. 출처·작가·라이선스는 앱의 Credits 화면과 `content/signs.json`에 있어요.
   - 간판 글자가 없는 사진은 한글 안내판 패널을 더했고, 경복궁은 광화문 한자 현판 아래에 한글 현판을 더했어요.
   - 이렇게 고친 사진은 원본이 CC BY-SA이면 같은 BY-SA 조건으로 배포해야 해요.
@@ -85,7 +88,7 @@ python tools/typecast_tts.py             # 없는 파일만 내려받기 → voi
 ```
 
 - 이 프로젝트는 **개인 학습용(비상업)** 입니다. Typecast 무료 플랜은 이 경우 출처 표기("Voice: Typecast")를 조건으로 사용을 허용합니다. 판매·공개 배포를 하게 되면 라이선스를 다시 확인하세요.
-- `voice_cache/`는 `.gitignore`에 있어 GitHub에 올라가지 않습니다. 프로토타입은 `voice_cache/typecast/manifest.js`가 있으면 그 음성을 재생합니다.
+- `voice_cache/typecast/`는 `.gitignore`에 있어 GitHub에 올라가지 않습니다(Gemini 음성 `voice_cache/gemini/`만 저장소에 포함). 프로토타입은 `voice_cache/typecast/manifest.js`가 있으면 그 음성을 재생합니다.
 
 ## Gemini 음성 (선택)
 
@@ -94,7 +97,7 @@ Gemini Flash TTS(Kore 목소리)로도 같은 단어를 **한 번만** 내려받
 ```bash
 set GEMINI_API_KEY=발급받은_키                  # 절대 커밋하지 마세요
 python tools/gemini_tts.py --dry-run           # 요청 수만 확인
-python tools/gemini_tts.py                     # 10단어씩 한 요청으로 읽힌 뒤 무음 구간에서 잘라 저장 (67개 = 7회 요청)
+python tools/gemini_tts.py --batch 20          # 여러 단어를 한 요청으로 읽힌 뒤 무음 구간에서 잘라 저장 (187개, 이미 받은 것은 건너뜀)
 ```
 
 무료 등급은 모델별로 하루 약 10회 요청 제한이 있어 묶어서 요청합니다.

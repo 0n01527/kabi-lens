@@ -48,4 +48,4 @@ internal data class ChartDto(
 internal data class JamoDto(val jamo: String, val say: String, val reading: Map<String, String>)
 
 @Serializable
-internal data class FinalDto(val jamo: String, val members: String, val say: String)
+internal data class FinalDto(val jamo: String, val members: String, val say: String, val example: String = "")

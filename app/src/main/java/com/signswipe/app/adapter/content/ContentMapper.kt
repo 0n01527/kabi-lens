@@ -30,7 +30,7 @@ internal object ContentMapper {
         HangulChart(
             consonants = dto.consonants.map { it.toDomain() },
             vowels = dto.vowels.map { it.toDomain() },
-            finals = dto.finals.map { FinalRow(it.jamo, it.members, it.say) },
+            finals = dto.finals.map { FinalRow(it.jamo, it.members, it.say, it.example) },
         )
     }.getOrElse { throw ContentFormatException("hangul_chart.json is not valid", it) }
 

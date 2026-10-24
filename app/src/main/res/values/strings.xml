@@ -183,7 +183,7 @@
     <string name="setcats_title">Topics</string>
     <string name="setcats_body">Choose at least one. Sessions only show these topics.</string>
     <string name="credits_title">Credits</string>
-    <string name="credits_photos">Photos are prototype street scenes made with AI. Sign Swipe added the Korean sign text so every sign is spelled correctly.</string>
+    <string name="credits_photos">Photos are real street photos from Wikimedia Commons and Flickr (Creative Commons). Where a sign was not readable, Sign Swipe added a Korean sign panel.</string>
     <string name="credits_voices">Voices (downloaded once, played offline):</string>
     <string name="credits_typecast">필재 (Piljae) by Typecast — personal, non-commercial learning use.</string>
     <string name="credits_gemini">%1$s by Google Gemini TTS (%2$s)</string>
@@ -194,7 +194,7 @@
     <string name="chart_consonants">Consonants</string>
     <string name="chart_vowels">Vowels</string>
     <string name="chart_finals">Final consonants</string>
-    <string name="chart_finalsNote">At the end of a syllable, these batchim all sound like one of 7 sounds.</string>
+    <string name="chart_finalsNote">At the end of a syllable, these batchim all sound like one of 7 sounds. Tap a row to hear an example word.</string>
     <string name="dlg_quit_title">Quit this session?</string>
     <string name="dlg_quit_body">Your progress so far is saved. You can continue later from Home.</string>
     <string name="dlg_quit_keep">Keep learning</string>

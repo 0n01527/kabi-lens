@@ -220,7 +220,7 @@
 | FR-87 | Voice: 내려받은 음성만 목록에 표시(Typecast 필재 / Gemini Kore / Phone). | Typecast, 없으면 Gemini, 없으면 Phone | 필수 |
 | FR-88 | Speech speed: 0.5x / 0.75x / 1.0x (음높이 유지) | 0.75x | 필수 |
 | FR-89 | Daily reminder 토글 + Reminder time(08:00/12:00/18:00/20:00/22:00, 토글이 꺼지면 비활성). 켜면 토스트 "Reminder set for 20:00", Android 13+에서는 알림 권한을 요청하고 거부되면 토글을 다시 끈다. | 끔, 20:00 | 필수 |
-| FR-90 | Hangul chart → SCR-51: 탭 3개(Consonants 19 / Vowels 21 / Final consonants 7). 자음·모음은 4열 칸(자모 + 언어별 읽기), 받침은 행(대표 자모, 같은 소리 받침들, 예시 단어와 실제 발음 예: 부엌 [부억], 소리 아이콘). 자음·모음은 탭하면 이름(기역, 아…)을, 받침은 예시 단어를 발음(받침 소리만 단독으로 내면 0.2초 남짓이라 알아듣기 어려움). 탭 3개는 같은 폭이며 이름이 길면 글자를 줄인다. | — | 필수 |
+| FR-90 | Hangul chart → SCR-51: 탭 3개(Consonants 19 / Vowels 21 / Batchim 7 — v1.2.1에서 "Final consonants"가 큰 글꼴에서 잘려 학습자가 쓰는 용어 Batchim으로 변경). 자음·모음은 4열 칸(자모 + 언어별 읽기), 받침은 행(대표 자모, 같은 소리 받침들, 예시 단어와 실제 발음 예: 부엌 [부억], 소리 아이콘). 자음·모음은 탭하면 이름(기역, 아…)을, 받침은 예시 단어를 발음(받침 소리만 단독으로 내면 0.2초 남짓이라 알아듣기 어려움). 탭 3개는 같은 폭이며 이름이 길면 글자를 줄인다. | — | 필수 |
 | FR-91 | Show tutorial again → 온보딩 1장부터, 끝나면 설정으로 복귀. | — | 필수 |
 | FR-92 | Photo & voice credits → SCR-53: 사진 설명 문단(실사 출처·한글 패널 안내), 간판 140개 목록(썸네일, **한글 18sp 굵게**, 뜻 12sp, 작가·라이선스 11sp 회색), 음성 출처 3종(내려받지 않은 음성은 표시), 글꼴·아이콘 라이선스. | — | 필수 |
 | FR-93 | Reset progress → DLG-02 → 학습 상태(box·next·seen·known·unknown·mastered), 연속일·통계·진행 중 세션 삭제. **저장(☆)은 유지**. 토스트 "Progress reset". | — | 필수 |

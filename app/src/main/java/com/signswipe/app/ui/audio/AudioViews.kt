@@ -17,6 +17,8 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.defaultMinSize
@@ -103,10 +105,11 @@ fun SpeakButton(playing: Boolean, onClick: () -> Unit, modifier: Modifier = Modi
 @Composable
 fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> Unit, modifier: Modifier = Modifier, center: Boolean = true) {
     val groupLabel = stringResource(R.string.voice_label)
-    FlowRow(
-        modifier.selectableGroup().semantics { contentDescription = groupLabel },
+    // v1.2: always one row of equal-width buttons (the 3:4 card is narrower, and wrapping "Phone" onto a
+    // second line looked broken). Long sub-labels shrink to fit instead of wrapping.
+    Row(
+        modifier.widthIn(max = 300.dp).selectableGroup().semantics { contentDescription = groupLabel },
         horizontalArrangement = Arrangement.spacedBy(6.dp, if (center) Alignment.CenterHorizontally else Alignment.Start),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         options.forEach { o ->
             val on = o.voice == selected
@@ -125,6 +128,7 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
             }
             Column(
                 Modifier
+                    .weight(1f)
                     .testTag("voice:${o.voice.key}")
                     .then(if (o.available) Modifier.popShadow(Dimens.popSm, 12.dp) else Modifier.alpha(0.45f))
                     .background(if (on) Palette.brand else Palette.surface, shape)
@@ -136,13 +140,13 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                         },
                     )
                     .selectable(selected = on, enabled = o.available, role = Role.RadioButton) { onPick(o.voice) }
-                    .defaultMinSize(minWidth = 76.dp, minHeight = Dimens.minTouch) // 48dp touch target (NFR-04)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                    .defaultMinSize(minHeight = Dimens.minTouch) // 48dp touch target (NFR-04)
+                    .padding(horizontal = 6.dp, vertical = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = Palette.ink)
-                Text(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.brandDark else Palette.textSub)
+                com.signswipe.app.ui.common.AutoSizeText(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = Palette.ink)
+                com.signswipe.app.ui.common.AutoSizeText(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.brandDark else Palette.textSub, minFontSize = 6.sp)
             }
         }
     }

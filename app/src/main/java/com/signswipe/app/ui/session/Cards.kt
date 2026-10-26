@@ -166,7 +166,7 @@ fun KindBadge(kind: CardKind, modifier: Modifier = Modifier) {
 fun CardBack(sign: Sign, showReading: Boolean, modifier: Modifier = Modifier, audio: @Composable () -> Unit = {}) {
     val text = sign.text(currentLang())
     Box(modifier.fillMaxSize().clip(CardShape).background(Palette.surface).testTag("card:back")) {
-        AssetImage(sign.image, null, Modifier.fillMaxSize().alpha(0.12f).blur(14.dp))
+        AssetImage(sign.image, null, Modifier.fillMaxSize().alpha(0.07f).blur(20.dp))
         Text(
             stringResource(R.string.session_peeked),
             style = MaterialTheme.typography.labelSmall,

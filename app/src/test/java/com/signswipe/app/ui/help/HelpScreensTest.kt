@@ -44,7 +44,7 @@ class HelpScreensTest {
         compose.onNodeWithText("g/k").assertExists()
         compose.onNodeWithText("Vowels").performClick()
         compose.onNodeWithTag("jamo:ㅏ").assertExists()
-        compose.onNodeWithText("Final consonants").performClick()
+        compose.onNodeWithText("Batchim").performClick()
         compose.onNodeWithTag("chart:finals").performScrollToNode(hasTestTag("final:${chart.finals.last().jamo}"))
         compose.onNodeWithTag("final:${chart.finals.last().jamo}").assertExists()
     }

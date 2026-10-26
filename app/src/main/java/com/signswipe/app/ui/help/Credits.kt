@@ -66,7 +66,7 @@ fun CreditsScreen(signs: List<Sign>, voices: VoiceCatalog, onBack: () -> Unit) {
                     Column {
                         Text(s.hangul, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold))
                         Text(s.text(lang).meaning, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold))
-                        Text("📷 ${s.credit.author} · ${s.credit.license}", style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp), color = Palette.textSub)
+                        Text("📷 ${s.credit.author} · ${s.credit.license}", style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp), color = Palette.textSub)
                     }
                 }
                 Box(Modifier.fillMaxWidth().height(1.5.dp).background(Palette.line))

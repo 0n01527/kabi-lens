@@ -75,7 +75,7 @@ fun SessionScreen(
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:session")) {
         SessionTopBar(state, onClose, onToggleSound = { onAction(SessionAction.ToggleSound) })
         // v1.2: the deck keeps the photo's 3:4 shape and sits centred, so the whole photo is visible.
-        Box(Modifier.weight(1f).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 10.dp, bottom = 40.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 40.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.aspectRatio(3f / 4f, matchHeightConstraintsFirst = true).testTag("deck"), content = deck)
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {

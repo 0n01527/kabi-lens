@@ -1,6 +1,7 @@
 package com.signswipe.app.ui.onboarding
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -118,7 +119,7 @@ fun CategoriesScreen(signs: List<Sign>, onStart: (Set<Category>) -> Unit, onSkip
 
 /** Photo tile with topic name and a check circle (HTML `.ctile`). */
 @Composable
-fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier: Modifier = Modifier, selectable: Boolean = true, onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     Box(
         modifier
@@ -128,7 +129,10 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             .clip(shape)
             .border(2.dp, Palette.outline, shape)
             .testTag("tile:${category.key}")
-            .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() }),
+            .then(
+                if (selectable) Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() })
+                else Modifier.clickable(role = Role.Button, onClick = onClick),
+            ),
     ) {
         if (sample != null) AssetImage(sample.image, null, Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.2f to Color.Transparent, 1f to Color(0xB3000000))))
@@ -139,7 +143,8 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             color = Color.White,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 10.dp),
         )
-        Box(
+        // v1.2.2: the check circle only appears where tiles are chosen (onboarding, topic settings), not on home.
+        if (selectable) Box(
             Modifier
                 .align(Alignment.TopEnd)
                 .padding(8.dp)

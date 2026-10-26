@@ -580,7 +580,11 @@ a{color:var(--brandDk)}
 .cred img{width:44px;height:58px;border-radius:10px;object-fit:cover;flex-shrink:0}
 .cred b{font:700 18px var(--ko);display:block;line-height:1.2}
 /* card back: the photo behind the answer is only a hint of colour, so its own sign text never doubles the answer */
-.face.back .bgimg{opacity:.07;filter:blur(20px) saturate(1.2)}
+.face.back .bgimg{display:none}
+/* home topic tiles are shortcuts, not choices: no check circle */
+.ctiles .ctile[data-catstudy] .chk{display:none}
+.deck{left:18px;right:18px;height:432px}
+.cred .a{letter-spacing:0}
 .vswitch{flex-wrap:nowrap;max-width:300px;margin-left:auto;margin-right:auto}
 .vswitch button{flex:1 1 0;min-width:0;padding:5px 6px}
 .vswitch button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:9px;letter-spacing:-.02em}

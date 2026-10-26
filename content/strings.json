@@ -178,7 +178,7 @@
     "chart.title": "Hangul chart",
     "chart.consonants": "Consonants",
     "chart.vowels": "Vowels",
-    "chart.finals": "Final consonants",
+    "chart.finals": "Batchim",
     "chart.finalsNote": "At the end of a syllable, these batchim all sound like one of 7 sounds. Tap a row to hear an example word.",
     "dlg.quit.title": "Quit this session?",
     "dlg.quit.body": "Your progress so far is saved. You can continue later from Home.",

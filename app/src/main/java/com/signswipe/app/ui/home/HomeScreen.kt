@@ -134,7 +134,7 @@ fun HomeScreen(
                 s.topicTiles.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { cat ->
-                            CategoryTile(cat, signs.values.firstOrNull { it.category == cat }, selected = false, modifier = Modifier.weight(1f)) {
+                            CategoryTile(cat, signs.values.firstOrNull { it.category == cat }, selected = false, modifier = Modifier.weight(1f), selectable = false) {
                                 onAction(HomeAction.Topic(cat))
                             }
                         }

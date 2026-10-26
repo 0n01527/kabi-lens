@@ -193,7 +193,7 @@
     <string name="chart_title">Hangul chart</string>
     <string name="chart_consonants">Consonants</string>
     <string name="chart_vowels">Vowels</string>
-    <string name="chart_finals">Final consonants</string>
+    <string name="chart_finals">Batchim</string>
     <string name="chart_finalsNote">At the end of a syllable, these batchim all sound like one of 7 sounds. Tap a row to hear an example word.</string>
     <string name="dlg_quit_title">Quit this session?</string>
     <string name="dlg_quit_body">Your progress so far is saved. You can continue later from Home.</string>

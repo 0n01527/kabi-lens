@@ -109,7 +109,7 @@ open class CoreScreensShots : Shots() {
         val st = com.signswipe.app.ui.settings.SettingsUiState(
             Settings(lang = Lang.EN), com.signswipe.app.ui.settings.VoiceRow(Voice.GEMINI, "Kore"), listOf(com.signswipe.app.ui.settings.VoiceRow(Voice.GEMINI, "Kore")),
         )
-        com.signswipe.app.ui.settings.SettingsScreen(st, listOf(Lang.EN, Lang.JA), "1.0.0", {}, {}, {}, com.signswipe.app.ui.settings.SettingsNav({}, {}, {}, {}))
+        com.signswipe.app.ui.settings.SettingsScreen(st, listOf(Lang.EN, Lang.JA, Lang.ZH), "1.0.0", {}, {}, {}, com.signswipe.app.ui.settings.SettingsNav({}, {}, {}, {}))
     }
 
     @Test fun chart() = render("51-chart") { com.signswipe.app.ui.help.ChartScreen(t.container.content.chart(), {}, {}) }
@@ -141,4 +141,10 @@ class LargeFontShots : CoreScreensShots() {
 @org.robolectric.annotation.Config(sdk = [34], qualifiers = "en-rXA-w360dp-h800dp-xhdpi")
 class PseudoLocaleShots : CoreScreensShots() {
     override val prefix = "xa-"
+}
+
+/** v1.4 LR-12: the same screens in Simplified Chinese. */
+@org.robolectric.annotation.Config(sdk = [34], qualifiers = "zh-w360dp-h800dp-xhdpi")
+class ZhScreensShots : CoreScreensShots() {
+    override val prefix = "zh-"
 }

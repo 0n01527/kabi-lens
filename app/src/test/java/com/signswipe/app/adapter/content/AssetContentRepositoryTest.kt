@@ -51,7 +51,7 @@ class AssetContentRepositoryTest {
             assertTrue(c.signIds.size in 9..12, "${c.id} has ${c.signIds.size} stops")
             val cats = c.signIds.map { byId.getValue(it).category }
             assertTrue(Category.LOCAL in cats && cats.any { it != Category.LOCAL }, "${c.id} mixes topics")
-            listOf(Lang.EN, Lang.JA).forEach { l -> assertTrue(c.text(l).title.isNotBlank() && c.text(l).description.isNotBlank()) }
+            listOf(Lang.EN, Lang.JA, Lang.ZH).forEach { l -> assertTrue(c.text(l).title.isNotBlank() && c.text(l).description.isNotBlank()) }
         }
         assertEquals("돼지국밥", byId.getValue(courses.first { it.id == "busan" }.signIds.first()).hangul)
         assertTrue(repo.signs().filter { it.category == Category.LOCAL }.all { s -> courses.any { s.id in it.signIds } }, "every regional sign is on a course")
@@ -65,7 +65,7 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A07 every sign is explained in every supported language`() {
         val langs = repo.languages()
-        assertEquals(listOf(Lang.EN, Lang.JA), langs)
+        assertEquals(listOf(Lang.EN, Lang.JA, Lang.ZH), langs)
         repo.signs().forEach { s ->
             langs.forEach { l ->
                 val t = s.l10n[l]

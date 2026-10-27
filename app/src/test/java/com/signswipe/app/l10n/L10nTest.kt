@@ -41,4 +41,28 @@ class L10nTest {
         assertTrue(ja.getString(R.string.notif_body).isNotBlank())
         assertTrue(ja.getString(R.string.notif_body) != res("en").getString(R.string.notif_body))
     }
+
+    @Test fun `LR-12 Simplified Chinese UI, romanization reading aid and Chinese explanations`() {
+        val zh = res("zh-CN")
+        assertEquals("显示罗马音", zh.getString(R.string.settings_reading))
+        assertEquals("简体中文", zh.getString(R.string.lang_zh))
+        // Chinese has one plural form; the count is just a number
+        assertEquals("还剩 1 张", zh.getQuantityString(R.plurals.home_hero_cardsLeft, 1, 1))
+        assertTrue(zh.getString(R.string.notif_body) != res("en").getString(R.string.notif_body))
+        val hanzi = Regex("[\\u4E00-\\u9FFF]")
+        val signs = AssetContentRepository(ctx.assets).signs()
+        val bad = signs.filter { s ->
+            val t = s.text(Lang.ZH)
+            t.reading != s.text(Lang.EN).reading || !hanzi.containsMatchIn(t.meaning) || !hanzi.containsMatchIn(t.description)
+        }.map { it.hangul }
+        assertEquals(emptyList(), bad)
+        // no Japanese kana slipped into the Chinese text
+        val kana = Regex("[\\u3040-\\u30FF]")
+        assertEquals(emptyList(), signs.filter { s -> s.text(Lang.ZH).let { kana.containsMatchIn(it.meaning + it.description + it.tip) } }.map { it.hangul })
+    }
+
+    @Test fun `LR-12 Taiwanese and Hong Kong devices also resolve to Chinese`() {
+        assertEquals(Lang.ZH, Lang.of("zh-Hant-TW"))
+        assertEquals(Lang.ZH, Lang.of("zh_HK"))
+    }
 }

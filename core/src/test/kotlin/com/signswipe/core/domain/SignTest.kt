@@ -32,7 +32,7 @@ class SignTest {
     }
 
     @Test fun `category order matches the prototype (topic tiles)`() {
-        assertEquals(listOf("food", "transport", "shopping", "health", "service", "public", "sights"), Category.entries.map { it.key })
+        assertEquals(listOf("food", "transport", "shopping", "health", "service", "public", "sights", "local"), Category.entries.map { it.key })
     }
 
     @Test fun `target box must be inside the photo`() {

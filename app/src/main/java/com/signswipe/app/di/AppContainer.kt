@@ -61,6 +61,7 @@ data class Overrides(
     val voices: com.signswipe.core.port.VoiceCatalog? = null,
     val clips: com.signswipe.core.port.ClipPlayer? = null,
     val tts: com.signswipe.core.port.DeviceTts? = null,
+    val textReader: com.signswipe.app.adapter.ocr.TextReader? = null,
 )
 
 /**
@@ -114,4 +115,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val runDailyReminder by lazy { com.signswipe.core.application.RunDailyReminder(settings, statsRepo, clock, reminders) }
     val loadSampleProgress by lazy { com.signswipe.core.application.LoadSampleProgress(content, progressRepo, statsRepo, sessionRepo, flagsRepo, clock, lock) }
     val shouldNotifyToday by lazy { ShouldNotifyToday(statsRepo, clock) }
+    /** v1.5 FR-140: camera sign reader (on-device OCR) and the matcher against the bundled signs. */
+    val textReader: com.signswipe.app.adapter.ocr.TextReader by lazy { o.textReader ?: com.signswipe.app.adapter.ocr.MlKitTextReader() }
+    val matchScan by lazy { com.signswipe.core.application.MatchScannedText(content) }
 }

@@ -21,7 +21,8 @@ def build(bundle: bool) -> str:
     strings.pop("_comment", None)
     html = tpl.replace("/*SIGNS_JSON*/[]", json.dumps(signs, ensure_ascii=False)).replace(
         "/*CHART_JSON*/{}", json.dumps(chart, ensure_ascii=False)).replace(
-        "/*STRINGS_JSON*/{}", json.dumps(strings, ensure_ascii=False))
+        "/*STRINGS_JSON*/{}", json.dumps(strings, ensure_ascii=False)).replace(
+        "/*COURSES_JSON*/[]", json.dumps(json.loads((ROOT / "content" / "courses.json").read_text(encoding="utf-8")), ensure_ascii=False))
     if bundle:
         def inline(m):
             p = ROOT / "assets" / m.group(1)

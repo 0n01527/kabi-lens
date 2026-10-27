@@ -122,4 +122,25 @@ class QueueBuilderTest {
         assertTrue(builder.build(SessionMode.Normal, signs, emptyMap(), emptySet(), 0, now).isEmpty())
         assertTrue(builder.build(SessionMode.Practice, signs, emptyMap(), emptySet(), -3, now).isEmpty())
     }
+
+    @Test fun `FR-131 course session walks every course stop in course order`() {
+        val signs = listOf(
+            TestSigns.sign("x", category = Category.FOOD), TestSigns.sign("l1", category = Category.LOCAL, difficulty = 3),
+            TestSigns.sign("l2", category = Category.LOCAL, difficulty = 1), TestSigns.sign("t1", category = Category.TRANSPORT),
+        )
+        val progress = mapOf(id("t1") to CardProgress(box = 2, seen = 1, next = now - 5))
+        val mode = SessionMode.Course("busan", listOf(id("l1"), id("l2"), id("t1")))
+        // active topics are ignored for a course (FOOD only would otherwise hide the LOCAL signs)
+        val q = builder.build(mode, signs, progress, setOf(Category.FOOD), size = 10, now = now)
+        assertEquals(listOf("l1", "l2", "t1"), ids(q))
+        assertEquals(listOf(CardKind.NEW, CardKind.NEW, CardKind.REVIEW), q.map { it.kind })
+    }
+
+    @Test fun `FR-131 a 12-stop course is not cut at 10 new cards, and already learned stops stay on the walk`() {
+        val signs = (1..12).map { TestSigns.sign("c$it", category = Category.LOCAL) }
+        val progress = mapOf(id("c5") to CardProgress(box = 4, seen = 3, next = now + 100_000))
+        val q = builder.build(SessionMode.Course("jeju", signs.map { it.id }), signs, progress, emptySet(), size = 10, now = now)
+        assertEquals((1..12).map { "c$it" }, ids(q))
+        assertEquals(CardKind.REVIEW, q[4].kind)
+    }
 }

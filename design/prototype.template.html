@@ -280,6 +280,19 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .hero .txt h3{font-size:22px;font-weight:900}
 .hero .txt p{font-size:14px;font-weight:700;opacity:.9;margin-top:2px}
 .done-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--known);color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:10px;box-shadow:0 3px 0 var(--knownDk)}
+.courses{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.courses::-webkit-scrollbar{display:none}
+.course{position:relative;flex:0 0 216px;height:156px;border-radius:18px;overflow:hidden;border:2px solid var(--outline,#1e293b);background:#0f172a;text-align:left;scroll-snap-align:start;box-shadow:0 4px 0 var(--outline,#1e293b);padding:0}
+.course img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(2,6,23,.82))}
+.course .ctop{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.course .rpill{display:inline-flex;align-items:center;gap:6px;background:var(--brand);border:1.5px solid var(--outline,#1e293b);border-radius:99px;padding:3px 10px 3px 4px;font-weight:800;font-size:13px;color:#0f172a}
+.course .rpill b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0f172a;color:#fff;font-size:11px}
+.course .share{background:rgba(255,255,255,.92);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:800;color:#0f172a}
+.course .cbot{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.course .cbot strong{font-size:15px;line-height:1.2;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.course .cbot small{font-size:11px;font-weight:700;opacity:.9}
+.csrc{margin:6px 16px 0;font-size:11px;line-height:1.4;color:var(--sub,#64748b);font-weight:600}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
 .stat{border:2px solid var(--line);border-radius:16px;padding:10px 8px;display:flex;gap:6px;align-items:center;min-width:0}
 .stat>div{min-width:0}
@@ -633,6 +646,8 @@ a{color:var(--brandDk)}
 <script>
 /* Content: generated from content/signs.json + content/hangul_chart.json (see tools/build_prototype.py) */
 const RAW=/*SIGNS_JSON*/[];
+/* v1.3 FR-130: TOP 10 regions foreign visitors go to (2025 inbound survey), each a walk of signs */
+const COURSES=/*COURSES_JSON*/[];
 const CHART=/*CHART_JSON*/{};
 const STR=/*STRINGS_JSON*/{};
 const LANGS=['en','ja'];
@@ -642,7 +657,7 @@ const lang=()=>S.settings.lang;
 function t(key,params={}){let v=(STR[lang()]||{})[key];if(v===undefined)v=STR.en[key];if(v===undefined)return key;
   if(typeof v==='object'){const n=params.n;v=(n===1&&v.one!==undefined)?v.one:(v.other??v.one)}
   return String(v).replace(/\{(\w+)\}/g,(m,k)=>params[k]!==undefined?params[k]:m)}
-const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍️'},{k:'health',e:'💊'},{k:'service',e:'✂️'},{k:'public',e:'🚻'},{k:'sights',e:'🏯'}];
+const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍️'},{k:'health',e:'💊'},{k:'service',e:'✂️'},{k:'public',e:'🚻'},{k:'sights',e:'🏯'},{k:'local',e:'🗺️'}];
 CATS.forEach(c=>Object.defineProperty(c,'l',{get:()=>t('category.'+c.k)}));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const L10N=(s,f)=>((s.l10n[lang()]||{})[f]??s.l10n.en[f]??'');
@@ -690,6 +705,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* Session builder (FR-30~34) */
 function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t=now();
+  if(o.course){const c=COURSES.find(x=>x.id===o.course);return c?c.signs.filter(id=>BY[id]).map(id=>({id,kind:P(id).seen?'review':'new'})):[]} /* FR-131: every stop, in order, not capped */
   let pool=SIGNS.filter(s=>cats.includes(s.cat));if(o.ids)pool=pool.filter(s=>o.ids.includes(s.id));
   if(o.ids||o.practice){const src=o.practice?pool.filter(s=>P(s.id).seen):pool;return shuffle(src).slice(0,size).map(s=>({id:s.id,kind:P(s.id).seen?'review':'new'}))}
   const due=pool.filter(s=>{const p=S.progress[s.id];return p&&p.seen&&!p.mastered&&p.next<=t}).sort((a,b)=>P(a.id).next-P(b.id).next);
@@ -769,6 +785,12 @@ home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.mi
   <div class="hero">${done?`<span class="done-badge">${t('home.doneBadge')}</span>`:''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
    <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
+  ${COURSES.length?`<div class="sec">${t('home.courses')}</div>
+  <div class="courses">${COURSES.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,cv=BY[c.signs[0]];return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${c.region} ${tx.title}">
+   <img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
+   <span class="ctop"><span class="rpill"><b>${c.rank}</b>${c.region}</span><span class="share">${t('home.courseShare',{p:c.visit_share})}</span></span>
+   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div>
+  <p class="csrc">${t('home.coursesSource')}</p>`:''}
   <div class="sec">${t('home.progress')}</div>
   <div class="stats3"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>${t('stat.learning')}</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>${t('stat.new')}</span></div></div></div>
   <div class="sec">${t('home.byTopic')}<small data-go="progress" style="cursor:pointer">${t('home.seeAll')}</small></div>
@@ -971,12 +993,13 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{
-  const tg=e.target.closest('[data-act],[data-go],[data-selcat],[data-setcat],[data-catstudy],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!tg)return;const d=tg.dataset;
+  const tg=e.target.closest('[data-act],[data-go],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!tg)return;const d=tg.dataset;
   if(tg.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===tg));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
   if(d.go){go(d.go);return}
   if(d.selcat){const k=d.selcat;S.selCats=S.selCats.includes(k)?S.selCats.filter(x=>x!==k):[...S.selCats,k];render();return}
   if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast(t('toast.oneTopic'));return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
   if(d.catstudy){startSession({cats:[d.catstudy]});return}
+  if(d.course){startSession({course:d.course});return}
   if(d.detail){S.detail=d.detail;S.detailFrom=d.from||'wordbook';go('detail');return}
   if(d.toggle){const k=d.toggle;S.settings[k]=!S.settings[k];render();if(k==='reminder'&&S.settings.reminder)toast(t('toast.reminder',{t:S.settings.time}));return}
   if(d.wbf){S.wb.filter=d.wbf;render();return}

@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.2의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.3의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -108,3 +108,13 @@ PRD_SRS v1.2의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | NFR-07 | 경량 헥사고날 구조, 의존성 주입, TDD(`docs/DESIGN.md`). 도메인 로직 테스트 커버리지 9 | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
 | NFR-08 | Android 8.0~15, 화면 폭 320~480dp(세로 고정), 제스처·3버튼 내비게이션 모두. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
 | NFR-09 | v1.x는 HTML 기본(밝은 파스텔 하늘색 네오팝) 테마만. 시스템 다크 모드에서도 밝은 테마 유지. | — | — | PerformanceTest, ArchitectureTest, A11yAuditTest, FontScaleTest, LargeFontShots, 릴리스 빌드(R8) |
+
+## v1.3 추가 요구사항
+| ID | 요구사항(요약) | 구현 | 테스트 |
+|---|---|---|---|
+| FR-130 | TOP 10 지역 주제·간판 40장, 홈 순위 카드(순위·방문율·출처) | Category.LOCAL, Course, ContentMapper.parseCourses, AssetContentRepository.courses, HomeScreen.CourseRow, content/courses.json | CourseTest, AssetContentRepositoryTest(FR-131 TOP 10…, parseCourses…), HomeTest(FR-131 TOP 10 region cards…), SignTest |
+| FR-131 | 코스 세션: 모든 정류장을 코스 순서로, 10장 제한 없음 | SessionMode.Course, QueueBuilder, HomeViewModel(HomeAction.Course) | QueueBuilderTest(FR-131 ×2), HomeTest(view model starts a course…) |
+| NFR-10 / SEC-01 | INTERNET 권한 없음, 자산 내장 | AndroidManifest | SecurityAuditTest(SEC-01) |
+| SEC-02 | 음성 SHA-256 검증 후 재생, 불일치 시 대체 | AssetVoiceCatalog.intact, tools/gemini_tts.py(write_manifest) | AssetVoiceCatalogTest(SEC-02 ×2) |
+| SEC-03 | 외부 노출 구성요소는 런처 화면 하나 | AndroidManifest | SecurityAuditTest(SEC-03) |
+| SEC-04 | 키·비밀번호·개인키 미포함 | .gitignore, app/build.gradle.kts(key.properties) | SecurityAuditTest(SEC-04) |

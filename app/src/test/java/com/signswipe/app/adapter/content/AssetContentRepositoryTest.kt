@@ -11,6 +11,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
@@ -21,9 +22,11 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A06 bundled signs are complete and consistent`() {
         val signs = repo.signs()
-        assertEquals(140, signs.size)
-        // v1.1: every topic has 20 signs to study.
-        assertTrue(signs.groupingBy { it.category }.eachCount().values.all { it == 20 })
+        assertEquals(180, signs.size)
+        // v1.1: every topic has 20 signs; v1.3 adds 40 signs from the TOP 10 regions (FR-130).
+        val perTopic = signs.groupingBy { it.category }.eachCount()
+        assertEquals(40, perTopic[Category.LOCAL])
+        assertTrue(perTopic.filterKeys { it != Category.LOCAL }.values.all { it == 20 })
         assertEquals(signs.size, signs.map { it.id }.toSet().size)
         val images = ctx.assets.list("signs").orEmpty().toSet()
         signs.forEach { s ->
@@ -31,6 +34,33 @@ class AssetContentRepositoryTest {
             with(s.targetBox) { assertTrue(x + w <= 1.0001f && y + h <= 1.0001f) }
         }
         assertTrue(Category.entries.all { c -> signs.any { it.category == c } }, "every topic has at least one sign")
+    }
+
+    @Test fun `FR-131 TOP 10 region courses are ranked by visit share and mix specialties with everyday signs`() {
+        val courses = repo.courses()
+        assertEquals(
+            listOf("seoul", "busan", "gyeonggi", "jeju", "incheon", "gangwon", "gyeongbuk", "gyeongnam", "daegu", "ulsan"),
+            courses.map { it.id },
+        )
+        assertEquals(listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 9), courses.map { it.rank }) // Daegu and Ulsan tie at 1.5%
+        val shares = courses.map { assertNotNull(it.visitShare) }
+        assertEquals(shares.sortedDescending(), shares)
+        assertEquals(75.7, shares.first())
+        val byId = repo.signs().associateBy { it.id }
+        courses.forEach { c ->
+            assertTrue(c.signIds.size in 9..12, "${c.id} has ${c.signIds.size} stops")
+            val cats = c.signIds.map { byId.getValue(it).category }
+            assertTrue(Category.LOCAL in cats && cats.any { it != Category.LOCAL }, "${c.id} mixes topics")
+            listOf(Lang.EN, Lang.JA).forEach { l -> assertTrue(c.text(l).title.isNotBlank() && c.text(l).description.isNotBlank()) }
+        }
+        assertEquals("돼지국밥", byId.getValue(courses.first { it.id == "busan" }.signIds.first()).hangul)
+        assertTrue(repo.signs().filter { it.category == Category.LOCAL }.all { s -> courses.any { s.id in it.signIds } }, "every regional sign is on a course")
+    }
+
+    @Test fun `parseCourses rejects a course that names an unknown sign`() {
+        val signs = repo.signs()
+        val bad = """[{"id":"x","region":"x","signs":["s999"],"l10n":{"en":{"title":"t","description":"d"}}}]"""
+        assertFailsWith<ContentFormatException> { ContentMapper.parseCourses(bad, signs) }
     }
 
     @Test fun `TC-A07 every sign is explained in every supported language`() {

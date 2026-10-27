@@ -130,6 +130,11 @@ def save_audio(raw, stem):
 
 
 def write_manifest(m):
+    # Security: record each clip's SHA-256 so the app refuses a truncated or swapped file (e.g. a download
+    # cut off on a slow network) and falls back to the phone's TTS instead of playing it.
+    import hashlib
+    m["sha256"] = {f: hashlib.sha256((OUT_DIR / f).read_bytes()).hexdigest()
+                   for f in sorted(set(m.get("files", {}).values())) if (OUT_DIR / f).exists()}
     MANIFEST.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (OUT_DIR / "manifest.js").write_text(
         "window.GEMINI_VOICE=" + json.dumps({"voice": VOICE, "model": MODEL, "files": m.get("files", {})}, ensure_ascii=False) + ";\n",

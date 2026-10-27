@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.signswipe.app.testing.TestContainer
 import com.signswipe.app.ui.navigation.LocalAppContainer
@@ -91,5 +92,34 @@ class HomeTest {
         assertEquals(HomeEffect.OpenSession, vm.effect.first())
         assertTrue(app.sessionRepo.value!!.queue.isNotEmpty())
         app.settingsRepo.value = com.signswipe.core.domain.model.Settings(lang = Lang.EN)
+    }
+
+    @Test fun `FR-131 TOP 10 region cards show rank, share, stop count and the data source, and start that course`() {
+        val courses = t.container.content.courses()
+        var action: HomeAction? = null
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme { HomeScreen(summary(HeroMode.Start(10, 0, 10, 3)), signs.associateBy { it.id }, { action = it }, {}, courses) }
+            }
+        }
+        compose.onNodeWithText("Top 10 regions for visitors").performScrollTo().assertExists()
+        val busan = courses.first { it.id == "busan" }
+        compose.onNodeWithTag("home:coursesSource").performScrollTo()
+        compose.onNodeWithTag("course:busan").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        assertEquals(HomeAction.Course(busan), action)
+        compose.onNodeWithText("${busan.signIds.size} signs you will see").assertExists()
+        compose.onNodeWithText("17.2% of visitors").assertExists()
+        compose.onNodeWithTag("course:seoul:rank", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("home:coursesSource").performScrollTo().assertExists()
+    }
+
+    @Test fun `FR-131 view model starts a course session in the course's own order`() = runTest {
+        val app = TestApp()
+        val ids = app.content.signs().take(3).map { it.id }.reversed()
+        val course = com.signswipe.core.domain.model.Course("test", "Test", ids, mapOf(Lang.EN to com.signswipe.core.domain.model.CourseText("T", "D")))
+        val vm = HomeViewModel(app.homeSummary, app.startSession)
+        vm.onAction(HomeAction.Course(course))
+        assertEquals(HomeEffect.OpenSession, vm.effect.first())
+        assertEquals(ids, app.sessionRepo.value!!.queue.map { it.id })
     }
 }

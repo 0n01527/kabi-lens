@@ -2,6 +2,8 @@ package com.signswipe.app.adapter.content
 
 import com.signswipe.core.domain.model.Box
 import com.signswipe.core.domain.model.Category
+import com.signswipe.core.domain.model.Course
+import com.signswipe.core.domain.model.CourseText
 import com.signswipe.core.domain.model.FinalRow
 import com.signswipe.core.domain.model.HangulChart
 import com.signswipe.core.domain.model.ImageCredit
@@ -38,6 +40,21 @@ internal object ContentMapper {
         json.decodeFromString<List<String>>(text).map(Lang::of)
     }.getOrElse { throw ContentFormatException("locales.json is not valid", it) }
         .also { if (Lang.EN !in it) throw ContentFormatException("English (fallback language) must be supported") }
+
+    /** v1.3: every course sign must exist in signs.json, so a typo never ships as an empty card. */
+    fun parseCourses(text: String, signs: List<Sign>): List<Course> {
+        val known = signs.map { it.id }.toSet()
+        val dtos = runCatching { json.decodeFromString<List<CourseDto>>(text) }
+            .getOrElse { throw ContentFormatException("courses.json is not valid", it) }
+        return dtos.map { dto ->
+            val ids = dto.signs.map(::SignId)
+            val missing = ids.filterNot { it in known }
+            if (missing.isNotEmpty()) throw ContentFormatException("course '${dto.id}': unknown signs ${missing.map { it.value }}")
+            runCatching {
+                Course(dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description) }, dto.rank, dto.visitShare)
+            }.getOrElse { throw ContentFormatException("course '${dto.id}': ${it.message}", it) }
+        }
+    }
 
     private fun SignDto.toDomain(): Sign {
         require(targetBox.size == 4) { "target_box needs 4 numbers" }

@@ -1,5 +1,6 @@
 package com.signswipe.app.ui.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -87,7 +90,8 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
             }
         }
     }
-    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll) }
+    val courses = androidx.compose.runtime.remember(c) { c.content.courses() }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses) }
 }
 
 @Composable
@@ -96,6 +100,7 @@ fun HomeScreen(
     signs: Map<SignId, Sign>,
     onAction: (HomeAction) -> Unit,
     onSeeAll: () -> Unit,
+    courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
 ) {
     Column(Modifier.fillMaxSize().testTag("home:content")) {
         TopBar(stringResource(R.string.app_name)) {
@@ -122,6 +127,17 @@ fun HomeScreen(
                     is HeroMode.Continue -> PopButton(stringResource(R.string.home_continue), { onAction(HomeAction.Primary) })
                     is HeroMode.Start -> PopButton(stringResource(R.string.home_start, h.cards), { onAction(HomeAction.Primary) })
                 }
+            }
+            // v1.3: the TOP 10 regions sit right under today's session — the new feature should be seen first.
+            if (courses.isNotEmpty()) {
+                SectionHeader(stringResource(R.string.home_courses))
+                CourseRow(courses, signs) { onAction(HomeAction.Course(it)) }
+                Text(
+                    stringResource(R.string.home_coursesSource),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Palette.textSub,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp).testTag("home:coursesSource"),
+                )
             }
             SectionHeader(stringResource(R.string.home_progress))
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -200,6 +216,74 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
             }
             Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
             Text(sub, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/**
+ * v1.3 FR-130: TOP 10 region cards in rank order (rank + region pill, visit share, title, sign count).
+ * Horizontally scrollable so the home screen stays short.
+ */
+@Composable
+fun CourseRow(courses: List<com.signswipe.core.domain.model.Course>, signs: Map<SignId, Sign>, onOpen: (com.signswipe.core.domain.model.Course) -> Unit) {
+    val lang = com.signswipe.app.ui.common.currentLang()
+    val shape = RoundedCornerShape(18.dp)
+    androidx.compose.foundation.lazy.LazyRow(
+        Modifier.testTag("home:courses"),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        items(courses.size, key = { courses[it].id }) { i ->
+            val course = courses[i]
+            val text = course.text(lang)
+            val cover = course.signIds.firstNotNullOfOrNull { signs[it] }
+            Box(
+                Modifier
+                    .size(width = 216.dp, height = 156.dp)
+                    .testTag("course:${course.id}")
+                    .popShadow(Dimens.popSm, 18.dp)
+                    .clip(shape)
+                    .border(2.dp, Palette.outline, shape)
+                    .background(Palette.ink)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpen(course) },
+            ) {
+                cover?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.25f to Color.Transparent, 1f to Color(0xD1020617))))
+                Column(Modifier.align(Alignment.TopStart).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(
+                        Modifier.background(Palette.brand, RoundedCornerShape(50)).border(1.5.dp, Palette.outline, RoundedCornerShape(50))
+                            .padding(start = 4.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (course.rank > 0) {
+                            val rankLabel = stringResource(R.string.home_courseRank, course.rank)
+                            Box(
+                                Modifier.size(20.dp).background(Palette.ink, CircleShape)
+                                    .semantics { contentDescription = rankLabel }.testTag("course:${course.id}:rank"),
+                                contentAlignment = Alignment.Center,
+                            ) { Text("${course.rank}", style = MaterialTheme.typography.labelSmall, color = Color.White) }
+                        }
+                        Text(course.region, style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Palette.ink)
+                    }
+                    course.visitShare?.let { share ->
+                        Text(
+                            stringResource(R.string.home_courseShare, java.text.DecimalFormat("0.#").format(share)),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Palette.ink,
+                            maxLines = 1,
+                            modifier = Modifier.background(Color.White.copy(alpha = 0.92f), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    }
+                }
+                Column(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
+                    Text(text.title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        pluralStringResource(R.plurals.home_courseSigns, course.signIds.size, course.signIds.size),
+                        style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.9f),
+                    )
+                }
+            }
         }
     }
 }

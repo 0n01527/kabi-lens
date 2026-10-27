@@ -5318,5 +5318,1525 @@
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=89058647",
       "modified": "cropped; Korean sign \"떡볶이집\" added by Sign Swipe"
     }
+  },
+  {
+    "id": "s158",
+    "text": "돼지국밥",
+    "romanization": "dwaeji gukbap",
+    "pronunciation": "[돼지국빱]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s158.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "dwaeji gukbap",
+        "meaning": "Pork and rice soup (Busan)",
+        "description": "Busan's soul food: milky pork-bone broth with rice, seasoned at the table with salted shrimp and chives.",
+        "tip": "돼지 = pig, 국밥 = soup with rice. The ㄱ in 국 makes 밥 tense: [국빱]."
+      },
+      "ja": {
+        "reading": "テジクッパプ",
+        "meaning": "テジクッパ(豚クッパ)",
+        "description": "釜山のソウルフード。白く濁った豚骨スープにご飯。アミの塩辛やニラで自分好みに味付けします。",
+        "tip": "돼지=豚、국밥=クッパ。"
+      }
+    },
+    "image_credit": {
+      "title": "Dwaeji-gukbap with dadaegi",
+      "author": "chomjong",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88785334",
+      "modified": "cropped; Korean sign \"돼지국밥\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s159",
+    "text": "밀면",
+    "romanization": "milmyeon",
+    "pronunciation": "[밀면]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s159.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "milmyeon",
+        "meaning": "Busan wheat cold noodles",
+        "description": "Busan's take on naengmyeon, made with wheat flour after the Korean War. Icy, tangy and cheap.",
+        "tip": "밀 = wheat, 면 = noodles (麵)."
+      },
+      "ja": {
+        "reading": "ミルミョン",
+        "meaning": "釜山式小麦冷麺",
+        "description": "朝鮮戦争の避難民が小麦粉で作った釜山の冷麺。冷たく甘酸っぱい夏の定番です。",
+        "tip": "밀=小麦、면=麺。"
+      }
+    },
+    "image_credit": {
+      "title": "Busan Milmyeon 20200522 001.jpg",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ABusan_Milmyeon_20200522_001.jpg",
+      "modified": "cropped; Korean sign \"밀면\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s160",
+    "text": "씨앗호떡",
+    "romanization": "ssiat hotteok",
+    "pronunciation": "[씨아토떡]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s160.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "ssiat hotteok",
+        "meaning": "Seed-filled hotteok",
+        "description": "A Busan street snack from BIFF Square: a fried sweet pancake split open and stuffed with sunflower and pumpkin seeds.",
+        "tip": "씨앗 = seeds. 앗 + 호 blends into [아토]."
+      },
+      "ja": {
+        "reading": "シアッホットク",
+        "meaning": "種入りホットク",
+        "description": "釜山・BIFF広場の名物。揚げたホットクを割って、ひまわりやかぼちゃの種をたっぷり詰めます。",
+        "tip": "씨앗=種。発音は[씨아토떡]とつながります。"
+      }
+    },
+    "image_credit": {
+      "title": "Ssiat-hotteok",
+      "author": "bryan...",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88883817",
+      "modified": "cropped; Korean sign \"씨앗호떡\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s161",
+    "text": "어묵",
+    "romanization": "eomuk",
+    "pronunciation": "[어묵]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s161.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "eomuk",
+        "meaning": "Fish cakes",
+        "description": "Busan is famous for fish cakes — skewers in hot broth at street stalls, or fancy bakery-style shops.",
+        "tip": "어 = fish (魚). Also called 오뎅 in casual speech."
+      },
+      "ja": {
+        "reading": "オムク",
+        "meaning": "おでん(練り物)",
+        "description": "釜山は練り物の本場。屋台の串おでんから、パン屋のような専門店まであります。",
+        "tip": "어=魚。会話では「오뎅」とも言います。"
+      }
+    },
+    "image_credit": {
+      "title": "古來思魚餅, 古來思魚糕, 釜山, 釜山廣域市, 韓國, 南韓, 大韓民國, Goresa Fish Cake Haeundae, Busan, Pusan, Busan Metropolitan City, South Korea, Republic of Korea, ROK, Daehan Minguk, 고래사, 고래사어묵, 부산, 광역시, 부산광역시, 대한민국",
+      "author": "bryan...",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/91049143@N00/45749142121",
+      "modified": "cropped; Korean sign \"어묵\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s162",
+    "text": "자갈치시장",
+    "romanization": "Jagalchi Sijang",
+    "pronunciation": "[자갈치시장]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s162.webp",
+    "target_box": [
+      0.3493,
+      0.2,
+      0.56,
+      0.095
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Jagalchi Sijang",
+        "meaning": "Jagalchi Fish Market",
+        "description": "Korea's biggest seafood market on Busan's waterfront. Pick fish downstairs, eat it raw upstairs.",
+        "tip": "자갈 = pebbles: the market started on a pebble beach."
+      },
+      "ja": {
+        "reading": "チャガルチシジャン",
+        "meaning": "チャガルチ市場",
+        "description": "釜山の海辺にある韓国最大の水産市場。1階で魚を選び、2階で刺身にして食べられます。",
+        "tip": "자갈=砂利。砂利浜で始まった市場です。"
+      }
+    },
+    "image_credit": {
+      "title": "Jagalchi Market 20200523 010.jpg",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AJagalchi_Market_20200523_010.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s163",
+    "text": "막걸리",
+    "romanization": "makgeolli",
+    "pronunciation": "[막껄리]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s163.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "makgeolli",
+        "meaning": "Makgeolli (rice wine)",
+        "description": "Milky, lightly fizzy rice wine. In Jeonju, one kettle comes with a table full of side dishes.",
+        "tip": "막 = roughly, 걸리 = filtered: 'roughly filtered'. Said [막껄리]."
+      },
+      "ja": {
+        "reading": "マッコルリ",
+        "meaning": "マッコリ",
+        "description": "白く濁った微炭酸のお酒。全州ではやかん1杯で料理がテーブルいっぱいに出てきます。",
+        "tip": "막=ざっと、걸리=こした。"
+      }
+    },
+    "image_credit": {
+      "title": "Makgeolli",
+      "author": "Jon Åslund from Sweden",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=12752800",
+      "modified": "cropped; Korean sign \"막걸리\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s164",
+    "text": "닭갈비",
+    "romanization": "dakgalbi",
+    "pronunciation": "[닥깔비]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s164.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "dakgalbi",
+        "meaning": "Spicy stir-fried chicken",
+        "description": "Chuncheon's signature dish: chicken, cabbage and rice cakes stir-fried in a big pan at your table. Finish with fried rice.",
+        "tip": "닭 = chicken, 갈비 = ribs. ㄺ is said [ㄱ]: [닥깔비]."
+      },
+      "ja": {
+        "reading": "タッカルビ",
+        "meaning": "タッカルビ",
+        "description": "春川の名物。鶏肉とキャベツ、トッポッキを大きな鉄板で炒め、最後はポックンパで締めます。",
+        "tip": "닭=鶏、갈비=カルビ。"
+      }
+    },
+    "image_credit": {
+      "title": "Dakgalbi",
+      "author": "Nagyman, a flickr user",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=959487",
+      "modified": "cropped; Korean sign \"닭갈비\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s165",
+    "text": "막국수",
+    "romanization": "makguksu",
+    "pronunciation": "[막꾹쑤]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s165.webp",
+    "target_box": [
+      0.3333,
+      0.405,
+      0.56,
+      0.11
+    ],
+    "l10n": {
+      "en": {
+        "reading": "makguksu",
+        "meaning": "Buckwheat noodles (Chuncheon)",
+        "description": "Rough buckwheat noodles served cold with a spicy sauce or icy broth — the side dish to dakgalbi.",
+        "tip": "막 = roughly made, 국수 = noodles."
+      },
+      "ja": {
+        "reading": "マックッス",
+        "meaning": "マッククス(そば)",
+        "description": "そば粉の素朴な冷たい麺。タッカルビと一緒に食べるのが春川流です。",
+        "tip": "막=素朴に、국수=麺。"
+      }
+    },
+    "image_credit": {
+      "title": "Garisan Makguksu, Hongcheon (홍천 가리산 막국수) - panoramio - 골뱅이",
+      "author": "골뱅이",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=53048775",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s166",
+    "text": "닭갈비골목",
+    "romanization": "dakgalbi golmok",
+    "pronunciation": "[닥깔비골목]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s166.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "dakgalbi golmok",
+        "meaning": "Dakgalbi Street",
+        "description": "An alley in Chuncheon packed with dakgalbi restaurants. 골목 signs mark streets famous for one food.",
+        "tip": "골목 = alley. Look for ○○골목 in every city."
+      },
+      "ja": {
+        "reading": "タッカルビコルモク",
+        "meaning": "タッカルビ通り",
+        "description": "春川のタッカルビ店が集まる路地。「○○골목」は名物料理の通りの目印です。",
+        "tip": "골목=路地。どの街にもあります。"
+      }
+    },
+    "image_credit": {
+      "title": "치즈닭갈비 01",
+      "author": "revi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=86000626",
+      "modified": "cropped; Korean sign \"닭갈비골목\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s167",
+    "text": "남이섬",
+    "romanization": "Namiseom",
+    "pronunciation": "[나미섬]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s167.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Namiseom",
+        "meaning": "Nami Island",
+        "description": "Tree-lined island famous from the drama Winter Sonata, reached by ferry or zipline.",
+        "tip": "섬 = island. 남이 links into [나미]."
+      },
+      "ja": {
+        "reading": "ナミソム",
+        "meaning": "南怡島(ナミソム)",
+        "description": "ドラマ「冬のソナタ」で有名な並木道の島。フェリーやジップラインで渡ります。",
+        "tip": "섬=島。"
+      }
+    },
+    "image_credit": {
+      "title": "Nami Island",
+      "author": "whyyan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/84804694@N06/8207710993",
+      "modified": "cropped; Korean sign \"남이섬\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s168",
+    "text": "막창",
+    "romanization": "makchang",
+    "pronunciation": "[막창]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s168.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "makchang",
+        "meaning": "Grilled pork intestines (Daegu)",
+        "description": "Daegu's favourite late-night grill, dipped in a soybean paste sauce.",
+        "tip": "막 = last, 창 = intestine (腸): the last part of the gut."
+      },
+      "ja": {
+        "reading": "マクチャン",
+        "meaning": "豚ホルモン焼き",
+        "description": "大邱名物の夜のごちそう。テンジャン系のタレにつけて食べます。",
+        "tip": "창=腸。"
+      }
+    },
+    "image_credit": {
+      "title": "Korean.food-Makchang-04",
+      "author": "by ~Mers",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=2755979",
+      "modified": "cropped; Korean sign \"막창\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s169",
+    "text": "납작만두",
+    "romanization": "napjak mandu",
+    "pronunciation": "[납짱만두]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s169.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "napjak mandu",
+        "meaning": "Flat dumplings (Daegu)",
+        "description": "Paper-thin dumplings pan-fried and topped with soy sauce, chilli flakes and spring onion.",
+        "tip": "납작 = flat, 만두 = dumpling. Said [납짱]."
+      },
+      "ja": {
+        "reading": "ナプチャクマンドゥ",
+        "meaning": "ぺったんこ餃子",
+        "description": "薄く平たい餃子を焼いて、醤油と唐辛子、ネギをかける大邱の軽食です。",
+        "tip": "납작=平たい、만두=餃子。"
+      }
+    },
+    "image_credit": {
+      "title": "Napjak-mandu",
+      "author": "kijeong kwon",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=75464116",
+      "modified": "cropped; Korean sign \"납작만두\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s170",
+    "text": "찜갈비",
+    "romanization": "jjimgalbi",
+    "pronunciation": "[찜갈비]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s170.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "jjimgalbi",
+        "meaning": "Spicy braised short ribs (Daegu)",
+        "description": "Beef ribs braised in a dented pot with garlic and lots of chilli — Dongin-dong alley is famous for it.",
+        "tip": "찜 = steamed/braised, 갈비 = ribs."
+      },
+      "ja": {
+        "reading": "チムカルビ",
+        "meaning": "辛い牛カルビ蒸し",
+        "description": "にんにくと唐辛子たっぷりの牛カルビ煮込み。東仁洞の路地が有名です。",
+        "tip": "찜=蒸し煮、갈비=カルビ。"
+      }
+    },
+    "image_credit": {
+      "title": "Maeun-galbi-jjim.jpg",
+      "author": "happy11u",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=61357912",
+      "modified": "cropped; Korean sign \"찜갈비\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s171",
+    "text": "서문시장",
+    "romanization": "Seomun Sijang",
+    "pronunciation": "[서문시장]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s171.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Seomun Sijang",
+        "meaning": "Seomun Market (Daegu)",
+        "description": "Daegu's largest traditional market, with a lively night market of food stalls.",
+        "tip": "서문 = west gate (西門)."
+      },
+      "ja": {
+        "reading": "ソムンシジャン",
+        "meaning": "西門市場",
+        "description": "大邱最大の伝統市場。夜は屋台が並ぶナイトマーケットになります。",
+        "tip": "서문=西門。"
+      }
+    },
+    "image_credit": {
+      "title": "Seomun Night Market, Daegu on April 7th, 2017",
+      "author": "Choi2451",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=94449499",
+      "modified": "cropped; Korean sign \"서문시장\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s172",
+    "text": "동성로",
+    "romanization": "Dongseong-ro",
+    "pronunciation": "[동성노]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s172.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Dongseong-ro",
+        "meaning": "Dongseong-ro (Daegu)",
+        "description": "Daegu's main shopping street, the city's version of Myeongdong.",
+        "tip": "로 = road (路). ㅇ+ㄹ is said [동성노]."
+      },
+      "ja": {
+        "reading": "トンソンノ",
+        "meaning": "東城路",
+        "description": "大邱いちばんの繁華街。大邱の「明洞」と呼ばれます。",
+        "tip": "로=路。発音は[동성노]。"
+      }
+    },
+    "image_credit": {
+      "title": "Downtown Daegu",
+      "author": "~Mers",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/96262218@N00/781792202",
+      "modified": "cropped; Korean sign \"동성로\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s173",
+    "text": "초당순두부",
+    "romanization": "Chodang sundubu",
+    "pronunciation": "[초당순두부]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s173.webp",
+    "target_box": [
+      0.1867,
+      0.305,
+      0.4533,
+      0.1
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Chodang sundubu",
+        "meaning": "Chodang soft tofu",
+        "description": "Gangneung tofu curdled with seawater — silky and mild. The Chodang village is full of tofu restaurants.",
+        "tip": "초당 = the village Chodang, 순두부 = soft tofu."
+      },
+      "ja": {
+        "reading": "チョダンスンドゥブ",
+        "meaning": "草堂おぼろ豆腐",
+        "description": "海水でかためる江陵の豆腐。なめらかでやさしい味。草堂村は豆腐料理店だらけです。",
+        "tip": "초당=草堂、순두부=おぼろ豆腐。"
+      }
+    },
+    "image_credit": {
+      "title": "Chodang Sundubu 02 (33422782482)",
+      "author": "Republic of Korea from Seoul, Republic of Korea",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109124835",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s174",
+    "text": "커피거리",
+    "romanization": "keopi geori",
+    "pronunciation": "[커피거리]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": true,
+    "image": "signs/s174.webp",
+    "target_box": [
+      0.5333,
+      0.61,
+      0.3867,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "keopi geori",
+        "meaning": "Coffee Street (Anmok Beach)",
+        "description": "A row of sea-view cafés on Gangneung's Anmok Beach — Korea's coffee town.",
+        "tip": "커피 = coffee, 거리 = street. ○○거리 marks a themed street."
+      },
+      "ja": {
+        "reading": "コピコリ",
+        "meaning": "コーヒー通り",
+        "description": "江陵・安木海岸に海の見えるカフェが並ぶ、韓国のコーヒーの街です。",
+        "tip": "커피=コーヒー、거리=通り。"
+      }
+    },
+    "image_credit": {
+      "title": "Gangneung coffee street entrance",
+      "author": "User:Altostratus",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=57276653",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s175",
+    "text": "장칼국수",
+    "romanization": "jang kalguksu",
+    "pronunciation": "[장칼국쑤]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s175.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "jang kalguksu",
+        "meaning": "Spicy paste noodles (Gangneung)",
+        "description": "Knife-cut noodles in a broth of red pepper and soybean paste — warming and a bit spicy.",
+        "tip": "장 = paste (醬), 칼국수 = knife-cut noodles."
+      },
+      "ja": {
+        "reading": "チャンカルグクス",
+        "meaning": "味噌カルグクス",
+        "description": "コチュジャンと味噌のスープで煮た手打ち麺。体が温まる江陵の味です。",
+        "tip": "장=醤(みそ)、칼국수=手打ち麺。"
+      }
+    },
+    "image_credit": {
+      "title": "Jangkalguksu 20220501 001",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=118298990",
+      "modified": "cropped; Korean sign \"장칼국수\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s176",
+    "text": "중앙시장",
+    "romanization": "Jungang Sijang",
+    "pronunciation": "[중앙시장]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s176.webp",
+    "target_box": [
+      0.2267,
+      0.455,
+      0.5333,
+      0.125
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Jungang Sijang",
+        "meaning": "Central Market",
+        "description": "Many cities have a 중앙시장. Gangneung's is known for squid sundae and potato pancakes.",
+        "tip": "중앙 = centre (中央)."
+      },
+      "ja": {
+        "reading": "チュンアンシジャン",
+        "meaning": "中央市場",
+        "description": "多くの街にある中央市場。江陵ではイカスンデやじゃがいもチヂミが名物です。",
+        "tip": "중앙=中央、시장=市場。"
+      }
+    },
+    "image_credit": {
+      "title": "Gangneung Jungang Market 20220501 001",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=118296434",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s177",
+    "text": "경포대",
+    "romanization": "Gyeongpodae",
+    "pronunciation": "[경포대]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s177.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Gyeongpodae",
+        "meaning": "Gyeongpo (Gangneung)",
+        "description": "A lakeside pavilion and the beach next to it, famous for sunrise views.",
+        "tip": "대 = pavilion/terrace (臺)."
+      },
+      "ja": {
+        "reading": "キョンポデ",
+        "meaning": "鏡浦台",
+        "description": "湖のほとりのあずまやと隣のビーチ。日の出の名所です。",
+        "tip": "대=台。"
+      }
+    },
+    "image_credit": {
+      "title": "Gyeongpodae Pavilion Gangneung",
+      "author": "Scroozle",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=30426020",
+      "modified": "cropped; Korean sign \"경포대\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s178",
+    "text": "흑돼지",
+    "romanization": "heukdwaeji",
+    "pronunciation": "[흑뙈지]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s178.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "heukdwaeji",
+        "meaning": "Jeju black pork",
+        "description": "Jeju's famous black pig, grilled thick and dipped in anchovy sauce.",
+        "tip": "흑 = black (黑), 돼지 = pig. Said [흑뙈지]."
+      },
+      "ja": {
+        "reading": "フクテジ",
+        "meaning": "済州黒豚",
+        "description": "済州名物の黒豚。厚切りを焼いてカタクチイワシのタレで食べます。",
+        "tip": "흑=黒、돼지=豚。"
+      }
+    },
+    "image_credit": {
+      "title": "Black Pork cooking Jeju Kroea",
+      "author": "amanderson2",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/49399018@N00/14865680750",
+      "modified": "cropped; Korean sign \"흑돼지\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s179",
+    "text": "고기국수",
+    "romanization": "gogi guksu",
+    "pronunciation": "[고기국쑤]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s179.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gogi guksu",
+        "meaning": "Pork noodle soup (Jeju)",
+        "description": "Thick noodles in rich pork broth topped with sliced pork — Jeju's comfort food.",
+        "tip": "고기 = meat, 국수 = noodles."
+      },
+      "ja": {
+        "reading": "コギククス",
+        "meaning": "豚肉そうめん",
+        "description": "濃い豚骨スープに太めの麺、豚肉をのせた済州のソウルフードです。",
+        "tip": "고기=肉、국수=麺。"
+      }
+    },
+    "image_credit": {
+      "title": "Gogi-guksu 2024",
+      "author": "Seefooddiet",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=158303878",
+      "modified": "cropped; Korean sign \"고기국수\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s180",
+    "text": "갈치조림",
+    "romanization": "galchi jorim",
+    "pronunciation": "[갈치조림]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s180.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "galchi jorim",
+        "meaning": "Braised hairtail fish",
+        "description": "Silver hairtail braised in a spicy sauce with radish — a Jeju and Namdaemun specialty.",
+        "tip": "갈치 = hairtail, 조림 = braised."
+      },
+      "ja": {
+        "reading": "カルチジョリム",
+        "meaning": "太刀魚の煮付け",
+        "description": "太刀魚を大根と甘辛く煮た料理。済州や南大門の名物です。",
+        "tip": "갈치=太刀魚、조림=煮付け。"
+      }
+    },
+    "image_credit": {
+      "title": "Galchi-jorim",
+      "author": "세미짱",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=58381335",
+      "modified": "cropped; Korean sign \"갈치조림\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s181",
+    "text": "동문시장",
+    "romanization": "Dongmun Sijang",
+    "pronunciation": "[동문시장]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s181.webp",
+    "target_box": [
+      0.14,
+      0.23,
+      0.3867,
+      0.115
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Dongmun Sijang",
+        "meaning": "Dongmun Market (Jeju)",
+        "description": "Jeju City's main market: tangerines, hairtail and a busy night market.",
+        "tip": "동문 = east gate (東門)."
+      },
+      "ja": {
+        "reading": "トンムンシジャン",
+        "meaning": "東門市場",
+        "description": "済州市の代表的な市場。みかんや太刀魚、夜市で有名です。",
+        "tip": "동문=東門。"
+      }
+    },
+    "image_credit": {
+      "title": "Dongmun Market, Jeju",
+      "author": "mattk1979",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/24879135@N04/48522330641",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s182",
+    "text": "감귤",
+    "romanization": "gamgyul",
+    "pronunciation": "[감귤]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s182.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "gamgyul",
+        "meaning": "Tangerines (Jeju)",
+        "description": "Jeju's tangerines are everywhere — on signs, snacks and souvenirs.",
+        "tip": "감 = sweet (甘), 귤 = citrus (橘)."
+      },
+      "ja": {
+        "reading": "カムギュル",
+        "meaning": "みかん",
+        "description": "済州のみかんは看板にもお菓子にもお土産にもあふれています。",
+        "tip": "감=甘、귤=橘。"
+      }
+    },
+    "image_credit": {
+      "title": "Jeju Tangerine Stand",
+      "author": "ecodallaluna",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/12364718@N00/9685441842",
+      "modified": "cropped; Korean sign \"감귤\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s183",
+    "text": "수원화성",
+    "romanization": "suwon hwaseong",
+    "pronunciation": "[수원화성]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s183.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "suwon hwaseong",
+        "meaning": "Hwaseong Fortress (Suwon)",
+        "description": "A UNESCO-listed 18th-century fortress wall you can walk around in about two hours, an easy day trip from Seoul.",
+        "tip": "화성 = 'brilliant fortress'. 수원 is the city."
+      },
+      "ja": {
+        "reading": "スウォンファソン",
+        "meaning": "水原華城",
+        "description": "ソウルから日帰りできる世界遺産の城郭。城壁沿いを2時間ほどで一周できます。",
+        "tip": "수원=水原(都市名)、화성=華城。"
+      }
+    },
+    "image_credit": {
+      "title": "Suwon Hwaseong Fortress, Seoul, South Korea",
+      "author": "dconvertini",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/42477684@N08/11054376126",
+      "modified": "cropped; Korean sign \"수원화성\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s184",
+    "text": "왕갈비",
+    "romanization": "wanggalbi",
+    "pronunciation": "[왕갈비]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s184.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "wanggalbi",
+        "meaning": "King-size galbi",
+        "description": "Suwon's famous extra-long marinated beef ribs, grilled at the table. 왕 on a menu means 'jumbo'.",
+        "tip": "왕 = king, so 왕갈비 is a 'king-size' rib. You will also see 왕만두 (jumbo dumplings)."
+      },
+      "ja": {
+        "reading": "ワンカルビ",
+        "meaning": "特大カルビ",
+        "description": "水原名物の長い骨付き牛カルビ。テーブルで焼いて食べます。",
+        "tip": "왕=王。メニューの「王〜」は「特大」の意味です(왕만두=特大餃子)。"
+      }
+    },
+    "image_credit": {
+      "title": "Korea-Gyeongju-Galbi-01",
+      "author": "by Junho Jung at Flickr from South Korea",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7854145",
+      "modified": "cropped; Korean sign \"왕갈비\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s185",
+    "text": "통닭거리",
+    "romanization": "tongdak geori",
+    "pronunciation": "[통닥꺼리]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s185.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "tongdak geori",
+        "meaning": "Fried Chicken Street",
+        "description": "A street of old-school chicken shops near Suwon's fortress gate, where the bird comes whole and fried in a big pot.",
+        "tip": "통닭 = whole chicken, 거리 = street. 닭 + 거 sounds like [닥꺼]."
+      },
+      "ja": {
+        "reading": "トンダッコリ",
+        "meaning": "フライドチキン通り",
+        "description": "水原華城の門のそばに老舗チキン店が並ぶ通り。丸ごと一羽を大鍋で揚げます。",
+        "tip": "통닭=丸鶏、거리=通り。発音は[통닥꺼리]。"
+      }
+    },
+    "image_credit": {
+      "title": "Bon Chon Korean Fried Chicken",
+      "author": "arnold | inuyaki",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/58819758@N00/1435410013",
+      "modified": "cropped; Korean sign \"통닭거리\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s186",
+    "text": "차이나타운",
+    "romanization": "chainataun",
+    "pronunciation": "[차이나타운]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": true,
+    "image": "signs/s186.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "chainataun",
+        "meaning": "Chinatown (Incheon)",
+        "description": "Korea's only official Chinatown, by Incheon Station. It is where Korean-style jjajangmyeon was born.",
+        "tip": "Just 'China town' written in Hangul — a loanword you can sound out."
+      },
+      "ja": {
+        "reading": "チャイナタウン",
+        "meaning": "仁川チャイナタウン",
+        "description": "仁川駅前にある韓国唯一の公式チャイナタウン。韓国式チャジャン麺の発祥地です。",
+        "tip": "英語の China town をそのままハングルにした外来語です。"
+      }
+    },
+    "image_credit": {
+      "title": "인천 차이나타운 정문 Incheon chinatown, Main gate",
+      "author": "이강철",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=84276065",
+      "modified": "cropped; Korean sign \"차이나타운\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s187",
+    "text": "짜장면",
+    "romanization": "jjajangmyeon",
+    "pronunciation": "[짜장면]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s187.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "jjajangmyeon",
+        "meaning": "Black bean noodles",
+        "description": "Noodles in a glossy black-bean sauce: Korea's favourite Chinese-style delivery food. Every 중국집 menu starts with it.",
+        "tip": "Both 짜장면 and 자장면 are correct spellings; signs almost always use 짜."
+      },
+      "ja": {
+        "reading": "チャジャンミョン",
+        "meaning": "チャジャン麺(ジャージャー麺)",
+        "description": "黒い味噌だれを絡めた韓国風中華の定番。どの中華料理店のメニューも、まずこれから始まります。",
+        "tip": "짜장면と자장면はどちらも正しい表記。看板はほぼ짜장면です。"
+      }
+    },
+    "image_credit": {
+      "title": "Jajangmyeon",
+      "author": "stu_spivack",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/35034346243@N01/370040691",
+      "modified": "cropped; Korean sign \"짜장면\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s188",
+    "text": "월미도",
+    "romanization": "wolmido",
+    "pronunciation": "[월미도]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s188.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "wolmido",
+        "meaning": "Wolmido",
+        "description": "A seaside promenade in Incheon with a small amusement park, a sea train and sunset views.",
+        "tip": "도 = island (島), as in 제주도."
+      },
+      "ja": {
+        "reading": "ウォルミド",
+        "meaning": "月尾島",
+        "description": "仁川の海辺の遊歩道。小さな遊園地や海を走るモノレールがあり、夕日がきれいです。",
+        "tip": "도=島。제주도(済州島)の도と同じです。"
+      }
+    },
+    "image_credit": {
+      "title": "Incheon | Wolmido",
+      "author": "travel oriented",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/99958070@N02/15099360582",
+      "modified": "cropped; Korean sign \"월미도\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s189",
+    "text": "불국사",
+    "romanization": "bulguksa",
+    "pronunciation": "[불국싸]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s189.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "bulguksa",
+        "meaning": "Bulguksa Temple (Gyeongju)",
+        "description": "Gyeongju's 8th-century temple with stone stairways and pagodas — a UNESCO site and the classic school-trip stop.",
+        "tip": "사 = temple (寺). 국 + 사 tenses to [국싸]."
+      },
+      "ja": {
+        "reading": "プルグクサ",
+        "meaning": "仏国寺",
+        "description": "慶州の8世紀の寺院。石の階段と石塔が見どころの世界遺産です。",
+        "tip": "사=寺。[불국싸]と濃音になります。"
+      }
+    },
+    "image_credit": {
+      "title": "Korea-Gyeongju-Bulguksa-33",
+      "author": "Samuel Orchard from Australia",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7304917",
+      "modified": "cropped; Korean sign \"불국사\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s190",
+    "text": "황리단길",
+    "romanization": "hwangnidan-gil",
+    "pronunciation": "[황니단낄]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s190.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "hwangnidan-gil",
+        "meaning": "Hwangnidan-gil (Gyeongju)",
+        "description": "A hanok street of cafés and small shops next to Gyeongju's royal tombs, named in the style of Seoul's 경리단길.",
+        "tip": "길 = road. ㅇ + ㄹ turns 리 into [니]: [황니단낄]."
+      },
+      "ja": {
+        "reading": "ファンリダンギル",
+        "meaning": "皇理団通り",
+        "description": "慶州の古墳群のそばにある韓屋カフェ通り。ソウルの경리단길をもじった名前です。",
+        "tip": "길=道。発音は[황니단낄]。"
+      }
+    },
+    "image_credit": {
+      "title": "Street in Gyeongju",
+      "author": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=98532836",
+      "modified": "cropped; Korean sign \"황리단길\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s191",
+    "text": "안동찜닭",
+    "romanization": "andong jjimdak",
+    "pronunciation": "[안동찜닥]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s191.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "andong jjimdak",
+        "meaning": "Andong braised chicken",
+        "description": "Chicken, potatoes and glass noodles braised in a sweet soy-garlic sauce, from the city of Andong.",
+        "tip": "찜 = braised/steamed, 닭 = chicken. The final ㄺ is read [닥]."
+      },
+      "ja": {
+        "reading": "アンドンチムタク",
+        "meaning": "安東チムタク",
+        "description": "鶏肉とじゃがいも、春雨を甘辛い醤油だれで煮込んだ安東の名物です。",
+        "tip": "찜=蒸し煮、닭=鶏。"
+      }
+    },
+    "image_credit": {
+      "title": "Andong Jjimdak",
+      "author": "OriginalJo",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/20081689@N00/5385056997",
+      "modified": "cropped; Korean sign \"안동찜닭\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s192",
+    "text": "충무김밥",
+    "romanization": "chungmu gimbap",
+    "pronunciation": "[충무김밥]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s192.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "chungmu gimbap",
+        "meaning": "Chungmu gimbap (Tongyeong)",
+        "description": "Plain finger-sized gimbap served with spicy squid and radish on the side — a fishermen's lunch from Tongyeong.",
+        "tip": "충무 is Tongyeong's old name. The rice rolls are plain; the flavour is in the side dishes."
+      },
+      "ja": {
+        "reading": "チュンムキンパプ",
+        "meaning": "忠武キンパ",
+        "description": "具なしの小さなキンパに、辛いイカと大根を添えて食べる統営の名物。漁師の弁当が始まりです。",
+        "tip": "충무は統営の旧名。味付けはおかずの方にあります。"
+      }
+    },
+    "image_credit": {
+      "title": "Korea-Tongyeong food-Chungmu gimbap-01",
+      "author": "by Junho Jung at Flickr from South Korea",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7806581",
+      "modified": "cropped; Korean sign \"충무김밥\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s193",
+    "text": "케이블카",
+    "romanization": "keibeulka",
+    "pronunciation": "[케이블카]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": true,
+    "image": "signs/s193.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "keibeulka",
+        "meaning": "Cable car",
+        "description": "Tongyeong, Busan and Yeosu all have sea-view cable cars; the sign leads you to the ticket office.",
+        "tip": "Loanword: cable car → 케이블카."
+      },
+      "ja": {
+        "reading": "ケイブルカ",
+        "meaning": "ロープウェイ",
+        "description": "統営や釜山、麗水などの海を見下ろすロープウェイ。この看板の先に切符売り場があります。",
+        "tip": "英語の cable car から来た外来語です。"
+      }
+    },
+    "image_credit": {
+      "title": "Tongyeong Cable Car2",
+      "author": "Asfreeas",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=11322444",
+      "modified": "cropped; Korean sign \"케이블카\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s194",
+    "text": "동피랑",
+    "romanization": "dongpirang",
+    "pronunciation": "[동피랑]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s194.webp",
+    "target_box": [
+      0.4933,
+      0.37,
+      0.44,
+      0.17
+    ],
+    "l10n": {
+      "en": {
+        "reading": "dongpirang",
+        "meaning": "Dongpirang mural village",
+        "description": "A hillside village in Tongyeong saved from demolition by its colourful murals, overlooking the harbour.",
+        "tip": "동 = east, 피랑 = 'cliff' in the local dialect."
+      },
+      "ja": {
+        "reading": "トンピラン",
+        "meaning": "東ピラン壁画村",
+        "description": "壁画で取り壊しを免れた統営の坂の村。港を見下ろす絶景スポットです。",
+        "tip": "동=東、피랑は方言で「崖」。"
+      }
+    },
+    "image_credit": {
+      "title": "Dongpirang Village 20190511 03",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88875801",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s195",
+    "text": "언양불고기",
+    "romanization": "eonyang bulgogi",
+    "pronunciation": "[어냥불고기]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s195.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "eonyang bulgogi",
+        "meaning": "Eonyang bulgogi (Ulsan)",
+        "description": "Thin minced beef patties grilled over charcoal, from Eonyang near Ulsan.",
+        "tip": "The ㄴ of 언 links to 양: [어냥]."
+      },
+      "ja": {
+        "reading": "オニャンプルコギ",
+        "meaning": "彦陽プルコギ",
+        "description": "細かく刻んだ牛肉を薄くのばし、炭火で焼く蔚山・彦陽の名物です。",
+        "tip": "언のㄴが양につながり[어냥]と発音します。"
+      }
+    },
+    "image_credit": {
+      "title": "Korean.food-Bulgogi-02",
+      "author": "nate steiner (a flickr user)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=1661003",
+      "modified": "cropped; Korean sign \"언양불고기\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s196",
+    "text": "대왕암공원",
+    "romanization": "daewangam gongwon",
+    "pronunciation": "[대왕암공원]",
+    "category": "local",
+    "difficulty": 3,
+    "is_loanword": false,
+    "image": "signs/s196.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "daewangam gongwon",
+        "meaning": "Daewangam Park (Ulsan)",
+        "description": "Pine forest and red rocks on the Ulsan coast, with a suspension bridge over the sea.",
+        "tip": "대왕 = great king, 암 = rock, 공원 = park."
+      },
+      "ja": {
+        "reading": "テワンアムコンウォン",
+        "meaning": "大王岩公園",
+        "description": "蔚山の海岸の松林と赤い岩。海の上に吊り橋があります。",
+        "tip": "대왕=大王、암=岩、공원=公園。"
+      }
+    },
+    "image_credit": {
+      "title": "Daewangam Park",
+      "author": "Shinfull",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=63975117",
+      "modified": "cropped; Korean sign \"대왕암공원\" added by Sign Swipe"
+    }
+  },
+  {
+    "id": "s197",
+    "text": "태화강",
+    "romanization": "taehwagang",
+    "pronunciation": "[태화강]",
+    "category": "local",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s197.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "taehwagang",
+        "meaning": "Taehwa River (Ulsan)",
+        "description": "Ulsan's river park with a national garden and a bamboo grove walk in the city centre.",
+        "tip": "강 = river. Signs for the garden say 태화강 국가정원."
+      },
+      "ja": {
+        "reading": "テファガン",
+        "meaning": "太和江",
+        "description": "蔚山の市街地を流れる川。国家庭園と竹林の散歩道があります。",
+        "tip": "강=川。庭園の看板は태화강 국가정원です。"
+      }
+    },
+    "image_credit": {
+      "title": "Taehwagang National Garden 20221125 004",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=129267693",
+      "modified": "cropped; Korean sign \"태화강\" added by Sign Swipe"
+    }
   }
 ]

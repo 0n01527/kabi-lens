@@ -30,6 +30,7 @@
     <string name="category_service">サービス</string>
     <string name="category_public">公共</string>
     <string name="category_sights">観光スポット</string>
+    <string name="category_local">地域</string>
     <string name="home_hello_first">最初の看板を読んでみよう!</string>
     <string name="home_hello_back">今日の看板、読んでみる?</string>
     <string name="home_hello_done">今日の分はおわり!🎉</string>
@@ -53,6 +54,14 @@
     <string name="home_doneBadge">✓ 今日はクリア</string>
     <string name="home_progress">あなたの進み具合</string>
     <string name="home_byTopic">テーマ別に学ぶ</string>
+    <string name="home_courses">外国人に人気の地域 TOP10</string>
+    <string name="home_courseShare">訪問率 %1$s%%</string>
+    <string name="home_courseRank">%1$d位</string>
+    <string name="home_coursesSource">順位は訪韓外国人のうちその地域を訪れた人の割合(2025年 外来観光客調査 第4四半期・暫定値、韓国文化観光研究院)。</string>
+    <plurals name="home_courseSigns">
+        <item quantity="one">よく見る看板 %1$d枚</item>
+        <item quantity="other">よく見る看板 %1$d枚</item>
+    </plurals>
     <string name="home_seeAll">すべて見る</string>
     <string name="home_streakTip">毎日続けて、連続記録をのばそう🔥</string>
     <string name="stat_mastered">マスター</string>

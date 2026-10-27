@@ -30,6 +30,7 @@
     <string name="category_service">Services</string>
     <string name="category_public">Public</string>
     <string name="category_sights">Sights</string>
+    <string name="category_local">Regions</string>
     <string name="home_hello_first">Let’s read your first Korean signs!</string>
     <string name="home_hello_back">Ready for today’s signs?</string>
     <string name="home_hello_done">All caught up! 🎉</string>
@@ -56,6 +57,14 @@
     <string name="home_doneBadge">✓ DONE TODAY</string>
     <string name="home_progress">Your progress</string>
     <string name="home_byTopic">Study by topic</string>
+    <string name="home_courses">Top 10 regions for visitors</string>
+    <string name="home_courseShare">%1$s%% of visitors</string>
+    <string name="home_courseRank">No. %1$d</string>
+    <string name="home_coursesSource">Ranked by the share of foreign visitors who went there (2025 Inbound Tourist Survey, Q4 preliminary, KCTI).</string>
+    <plurals name="home_courseSigns">
+        <item quantity="one">%1$d sign you will see</item>
+        <item quantity="other">%1$d signs you will see</item>
+    </plurals>
     <string name="home_seeAll">See all</string>
     <string name="home_streakTip">Study every day to keep your streak 🔥</string>
     <string name="stat_mastered">Mastered</string>

@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Verified
@@ -73,7 +74,7 @@ import com.signswipe.core.domain.stats.HomeSummary
 import com.signswipe.core.domain.stats.WeekDay
 
 @Composable
-fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
+fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Unit = {}) {
     val c = LocalAppContainer.current
     val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession) } })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -91,7 +92,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit) {
         }
     }
     val courses = androidx.compose.runtime.remember(c) { c.content.courses() }
-    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses) }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan) }
 }
 
 @Composable
@@ -101,9 +102,15 @@ fun HomeScreen(
     onAction: (HomeAction) -> Unit,
     onSeeAll: () -> Unit,
     courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
+    onScan: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().testTag("home:content")) {
         TopBar(stringResource(R.string.app_name)) {
+            // v1.5 FR-140: read a real sign with the camera
+            com.signswipe.app.ui.components.PopIconButton(
+                Icons.Rounded.PhotoCamera, stringResource(R.string.scan_open), onScan,
+                modifier = Modifier.testTag("home:scan"),
+            )
             StreakPill(s.streak, onClick = { onAction(HomeAction.StreakTip) }, contentDescription = stringResource(R.string.stat_streak))
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
@@ -128,6 +135,10 @@ fun HomeScreen(
                     is HeroMode.Start -> PopButton(stringResource(R.string.home_start, h.cards), { onAction(HomeAction.Primary) })
                 }
             }
+            com.signswipe.app.ui.components.TextAction(
+                "📷 " + stringResource(R.string.scan_open), onScan,
+                Modifier.padding(horizontal = 16.dp).testTag("home:scanText"), color = Palette.brandDark,
+            )
             // v1.3: the TOP 10 regions sit right under today's session — the new feature should be seen first.
             if (courses.isNotEmpty()) {
                 SectionHeader(stringResource(R.string.home_courses))

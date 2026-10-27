@@ -25,6 +25,9 @@ class SecurityAuditTest {
         val info = ctx.packageManager.getPackageInfo(ctx.packageName, PackageManager.GET_PERMISSIONS)
         val perms = info.requestedPermissions.orEmpty().toList()
         assertFalse("android.permission.INTERNET" in perms, "requested: $perms")
+        // v1.5: the camera reader adds CAMERA only; ML Kit's logger permission is stripped, OCR runs on the phone.
+        assertTrue("android.permission.CAMERA" in perms)
+        assertFalse(perms.any { it.contains("STORAGE") || it.contains("MEDIA_IMAGES") }, "photo picker needs no storage access: $perms")
         // Everything a lesson needs (signs, photos, voices) ships inside the APK.
         assertTrue(ctx.assets.list("signs").orEmpty().isNotEmpty())
         assertTrue(ctx.assets.list("voice/gemini").orEmpty().any { it.endsWith(".mp3") || it.endsWith(".wav") })

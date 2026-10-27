@@ -30,12 +30,16 @@ class TestContainer(onboardingDone: Boolean = true, splashMillis: Long = 1_000) 
     val voices = com.signswipe.core.fakes.FakeVoiceCatalog(mapOf(com.signswipe.core.domain.model.Voice.GEMINI to setOf("약국", "화장실", "편의점", "명동역", "냉면")))
     val clips = com.signswipe.core.fakes.FakeClipPlayer()
     val tts = com.signswipe.core.fakes.FakeDeviceTts()
+    /** What the fake camera OCR "reads" next (v1.5 FR-140). */
+    var ocrLines: List<String> = emptyList()
+    var ocrFails = false
+    val textReader = com.signswipe.app.adapter.ocr.TextReader { _, _ -> if (ocrFails) error("ocr failed") else ocrLines }
     val container = AppContainer(
         ApplicationProvider.getApplicationContext<Context>(),
         Overrides(
             clock = clock, random = IdentityShuffle, settings = settings, progress = progress, stats = stats, session = session,
             flags = flags, appLocale = locale, reminders = reminders, splashMillis = splashMillis, feedback = feedback,
-            voices = voices, clips = clips, tts = tts,
+            voices = voices, clips = clips, tts = tts, textReader = textReader,
         ),
     )
 }

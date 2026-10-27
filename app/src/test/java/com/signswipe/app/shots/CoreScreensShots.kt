@@ -35,6 +35,24 @@ open class CoreScreensShots : Shots() {
         render("10-home") { HomeScreen(s, signs.associateBy { it.id }, {}, {}, t.container.content.courses()) }
     }
 
+    /** v1.5 SCR-60: camera viewfinder (a bundled photo stands in for the live preview) and the result. */
+    @Test fun scan() = render("60-scan") {
+        val photo = signs.first { it.hangul == "편의점" }.image
+        com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Aiming, true, {}, {}, {}, {}, {}, {}, {}) { m ->
+            com.signswipe.app.ui.common.AssetImage(photo, null, m)
+        }
+    }
+
+    @Test fun scanResult() = render("61-scan-result") {
+        val outcome = t.container.matchScan(listOf("CU", "편의점", "24시"))
+        com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}) { }
+    }
+
+    @Test fun scanUnknown() = render("62-scan-unknown") {
+        val outcome = t.container.matchScan(listOf("하늘 문구점"))
+        com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}) { }
+    }
+
     private fun session(flipped: Boolean) = SessionUiState(
         SessionCard(signs[1], CardKind.NEW), signs.drop(2).take(3).map { SessionCard(it, CardKind.NEW) }, flipped, 0, 10, 0.04f, 0, 3, false,
         EnterFrom.BEHIND, Settings(lang = Lang.EN),

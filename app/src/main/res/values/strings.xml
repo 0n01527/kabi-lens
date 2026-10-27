@@ -67,6 +67,21 @@
     </plurals>
     <string name="home_seeAll">See all</string>
     <string name="home_streakTip">Study every day to keep your streak 🔥</string>
+    <string name="scan_open">Read a real sign</string>
+    <string name="scan_title">Read a real sign</string>
+    <string name="scan_hint">Fit the sign inside the frame</string>
+    <string name="scan_shutter">Take photo</string>
+    <string name="scan_gallery">Choose a photo</string>
+    <string name="scan_reading">Reading the sign…</string>
+    <string name="scan_read">We read</string>
+    <string name="scan_found">This sign is in Sign Swipe</string>
+    <string name="scan_notInApp">Not one of the 180 signs yet — here’s how to read it</string>
+    <string name="scan_nothing">No Korean text found. Move closer, face the sign and use good light.</string>
+    <string name="scan_failed">Couldn’t read this photo. Try another one.</string>
+    <string name="scan_again">Scan again</string>
+    <string name="scan_privacy">Photos are read on your phone — never saved or sent.</string>
+    <string name="scan_permission">Allow the camera to read signs around you. You can also pick a photo.</string>
+    <string name="scan_allow">Allow camera</string>
     <string name="stat_mastered">Mastered</string>
     <string name="stat_learning">Learning</string>
     <string name="stat_new">New</string>

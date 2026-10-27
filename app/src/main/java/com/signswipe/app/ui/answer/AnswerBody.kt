@@ -176,3 +176,19 @@ private fun Tag(text: String, description: String? = null) {
             .padding(horizontal = 10.dp, vertical = 5.dp),
     )
 }
+
+/** v1.5 FR-142: tappable syllable blocks + jamo line for any Korean text (e.g. a sign the camera read that is not bundled). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SyllableBreakdown(text: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
+    var picked by rememberSaveable(text) { mutableStateOf<String?>(null) }
+    Column(modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                HangulDecomposer.blocks(text).forEachIndexed { i, ch -> Syllable(ch, picked == "$i:$ch") { picked = "$i:$ch" } }
+            }
+            trailing()
+        }
+        JamoLine(picked?.substringAfter(':'))
+    }
+}

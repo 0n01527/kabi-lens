@@ -108,7 +108,9 @@ private fun AppNavHost(nav: NavHostController) {
             })
         }
         composable(Routes.HOME) {
-            TabScreen(nav, Routes.HOME) { HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }) }
+            TabScreen(nav, Routes.HOME) {
+                HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }, onScan = { nav.navigate(Routes.SCAN) })
+            }
         }
         composable(Routes.SESSION) {
             SessionRoute(
@@ -152,6 +154,9 @@ private fun AppNavHost(nav: NavHostController) {
         composable(Routes.CHART) { ChartRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.TOPICS) { TopicsRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.CREDITS) { CreditsRoute(onBack = { nav.popBackStack() }) }
+        composable(Routes.SCAN) {
+            com.signswipe.app.ui.scan.ScanRoute(onBack = { nav.popBackStack() }, onOpenSign = { nav.navigate(Routes.detail(it.value, Routes.SCAN)) })
+        }
     }
 }
 

@@ -15,6 +15,7 @@ object Routes {
     const val CHART = "chart"
     const val TOPICS = "topics"
     const val CREDITS = "credits"
+    const val SCAN = "scan"
 
     val TABS = listOf(HOME, SAVED, PROGRESS, SETTINGS)
 

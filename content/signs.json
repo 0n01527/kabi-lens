@@ -26,6 +26,12 @@
         "meaning": "薬局",
         "description": "風邪薬や痛み止め、絆創膏はここで。韓国の塗り薬やビタミンも人気のお土産です。",
         "tip": "약=薬、국=局。「薬局」そのままです。"
+      },
+      "zh": {
+        "reading": "yakguk",
+        "meaning": "药店",
+        "description": "感冒药、止痛药、创可贴都在这里买。很多游客也会顺便囤韩国药膏和维生素。",
+        "tip": "약국＝药局（藥局）。韩语里大多数汉字词都能对上汉字，读音也相近。发音[약꾹]。"
       }
     },
     "image_credit": {
@@ -64,6 +70,12 @@
         "meaning": "トイレ",
         "description": "駅やビルの無料トイレがたくさんあります。紙をゴミ箱に捨てるよう書かれた古い所もあります。",
         "tip": "화장=化粧、실=室。「化粧室」です。"
+      },
+      "zh": {
+        "reading": "hwajangsil",
+        "meaning": "洗手间",
+        "description": "地铁站和大楼里都有免费公共厕所。有些老厕所要求把纸扔进纸篓。",
+        "tip": "화장실＝化妆室（化粧室），和台湾说的“化妆室”一样。"
       }
     },
     "image_credit": {
@@ -102,6 +114,12 @@
         "meaning": "明洞駅",
         "description": "外国人観光客がいちばん多く訪れる明洞の最寄り駅(4号線)。出口ごとに行き先が違うので番号を確認しましょう。",
         "tip": "역=駅。前の音とつながって[명동녁]と聞こえます。"
+      },
+      "zh": {
+        "reading": "Myeongdong-yeok",
+        "meaning": "明洞站",
+        "description": "4号线站点，通往首尔最热闹的购物街——外国游客最常去的地方。",
+        "tip": "역＝站（驛）。ㅇ后面的역常读成[녁]：[명동녁]。"
       }
     },
     "image_credit": {
@@ -140,6 +158,12 @@
         "meaning": "コンビニ",
         "description": "24時間営業でラーメンやキンパ、交通カードのチャージもOK。「1+1」のお得商品が目印。",
         "tip": "편의=便宜、점=店。発音は[펴니점]になります。"
+      },
+      "zh": {
+        "reading": "pyeonuijeom",
+        "meaning": "便利店",
+        "description": "24小时营业，有泡面、紫菜包饭，还能充交通卡、取钱。留意“1+1”优惠。",
+        "tip": "편의점＝便宜店（便宜＝方便）。实际读音[펴니점]。"
       }
     },
     "image_credit": {
@@ -178,6 +202,12 @@
         "meaning": "化粧品",
         "description": "韓国旅行の一番人気のお土産。明洞のメインストリートには化粧品店がずらりと並びます。",
         "tip": "화장=化粧、품=品。「化粧品」そのままです。"
+      },
+      "zh": {
+        "reading": "hwajangpum",
+        "meaning": "化妆品",
+        "description": "护肤品和彩妆是最受欢迎的韩国伴手礼，明洞主街两边全是化妆品店。",
+        "tip": "화장품＝化妆品（化粧品），和中文几乎一样。"
       }
     },
     "image_credit": {
@@ -216,6 +246,12 @@
         "meaning": "広蔵市場",
         "description": "ピンデトックや麻薬キンパ、ユッケが並ぶソウルの食べ歩き市場です。",
         "tip": "광장=広蔵、시장=市場。"
+      },
+      "zh": {
+        "reading": "Gwangjang Sijang",
+        "meaning": "广藏市场",
+        "description": "首尔有名的美食市场：绿豆煎饼（빈대떡）、迷你紫菜包饭、生拌牛肉，坐在长长的摊位前吃。",
+        "tip": "광장＝广藏（廣藏），不是“广场”；시장＝市场。"
       }
     },
     "image_credit": {
@@ -254,6 +290,12 @@
         "meaning": "カラオケ",
         "description": "個室のカラオケ。時間制か曲数制で、タンバリンも置いてあります。",
         "tip": "노래=歌、방=部屋。「歌の部屋」です。"
+      },
+      "zh": {
+        "reading": "noraebang",
+        "meaning": "KTV（练歌房）",
+        "description": "按小时或按首计费的包间，还配铃鼓。",
+        "tip": "노래＝歌，방＝房间（房）。"
       }
     },
     "image_credit": {
@@ -292,6 +334,12 @@
         "meaning": "韓国式サウナ",
         "description": "お風呂と低温サウナ、休憩スペースがある施設。館内着が貸し出され、24時間営業の所も。",
         "tip": "찜질=温熱療法、방=部屋。"
+      },
+      "zh": {
+        "reading": "jjimjilbang",
+        "meaning": "汗蒸房",
+        "description": "洗浴加高温桑拿和大厅，很多通宵营业，进去会发一套衣服。",
+        "tip": "찜질＝热敷，방＝房。中文常译“汗蒸幕”。"
       }
     },
     "image_credit": {
@@ -330,6 +378,12 @@
         "meaning": "韓服レンタル",
         "description": "王宮のそばに多いお店。韓服を着ると景福宮に無料で入れます。",
         "tip": "한복=韓服、대여=貸与(レンタル)。"
+      },
+      "zh": {
+        "reading": "hanbok daeyeo",
+        "meaning": "韩服租赁",
+        "description": "在宫殿附近租传统服装——穿韩服可以免费进景福宫。",
+        "tip": "한복＝韩服（韓服），대여＝贷与（出租）。"
       }
     },
     "image_credit": {
@@ -368,6 +422,12 @@
         "meaning": "キンパ天国(軽食チェーン)",
         "description": "キンパやラーメン、ご飯ものが手頃な値段で食べられる大衆食堂チェーン。壁一面のメニューは学生や会社員の定番です。",
         "tip": "천국=天国(てんごく)。「キンパ天国」という名前です。"
+      },
+      "zh": {
+        "reading": "Gimbap Cheonguk",
+        "meaning": "紫菜包饭天国（连锁快餐）",
+        "description": "便宜实惠的连锁小吃店，一面墙的菜单上有紫菜包饭、拉面和几十种饭类，大多不到一万韩元。",
+        "tip": "천국＝天国。김밥读[김빱]。"
       }
     },
     "image_credit": {
@@ -406,6 +466,12 @@
         "meaning": "カフェ",
         "description": "韓国はカフェ大国。夜遅くまで開いている店も多く、Wi‑Fiも使えます。",
         "tip": "外来語の「カフェ」。韓国語には f の音がないのでㅍ(p)になります。"
+      },
+      "zh": {
+        "reading": "kape",
+        "meaning": "咖啡店",
+        "description": "韩国人均咖啡店数量世界前列，很多营业到很晚，还有免费Wi‑Fi。",
+        "tip": "外来词 café。韩语没有 f 音，所以写成 ㅍ（p）。"
       }
     },
     "image_credit": {
@@ -444,6 +510,12 @@
         "meaning": "屋台",
         "description": "オレンジ色のテントの屋台。おでんや焼酎を夜遅くまで楽しめます。",
         "tip": "포장=幌(ほろ)、마차=馬車。幌付きの屋台という意味です。"
+      },
+      "zh": {
+        "reading": "pojangmacha",
+        "meaning": "路边帐篷酒摊",
+        "description": "橙色帐篷的路边摊，卖烧酒、鱼糕和辣味小吃，一直开到深夜。",
+        "tip": "포장＝包装（遮盖），마차＝马车：带篷的小车。"
       }
     },
     "image_credit": {
@@ -482,6 +554,12 @@
         "meaning": "仁寺洞",
         "description": "伝統茶屋や画廊、工芸品店が並ぶ通り。外資チェーンの看板もここではハングル表記です。",
         "tip": "동=洞(町)。"
+      },
+      "zh": {
+        "reading": "Insadong",
+        "meaning": "仁寺洞",
+        "description": "茶馆、画廊和传统工艺品店林立的街道。在这里连国际连锁店的招牌都用韩文写。",
+        "tip": "동＝洞，韩国城市里“街区”的意思。"
       }
     },
     "image_credit": {
@@ -520,6 +598,12 @@
         "meaning": "景福宮",
         "description": "朝鮮王朝最大の王宮。正門の光化門では守門将交代式が見られます。王宮の扁額は漢字で書かれています。",
         "tip": "門の扁額は「光化門(광화문)」。경복궁=景福宮、궁=宮です。"
+      },
+      "zh": {
+        "reading": "Gyeongbokgung",
+        "meaning": "景福宫",
+        "description": "朝鲜王朝最大的宫殿。正门光化门有守门将换岗仪式。古代宫殿的牌匾都用汉字书写。",
+        "tip": "门上的牌匾是“光化門”（광화문）。궁＝宫：경복궁＝景福宫。"
       }
     },
     "image_credit": {
@@ -558,6 +642,12 @@
         "meaning": "オリーブヤング(コスメ店)",
         "description": "韓国コスメといえばここ。パックや日焼け止めの定番が揃い、多くの店舗で免税手続きもできます。",
         "tip": "英語の Olive + Young。お土産探しの定番スポットです。"
+      },
+      "zh": {
+        "reading": "Ollibeu-yeong",
+        "meaning": "Olive Young（美妆店）",
+        "description": "韩国最常见的健康美妆连锁，面膜、防晒和韩妆爆款都在这里。很多门店可以退税。",
+        "tip": "品牌名来自英语 Olive＋Young。音节开头的 ㅇ 不发音。"
       }
     },
     "image_credit": {
@@ -596,6 +686,12 @@
         "meaning": "弘大入口駅",
         "description": "ストリートライブや雑貨店が集まる弘大の玄関口。空港鉄道も止まります。",
         "tip": "입구=入口。「弘大入口駅」と漢字そのままです。"
+      },
+      "zh": {
+        "reading": "Hongdae Ipgu-yeok",
+        "meaning": "弘大入口站",
+        "description": "通往弘大夜店、街头表演和独立小店的车站，也是机场铁路的停靠站。",
+        "tip": "입구＝入口：“弘益大学入口站”。입구读[입꾸]。"
       }
     },
     "image_credit": {
@@ -634,6 +730,12 @@
         "meaning": "ソウル駅",
         "description": "KTXや空港鉄道、地下鉄1・4号線が集まるターミナル駅です。",
         "tip": "역=駅。ㄹの後は[력]と発音します。"
+      },
+      "zh": {
+        "reading": "Seoul-yeok",
+        "meaning": "首尔站",
+        "description": "铁路枢纽：KTX高铁、机场铁路和地铁1、4号线在这里交汇。",
+        "tip": "ㄹ后面的역读[력]：[서울력]。"
       }
     },
     "image_credit": {
@@ -672,6 +774,12 @@
         "meaning": "江南駅",
         "description": "ソウルでも指折りの乗降客数。駅周辺はお店やカフェ、クリニックでいっぱいです。",
         "tip": "강남=江南。漢江の南という意味です。"
+      },
+      "zh": {
+        "reading": "Gangnam-yeok",
+        "meaning": "江南站",
+        "description": "首尔最繁忙的车站之一，周围都是商店、咖啡店和诊所。",
+        "tip": "강남＝江南，“江的南边”。"
       }
     },
     "image_credit": {
@@ -710,6 +818,12 @@
         "meaning": "三成駅",
         "description": "COEXモールやピョルマダン図書館の最寄り駅。K-POPグッズのお店もあります。",
         "tip": "삼성=三成。会社名と同じ発音です。"
+      },
+      "zh": {
+        "reading": "Samseong-yeok",
+        "meaning": "三成站",
+        "description": "COEX商场、星空图书馆和周边K‑pop商店的车站。",
+        "tip": "삼성和三星公司同名——“三颗星”。"
       }
     },
     "image_credit": {
@@ -748,6 +862,12 @@
         "meaning": "仁川空港",
         "description": "韓国の空の玄関口。第1・第2ターミナルは離れているので、出発前に確認を。",
         "tip": "공항=空港。漢字の音読みとよく似ています。"
+      },
+      "zh": {
+        "reading": "Incheon Gonghang",
+        "meaning": "仁川机场",
+        "description": "韩国最大的国际机场。先确认航班在第1还是第2航站楼——两者之间要坐火车。",
+        "tip": "공항＝空港（机场）。日本也这么叫。"
       }
     },
     "image_credit": {
@@ -786,6 +906,12 @@
         "meaning": "空港鉄道",
         "description": "仁川空港と弘大・ソウル駅を結ぶ路線。各駅停車は直通列車より安く乗れます。",
         "tip": "공항=空港、철도=鉄道。"
+      },
+      "zh": {
+        "reading": "Gonghang Cheoldo",
+        "meaning": "机场铁路（AREX）",
+        "description": "连接仁川机场与弘大、首尔站的列车。普通车比直达车便宜。",
+        "tip": "철도＝铁道，读[철또]。"
       }
     },
     "image_credit": {
@@ -824,6 +950,12 @@
         "meaning": "地下鉄",
         "description": "安くて清潔、路線は色分けされています。乗るときも降りるときもカードをタッチ。",
         "tip": "지하=地下、철=鉄。そのまま「地下鉄」です。"
+      },
+      "zh": {
+        "reading": "jihacheol",
+        "meaning": "地铁",
+        "description": "首尔地铁便宜干净，每条线一种颜色。进站出站都要刷卡。",
+        "tip": "지하＝地下，철＝铁：“地下铁”。"
       }
     },
     "image_credit": {
@@ -862,6 +994,12 @@
         "meaning": "バス停",
         "description": "到着時間が電光掲示板に出ます。前から乗ってカードをタッチ、乗り換えるなら降りるときもタッチ。",
         "tip": "버스=バス、정류장=停留場。"
+      },
+      "zh": {
+        "reading": "beoseu jeongnyujang",
+        "meaning": "公交车站",
+        "description": "大多数车站有电子屏显示到站时间。前门上车刷卡，下车再刷一次才能享受换乘优惠。",
+        "tip": "버스是外来词 bus；정류장＝停留场。ㅇ+ㄹ连读：[정뉴장]。"
       }
     },
     "image_credit": {
@@ -900,6 +1038,12 @@
         "meaning": "空港バス",
         "description": "ホテルや主要エリアから空港まで直行するリムジンバス。荷物が多いときに便利です。",
         "tip": "공항=空港、버스=バス。"
+      },
+      "zh": {
+        "reading": "gonghang beoseu",
+        "meaning": "机场大巴",
+        "description": "从酒店和主要商圈直达机场的大巴，行李多的时候很方便。",
+        "tip": "공항＝空港＋버스＝bus。口语常说[뻐쓰]。"
       }
     },
     "image_credit": {
@@ -938,6 +1082,12 @@
         "meaning": "タクシー",
         "description": "一般タクシーのほか、黒い模範タクシーは少し高め。行き先は韓国語の住所を見せると確実です。",
         "tip": "外来語の taxi。発音は[택씨]です。"
+      },
+      "zh": {
+        "reading": "taeksi",
+        "meaning": "出租车",
+        "description": "橙色或白色是普通出租车，黑色“模范”出租车更贵。把韩文地址给司机看最保险。",
+        "tip": "外来词 taxi。ㄱ收音让시变紧音：[택씨]。"
       }
     },
     "image_credit": {
@@ -976,6 +1126,12 @@
         "meaning": "出口",
         "description": "駅の出口には番号があります。待ち合わせは「3番出口(3번 출구)」のように言います。",
         "tip": "출=出、구=口。漢字そのままの「出口」です。"
+      },
+      "zh": {
+        "reading": "chulgu",
+        "meaning": "出口",
+        "description": "地铁出口都有编号。地图上说“3号出口”，就找 3번 출구。",
+        "tip": "출＝出，구＝口：和中文“出口”一模一样。"
       }
     },
     "image_credit": {
@@ -1014,6 +1170,12 @@
         "meaning": "入口",
         "description": "建物や駅、駐車場の入口に書かれています。",
         "tip": "입=入、구=口。「入口」です。"
+      },
+      "zh": {
+        "reading": "ipgu",
+        "meaning": "入口",
+        "description": "门口、车站、停车场的进口。",
+        "tip": "입＝入，구＝口。ㅂ让ㄱ变紧音：[입꾸]。"
       }
     },
     "image_credit": {
@@ -1052,6 +1214,12 @@
         "meaning": "乗り換え口",
         "description": "別の路線へ乗り換える通路の案内。路線の色と番号が一緒に表示されます。",
         "tip": "갈아타다=乗り換える、곳=ところ。"
+      },
+      "zh": {
+        "reading": "garataneun got",
+        "meaning": "换乘",
+        "description": "跟着它走就能到另一条地铁线的站台，旁边会标出线路颜色和号码。",
+        "tip": "갈아타다＝换乘，곳＝地方。"
       }
     },
     "image_credit": {
@@ -1090,6 +1258,12 @@
         "meaning": "乗り場",
         "description": "電車のホームやバスターミナル、タクシー乗り場の表示です。",
         "tip": "타다=乗る、곳=ところ。「乗る所」です。"
+      },
+      "zh": {
+        "reading": "taneun got",
+        "meaning": "乘车处",
+        "description": "上车的地方——站台、客运站、出租车等候点都会用。",
+        "tip": "타다＝乘坐，곳＝地方。"
       }
     },
     "image_credit": {
@@ -1128,6 +1302,12 @@
         "meaning": "切符売り場",
         "description": "王宮やターミナル、観光地でチケットを買う窓口です。",
         "tip": "매표소=売票所。表=票、소=所。"
+      },
+      "zh": {
+        "reading": "maepyoso",
+        "meaning": "售票处",
+        "description": "宫殿、客运站和景点买票的地方。",
+        "tip": "매＝卖，표＝票，소＝所：“卖票所”。"
       }
     },
     "image_credit": {
@@ -1166,6 +1346,12 @@
         "meaning": "交通カード",
         "description": "T-moneyなどのカードで地下鉄・バス・タクシーに乗れます。チャージはコンビニで。",
         "tip": "교통=交通、카드=カード。"
+      },
+      "zh": {
+        "reading": "gyotong kadeu",
+        "meaning": "交通卡",
+        "description": "T‑money 等交通卡地铁、公交、出租车都能用，在便利店充值。",
+        "tip": "교통＝交通＋카드＝card。"
       }
     },
     "image_credit": {
@@ -1204,6 +1390,12 @@
         "meaning": "高速バスターミナル",
         "description": "釜山など地方へ行く高速バスの発着所。地下は大きなショッピング街です。",
         "tip": "고속=高速、버스=バス、터미널=ターミナル。"
+      },
+      "zh": {
+        "reading": "gosok beoseu teomineol",
+        "meaning": "高速巴士客运站",
+        "description": "开往釜山等城市的长途大巴从这里出发，车站地下也是大型购物街。",
+        "tip": "고속＝高速，后面是两个外来词：bus＋terminal。"
       }
     },
     "image_credit": {
@@ -1242,6 +1434,12 @@
         "meaning": "ソウル公共自転車",
         "description": "ソウルじゅうにある緑と白のシェアサイクル。アプリで借りて漢江沿いを走れます。",
         "tip": "따릉は自転車のベルの「チリンチリン」。かわいい愛称です。"
+      },
+      "zh": {
+        "reading": "ttareungi",
+        "meaning": "首尔共享单车",
+        "description": "首尔到处都有绿白相间的公共自行车，用App租车，沿着汉江骑。",
+        "tip": "따릉模仿自行车铃“叮铃叮铃”，是个可爱的昵称。"
       }
     },
     "image_credit": {
@@ -1280,6 +1478,12 @@
         "meaning": "駐車場",
         "description": "「満車(만차)」や「無料(무료)」と一緒に表示されることもあります。",
         "tip": "주차=駐車、장=場。「駐車場」です。"
+      },
+      "zh": {
+        "reading": "juchajang",
+        "meaning": "停车场",
+        "description": "招牌上常写 만차（满车）或 무료（免费）。",
+        "tip": "주차＝驻车，장＝场：“驻车场”。"
       }
     },
     "image_credit": {
@@ -1318,6 +1522,12 @@
         "meaning": "ダイソー",
         "description": "ほとんどの商品が1,000〜5,000ウォン。安いスキンケアやお菓子が外国人にも人気です。",
         "tip": "日本の「ダイソー」をハングルで書いたもの。伸ばす音はありません。"
+      },
+      "zh": {
+        "reading": "Daiso",
+        "meaning": "大创（Daiso）",
+        "description": "多层生活杂货店，几乎所有东西都在1000～5000韩元，便宜的护肤品和零食很受欢迎。",
+        "tip": "源自日本的品牌名，用韩文逐字拼写。"
       }
     },
     "image_credit": {
@@ -1356,6 +1566,12 @@
         "meaning": "ムシンサ(ファッション店)",
         "description": "韓国発ブランドが揃うファッション通販の最大手。聖水や弘大の実店舗も観光客でにぎわいます。",
         "tip": "スニーカー好きのコミュニティから始まったブランド名です。"
+      },
+      "zh": {
+        "reading": "Musinsa",
+        "meaning": "Musinsa（时装店）",
+        "description": "韩国最大的网上时装平台，在圣水洞、弘大开了满是本土品牌的旗舰店。",
+        "tip": "起初是球鞋论坛，名字是“无尽藏鞋子照片”的缩写。"
       }
     },
     "image_credit": {
@@ -1394,6 +1610,12 @@
         "meaning": "スーパー",
         "description": "Eマートやロッテマートは、お菓子やギフトをまとめ買いするのに便利です。",
         "tip": "英語の mart。語末の母音ㅡは軽く添えるだけです。"
+      },
+      "zh": {
+        "reading": "mateu",
+        "meaning": "超市",
+        "description": "易买得、乐天玛特这样的大超市，零食和礼盒量大价优。",
+        "tip": "英语 mart 的音译。韩语不能以 t 结尾，所以加了一个短元音 ㅡ。"
       }
     },
     "image_credit": {
@@ -1432,6 +1654,12 @@
         "meaning": "百貨店",
         "description": "地下のフードコートが充実。外国人向けの割引カウンターがある店も多いです。",
         "tip": "백화점=百貨店。ㄱとㅎがつながって[배콰점]と発音します。"
+      },
+      "zh": {
+        "reading": "baekhwajeom",
+        "meaning": "百货商店",
+        "description": "乐天、新世界、现代百货的地下有美食街，还有外国人优惠柜台。",
+        "tip": "백＝百，화＝货，점＝店：“百货店”。ㄱ+ㅎ合读成[콰]。"
       }
     },
     "image_credit": {
@@ -1470,6 +1698,12 @@
         "meaning": "アウトレット",
         "description": "ブランド品が割引価格で買える郊外型のモールが多いです。",
         "tip": "英語の outlet から。"
+      },
+      "zh": {
+        "reading": "aullet",
+        "meaning": "奥特莱斯",
+        "description": "品牌折扣店，常在城郊的大型商场里。",
+        "tip": "来自英语 outlet。"
       }
     },
     "image_credit": {
@@ -1508,6 +1742,12 @@
         "meaning": "南大門市場",
         "description": "韓国最大級の伝統市場。服や台所用品、高麗人参、屋台グルメが路地にぎっしり。",
         "tip": "남대문=南大門、시장=市場。"
+      },
+      "zh": {
+        "reading": "Namdaemun Sijang",
+        "meaning": "南大门市场",
+        "description": "韩国历史最悠久、规模最大的传统市场：衣服、厨具、人参和小吃挤满小巷。",
+        "tip": "남대문＝南大门，시장＝市场。"
       }
     },
     "image_credit": {
@@ -1546,6 +1786,12 @@
         "meaning": "東大門市場",
         "description": "夜遅くまで営業する卸売ファッションビルが集まるエリア。DDPのすぐそばです。",
         "tip": "동대문=東大門、시장=市場。"
+      },
+      "zh": {
+        "reading": "Dongdaemun Sijang",
+        "meaning": "东大门市场",
+        "description": "批发商场聚集的时装区，营业到深夜，就在DDP旁边。",
+        "tip": "동대문＝东大门。"
       }
     },
     "image_credit": {
@@ -1584,6 +1830,12 @@
         "meaning": "お土産・記念品",
         "description": "マグネットや伝統柄の小物、お菓子など、持ち帰り用の品が並びます。",
         "tip": "기념=記念、품=品。「記念品」です。"
+      },
+      "zh": {
+        "reading": "ginyeompum",
+        "meaning": "纪念品",
+        "description": "冰箱贴、韩式花纹小物和零食伴手礼都在这里找。",
+        "tip": "기념＝纪念，품＝品：“纪念品”。"
       }
     },
     "image_credit": {
@@ -1622,6 +1874,12 @@
         "meaning": "セール",
         "description": "「50% 세일」なら半額という意味です。",
         "tip": "英語の sale から。"
+      },
+      "zh": {
+        "reading": "seil",
+        "meaning": "打折（SALE）",
+        "description": "商店会标出百分比：50% 세일 就是半价。",
+        "tip": "来自英语 sale。"
       }
     },
     "image_credit": {
@@ -1660,6 +1918,12 @@
         "meaning": "割引",
         "description": "「10% 할인」で10%オフ。「할인 중」は割引中という意味です。",
         "tip": "할인=割引。漢字の並びも同じです。"
+      },
+      "zh": {
+        "reading": "harin",
+        "meaning": "折扣",
+        "description": "减价标识：10% 할인＝打九折。할인 중＝正在打折。",
+        "tip": "할＝割，인＝引：“割引”。ㄹ连读：[하린]。"
       }
     },
     "image_credit": {
@@ -1698,6 +1962,12 @@
         "meaning": "レジ",
         "description": "お会計の場所。「봉투 필요하세요?(袋はいりますか)」とよく聞かれます。",
         "tip": "계산=計算(会計)、대=台。"
+      },
+      "zh": {
+        "reading": "gyesandae",
+        "meaning": "收银台",
+        "description": "付款的地方。店员可能会问 봉투 필요하세요?——要袋子吗？",
+        "tip": "계산＝计算（结账），대＝台。"
       }
     },
     "image_credit": {
@@ -1736,6 +2006,12 @@
         "meaning": "交換・返品",
         "description": "商品の交換や返金の案内。レシート(영수증)は捨てずに持っておきましょう。",
         "tip": "교환=交換、환불=還払(払い戻し)。"
+      },
+      "zh": {
+        "reading": "gyohwan hwanbul",
+        "meaning": "换货·退款",
+        "description": "换货或退货的柜台或规定。记得保留小票（영수증）。",
+        "tip": "교환＝交换，환불＝还拂（退款）。"
       }
     },
     "image_credit": {
@@ -1774,6 +2050,12 @@
         "meaning": "即時還付",
         "description": "パスポートを見せると、レジでその場で付加価値税を差し引いてくれるお店の目印です。",
         "tip": "즉시=即時、환급=還給。"
+      },
+      "zh": {
+        "reading": "jeuksi hwangeup",
+        "meaning": "即时退税",
+        "description": "有这个标志的店，出示护照就能在收银台直接扣除增值税。",
+        "tip": "즉시＝即时，환급＝还给（退还）。"
       }
     },
     "image_credit": {
@@ -1812,6 +2094,12 @@
         "meaning": "新商品",
         "description": "入荷したばかりの商品。会話では「신상」と略します。",
         "tip": "신=新、상품=商品。"
+      },
+      "zh": {
+        "reading": "sinsangpum",
+        "meaning": "新品",
+        "description": "标出最新上架的商品，大家常简称 신상。",
+        "tip": "신＝新，상품＝商品。"
       }
     },
     "image_credit": {
@@ -1850,6 +2138,12 @@
         "meaning": "メガネ(眼鏡店)",
         "description": "韓国のメガネ店は早くて安く、1時間ほどで仕上がることもあります。",
         "tip": "안=眼、경=鏡。「眼鏡」です。"
+      },
+      "zh": {
+        "reading": "angyeong",
+        "meaning": "眼镜店",
+        "description": "韩国配眼镜又快又便宜，一个小时内就能取。",
+        "tip": "안＝眼，경＝镜：“眼镜”。"
       }
     },
     "image_credit": {
@@ -1888,6 +2182,12 @@
         "meaning": "携帯電話",
         "description": "SIMカードやケースを扱う携帯ショップ。日常会話では「핸드폰」ともいいます。",
         "tip": "휴대=携帯、폰=phone。"
+      },
+      "zh": {
+        "reading": "hyudaepon",
+        "meaning": "手机",
+        "description": "手机店卖电话卡和手机壳。日常更常说 핸드폰。",
+        "tip": "휴대＝携带＋폰＝phone。"
       }
     },
     "image_credit": {
@@ -1926,6 +2226,12 @@
         "meaning": "書店",
         "description": "教保文庫のような大型書店には文房具やK-POPのコーナーもあります。",
         "tip": "서=書、점=店。「書店」です。"
+      },
+      "zh": {
+        "reading": "seojeom",
+        "meaning": "书店",
+        "description": "教保文库这样的大书店还有文具区和K‑pop专区。",
+        "tip": "서＝书，점＝店：“书店”。"
       }
     },
     "image_credit": {
@@ -1964,6 +2270,12 @@
         "meaning": "病院",
         "description": "医療機関全般を指します。重い症状なら「큰 병원(大きな病院)」へ。",
         "tip": "병=病、원=院。「病院」です。"
+      },
+      "zh": {
+        "reading": "byeongwon",
+        "meaning": "医院",
+        "description": "医疗机构的统称。病情严重就说“大医院”（큰 병원）。",
+        "tip": "병＝病，원＝院：“病院”。"
       }
     },
     "image_credit": {
@@ -2002,6 +2314,12 @@
         "meaning": "医院",
         "description": "個人の小さなクリニック。「○○内科医院」のように名前の最後につきます。",
         "tip": "의=医、원=院。병원より小規模です。"
+      },
+      "zh": {
+        "reading": "uiwon",
+        "meaning": "诊所",
+        "description": "小型诊所，通常只看一科。常见于“○○内科医院”这类名字的结尾。",
+        "tip": "의＝医，원＝院。比 병원 规模小。"
       }
     },
     "image_credit": {
@@ -2040,6 +2358,12 @@
         "meaning": "救急室",
         "description": "大きな病院で24時間対応。緊急時は119番に電話を。",
         "tip": "응급=応急、실=室。"
+      },
+      "zh": {
+        "reading": "eunggeupsil",
+        "meaning": "急诊室",
+        "description": "大医院24小时开放。紧急情况拨打119。",
+        "tip": "응급＝应急，실＝室。ㅂ让실变紧音：[응급씰]。"
       }
     },
     "image_credit": {
@@ -2078,6 +2402,12 @@
         "meaning": "皮膚科",
         "description": "肌管理を目的に訪れる外国人も多い人気のクリニック。外国語対応の院も増えています。",
         "tip": "피부=皮膚、과=科。"
+      },
+      "zh": {
+        "reading": "pibugwa",
+        "meaning": "皮肤科",
+        "description": "皮肤科是游客的热门目的地——很多提供激光和护肤疗程，并有中文、英语服务。",
+        "tip": "피부＝皮肤，과＝科，常读[꽈]。"
       }
     },
     "image_credit": {
@@ -2116,6 +2446,12 @@
         "meaning": "美容整形外科",
         "description": "江南・新沙エリアに多く集まっています。資格や見積もりは書面で確認を。",
         "tip": "성형=成形、외과=外科。"
+      },
+      "zh": {
+        "reading": "seonghyeong oegwa",
+        "meaning": "整形外科",
+        "description": "集中在江南、新沙一带。确认执照，报价一定要书面确认。",
+        "tip": "성형＝成形，외과＝外科。"
       }
     },
     "image_credit": {
@@ -2154,6 +2490,12 @@
         "meaning": "歯科",
         "description": "歯のマークが目印。歯石取り(스케일링)は手頃な値段でできます。",
         "tip": "치=歯、과=科。「歯科」です。"
+      },
+      "zh": {
+        "reading": "chigwa",
+        "meaning": "牙科",
+        "description": "找牙齿图标。洗牙（스케일링）快又便宜。",
+        "tip": "치＝齿，과＝科：“齿科”。"
       }
     },
     "image_credit": {
@@ -2192,6 +2534,12 @@
         "meaning": "韓方医院",
         "description": "鍼(はり)や吸い玉、漢方薬など韓国伝統医学のクリニックです。",
         "tip": "한=韓、의원=医院。発音は[하늬원]。"
+      },
+      "zh": {
+        "reading": "hanuiwon",
+        "meaning": "韩医院（中医诊所）",
+        "description": "韩国传统医学：针灸、拔罐和草药补品。",
+        "tip": "한＝韩，의원＝医院。读[하늬원]。"
       }
     },
     "image_credit": {
@@ -2230,6 +2578,12 @@
         "meaning": "内科",
         "description": "風邪や熱、おなかの不調のときはまずここへ。",
         "tip": "내=内、과=科。「内科」です。"
+      },
+      "zh": {
+        "reading": "naegwa",
+        "meaning": "内科",
+        "description": "感冒、发烧、肠胃不适先看这里。",
+        "tip": "내＝内，과＝科：“内科”。"
       }
     },
     "image_credit": {
@@ -2268,6 +2622,12 @@
         "meaning": "眼科",
         "description": "目の炎症やコンタクトレンズのトラブル、視力検査はこちら。",
         "tip": "안=眼、과=科。"
+      },
+      "zh": {
+        "reading": "angwa",
+        "meaning": "眼科",
+        "description": "眼睛发炎、隐形眼镜问题和视力检查。",
+        "tip": "안＝眼，과＝科：“眼科”。"
       }
     },
     "image_credit": {
@@ -2306,6 +2666,12 @@
         "meaning": "耳鼻咽喉科",
         "description": "耳・鼻・のどの専門。韓国では風邪のときにもよく行きます。",
         "tip": "이=耳、비=鼻、인후=咽喉。漢字を並べただけです。"
+      },
+      "zh": {
+        "reading": "ibiinhugwa",
+        "meaning": "耳鼻喉科",
+        "description": "耳朵、鼻子、喉咙——韩国人感冒、嗓子疼也常来这里。",
+        "tip": "이＝耳，비＝鼻，인후＝咽喉：“耳鼻咽喉科”。"
       }
     },
     "image_credit": {
@@ -2344,6 +2710,12 @@
         "meaning": "整形外科",
         "description": "ねんざや腰痛、歩きすぎのケガなど骨や関節の診療科です。",
         "tip": "정형=整形。美容整形の「성형」とは別物です。"
+      },
+      "zh": {
+        "reading": "jeonghyeong oegwa",
+        "meaning": "骨科（矫形外科）",
+        "description": "扭伤、腰疼，或者走太多路受伤都看这一科。",
+        "tip": "정형＝整形，외과＝外科。注意：和 성형（整容）不是一回事！"
       }
     },
     "image_credit": {
@@ -2382,6 +2754,12 @@
         "meaning": "小児科",
         "description": "赤ちゃんから10代までを診るクリニックです。",
         "tip": "소아=小児、청소년=青少年。"
+      },
+      "zh": {
+        "reading": "soa cheongsonyeongwa",
+        "meaning": "儿科",
+        "description": "儿童诊所，从婴儿到青少年都看。",
+        "tip": "소아＝小儿，청소년＝青少年。"
       }
     },
     "image_credit": {
@@ -2420,6 +2798,12 @@
         "meaning": "産婦人科",
         "description": "女性のための診療科です。",
         "tip": "산=産、부인=婦人。「産婦人科」です。"
+      },
+      "zh": {
+        "reading": "sanbuingwa",
+        "meaning": "妇产科",
+        "description": "女性健康诊所。",
+        "tip": "산＝产，부인＝妇人：“产妇人科”。"
       }
     },
     "image_credit": {
@@ -2458,6 +2842,12 @@
         "meaning": "保健所",
         "description": "区ごとにある公的機関。予防接種などを安く受けられます。",
         "tip": "보건=保健、소=所。"
+      },
+      "zh": {
+        "reading": "bogeonso",
+        "meaning": "保健所（社区卫生中心）",
+        "description": "由各区运营，打疫苗和基础诊疗都很便宜。",
+        "tip": "보건＝保健，소＝所。"
       }
     },
     "image_credit": {
@@ -2496,6 +2886,12 @@
         "meaning": "受付",
         "description": "まずここで受付。パスポートと症状を聞かれることがあります。",
         "tip": "접수=接受。日本語の「受付」にあたります。"
+      },
+      "zh": {
+        "reading": "jeopsu",
+        "meaning": "挂号处（前台）",
+        "description": "先在这里登记，可能会被问护照和症状。",
+        "tip": "접수＝接受（受理）。ㅂ让수变紧音：[접쑤]。"
       }
     },
     "image_credit": {
@@ -2534,6 +2930,12 @@
         "meaning": "診療時間",
         "description": "昼休み(점심시간)や土曜の時間も一緒に書かれています。",
         "tip": "진료=診療、시간=時間。発音は[질료]。"
+      },
+      "zh": {
+        "reading": "jillyo sigan",
+        "meaning": "门诊时间",
+        "description": "诊所的营业时间，通常会写午休（점심시간）和周六时间。",
+        "tip": "진료＝诊疗，시간＝时间。ㄴ+ㄹ读成[질료]。"
       }
     },
     "image_credit": {
@@ -2572,6 +2974,12 @@
         "meaning": "処方箋",
         "description": "病院でもらう紙。近くの薬局に出すと薬を受け取れます。",
         "tip": "처방=処方、전=箋。「処方箋」です。"
+      },
+      "zh": {
+        "reading": "cheobangjeon",
+        "meaning": "处方笺",
+        "description": "诊所开的单子，拿到附近药店就能取药。",
+        "tip": "처방＝处方，전＝笺。"
       }
     },
     "image_credit": {
@@ -2610,6 +3018,12 @@
         "meaning": "健康診断",
         "description": "大病院の健診を目的にした医療観光も人気です。",
         "tip": "건강=健康、검진=検診。"
+      },
+      "zh": {
+        "reading": "geongang geomjin",
+        "meaning": "体检",
+        "description": "医疗旅游套餐常包括大医院的全面体检。",
+        "tip": "건강＝健康，검진＝检诊。"
       }
     },
     "image_credit": {
@@ -2648,6 +3062,12 @@
         "meaning": "休診",
         "description": "その日は診察がないという意味。横に書かれた日付を確認しましょう。",
         "tip": "휴=休、진=診。「休診」です。"
+      },
+      "zh": {
+        "reading": "hyujin",
+        "meaning": "今日停诊",
+        "description": "表示诊所不接诊——看看旁边贴的日期。",
+        "tip": "휴＝休，진＝诊：“休诊”。"
       }
     },
     "image_credit": {
@@ -2686,6 +3106,12 @@
         "meaning": "ネットカフェ(PC房)",
         "description": "高性能PCでゲームができる店。席まで食事も届きます。「PC방」とも書きます。",
         "tip": "피시=PC、방=部屋。"
+      },
+      "zh": {
+        "reading": "pisibang",
+        "meaning": "网吧",
+        "description": "电脑快、椅子舒服，还能点餐送到座位。常写作 PC방。",
+        "tip": "피시＝PC（外来词），방＝房。"
       }
     },
     "image_credit": {
@@ -2724,6 +3150,12 @@
         "meaning": "コインランドリー",
         "description": "24時間使えるセルフ式の洗濯機と乾燥機。長期旅行に便利です。",
         "tip": "코인=コイン、세탁=洗濯。"
+      },
+      "zh": {
+        "reading": "koin setak",
+        "meaning": "自助洗衣店",
+        "description": "自助洗衣机和烘干机，很多24小时营业——长途旅行很方便。",
+        "tip": "코인＝coin（硬币），세탁＝洗濯（洗衣）。"
       }
     },
     "image_credit": {
@@ -2762,6 +3194,12 @@
         "meaning": "美容室",
         "description": "パーマや韓国風スタイルのカットで人気があります。",
         "tip": "미용=美容、실=室。「美容室」です。"
+      },
+      "zh": {
+        "reading": "miyongsil",
+        "meaning": "美发店",
+        "description": "韩国美发店以烫发和韩式发型出名。",
+        "tip": "미용＝美容，실＝室：“美容室”。"
       }
     },
     "image_credit": {
@@ -2800,6 +3238,12 @@
         "meaning": "ネイルサロン",
         "description": "凝ったネイルアートが手頃な値段で。アプリで予約するのが一般的です。",
         "tip": "英語の nail から。"
+      },
+      "zh": {
+        "reading": "neil",
+        "meaning": "美甲店",
+        "description": "精致美甲，价格合理，常用App预约。",
+        "tip": "来自英语 nail。"
       }
     },
     "image_credit": {
@@ -2838,6 +3282,12 @@
         "meaning": "フォトブース(人生4カット)",
         "description": "小道具を使って4コマ写真を撮るセルフ写真館。友達との旅の定番です。",
         "tip": "인생=人生、네=4つ、컷=カット。"
+      },
+      "zh": {
+        "reading": "Insaeng Ne-keot",
+        "meaning": "人生四格（自助照相馆）",
+        "description": "自助拍照亭，配道具，打印四格照片——和朋友必拍。",
+        "tip": "인생＝人生，네＝四，컷＝cut（张）。"
       }
     },
     "image_credit": {
@@ -2876,6 +3326,12 @@
         "meaning": "両替所",
         "description": "明洞の両替所は空港よりレートが良いことが多いです。掲示板を比べてみましょう。",
         "tip": "환전=換銭(両替)、소=所。"
+      },
+      "zh": {
+        "reading": "hwanjeonso",
+        "meaning": "换钱所",
+        "description": "明洞的私人换钱所汇率常比机场好，多比较几家的牌价。",
+        "tip": "환전＝换钱，소＝所：“换钱所”。"
       }
     },
     "image_credit": {
@@ -2914,6 +3370,12 @@
         "meaning": "銀行",
         "description": "平日9時〜16時ごろの営業。海外カードは「Global」表示のATMで。",
         "tip": "은=銀、행=行。「銀行」です。"
+      },
+      "zh": {
+        "reading": "eunhaeng",
+        "meaning": "银行",
+        "description": "工作日大约上午9点到下午4点营业。找标有“Global”的ATM。",
+        "tip": "은＝银，행＝行：“银行”。"
       }
     },
     "image_credit": {
@@ -2952,6 +3414,12 @@
         "meaning": "郵便局",
         "description": "お土産をEMSで送れます。赤いツバメのマークが目印。",
         "tip": "우체=郵逓、국=局。"
+      },
+      "zh": {
+        "reading": "uchaeguk",
+        "meaning": "邮局",
+        "description": "可以用EMS把伴手礼寄回国。标志是红色的燕子。",
+        "tip": "우체＝邮递，국＝局：“邮递局”。"
       }
     },
     "image_credit": {
@@ -2990,6 +3458,12 @@
         "meaning": "ゲストハウス",
         "description": "共用ラウンジのある格安宿。弘大周辺に多くあります。",
         "tip": "英語の guest house から。"
+      },
+      "zh": {
+        "reading": "geseuteu hauseu",
+        "meaning": "民宿（青旅）",
+        "description": "带公共休息区的平价住宿，弘大一带很多。",
+        "tip": "外来词 guest house。"
       }
     },
     "image_credit": {
@@ -3028,6 +3502,12 @@
         "meaning": "ホテル",
         "description": "チェックインは15時が一般的。チェックアウト後も荷物を預かってくれます。",
         "tip": "英語の hotel から。"
+      },
+      "zh": {
+        "reading": "hotel",
+        "meaning": "酒店",
+        "description": "一般下午3点入住。很多酒店退房后可以寄存行李。",
+        "tip": "来自英语 hotel。"
       }
     },
     "image_credit": {
@@ -3066,6 +3546,12 @@
         "meaning": "マッサージ",
         "description": "観光地には足つぼや全身マッサージのお店がたくさんあります。",
         "tip": "英語の massage から。"
+      },
+      "zh": {
+        "reading": "masaji",
+        "meaning": "按摩",
+        "description": "景区到处都有足疗和全身按摩店。",
+        "tip": "来自英语 massage。"
       }
     },
     "image_credit": {
@@ -3104,6 +3590,12 @@
         "meaning": "脱出ゲーム",
         "description": "1時間以内に謎を解いて部屋から出るゲーム。韓国語専用のテーマもあるので確認を。",
         "tip": "방=部屋、탈출=脱出。"
+      },
+      "zh": {
+        "reading": "bangtalchul",
+        "meaning": "密室逃脱",
+        "description": "组队在一小时内解谜逃出。有些主题只有韩语，先确认语言。",
+        "tip": "방＝房，탈출＝脱出（逃脱）。"
       }
     },
     "image_credit": {
@@ -3142,6 +3634,12 @@
         "meaning": "ゲームセンター",
         "description": "クレーンゲームやリズムゲーム、コインカラオケも。弘大に多くあります。",
         "tip": "오락=娯楽、실=室。"
+      },
+      "zh": {
+        "reading": "oraksil",
+        "meaning": "游戏厅",
+        "description": "抓娃娃机、音游和投币KTV亭——弘大特别多。",
+        "tip": "오락＝娱乐，실＝室。"
       }
     },
     "image_credit": {
@@ -3180,6 +3678,12 @@
         "meaning": "写真館",
         "description": "補正つきの証明写真やプロフィール撮影が人気です。",
         "tip": "사진=写真、관=館。「写真館」です。"
+      },
+      "zh": {
+        "reading": "sajingwan",
+        "meaning": "照相馆",
+        "description": "韩国照相馆能拍精修证件照和时髦的形象照。",
+        "tip": "사진＝写真（照片），관＝馆。"
       }
     },
     "image_credit": {
@@ -3218,6 +3722,12 @@
         "meaning": "クリーニング店",
         "description": "町のクリーニング店では簡単なお直しもしてくれます。",
         "tip": "세탁=洗濯、소=所。"
+      },
+      "zh": {
+        "reading": "setakso",
+        "meaning": "干洗店",
+        "description": "小区里的干洗店也能做简单修补和改衣。",
+        "tip": "세탁＝洗濯，소＝所。读[세탁쏘]。"
       }
     },
     "image_credit": {
@@ -3256,6 +3766,12 @@
         "meaning": "ジム",
         "description": "一日券を売っているジムも多いです。헬스は英語の health から。",
         "tip": "헬스=health、장=場。"
+      },
+      "zh": {
+        "reading": "helseujang",
+        "meaning": "健身房",
+        "description": "很多健身房可以买一日券。헬스 来自英语 health。",
+        "tip": "헬스（health）＋장＝场。"
       }
     },
     "image_credit": {
@@ -3294,6 +3810,12 @@
         "meaning": "荷物預かり",
         "description": "チェックイン前後に駅やお店で荷物を預けられます。",
         "tip": "짐=荷物、보관=保管。"
+      },
+      "zh": {
+        "reading": "jim bogwan",
+        "meaning": "行李寄存",
+        "description": "入住前或退房后，可以把行李寄存在车站或店里。",
+        "tip": "짐＝行李，보관＝保管。"
       }
     },
     "image_credit": {
@@ -3332,6 +3854,12 @@
         "meaning": "男性",
         "description": "トイレのドアの表示。たいてい青色です。",
         "tip": "남=男、자=子。"
+      },
+      "zh": {
+        "reading": "namja",
+        "meaning": "男",
+        "description": "洗手间门上，通常是蓝色。",
+        "tip": "남＝男，자＝子：“男子”。"
       }
     },
     "image_credit": {
@@ -3370,6 +3898,12 @@
         "meaning": "女性",
         "description": "トイレのドアの表示。たいてい赤色です。",
         "tip": "여=女、자=子。"
+      },
+      "zh": {
+        "reading": "yeoja",
+        "meaning": "女",
+        "description": "洗手间门上，通常是红色。",
+        "tip": "여＝女，자＝子：“女子”。"
       }
     },
     "image_credit": {
@@ -3408,6 +3942,12 @@
         "meaning": "非常口",
         "description": "非常扉の上にある緑の人のマークの表示です。",
         "tip": "비상=非常、구=口。「非常口」です。"
+      },
+      "zh": {
+        "reading": "bisanggu",
+        "meaning": "紧急出口",
+        "description": "紧急门上方那个绿色奔跑小人的标志。",
+        "tip": "비상＝非常（紧急），구＝口。"
       }
     },
     "image_credit": {
@@ -3446,6 +3986,12 @@
         "meaning": "禁煙",
         "description": "バス停の周りを含め、ほとんどの公共の場所が禁煙です。喫煙所は「흡연구역」。",
         "tip": "금=禁、연=煙。「禁煙」です。"
+      },
+      "zh": {
+        "reading": "geumyeon",
+        "meaning": "禁止吸烟",
+        "description": "大多数公共场所禁烟，公交站附近也不行。找 흡연구역（吸烟区）。",
+        "tip": "금＝禁，연＝烟：“禁烟”。ㅁ连读：[그면]。"
       }
     },
     "image_credit": {
@@ -3484,6 +4030,12 @@
         "meaning": "立入禁止",
         "description": "関係者以外は入れない場所の表示です。",
         "tip": "출입=出入、금지=禁止。"
+      },
+      "zh": {
+        "reading": "churip geumji",
+        "meaning": "禁止入内",
+        "description": "闲人免进——仅限员工或限制区域。",
+        "tip": "출입＝出入，금지＝禁止：“出入禁止”。"
       }
     },
     "image_credit": {
@@ -3522,6 +4074,12 @@
         "meaning": "観光案内所",
         "description": "無料の地図や多言語の案内があります。明洞では赤い「i」マークが目印。",
         "tip": "관광=観光、안내=案内、소=所。"
+      },
+      "zh": {
+        "reading": "gwangwang annaeso",
+        "meaning": "旅游咨询处",
+        "description": "免费地图，有中文、英语、日语服务。在明洞找红色的“i”标志。",
+        "tip": "관광＝观光，안내＝案内（指引），소＝所。"
       }
     },
     "image_credit": {
@@ -3560,6 +4118,12 @@
         "meaning": "エレベーター",
         "description": "駅でスーツケースを持っているときはこの表示をたどりましょう。",
         "tip": "英語の elevator から。"
+      },
+      "zh": {
+        "reading": "ellibeiteo",
+        "meaning": "电梯",
+        "description": "在车站里拖着行李箱就跟着这个标志走。",
+        "tip": "来自英语 elevator。"
       }
     },
     "image_credit": {
@@ -3598,6 +4162,12 @@
         "meaning": "階段",
         "description": "矢印と一緒に表示されます。地下鉄では長い階段も。",
         "tip": "계=階、단=段。「階段」です。"
+      },
+      "zh": {
+        "reading": "gyedan",
+        "meaning": "楼梯",
+        "description": "常配箭头；地铁里可能要爬很长一段。",
+        "tip": "계＝阶，단＝段：“阶段”。"
       }
     },
     "image_credit": {
@@ -3636,6 +4206,12 @@
         "meaning": "遺失物センター",
         "description": "地下鉄の各路線や大きな駅にあります。忘れ物をしたら車両番号を控えて。",
         "tip": "분실물=紛失物、센터=センター。"
+      },
+      "zh": {
+        "reading": "bunsilmul senteo",
+        "meaning": "失物招领处",
+        "description": "各条地铁线和大站都有。丢东西时记下车厢号。",
+        "tip": "분실물＝纷失物（遗失物）＋센터＝center。"
       }
     },
     "image_credit": {
@@ -3674,6 +4250,12 @@
         "meaning": "交番(派出所)",
         "description": "地域の小さな警察施設。緊急時は112番へ。",
         "tip": "파출=派出、소=所。「派出所」です。"
+      },
+      "zh": {
+        "reading": "pachulso",
+        "meaning": "派出所",
+        "description": "社区里的小型警务站。紧急情况拨打112。",
+        "tip": "파출＝派出，소＝所：“派出所”，和中文一样。"
       }
     },
     "image_credit": {
@@ -3712,6 +4294,12 @@
         "meaning": "消火器",
         "description": "消火器の置き場所の表示です。",
         "tip": "소화=消火、기=器。"
+      },
+      "zh": {
+        "reading": "sohwagi",
+        "meaning": "灭火器",
+        "description": "标出灭火器的位置。",
+        "tip": "소화＝消火（灭火），기＝器。"
       }
     },
     "image_credit": {
@@ -3750,6 +4338,12 @@
         "meaning": "押す",
         "description": "ドアの表示。反対は「당기시오(引く)」です。",
         "tip": "밀다(押す)の丁寧な命令形です。"
+      },
+      "zh": {
+        "reading": "misio",
+        "meaning": "推",
+        "description": "贴在门上。反面是 당기시오（拉）。",
+        "tip": "来自 밀다（推）的礼貌命令形。"
       }
     },
     "image_credit": {
@@ -3788,6 +4382,12 @@
         "meaning": "引く",
         "description": "ドアの表示。反対側には「미시오(押す)」と書かれています。",
         "tip": "당기다(引く)+-시오(丁寧な命令)。"
+      },
+      "zh": {
+        "reading": "danggisio",
+        "meaning": "拉",
+        "description": "贴在门上。另一面写着 미시오 就推。",
+        "tip": "당기다（拉）＋-시오（礼貌命令）。"
       }
     },
     "image_credit": {
@@ -3826,6 +4426,12 @@
         "meaning": "案内",
         "description": "インフォメーションの表示。「안내 데스크」は案内カウンターです。",
         "tip": "안내=案内。漢字も同じです。"
+      },
+      "zh": {
+        "reading": "annae",
+        "meaning": "咨询（服务台）",
+        "description": "问讯处和指示牌。안내 데스크＝服务台。",
+        "tip": "안내＝案内（指引），日语也写作“案内”。"
       }
     },
     "image_credit": {
@@ -3864,6 +4470,12 @@
         "meaning": "分別回収",
         "description": "プラスチック・缶・紙・一般ごみに分けて捨てます。",
         "tip": "분리=分離、수거=収去。発音は[불리]。"
+      },
+      "zh": {
+        "reading": "bulli sugeo",
+        "meaning": "垃圾分类",
+        "description": "分类回收桶：塑料（플라스틱）、易拉罐（캔）、纸（종이）、一般垃圾（일반）。",
+        "tip": "분리＝分离，수거＝收去（回收）。ㄴ+ㄹ读[불리]。"
       }
     },
     "image_credit": {
@@ -3902,6 +4514,12 @@
         "meaning": "授乳室",
         "description": "駅やモールにある授乳とおむつ替えの部屋です。",
         "tip": "수유=授乳、실=室。"
+      },
+      "zh": {
+        "reading": "suyusil",
+        "meaning": "母婴室",
+        "description": "车站和商场里哺乳、换尿布的房间。",
+        "tip": "수유＝授乳（哺乳），실＝室。"
       }
     },
     "image_credit": {
@@ -3940,6 +4558,12 @@
         "meaning": "注意",
         "description": "「미끄럼 주의」で「滑りやすいので注意」。",
         "tip": "주의=注意。ここでは의を[이]と発音します。"
+      },
+      "zh": {
+        "reading": "jui",
+        "meaning": "注意",
+        "description": "警示标志：미끄럼 주의＝小心地滑。",
+        "tip": "주의＝注意，和中文完全一样。这里의读[이]。"
       }
     },
     "image_credit": {
@@ -3978,6 +4602,12 @@
         "meaning": "無料",
         "description": "お金がかからないという意味。反対は「유료(有料)」。",
         "tip": "무=無、료=料。「無料」です。"
+      },
+      "zh": {
+        "reading": "muryo",
+        "meaning": "免费",
+        "description": "不收费。反义词是 유료（收费）。",
+        "tip": "무＝无，료＝料（费）：“无料”。"
       }
     },
     "image_credit": {
@@ -4016,6 +4646,12 @@
         "meaning": "工事中",
         "description": "迂回や出口の閉鎖があるかもしれません。",
         "tip": "공사=工事、중=中。「工事中」です。"
+      },
+      "zh": {
+        "reading": "gongsajung",
+        "meaning": "施工中",
+        "description": "正在施工——可能要绕路或出口关闭。",
+        "tip": "공사＝工事（工程），중＝中。"
       }
     },
     "image_credit": {
@@ -4054,6 +4690,12 @@
         "meaning": "昌徳宮",
         "description": "世界遺産の王宮。秘苑(후원)はガイドツアーで見学できます。",
         "tip": "창덕=昌徳、궁=宮。"
+      },
+      "zh": {
+        "reading": "Changdeokgung",
+        "meaning": "昌德宫",
+        "description": "世界文化遗产宫殿，以“秘苑”（후원）闻名，需跟随导览参观。",
+        "tip": "창덕＝昌德，궁＝宫。"
       }
     },
     "image_credit": {
@@ -4092,6 +4734,12 @@
         "meaning": "徳寿宮",
         "description": "都心にある王宮で、石垣の道や西洋風の建物が見どころ。夜景もきれいです。",
         "tip": "덕수=徳寿、궁=宮。"
+      },
+      "zh": {
+        "reading": "Deoksugung",
+        "meaning": "德寿宫",
+        "description": "市中心的宫殿，有石墙路和西式建筑，夜景很美。",
+        "tip": "덕수＝德寿。读[덕쑤궁]。"
       }
     },
     "image_credit": {
@@ -4130,6 +4778,12 @@
         "meaning": "明洞",
         "description": "昼は化粧品店、夜は屋台が並ぶ、外国人観光客に一番人気の街です。",
         "tip": "명=明、동=洞。"
+      },
+      "zh": {
+        "reading": "Myeongdong",
+        "meaning": "明洞",
+        "description": "外国游客最爱的购物街——白天是化妆品店，晚上是小吃摊。",
+        "tip": "명＝明，동＝洞。"
       }
     },
     "image_credit": {
@@ -4168,6 +4822,12 @@
         "meaning": "弘大",
         "description": "路上ライブやクラブ、個性的なお店で知られる大学街です。",
         "tip": "홍익대학교(弘益大学校)の略です。"
+      },
+      "zh": {
+        "reading": "Hongdae",
+        "meaning": "弘大",
+        "description": "大学街区，以街头表演、夜店和独立小店出名。",
+        "tip": "홍익대학교（弘益大学）的简称。"
       }
     },
     "image_credit": {
@@ -4206,6 +4866,12 @@
         "meaning": "Nソウルタワー",
         "description": "南山の上に立つソウルのシンボル。ケーブルカーで登れて、愛の南京錠と夜景が有名です。",
         "tip": "남산=南山、타워=タワー。"
+      },
+      "zh": {
+        "reading": "Namsan Seoul Tawo",
+        "meaning": "N首尔塔",
+        "description": "南山上的首尔地标塔，坐缆车上去。以爱情锁和夜景出名。",
+        "tip": "남산＝南山＋서울＋타워（tower）。"
       }
     },
     "image_credit": {
@@ -4244,6 +4910,12 @@
         "meaning": "北村韓屋村",
         "description": "今も人が暮らす韓屋の路地。見学時間を守って静かに歩きましょう。",
         "tip": "북촌=北村、한옥=韓屋、마을=村。"
+      },
+      "zh": {
+        "reading": "Bukchon Hanok Maeul",
+        "meaning": "北村韩屋村",
+        "description": "仍有居民生活的传统韩屋小巷——请安静参观，并遵守开放时间。",
+        "tip": "북촌＝北村，한옥＝韩屋，마을＝村子。"
       }
     },
     "image_credit": {
@@ -4282,6 +4954,12 @@
         "meaning": "東大門デザインプラザ(DDP)",
         "description": "ザハ・ハディド設計の曲線的な建物。展示やナイトマーケットが開かれます。",
         "tip": "동대문=東大門、디자인=デザイン、플라자=プラザ。"
+      },
+      "zh": {
+        "reading": "Dongdaemun Dijain Peullaja",
+        "meaning": "东大门设计广场（DDP）",
+        "description": "扎哈·哈迪德设计的银色曲面地标，有展览和夜市。",
+        "tip": "동대문＋三个外来词：design、plaza。"
       }
     },
     "image_credit": {
@@ -4320,6 +4998,12 @@
         "meaning": "ロッテワールド",
         "description": "蚕室にある屋内外の大型テーマパーク。ロッテワールドタワーのすぐ隣です。",
         "tip": "롯데=ロッテ、월드=ワールド。"
+      },
+      "zh": {
+        "reading": "Lotte Woldeu",
+        "meaning": "乐天世界",
+        "description": "蚕室的大型室内外主题乐园，就在乐天世界塔旁边。",
+        "tip": "品牌名＋外来词 world。롯데读[롣떼]。"
       }
     },
     "image_credit": {
@@ -4358,6 +5042,12 @@
         "meaning": "COEX(コエックス)",
         "description": "巨大な本棚のピョルマダン図書館や水族館がある地下モールです。",
         "tip": "英語の略称 COEX をハングルで。"
+      },
+      "zh": {
+        "reading": "Koekseu",
+        "meaning": "COEX会展中心",
+        "description": "地下商场，有网红星空图书馆和水族馆。",
+        "tip": "外来词 COEX（会展中心）。"
       }
     },
     "image_credit": {
@@ -4396,6 +5086,12 @@
         "meaning": "清渓川",
         "description": "都心を流れる復元された小川。夏の夜の散歩にぴったりです。",
         "tip": "청계=清渓、천=川。"
+      },
+      "zh": {
+        "reading": "Cheonggyecheon",
+        "meaning": "清溪川",
+        "description": "穿过市中心的复原溪流——夏夜散步很凉快。",
+        "tip": "청계＝清溪，천＝川。"
       }
     },
     "image_credit": {
@@ -4434,6 +5130,12 @@
         "meaning": "漢江公園",
         "description": "川辺でピクニック。チキンの出前やコンビニのラーメンが定番です。",
         "tip": "한강=漢江、공원=公園。"
+      },
+      "zh": {
+        "reading": "Hangang Gongwon",
+        "meaning": "汉江公园",
+        "description": "江边野餐的好地方——叫个炸鸡外卖，或者试试便利店的现煮拉面。",
+        "tip": "한강＝汉江，공원＝公园。"
       }
     },
     "image_credit": {
@@ -4472,6 +5174,12 @@
         "meaning": "梨泰院",
         "description": "世界の料理が集まる、ソウルで最も国際色豊かな街です。",
         "tip": "이태원=梨泰院。"
+      },
+      "zh": {
+        "reading": "Itaewon",
+        "meaning": "梨泰院",
+        "description": "首尔最国际化的街区，世界各地的美食都有。",
+        "tip": "历史地名（梨泰院）。"
       }
     },
     "image_credit": {
@@ -4510,6 +5218,12 @@
         "meaning": "聖水洞",
         "description": "工場跡がカフェやポップアップストアに変わった、今いちばん流行の街です。",
         "tip": "성수=聖水、동=洞。"
+      },
+      "zh": {
+        "reading": "Seongsu-dong",
+        "meaning": "圣水洞",
+        "description": "旧工厂改造成的咖啡店和快闪店——首尔最潮的街区。",
+        "tip": "성수＝圣水（地名），동＝洞。"
       }
     },
     "image_credit": {
@@ -4548,6 +5262,12 @@
         "meaning": "駱山公園",
         "description": "ソウルの城郭に沿って歩くと、夕焼けの街並みが見られます。",
         "tip": "낙산=駱山、공원=公園。"
+      },
+      "zh": {
+        "reading": "Naksan Gongwon",
+        "meaning": "骆山公园",
+        "description": "沿着古城墙散步，看首尔的日落。",
+        "tip": "낙산＝骆山（形似骆驼），공원＝公园。"
       }
     },
     "image_credit": {
@@ -4586,6 +5306,12 @@
         "meaning": "ソウルの森",
         "description": "聖水にある大きな公園。シカや庭園、サイクリングコースがあります。",
         "tip": "숲=森。パッチムㅍは[ㅂ]で発音します。"
+      },
+      "zh": {
+        "reading": "Seoul Sup",
+        "meaning": "首尔林",
+        "description": "圣水洞的大型公园，有小鹿、花园和自行车道。",
+        "tip": "숲＝树林。收音 ㅍ 读成[ㅂ]：[숩]。"
       }
     },
     "image_credit": {
@@ -4624,6 +5350,12 @@
         "meaning": "海雲台",
         "description": "釜山でいちばん有名なビーチ。夏はにぎわい、夜はライトアップされます。",
         "tip": "해운=海雲、대=台。"
+      },
+      "zh": {
+        "reading": "Haeundae",
+        "meaning": "海云台",
+        "description": "釜山最有名的海滩，整个夏天都很热闹，晚上灯光也很美。",
+        "tip": "해운＝海云，대＝台：“海云台”。"
       }
     },
     "image_credit": {
@@ -4662,6 +5394,12 @@
         "meaning": "甘川文化村",
         "description": "パステルカラーの家と壁画が並ぶ釜山の丘の村。「韓国のサントリーニ」とも。",
         "tip": "감천=甘川、문화=文化、마을=村。"
+      },
+      "zh": {
+        "reading": "Gamcheon Munhwa Maeul",
+        "meaning": "甘川文化村",
+        "description": "釜山山坡上的彩色房子和壁画村，被称为“韩国的圣托里尼”。",
+        "tip": "감천＝甘川，문화＝文化，마을＝村子。"
       }
     },
     "image_credit": {
@@ -4700,6 +5438,12 @@
         "meaning": "軽食屋",
         "description": "トッポッキやキンパ、天ぷら、おでんが安く食べられる店。学校の近くには必ずあります。",
         "tip": "분식=粉食、집=家・店。「〇〇집」は「〇〇屋」という意味です。"
+      },
+      "zh": {
+        "reading": "bunsikjip",
+        "meaning": "小吃店",
+        "description": "卖炒年糕、紫菜包饭、炸物（튀김）和鱼糕的平价小店，学校附近一定有。",
+        "tip": "분식＝粉食（面食小吃），집＝店。ㄱ后的집读紧音[찝]。"
       }
     },
     "image_credit": {
@@ -4738,6 +5482,12 @@
         "meaning": "チキン屋",
         "description": "ビールと一緒に食べる「チメク」が定番。「半々(パンバン)」で2種類の味を楽しめます。夜遅くまで出前もOK。",
         "tip": "치킨=チキン、집=店。「〇〇집」を覚えると看板がぐっと読めます。"
+      },
+      "zh": {
+        "reading": "chikinjip",
+        "meaning": "炸鸡店",
+        "description": "韩式炸鸡配啤酒（치맥）——点“半半”（반반）可以尝两种口味。大多深夜也能外卖。",
+        "tip": "치킨（chicken）＋집（店）。记住 집，几十种招牌都能读。"
       }
     },
     "image_credit": {
@@ -4776,6 +5526,12 @@
         "meaning": "焼肉屋",
         "description": "テーブルで肉を焼くお店。サムギョプサルやカルビが定番で、注文は2人前からが一般的です。",
         "tip": "고기=肉、집=店。間のㅅで집が濃音[찝]になります。"
+      },
+      "zh": {
+        "reading": "gogitjip",
+        "meaning": "烤肉店",
+        "description": "在桌上现烤五花肉、调味排骨等。通常两人份起点。",
+        "tip": "고기＝肉，집＝店。中间的 ㅅ（间隔音）让집变紧音：[고기찝]。"
       }
     },
     "image_credit": {
@@ -4814,6 +5570,12 @@
         "meaning": "冷麺屋",
         "description": "冷たいスープの水冷麺(ムルネンミョン)と辛いタレの混ぜ冷麺(ビビムネンミョン)を選べます。",
         "tip": "냉면=冷麺、집=店。"
+      },
+      "zh": {
+        "reading": "naengmyeonjip",
+        "meaning": "冷面店",
+        "description": "专做冰凉荞麦冷面——点 물냉면（汤冷面）或 비빔냉면（拌冷面）。",
+        "tip": "냉면＝冷面＋집＝店。"
       }
     },
     "image_credit": {
@@ -4852,6 +5614,12 @@
         "meaning": "クッパ屋",
         "description": "一人でも入りやすいスープご飯の店。釜山名物のテジクッパなど、朝早くから夜遅くまで営業する店も。",
         "tip": "국=スープ、밥=ご飯、집=店。"
+      },
+      "zh": {
+        "reading": "gukbapjip",
+        "meaning": "汤饭店",
+        "description": "一人份的热汤泡饭，从釜山猪肉汤饭到牛骨汤都有。常常一早一晚都营业。",
+        "tip": "국＝汤，밥＝饭，집＝店。两个紧音：[국빱찝]。"
       }
     },
     "image_credit": {
@@ -4890,6 +5658,12 @@
         "meaning": "刺身屋",
         "description": "水槽から魚を選ぶと刺身(フェ)にしてくれます。釜山の海辺や魚市場に多いお店です。",
         "tip": "회=刺身(膾)、집=店。発音は[회찝]。"
+      },
+      "zh": {
+        "reading": "hoetjip",
+        "meaning": "生鱼片店",
+        "description": "从水箱里挑活鱼，现切成生鱼片（회）。釜山海边和鱼市场很常见。",
+        "tip": "회＝脍（生鱼片），집＝店。회下的 ㅅ 让집变紧音：[회찝]。"
       }
     },
     "image_credit": {
@@ -4928,6 +5702,12 @@
         "meaning": "パン屋",
         "description": "甘いパンやクリームパン、ケーキが並びます。トレーとトングで選んでレジへ。",
         "tip": "빵=パン(ポルトガル語由来)、집=店。"
+      },
+      "zh": {
+        "reading": "ppangjip",
+        "meaning": "面包店",
+        "description": "韩国面包店卖甜面包、奶油包和蛋糕。拿托盘和夹子自己挑，到柜台结账。",
+        "tip": "빵＝面包（来自葡萄牙语 pão），집＝店。"
       }
     },
     "image_credit": {
@@ -4966,6 +5746,12 @@
         "meaning": "ビアホール",
         "description": "生ビールとチキンや乾き物を楽しむ気軽な居酒屋。「호프집」とも書きます。",
         "tip": "ドイツ語の Hof から。韓国では「ビアホール」の意味です。"
+      },
+      "zh": {
+        "reading": "hopeu",
+        "meaning": "啤酒屋",
+        "description": "随意的啤酒馆，卖生啤配炸鸡或干果零食。常写作 호프집。",
+        "tip": "来自德语 Hof（啤酒馆），不是英语 hope。"
       }
     },
     "image_credit": {
@@ -5004,6 +5790,12 @@
         "meaning": "韓国料理ビュッフェ",
         "description": "定額で家庭料理が食べ放題。昼休みの会社員に人気です。",
         "tip": "한식=韓食、뷔페=ビュッフェ。"
+      },
+      "zh": {
+        "reading": "hansik bwipe",
+        "meaning": "韩式自助餐",
+        "description": "固定价格随便吃的韩国家常菜，上班族午餐的最爱。",
+        "tip": "한식＝韩食＋뷔페＝buffet。"
       }
     },
     "image_credit": {
@@ -5042,6 +5834,12 @@
         "meaning": "運転手食堂",
         "description": "タクシー運転手向けの食堂。早い・安い・おいしいので地元の人にも人気です。",
         "tip": "기사=運転手、식당=食堂。"
+      },
+      "zh": {
+        "reading": "gisa sikdang",
+        "meaning": "司机食堂",
+        "description": "给出租车司机开的饭馆：上菜快、分量足、价格低、好停车。本地人认这种店好吃。",
+        "tip": "기사＝技士（司机），식당＝食堂。"
       }
     },
     "image_credit": {
@@ -5080,6 +5878,12 @@
         "meaning": "中華料理屋",
         "description": "ジャジャン麺やチャンポン、酢豚が定番。ほぼどこへでも出前してくれます。",
         "tip": "중국=中国、집=店。"
+      },
+      "zh": {
+        "reading": "junggukjip",
+        "meaning": "中华料理店（韩式中餐）",
+        "description": "卖炸酱面、炒码面和糖醋肉，几乎哪里都能外卖。",
+        "tip": "중국＝中国，집＝店。"
       }
     },
     "image_credit": {
@@ -5118,6 +5922,12 @@
         "meaning": "カルグクス屋",
         "description": "包丁で切った麺を温かいスープで。アサリ入りが定番で、明洞の老舗が有名です。",
         "tip": "칼=包丁、국수=麺、집=店。"
+      },
+      "zh": {
+        "reading": "kalguksujip",
+        "meaning": "刀切面店",
+        "description": "手切面条配热汤，常加蛤蜊。明洞有开了几十年的老店。",
+        "tip": "칼＝刀，국수＝面条，집＝店。"
       }
     },
     "image_credit": {
@@ -5156,6 +5966,12 @@
         "meaning": "豚足屋",
         "description": "醤油で煮込んだ豚足をサンチュで包んで食べます。夜に友達とつまむ定番メニューです。",
         "tip": "족=足、발=足、집=店。"
+      },
+      "zh": {
+        "reading": "jokbaljip",
+        "meaning": "猪蹄店",
+        "description": "酱卤猪蹄切片，用生菜包着吃——和朋友深夜吃的经典。",
+        "tip": "족＝足，발＝脚（固有词），집＝店。"
       }
     },
     "image_credit": {
@@ -5194,6 +6010,12 @@
         "meaning": "ホルモン焼き屋",
         "description": "牛や豚の小腸を卓上で焼くお店。焼酎のお供に人気です。",
         "tip": "곱창=ホルモン(小腸)、집=店。"
+      },
+      "zh": {
+        "reading": "gopchangjip",
+        "meaning": "烤肠店",
+        "description": "在桌上烤牛肠或猪肠，有嚼劲——配烧酒的最爱。",
+        "tip": "곱창＝小肠，집＝店。"
       }
     },
     "image_credit": {
@@ -5232,6 +6054,12 @@
         "meaning": "定食屋",
         "description": "ご飯・スープ・日替わりのおかず(パンチャン)がセットの家庭料理の店。",
         "tip": "백반=白飯(定食)、집=店。"
+      },
+      "zh": {
+        "reading": "baekbanjip",
+        "meaning": "家常套餐店",
+        "description": "一个价钱就有米饭、汤和每天不同的一桌小菜（반찬）。",
+        "tip": "백반＝白饭，집＝店。"
       }
     },
     "image_credit": {
@@ -5270,6 +6098,12 @@
         "meaning": "韓定食",
         "description": "小皿料理がテーブルいっぱいに並ぶコース料理。特別な日の食事にぴったりです。",
         "tip": "한=韓、정식=定食。「韓定食」です。"
+      },
+      "zh": {
+        "reading": "hanjeongsik",
+        "meaning": "韩定食",
+        "description": "一道道上的满桌小菜，适合特别的一餐。",
+        "tip": "한＝韩，정식＝定食（套餐）。"
       }
     },
     "image_credit": {
@@ -5308,6 +6142,12 @@
         "meaning": "トッポッキ屋",
         "description": "甘辛いトッポッキの専門店。辛いのが苦手なら「덜 맵게(辛さ控えめ)」と頼みましょう。",
         "tip": "떡=餅。볶は[뽀]、집は[찝]と発音します。"
+      },
+      "zh": {
+        "reading": "tteokbokkijip",
+        "meaning": "炒年糕店",
+        "description": "专做辣炒年糕的店——怕辣就说 덜 맵게（少辣）。",
+        "tip": "ㄱ收音让后面的ㅂ变紧音：볶→[뽀]，집→[찝]。"
       }
     },
     "image_credit": {
@@ -5346,6 +6186,12 @@
         "meaning": "テジクッパ(豚クッパ)",
         "description": "釜山のソウルフード。白く濁った豚骨スープにご飯。アミの塩辛やニラで自分好みに味付けします。",
         "tip": "돼지=豚、국밥=クッパ。"
+      },
+      "zh": {
+        "reading": "dwaeji gukbap",
+        "meaning": "猪肉汤饭（釜山）",
+        "description": "釜山的灵魂食物：奶白色猪骨汤泡饭，在桌上加虾酱和韭菜调味。",
+        "tip": "돼지＝猪，국밥＝汤饭。국的ㄱ让밥变紧音：[국빱]。"
       }
     },
     "image_credit": {
@@ -5384,6 +6230,12 @@
         "meaning": "釜山式小麦冷麺",
         "description": "朝鮮戦争の避難民が小麦粉で作った釜山の冷麺。冷たく甘酸っぱい夏の定番です。",
         "tip": "밀=小麦、면=麺。"
+      },
+      "zh": {
+        "reading": "milmyeon",
+        "meaning": "小麦冷面（釜山）",
+        "description": "釜山版冷面，朝鲜战争后用小麦粉做成。冰凉酸甜又便宜。",
+        "tip": "밀＝小麦，면＝面。"
       }
     },
     "image_credit": {
@@ -5422,6 +6274,12 @@
         "meaning": "種入りホットク",
         "description": "釜山・BIFF広場の名物。揚げたホットクを割って、ひまわりやかぼちゃの種をたっぷり詰めます。",
         "tip": "씨앗=種。発音は[씨아토떡]とつながります。"
+      },
+      "zh": {
+        "reading": "ssiat hotteok",
+        "meaning": "坚果糖饼",
+        "description": "釜山BIFF广场的街头小吃：炸好的甜饼切开，塞满葵花籽和南瓜子。",
+        "tip": "씨앗＝种子。앗+호连读成[아토]。"
       }
     },
     "image_credit": {
@@ -5460,6 +6318,12 @@
         "meaning": "おでん(練り物)",
         "description": "釜山は練り物の本場。屋台の串おでんから、パン屋のような専門店まであります。",
         "tip": "어=魚。会話では「오뎅」とも言います。"
+      },
+      "zh": {
+        "reading": "eomuk",
+        "meaning": "鱼糕",
+        "description": "釜山以鱼糕出名——路边摊热汤里的鱼糕串，或面包店风格的鱼糕专卖店。",
+        "tip": "어＝鱼。口语也叫 오뎅。"
       }
     },
     "image_credit": {
@@ -5498,6 +6362,12 @@
         "meaning": "チャガルチ市場",
         "description": "釜山の海辺にある韓国最大の水産市場。1階で魚を選び、2階で刺身にして食べられます。",
         "tip": "자갈=砂利。砂利浜で始まった市場です。"
+      },
+      "zh": {
+        "reading": "Jagalchi Sijang",
+        "meaning": "札嘎其市场",
+        "description": "韩国最大的海鲜市场，在釜山海边。楼下挑鱼，楼上吃生鱼片。",
+        "tip": "자갈＝鹅卵石：市场最早开在卵石滩上。"
       }
     },
     "image_credit": {
@@ -5536,6 +6406,12 @@
         "meaning": "マッコリ",
         "description": "白く濁った微炭酸のお酒。全州ではやかん1杯で料理がテーブルいっぱいに出てきます。",
         "tip": "막=ざっと、걸리=こした。"
+      },
+      "zh": {
+        "reading": "makgeolli",
+        "meaning": "马格利（米酒）",
+        "description": "乳白色、微微起泡的米酒。在全州点一壶会配上一桌小菜。",
+        "tip": "막＝粗略，걸리＝过滤：“粗滤的酒”。读[막껄리]。"
       }
     },
     "image_credit": {
@@ -5574,6 +6450,12 @@
         "meaning": "タッカルビ",
         "description": "春川の名物。鶏肉とキャベツ、トッポッキを大きな鉄板で炒め、最後はポックンパで締めます。",
         "tip": "닭=鶏、갈비=カルビ。"
+      },
+      "zh": {
+        "reading": "dakgalbi",
+        "meaning": "辣炒鸡排",
+        "description": "春川的招牌菜：鸡肉、白菜和年糕在桌上大铁锅里翻炒，最后再炒饭。",
+        "tip": "닭＝鸡，갈비＝排骨。ㄺ读[ㄱ]：[닥깔비]。"
       }
     },
     "image_credit": {
@@ -5612,6 +6494,12 @@
         "meaning": "マッククス(そば)",
         "description": "そば粉の素朴な冷たい麺。タッカルビと一緒に食べるのが春川流です。",
         "tip": "막=素朴に、국수=麺。"
+      },
+      "zh": {
+        "reading": "makguksu",
+        "meaning": "荞麦面（春川）",
+        "description": "粗荞麦面，拌辣酱或泡冰汤吃——是辣炒鸡排的好搭档。",
+        "tip": "막＝粗做的，국수＝面条。"
       }
     },
     "image_credit": {
@@ -5650,6 +6538,12 @@
         "meaning": "タッカルビ通り",
         "description": "春川のタッカルビ店が集まる路地。「○○골목」は名物料理の通りの目印です。",
         "tip": "골목=路地。どの街にもあります。"
+      },
+      "zh": {
+        "reading": "dakgalbi golmok",
+        "meaning": "辣炒鸡排一条街",
+        "description": "春川满是辣炒鸡排店的小巷。“골목”招牌表示以某种美食出名的街。",
+        "tip": "골목＝胡同。每个城市都能看到“○○골목”。"
       }
     },
     "image_credit": {
@@ -5688,6 +6582,12 @@
         "meaning": "南怡島(ナミソム)",
         "description": "ドラマ「冬のソナタ」で有名な並木道の島。フェリーやジップラインで渡ります。",
         "tip": "섬=島。"
+      },
+      "zh": {
+        "reading": "Namiseom",
+        "meaning": "南怡岛",
+        "description": "林荫道很美的小岛，因电视剧《冬季恋歌》出名，坐渡船或滑索上岛。",
+        "tip": "섬＝岛。남이连读成[나미]。"
       }
     },
     "image_credit": {
@@ -5726,6 +6626,12 @@
         "meaning": "豚ホルモン焼き",
         "description": "大邱名物の夜のごちそう。テンジャン系のタレにつけて食べます。",
         "tip": "창=腸。"
+      },
+      "zh": {
+        "reading": "makchang",
+        "meaning": "烤猪大肠头（大邱）",
+        "description": "大邱人最爱的夜宵烧烤，蘸大酱酱汁吃。",
+        "tip": "막＝最后，창＝肠：肠子的最后一段。"
       }
     },
     "image_credit": {
@@ -5764,6 +6670,12 @@
         "meaning": "ぺったんこ餃子",
         "description": "薄く平たい餃子を焼いて、醤油と唐辛子、ネギをかける大邱の軽食です。",
         "tip": "납작=平たい、만두=餃子。"
+      },
+      "zh": {
+        "reading": "napjak mandu",
+        "meaning": "扁饺子（大邱）",
+        "description": "薄如纸的饺子煎好后浇酱油，撒辣椒粉和葱花。",
+        "tip": "납작＝扁平，만두＝馒头（饺子）。读[납짱]。"
       }
     },
     "image_credit": {
@@ -5802,6 +6714,12 @@
         "meaning": "辛い牛カルビ蒸し",
         "description": "にんにくと唐辛子たっぷりの牛カルビ煮込み。東仁洞の路地が有名です。",
         "tip": "찜=蒸し煮、갈비=カルビ。"
+      },
+      "zh": {
+        "reading": "jjimgalbi",
+        "meaning": "辣蒸排骨（大邱）",
+        "description": "用凹凸不平的铝锅加大蒜和大量辣椒焖牛排骨——东仁洞小巷最有名。",
+        "tip": "찜＝蒸/焖，갈비＝排骨。"
       }
     },
     "image_credit": {
@@ -5840,6 +6758,12 @@
         "meaning": "西門市場",
         "description": "大邱最大の伝統市場。夜は屋台が並ぶナイトマーケットになります。",
         "tip": "서문=西門。"
+      },
+      "zh": {
+        "reading": "Seomun Sijang",
+        "meaning": "西门市场（大邱）",
+        "description": "大邱最大的传统市场，夜市小吃摊很热闹。",
+        "tip": "서문＝西门。"
       }
     },
     "image_credit": {
@@ -5878,6 +6802,12 @@
         "meaning": "東城路",
         "description": "大邱いちばんの繁華街。大邱の「明洞」と呼ばれます。",
         "tip": "로=路。発音は[동성노]。"
+      },
+      "zh": {
+        "reading": "Dongseong-ro",
+        "meaning": "东城路（大邱）",
+        "description": "大邱的主要购物街，相当于大邱的明洞。",
+        "tip": "로＝路。ㅇ+ㄹ读[동성노]。"
       }
     },
     "image_credit": {
@@ -5916,6 +6846,12 @@
         "meaning": "草堂おぼろ豆腐",
         "description": "海水でかためる江陵の豆腐。なめらかでやさしい味。草堂村は豆腐料理店だらけです。",
         "tip": "초당=草堂、순두부=おぼろ豆腐。"
+      },
+      "zh": {
+        "reading": "Chodang sundubu",
+        "meaning": "草堂嫩豆腐",
+        "description": "江陵用海水点卤的豆腐——滑嫩清淡。草堂村满是豆腐店。",
+        "tip": "초당＝草堂（村名），순두부＝嫩豆腐。"
       }
     },
     "image_credit": {
@@ -5954,6 +6890,12 @@
         "meaning": "コーヒー通り",
         "description": "江陵・安木海岸に海の見えるカフェが並ぶ、韓国のコーヒーの街です。",
         "tip": "커피=コーヒー、거리=通り。"
+      },
+      "zh": {
+        "reading": "keopi geori",
+        "meaning": "咖啡街（安木海滩）",
+        "description": "江陵安木海滩边一排海景咖啡店——韩国的咖啡之城。",
+        "tip": "커피＝coffee，거리＝街。“○○거리”表示主题街。"
       }
     },
     "image_credit": {
@@ -5992,6 +6934,12 @@
         "meaning": "味噌カルグクス",
         "description": "コチュジャンと味噌のスープで煮た手打ち麺。体が温まる江陵の味です。",
         "tip": "장=醤(みそ)、칼국수=手打ち麺。"
+      },
+      "zh": {
+        "reading": "jang kalguksu",
+        "meaning": "酱刀切面（江陵）",
+        "description": "用辣椒酱和大酱熬汤的刀切面——暖身，微辣。",
+        "tip": "장＝酱，칼국수＝刀切面。"
       }
     },
     "image_credit": {
@@ -6030,6 +6978,12 @@
         "meaning": "中央市場",
         "description": "多くの街にある中央市場。江陵ではイカスンデやじゃがいもチヂミが名物です。",
         "tip": "중앙=中央、시장=市場。"
+      },
+      "zh": {
+        "reading": "Jungang Sijang",
+        "meaning": "中央市场",
+        "description": "很多城市都有 중앙시장。江陵的以鱿鱼米肠和土豆饼出名。",
+        "tip": "중앙＝中央。"
       }
     },
     "image_credit": {
@@ -6068,6 +7022,12 @@
         "meaning": "鏡浦台",
         "description": "湖のほとりのあずまやと隣のビーチ。日の出の名所です。",
         "tip": "대=台。"
+      },
+      "zh": {
+        "reading": "Gyeongpodae",
+        "meaning": "镜浦台（江陵）",
+        "description": "湖边的亭台和旁边的海滩，以看日出出名。",
+        "tip": "대＝台：“镜浦台”。"
       }
     },
     "image_credit": {
@@ -6106,6 +7066,12 @@
         "meaning": "済州黒豚",
         "description": "済州名物の黒豚。厚切りを焼いてカタクチイワシのタレで食べます。",
         "tip": "흑=黒、돼지=豚。"
+      },
+      "zh": {
+        "reading": "heukdwaeji",
+        "meaning": "济州黑猪",
+        "description": "济州有名的黑猪，厚切烤，蘸鳀鱼酱吃。",
+        "tip": "흑＝黑，돼지＝猪。读[흑뙈지]。"
       }
     },
     "image_credit": {
@@ -6144,6 +7110,12 @@
         "meaning": "豚肉そうめん",
         "description": "濃い豚骨スープに太めの麺、豚肉をのせた済州のソウルフードです。",
         "tip": "고기=肉、국수=麺。"
+      },
+      "zh": {
+        "reading": "gogi guksu",
+        "meaning": "肉面（济州）",
+        "description": "粗面条配浓郁猪骨汤，上面铺猪肉片——济州的家常味道。",
+        "tip": "고기＝肉，국수＝面条。"
       }
     },
     "image_credit": {
@@ -6182,6 +7154,12 @@
         "meaning": "太刀魚の煮付け",
         "description": "太刀魚を大根と甘辛く煮た料理。済州や南大門の名物です。",
         "tip": "갈치=太刀魚、조림=煮付け。"
+      },
+      "zh": {
+        "reading": "galchi jorim",
+        "meaning": "炖带鱼",
+        "description": "银色带鱼和萝卜用辣酱炖——济州和南大门的特色菜。",
+        "tip": "갈치＝带鱼，조림＝炖、红烧。"
       }
     },
     "image_credit": {
@@ -6220,6 +7198,12 @@
         "meaning": "東門市場",
         "description": "済州市の代表的な市場。みかんや太刀魚、夜市で有名です。",
         "tip": "동문=東門。"
+      },
+      "zh": {
+        "reading": "Dongmun Sijang",
+        "meaning": "东门市场（济州）",
+        "description": "济州市的主要市场：橘子、带鱼和热闹的夜市。",
+        "tip": "동문＝东门。"
       }
     },
     "image_credit": {
@@ -6258,6 +7242,12 @@
         "meaning": "みかん",
         "description": "済州のみかんは看板にもお菓子にもお土産にもあふれています。",
         "tip": "감=甘、귤=橘。"
+      },
+      "zh": {
+        "reading": "gamgyul",
+        "meaning": "柑橘（济州）",
+        "description": "济州到处都是柑橘——招牌、零食和纪念品上都有。",
+        "tip": "감＝甘，귤＝橘：“甘橘”。"
       }
     },
     "image_credit": {
@@ -6296,6 +7286,12 @@
         "meaning": "水原華城",
         "description": "ソウルから日帰りできる世界遺産の城郭。城壁沿いを2時間ほどで一周できます。",
         "tip": "수원=水原(都市名)、화성=華城。"
+      },
+      "zh": {
+        "reading": "suwon hwaseong",
+        "meaning": "水原华城",
+        "description": "18世纪的世界文化遗产城墙，绕一圈约两小时，从首尔一日游很方便。",
+        "tip": "수원＝水原（城市名），화성＝华城。"
       }
     },
     "image_credit": {
@@ -6334,6 +7330,12 @@
         "meaning": "特大カルビ",
         "description": "水原名物の長い骨付き牛カルビ。テーブルで焼いて食べます。",
         "tip": "왕=王。メニューの「王〜」は「特大」の意味です(왕만두=特大餃子)。"
+      },
+      "zh": {
+        "reading": "wanggalbi",
+        "meaning": "特大排骨",
+        "description": "水原有名的超长腌牛排骨，在桌上烤。菜单上的“왕”就是“特大”。",
+        "tip": "왕＝王：“王排骨”。还会看到 왕만두（特大包子）。"
       }
     },
     "image_credit": {
@@ -6372,6 +7374,12 @@
         "meaning": "フライドチキン通り",
         "description": "水原華城の門のそばに老舗チキン店が並ぶ通り。丸ごと一羽を大鍋で揚げます。",
         "tip": "통닭=丸鶏、거리=通り。発音は[통닥꺼리]。"
+      },
+      "zh": {
+        "reading": "tongdak geori",
+        "meaning": "炸鸡一条街",
+        "description": "水原华城门边一条老字号炸鸡店街，整只鸡下大锅炸。",
+        "tip": "통닭＝整鸡，거리＝街。닭+거读[닥꺼]。"
       }
     },
     "image_credit": {
@@ -6410,6 +7418,12 @@
         "meaning": "仁川チャイナタウン",
         "description": "仁川駅前にある韓国唯一の公式チャイナタウン。韓国式チャジャン麺の発祥地です。",
         "tip": "英語の China town をそのままハングルにした外来語です。"
+      },
+      "zh": {
+        "reading": "chainataun",
+        "meaning": "中华街（仁川）",
+        "description": "韩国唯一官方认定的中华街，在仁川站前。韩式炸酱面就诞生在这里。",
+        "tip": "英语 China town 的韩文拼写——照着拼就能读。"
       }
     },
     "image_credit": {
@@ -6448,6 +7462,12 @@
         "meaning": "チャジャン麺(ジャージャー麺)",
         "description": "黒い味噌だれを絡めた韓国風中華の定番。どの中華料理店のメニューも、まずこれから始まります。",
         "tip": "짜장면と자장면はどちらも正しい表記。看板はほぼ짜장면です。"
+      },
+      "zh": {
+        "reading": "jjajangmyeon",
+        "meaning": "炸酱面（韩式）",
+        "description": "黑亮的春酱拌面：韩国人最爱的中餐外卖。每家中华料理店的菜单第一行都是它。",
+        "tip": "源自中国山东的炸酱面。짜장면和자장면都是正确写法，招牌几乎都写 짜。"
       }
     },
     "image_credit": {
@@ -6486,6 +7506,12 @@
         "meaning": "月尾島",
         "description": "仁川の海辺の遊歩道。小さな遊園地や海を走るモノレールがあり、夕日がきれいです。",
         "tip": "도=島。제주도(済州島)の도と同じです。"
+      },
+      "zh": {
+        "reading": "wolmido",
+        "meaning": "月尾岛",
+        "description": "仁川的海边步道，有小型游乐园、海上轨道列车和日落美景。",
+        "tip": "도＝岛，和 제주도（济州岛）的도一样。"
       }
     },
     "image_credit": {
@@ -6524,6 +7550,12 @@
         "meaning": "仏国寺",
         "description": "慶州の8世紀の寺院。石の階段と石塔が見どころの世界遺産です。",
         "tip": "사=寺。[불국싸]と濃音になります。"
+      },
+      "zh": {
+        "reading": "bulguksa",
+        "meaning": "佛国寺（庆州）",
+        "description": "庆州8世纪的寺庙，石阶和石塔是看点——世界遗产，也是修学旅行的经典路线。",
+        "tip": "사＝寺：“佛国寺”。국+사读紧音[국싸]。"
       }
     },
     "image_credit": {
@@ -6562,6 +7594,12 @@
         "meaning": "皇理団通り",
         "description": "慶州の古墳群のそばにある韓屋カフェ通り。ソウルの경리단길をもじった名前です。",
         "tip": "길=道。発音は[황니단낄]。"
+      },
+      "zh": {
+        "reading": "hwangnidan-gil",
+        "meaning": "皇理团路（庆州）",
+        "description": "庆州古坟群旁的韩屋咖啡街，名字模仿首尔的“经理团路”。",
+        "tip": "길＝路。ㅇ+ㄹ让리读成[니]：[황니단낄]。"
       }
     },
     "image_credit": {
@@ -6600,6 +7638,12 @@
         "meaning": "安東チムタク",
         "description": "鶏肉とじゃがいも、春雨を甘辛い醤油だれで煮込んだ安東の名物です。",
         "tip": "찜=蒸し煮、닭=鶏。"
+      },
+      "zh": {
+        "reading": "andong jjimdak",
+        "meaning": "安东炖鸡",
+        "description": "鸡肉、土豆和粉条用甜咸的酱油蒜汁焖煮，来自安东。",
+        "tip": "찜＝焖，닭＝鸡。收音 ㄺ 读[닥]。"
       }
     },
     "image_credit": {
@@ -6638,6 +7682,12 @@
         "meaning": "忠武キンパ",
         "description": "具なしの小さなキンパに、辛いイカと大根を添えて食べる統営の名物。漁師の弁当が始まりです。",
         "tip": "충무は統営の旧名。味付けはおかずの方にあります。"
+      },
+      "zh": {
+        "reading": "chungmu gimbap",
+        "meaning": "忠武紫菜包饭（统营）",
+        "description": "手指大小的白饭紫菜卷，配辣鱿鱼和萝卜——统营渔民的便当。",
+        "tip": "충무是统营的旧称。饭卷本身没有馅，味道都在小菜里。"
       }
     },
     "image_credit": {
@@ -6676,6 +7726,12 @@
         "meaning": "ロープウェイ",
         "description": "統営や釜山、麗水などの海を見下ろすロープウェイ。この看板の先に切符売り場があります。",
         "tip": "英語の cable car から来た外来語です。"
+      },
+      "zh": {
+        "reading": "keibeulka",
+        "meaning": "缆车",
+        "description": "统营、釜山、丽水都有海景缆车，跟着这个牌子就能找到售票处。",
+        "tip": "外来词：cable car → 케이블카。"
       }
     },
     "image_credit": {
@@ -6714,6 +7770,12 @@
         "meaning": "東ピラン壁画村",
         "description": "壁画で取り壊しを免れた統営の坂の村。港を見下ろす絶景スポットです。",
         "tip": "동=東、피랑は方言で「崖」。"
+      },
+      "zh": {
+        "reading": "dongpirang",
+        "meaning": "东皮郎壁画村",
+        "description": "统营山坡上的村子，靠彩色壁画免于拆迁，可以俯瞰港口。",
+        "tip": "동＝东，피랑在当地方言里是“悬崖”。"
       }
     },
     "image_credit": {
@@ -6752,6 +7814,12 @@
         "meaning": "彦陽プルコギ",
         "description": "細かく刻んだ牛肉を薄くのばし、炭火で焼く蔚山・彦陽の名物です。",
         "tip": "언のㄴが양につながり[어냥]と発音します。"
+      },
+      "zh": {
+        "reading": "eonyang bulgogi",
+        "meaning": "彦阳烤肉（蔚山）",
+        "description": "把剁碎的牛肉压成薄饼，用炭火烤，来自蔚山附近的彦阳。",
+        "tip": "언的ㄴ连到양：[어냥]。"
       }
     },
     "image_credit": {
@@ -6790,6 +7858,12 @@
         "meaning": "大王岩公園",
         "description": "蔚山の海岸の松林と赤い岩。海の上に吊り橋があります。",
         "tip": "대왕=大王、암=岩、공원=公園。"
+      },
+      "zh": {
+        "reading": "daewangam gongwon",
+        "meaning": "大王岩公园（蔚山）",
+        "description": "蔚山海岸的松林和红色岩石，还有横跨海面的吊桥。",
+        "tip": "대왕＝大王，암＝岩，공원＝公园。"
       }
     },
     "image_credit": {
@@ -6828,6 +7902,12 @@
         "meaning": "太和江",
         "description": "蔚山の市街地を流れる川。国家庭園と竹林の散歩道があります。",
         "tip": "강=川。庭園の看板は태화강 국가정원です。"
+      },
+      "zh": {
+        "reading": "taehwagang",
+        "meaning": "太和江（蔚山）",
+        "description": "蔚山市中心的河滨公园，有国家庭园和竹林步道。",
+        "tip": "강＝江。庭园的招牌写 태화강 국가정원（国家庭园）。"
       }
     },
     "image_credit": {

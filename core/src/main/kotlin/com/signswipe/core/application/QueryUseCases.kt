@@ -99,3 +99,11 @@ class LoadSampleProgress(
         flags.save(flags.load().copy(onboardingDone = true))
     }
 }
+
+/** v1.5 FR-140: OCR lines from a street photo → the bundled signs they show (best first, up to 3). */
+class MatchScannedText(private val content: ContentRepository) {
+    operator fun invoke(lines: List<String>): com.signswipe.core.domain.scan.ScanOutcome {
+        val clean = lines.map { it.trim() }.filter { it.isNotEmpty() }
+        return com.signswipe.core.domain.scan.ScanOutcome(clean, com.signswipe.core.domain.scan.SignMatcher.match(clean, content.signs()))
+    }
+}

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No INTERNET permission: the app is fully offline (NFR-02). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- No INTERNET permission: the app is fully offline (NFR-02, SEC-01).
+         ML Kit's usage logger (datatransport) asks for it; removing it keeps OCR on-device and sends nothing. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- v1.5 FR-140: camera for reading a real sign. Photos stay in memory and are never saved. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application

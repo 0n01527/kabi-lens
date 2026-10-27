@@ -63,6 +63,21 @@
     </plurals>
     <string name="home_seeAll">全部</string>
     <string name="home_streakTip">每天学一点，保持连续打卡 🔥</string>
+    <string name="scan_open">拍招牌来读</string>
+    <string name="scan_title">拍招牌来读</string>
+    <string name="scan_hint">把招牌放进框里</string>
+    <string name="scan_shutter">拍照</string>
+    <string name="scan_gallery">从相册选择</string>
+    <string name="scan_reading">正在识别招牌…</string>
+    <string name="scan_read">识别到的文字</string>
+    <string name="scan_found">这块招牌在 Sign Swipe 里学得到</string>
+    <string name="scan_notInApp">还不在 180 块招牌里——读法如下</string>
+    <string name="scan_nothing">没有识别到韩文。请靠近一点、正对招牌、在光线充足的地方再拍一次。</string>
+    <string name="scan_failed">这张照片识别失败，换一张试试。</string>
+    <string name="scan_again">再拍一次</string>
+    <string name="scan_privacy">照片只在手机里识别，不会保存，也不会上传。</string>
+    <string name="scan_permission">允许使用相机，就能读身边的招牌。也可以从相册选照片。</string>
+    <string name="scan_allow">允许使用相机</string>
     <string name="stat_mastered">已掌握</string>
     <string name="stat_learning">学习中</string>
     <string name="stat_new">未学</string>

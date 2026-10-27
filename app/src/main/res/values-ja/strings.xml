@@ -64,6 +64,21 @@
     </plurals>
     <string name="home_seeAll">すべて見る</string>
     <string name="home_streakTip">毎日続けて、連続記録をのばそう🔥</string>
+    <string name="scan_open">本物の看板を読む</string>
+    <string name="scan_title">本物の看板を読む</string>
+    <string name="scan_hint">看板を枠の中に入れてください</string>
+    <string name="scan_shutter">撮影</string>
+    <string name="scan_gallery">写真を選ぶ</string>
+    <string name="scan_reading">看板を読んでいます…</string>
+    <string name="scan_read">読み取った文字</string>
+    <string name="scan_found">Sign Swipeで学べる看板です</string>
+    <string name="scan_notInApp">まだ180枚にない看板です。読み方はこちら</string>
+    <string name="scan_nothing">韓国語が見つかりませんでした。近づいて、正面から、明るい場所で撮ってみてください。</string>
+    <string name="scan_failed">この写真は読み取れませんでした。別の写真で試してください。</string>
+    <string name="scan_again">もう一度撮る</string>
+    <string name="scan_privacy">写真はスマホの中だけで読み取り、保存も送信もしません。</string>
+    <string name="scan_permission">カメラを許可すると、まわりの看板を読めます。写真から選ぶこともできます。</string>
+    <string name="scan_allow">カメラを許可</string>
     <string name="stat_mastered">マスター</string>
     <string name="stat_learning">学習中</string>
     <string name="stat_new">未学習</string>

@@ -13,6 +13,7 @@ fun categoryLabelRes(c: Category): Int = when (c) {
     Category.SERVICE -> R.string.category_service
     Category.PUBLIC -> R.string.category_public
     Category.SIGHTS -> R.string.category_sights
+    Category.LOCAL -> R.string.category_local
 }
 
 @Composable

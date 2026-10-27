@@ -49,3 +49,17 @@ internal data class JamoDto(val jamo: String, val say: String, val reading: Map<
 
 @Serializable
 internal data class FinalDto(val jamo: String, val members: String, val say: String, val example: String = "")
+
+/** v1.3 content/courses.json: a course lists sign ids in study order. */
+@Serializable
+internal data class CourseDto(
+    val id: String,
+    val region: String,
+    val signs: List<String>,
+    val l10n: Map<String, CourseTextDto>,
+    val rank: Int = 0,
+    @SerialName("visit_share") val visitShare: Double? = null,
+)
+
+@Serializable
+internal data class CourseTextDto(val title: String = "", val description: String = "")

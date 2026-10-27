@@ -189,6 +189,7 @@
     <string name="settings_version">Version</string>
     <string name="lang_en">English</string>
     <string name="lang_ja">日本語</string>
+    <string name="lang_zh">简体中文</string>
     <string name="setcats_title">Topics</string>
     <string name="setcats_body">Choose at least one. Sessions only show these topics.</string>
     <string name="credits_title">Credits</string>
@@ -198,7 +199,7 @@
     <string name="credits_gemini">%1$s by Google Gemini TTS (%2$s)</string>
     <string name="credits_device">Phone — your device’s Korean text-to-speech</string>
     <string name="credits_notDownloaded">(not downloaded yet)</string>
-    <string name="credits_fonts">Fonts: Plus Jakarta Sans, Noto Sans KR, Noto Sans JP (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</string>
+    <string name="credits_fonts">Fonts: Plus Jakarta Sans, Noto Sans KR, Noto Sans JP, Noto Sans SC (SIL OFL 1.1). Icons: Material Symbols (Apache 2.0).</string>
     <string name="chart_title">Hangul chart</string>
     <string name="chart_consonants">Consonants</string>
     <string name="chart_vowels">Vowels</string>

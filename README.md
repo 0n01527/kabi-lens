@@ -6,15 +6,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.3.0 (versionCode 7) |
+| 버전 | 1.4.0 (versionCode 8) |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
-| 언어 | 영어, 일본어. UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 434개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 언어 | 영어, 일본어, 중국어(간체, v1.4). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 449개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
-- [PRD + SRS v1.3](docs/PRD_SRS.md)
+- [PRD + SRS v1.4](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)

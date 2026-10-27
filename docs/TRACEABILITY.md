@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.3의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.4의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -118,3 +118,5 @@ PRD_SRS v1.3의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | SEC-02 | 음성 SHA-256 검증 후 재생, 불일치 시 대체 | AssetVoiceCatalog.intact, tools/gemini_tts.py(write_manifest) | AssetVoiceCatalogTest(SEC-02 ×2) |
 | SEC-03 | 외부 노출 구성요소는 런처 화면 하나 | AndroidManifest | SecurityAuditTest(SEC-03) |
 | SEC-04 | 키·비밀번호·개인키 미포함 | .gitignore, app/build.gradle.kts(key.properties) | SecurityAuditTest(SEC-04) |
+| LR-12 | 중국어(간체) UI·간판·코스·자모표 | Lang.ZH, content/strings.json·signs.json·courses.json·hangul_chart.json(zh), values-zh, SettingsScreen.langLabel | L10nTest(LR-12 ×2), AssetContentRepositoryTest(TC-A07·languages), ZhScreensShots |
+

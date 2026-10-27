@@ -221,6 +221,7 @@ fun SettingsScreen(
 @Composable
 private fun langLabel(l: Lang) = when (l) {
     Lang.JA -> stringResource(R.string.lang_ja)
+    Lang.ZH -> stringResource(R.string.lang_zh)
     else -> stringResource(R.string.lang_en)
 }
 

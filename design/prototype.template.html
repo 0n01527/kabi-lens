@@ -293,6 +293,22 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .course .cbot strong{font-size:15px;line-height:1.2;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .course .cbot small{font-size:11px;font-weight:700;opacity:.9}
 .csrc{margin:6px 16px 0;font-size:11px;line-height:1.4;color:var(--sub,#64748b);font-weight:600}
+.viewfinder{position:relative;flex:1;margin:0 16px;border-radius:24px;overflow:hidden;background:#0f172a;border:2px solid var(--ink)}
+.viewfinder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewfinder .hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.92);border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;color:var(--ink)}
+.viewfinder .frame{position:absolute;left:8%;right:8%;top:50%;height:170px;transform:translateY(-50%);border:3px dashed #fff;border-radius:18px}
+.viewfinder .reading{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.viewfinder .spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--brand);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.shutter{width:72px;height:72px;border-radius:50%;background:var(--known);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;color:var(--ink)}
+.shutter .ms{font-size:32px}
+.scan-note{text-align:center;font-size:11px;color:var(--textSub);font-weight:600;padding:0 24px 12px}
+.scan-res small{font-size:13px;font-weight:800;color:var(--textSub)}.scan-res h3{font-size:22px;margin:4px 0 16px}
+.scan-res .found{font-weight:900;color:var(--knownDk);margin-bottom:10px}
+.scan-match{display:flex;align-items:center;gap:12px;width:100%;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--pop-sm);text-align:left}
+.scan-match img{width:60px;height:60px;border-radius:12px;object-fit:cover}.scan-match span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.scan-match b{font-size:22px}.scan-match em{font-style:normal;color:var(--textSub);font-size:14px}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
 .stat{border:2px solid var(--line);border-radius:16px;padding:10px 8px;display:flex;gap:6px;align-items:center;min-width:0}
 .stat>div{min-width:0}
@@ -691,10 +707,11 @@ function decompose(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return nu
 
 /* State */
 const DAY=864e5, INTERVAL={0:0,1:0,2:1,3:3,4:7,5:21};
-function freshState(){return{screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],
+function freshState(){return{scan:{i:0,phase:'aim'},screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],
   settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?'zh':'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true},
   progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null}}
 let S=freshState();
+const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장'];
 const now=()=>Date.now()+S.dayOffset*DAY;
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const today=()=>dkey(now());
@@ -735,7 +752,7 @@ function finishSession(){const s=S.session,t=today(),first=S.stats.last!==t;
   S.session=null;go('result')}
 
 /* Router */
-const SCREEN_IDS={splash:'SCR-00 Splash',onboarding:'SCR-01 Onboarding',categories:'SCR-02 Categories',home:'SCR-10 Home',session:'SCR-20 Session',result:'SCR-24 Result',wordbook:'SCR-30 Wordbook',detail:'SCR-31 Sign detail',progress:'SCR-40 Progress',settings:'SCR-50 Settings',setcats:'SCR-52 Topics',chart:'SCR-51 Hangul chart',credits:'SCR-53 Credits'};
+const SCREEN_IDS={scan:'SCR-60 Scan',splash:'SCR-00 Splash',onboarding:'SCR-01 Onboarding',categories:'SCR-02 Categories',home:'SCR-10 Home',session:'SCR-20 Session',result:'SCR-24 Result',wordbook:'SCR-30 Wordbook',detail:'SCR-31 Sign detail',progress:'SCR-40 Progress',settings:'SCR-50 Settings',setcats:'SCR-52 Topics',chart:'SCR-51 Hangul chart',credits:'SCR-53 Credits'};
 const app=document.getElementById('app'),overlay=document.getElementById('overlay'),sbar=document.getElementById('sbar');
 function go(scr){S.screen=scr;closeOverlay();render(true)}
 function setId(t){document.getElementById('scrId').textContent=t}
@@ -782,12 +799,13 @@ categories:()=>`<div class="screen"><div class="scroll" style="padding-top:24px"
 
 home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.min(S.settings.size,c.due+Math.min(c.newc,Math.max(0,S.settings.size-c.due))),allDone=!c.due&&!c.newc;
   const preview=(S.session?S.session.q.slice(S.session.i):buildQueue()).slice(0,3).map(x=>BY[x.id]);const pv=preview.length===3?preview:shuffle(SIGNS).slice(0,3);
-  return `<div class="screen"><div class="topbar"><h1>${t('app.name')}</h1><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
+  return `<div class="screen"><div class="topbar"><h1>${t('app.name')}</h1><button class="iconbtn" data-go="scan" aria-label="${t('scan.open')}"><span class="ms">photo_camera</span></button><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
   <div class="scroll">
   <div class="hello"><h2>${allDone?t('home.hello.done'):S.stats.sessions?t('home.hello.back'):t('home.hello.first')}</h2>${weekRow()}</div>
   <div class="hero">${done?`<span class="done-badge">${t('home.doneBadge')}</span>`:''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
    <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
+  <div class="pad"><button class="textbtn" data-go="scan" style="color:var(--brandDk)">📷 ${t('scan.open')}</button></div>
   ${COURSES.length?`<div class="sec">${t('home.courses')}</div>
   <div class="courses">${COURSES.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,cv=BY[c.signs[0]];return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${c.region} ${tx.title}">
    <img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
@@ -908,6 +926,17 @@ credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scrol
   · ${t('credits.device')}</p>
   <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">${t('credits.fonts')}</p></div></div>`,
 
+/* v1.5 SCR-60: camera sign reader. The app reads with on-device OCR (ML Kit); this prototype simulates the read on sample photos. */
+scan:()=>{const sc=S.scan,s=SIGNS.find(x=>x.text===SCAN_SAMPLES[sc.i]);
+  const body=sc.phase==='done'?`<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${s.text}</h3>
+    <p class="found">${t('scan.found')}</p>
+    <button class="scan-match" data-detail="${s.id}" data-from="scan"><img src="${s.img}" alt=""><span><b class="ko">${s.text}</b><em>${s.en}</em></span><span class="ms">chevron_right</span></button></div>
+    <div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div>`
+  :`<div class="viewfinder"><img src="${s.img}" alt=""><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading"><span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
+    <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
+    <p class="scan-note">${t('scan.privacy')}</p>`;
+  return `<div class="screen">${backbar(t('scan.title'))}${body}</div>`},
+
 chart:()=>{const ct=S.chartTab,list=ct===0?cons:vow;
   return `<div class="screen">${backbar(t('chart.title'))}<div class="seg">${[t('chart.consonants'),t('chart.vowels'),t('chart.finals')].map((l,i)=>`<button class="${ct===i?'on':''}" data-chart="${i}">${l}</button>`).join('')}</div>
   <div class="scroll">${ct<2?`<div class="jgrid">${list.map(x=>`<button class="jcell" data-say="${x.say}"><b>${x.jamo}</b><span>${rd(x.reading)}</span></button>`).join('')}</div>`:
@@ -1027,7 +1056,10 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'sheetNext':sheetNext();break;
     case 'star':{const p=P(d.id);p.saved=!p.saved;p.savedAt=Date.now();toast(p.saved?t('toast.saved'):t('toast.unsaved'));const m=tg.querySelector('.ms');m.classList.toggle('fill',p.saved);m.style.color=p.saved?'var(--xp)':'';break}
     case 'fullphoto':{const s=BY[d.id],fp=document.createElement('div');fp.className='fullphoto';fp.innerHTML=`<img src="${s.img}" alt=""><button class="iconbtn" aria-label="${t('common.close')}"><span class="ms">close</span></button><div class="cr">${credit(s)}</div>`;fp.onclick=()=>fp.remove();document.getElementById('phone').appendChild(fp);break}
-    case 'back':go(S.screen==='detail'?S.detailFrom:'settings');break;
+    case 'back':go(S.screen==='detail'?S.detailFrom:S.screen==='scan'?'home':'settings');break;
+    case 'scanShot':if(S.scan.phase!=='aim')break;S.scan.phase='reading';render();setTimeout(()=>{if(S.screen==='scan'&&S.scan.phase==='reading'){S.scan.phase='done';render()}},800);break;
+    case 'scanNext':S.scan.i=(S.scan.i+1)%SCAN_SAMPLES.length;S.scan.phase='aim';render();break;
+    case 'scanAgain':S.scan.phase='aim';render();break;
     case 'sort':choiceDialog(t('sort.title'),[{l:t('sort.recent'),v:'recent'},{l:t('sort.az'),v:'az'},{l:t('sort.hard'),v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
     case 'studySaved':{const ids=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter)).map(s=>s.id);startSession({ids,cats:CATS.map(c=>c.k)});break}
     case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t('lang.'+l),v:l})),S.settings.lang,v=>setLang(v));break;

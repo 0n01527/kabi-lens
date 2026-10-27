@@ -18,6 +18,9 @@ import kotlinx.coroutines.launch
 sealed interface HomeAction {
     data object Primary : HomeAction
     data class Topic(val category: com.signswipe.core.domain.model.Category) : HomeAction
+
+    /** v1.3 FR-131: start a regional food course. */
+    data class Course(val course: com.signswipe.core.domain.model.Course) : HomeAction
     data object StreakTip : HomeAction
 }
 
@@ -55,6 +58,7 @@ class HomeViewModel(
                 else -> start(SessionMode.Normal)
             }
             is HomeAction.Topic -> start(SessionMode.Topic(a.category))
+            is HomeAction.Course -> start(SessionMode.Course(a.course.id, a.course.signIds))
         }
     }
 

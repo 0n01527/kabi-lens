@@ -1,0 +1,286 @@
+[
+  {
+    "id": "seoul",
+    "region": "서울",
+    "rank": 1,
+    "visit_share": 75.7,
+    "signs": [
+      "s19",
+      "s11",
+      "s126",
+      "s03",
+      "s20",
+      "s08",
+      "s163",
+      "s127",
+      "s136",
+      "s039",
+      "s043",
+      "s04"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Seoul: the first-trip classics",
+        "description": "Palaces, Myeongdong and the markets: the signs nearly every visitor reads first."
+      },
+      "ja": {
+        "title": "ソウル 定番のはじめて旅",
+        "description": "王宮、明洞、市場。ほぼ全員が最初に目にする看板です。"
+      }
+    }
+  },
+  {
+    "id": "busan",
+    "region": "부산",
+    "rank": 2,
+    "visit_share": 17.2,
+    "signs": [
+      "s158",
+      "s159",
+      "s160",
+      "s161",
+      "s162",
+      "s139",
+      "s140",
+      "s146",
+      "s17",
+      "s040",
+      "s110"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Busan: seafood & street food",
+        "description": "Fish market, pork soup and seed hotteok, plus the beach and bus signs on the way."
+      },
+      "ja": {
+        "title": "釜山 海鮮と屋台めし",
+        "description": "市場、豚クッパ、屋台のホットク。海辺やバスの看板も一緒に。"
+      }
+    }
+  },
+  {
+    "id": "gyeonggi",
+    "region": "경기",
+    "rank": 3,
+    "visit_share": 11.1,
+    "signs": [
+      "s183",
+      "s184",
+      "s185",
+      "s039",
+      "s045",
+      "s047",
+      "s059",
+      "s056",
+      "s15",
+      "s02"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gyeonggi: Suwon fortress day trip",
+        "description": "A fortress walk, king-size ribs and Chicken Street, one subway ride from Seoul."
+      },
+      "ja": {
+        "title": "京畿 水原華城日帰り",
+        "description": "城壁歩きと特大カルビ、チキン通り。ソウルから地下鉄で一本です。"
+      }
+    }
+  },
+  {
+    "id": "jeju",
+    "region": "제주",
+    "rank": 4,
+    "visit_share": 10.1,
+    "signs": [
+      "s178",
+      "s179",
+      "s180",
+      "s181",
+      "s182",
+      "s146",
+      "s143",
+      "s041",
+      "s110",
+      "s040"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Jeju: island flavours",
+        "description": "Black pork, pork noodles and tangerines, plus the airport and bus signs."
+      },
+      "ja": {
+        "title": "済州 島の味",
+        "description": "黒豚、コギグクス、みかん。空港やバスの看板も。"
+      }
+    }
+  },
+  {
+    "id": "incheon",
+    "region": "인천",
+    "rank": 5,
+    "visit_share": 6.8,
+    "signs": [
+      "s037",
+      "s038",
+      "s048",
+      "s093",
+      "s104",
+      "s186",
+      "s187",
+      "s151",
+      "s188",
+      "s042"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Incheon: airport to Chinatown",
+        "description": "Your first signs in Korea, then black-bean noodles where they were born."
+      },
+      "ja": {
+        "title": "仁川 空港からチャイナタウンへ",
+        "description": "韓国で最初に見る看板と、チャジャン麺の発祥地。"
+      }
+    }
+  },
+  {
+    "id": "gangwon",
+    "region": "강원",
+    "rank": 6,
+    "visit_share": 4.6,
+    "signs": [
+      "s164",
+      "s165",
+      "s166",
+      "s167",
+      "s173",
+      "s174",
+      "s175",
+      "s176",
+      "s177",
+      "s034",
+      "s046"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gangwon: dakgalbi, tofu & coffee",
+        "description": "Chuncheon's spicy chicken and Nami Island, then Gangneung's tofu, coffee street and beach."
+      },
+      "ja": {
+        "title": "江原 タッカルビ・豆腐・コーヒー",
+        "description": "春川のタッカルビと南怡島、江陵の豆腐とコーヒー通り、海辺へ。"
+      }
+    }
+  },
+  {
+    "id": "gyeongbuk",
+    "region": "경북",
+    "rank": 7,
+    "visit_share": 2.7,
+    "signs": [
+      "s189",
+      "s190",
+      "s191",
+      "s11",
+      "s049",
+      "s047",
+      "s096",
+      "s059",
+      "s15",
+      "s051"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gyeongbuk: Gyeongju & Andong",
+        "description": "A thousand-year-old capital: temples, hanok café streets and Andong's braised chicken."
+      },
+      "ja": {
+        "title": "慶北 慶州と安東",
+        "description": "千年の古都。寺院、韓屋カフェ通り、安東チムタク。"
+      }
+    }
+  },
+  {
+    "id": "gyeongnam",
+    "region": "경남",
+    "rank": 8,
+    "visit_share": 2.1,
+    "signs": [
+      "s192",
+      "s194",
+      "s193",
+      "s146",
+      "s049",
+      "s047",
+      "s15",
+      "s04",
+      "s040",
+      "s02"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gyeongnam: Tongyeong harbour",
+        "description": "Fishermen's gimbap, a mural village and a sea-view cable car."
+      },
+      "ja": {
+        "title": "慶南 統営の港町",
+        "description": "漁師のキンパ、壁画村、海を見下ろすロープウェイ。"
+      }
+    }
+  },
+  {
+    "id": "daegu",
+    "region": "대구",
+    "rank": 9,
+    "visit_share": 1.5,
+    "signs": [
+      "s168",
+      "s169",
+      "s170",
+      "s171",
+      "s172",
+      "s154",
+      "s17",
+      "s04",
+      "s042",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Daegu: night food",
+        "description": "Grilled makchang, flat dumplings and spicy ribs in Korea's hottest city."
+      },
+      "ja": {
+        "title": "大邱 夜ごはん巡り",
+        "description": "マクチャン、ナプチャクマンドゥ、辛いカルビ蒸し。"
+      }
+    }
+  },
+  {
+    "id": "ulsan",
+    "region": "울산",
+    "rank": 9,
+    "visit_share": 1.5,
+    "signs": [
+      "s195",
+      "s196",
+      "s197",
+      "s143",
+      "s049",
+      "s040",
+      "s110",
+      "s051",
+      "s15",
+      "s02"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Ulsan: sea cliffs & bulgogi",
+        "description": "Charcoal bulgogi, red rocks on the sea and a riverside bamboo garden."
+      },
+      "ja": {
+        "title": "蔚山 海の岩とプルコギ",
+        "description": "炭火プルコギ、海の赤い岩、竹林の川辺の庭園。"
+      }
+    }
+  }
+]

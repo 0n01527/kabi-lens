@@ -44,6 +44,18 @@ android {
         }
     }
 
+    // v1.5: ML Kit OCR ships a native library per CPU type (~11MB each). One APK per phone type keeps the phone
+    // download small; compressed .so files shrink it further (unpacked once at install).
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
+    }
+    packaging { jniLibs { useLegacyPackaging = true } }
+
     buildTypes {
         debug {
             // LR-09: en-XA / ar-XB pseudo-locales to catch truncation with longer text.

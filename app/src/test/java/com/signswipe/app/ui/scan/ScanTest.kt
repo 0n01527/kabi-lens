@@ -1,0 +1,128 @@
+package com.signswipe.app.ui.scan
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.signswipe.app.testing.TestContainer
+import com.signswipe.app.ui.navigation.AppRoot
+import com.signswipe.app.ui.navigation.LocalAppContainer
+import com.signswipe.app.ui.theme.Palette
+import com.signswipe.app.ui.theme.SignSwipeTheme
+import com.signswipe.core.domain.model.SignId
+import com.signswipe.core.domain.scan.ScanOutcome
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34])
+class ScanTest {
+    @get:Rule val compose = createComposeRule()
+    private val t = TestContainer()
+    private val signs = t.container.content.signs()
+    private fun id(hangul: String) = signs.first { it.hangul == hangul }.id
+    private val photo: Bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+
+    @Test fun `FR-140 every bundled sign, read on its own, finds itself first`() {
+        val wrong = signs.filter { s -> t.container.matchScan(listOf(s.hangul)).matches.firstOrNull()?.sign?.id != s.id }.map { it.hangul }
+        assertEquals(emptyList(), wrong)
+    }
+
+    @Test fun `FR-140 street-photo text finds the sign inside it`() {
+        fun top(vararg lines: String) = t.container.matchScan(lines.toList()).matches.first().sign.hangul
+        assertEquals("막국수", top("가리산막국수", "추어탕"))
+        assertEquals("출구", top("3번 출구", "Exit 3"))
+        assertEquals("약국", top("온누리", "약국"))
+        assertEquals("편의점", top("CU", "편의점"))
+        assertEquals("동문시장", top("제주동문시장"))
+        assertEquals("칼국수집", top("할매 손칼국수"))
+    }
+
+    @Test fun `FR-141 view model reads a photo and finds the sign, a failure can be retried`() = runTest {
+        val vm = ScanViewModel(t.textReader, t.container.matchScan) { null }
+        t.ocrLines = listOf("GS25", "편의점")
+        vm.read(photo, 90)
+        val done = assertIs<ScanUi.Done>(vm.state.first { it is ScanUi.Done })
+        assertEquals(id("편의점"), done.outcome.matches.first().sign.id)
+        vm.again()
+        assertEquals(ScanUi.Aiming, vm.state.value)
+        t.ocrFails = true
+        vm.read(photo, 0)
+        assertEquals(ScanUi.Failed, vm.state.first { it != ScanUi.Reading && it != ScanUi.Aiming })
+    }
+
+    private fun show(state: ScanUi, allowed: Boolean = true, onOpen: (SignId) -> Unit = {}, onSay: (String) -> Unit = {}, onAllow: () -> Unit = {}) =
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme {
+                    ScanScreen(state, allowed, {}, {}, {}, onAllow, {}, onOpen, onSay) { m -> Box(m.background(Palette.ink)) }
+                }
+            }
+        }
+
+    @Test fun `FR-141 a found sign opens its detail`() {
+        var opened: SignId? = null
+        show(ScanUi.Done(t.container.matchScan(listOf("온누리 약국"))), onOpen = { opened = it })
+        compose.onNodeWithText("This sign is in Sign Swipe").assertExists()
+        compose.onNodeWithTag("scan:lines").assertExists()
+        compose.onNodeWithTag("scan:match:${id("약국").value}").performClick()
+        assertEquals(id("약국"), opened)
+    }
+
+    @Test fun `FR-142 an unknown sign is broken into syllables and can be heard`() {
+        var said: String? = null
+        show(ScanUi.Done(t.container.matchScan(listOf("하늘 라면"))), onSay = { said = it })
+        compose.onNodeWithTag("scan:syllables").assertExists()
+        compose.onNodeWithTag("syl:늘").performClick()
+        compose.onNodeWithTag("jamo").assertExists()
+        compose.onNodeWithTag("scan:listen").performClick()
+        assertEquals("하늘라면", said)
+    }
+
+    @Test fun `FR-142 no Korean text gives tips to retake`() {
+        show(ScanUi.Done(ScanOutcome(listOf("SALE"), emptyList())))
+        compose.onNodeWithTag("scan:message").assertExists()
+        compose.onNodeWithTag("scan:again").assertExists()
+    }
+
+    @Test fun `FR-143 without camera permission the gallery still works and the shutter is off`() {
+        var asked = false
+        show(ScanUi.Aiming, allowed = false, onAllow = { asked = true })
+        compose.onNodeWithTag("scan:noPermission").assertExists()
+        compose.onNodeWithTag("scan:shutter").assertIsNotEnabled()
+        compose.onNodeWithTag("scan:gallery").assertExists()
+        compose.onNodeWithText("ALLOW CAMERA").performClick()
+        assertTrue(asked)
+    }
+
+    @Test fun `reading shows a progress overlay over the camera and the privacy note`() {
+        show(ScanUi.Reading)
+        compose.onNodeWithTag("scan:reading").assertExists()
+        compose.onNodeWithTag("scan:frame").assertExists()
+        compose.onNodeWithText("Photos are read on your phone — never saved or sent.").assertExists()
+    }
+
+    @Test fun `FR-140 home camera button opens the scan screen and back returns home`() {
+        compose.setContent { AppRoot(t.container) }
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("screen:home")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("home:scan").performClick()
+        compose.onNodeWithTag("screen:scan").assertExists()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithTag("screen:home").assertExists()
+    }
+}

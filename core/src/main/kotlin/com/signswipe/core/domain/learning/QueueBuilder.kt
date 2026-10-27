@@ -26,10 +26,17 @@ class QueueBuilder(private val shuffle: Shuffler) {
         val p = { s: Sign -> progress[s.id] ?: CardProgress() }
         val topics: Set<Category> = when (mode) {
             is SessionMode.Topic -> setOf(mode.category)
-            is SessionMode.Saved -> Category.entries.toSet()
+            is SessionMode.Saved, is SessionMode.Course -> Category.entries.toSet()
             else -> activeTopics.ifEmpty { Category.entries.toSet() }
         }
         var pool = signs.filter { it.category in topics }
+        val courseOrder = (mode as? SessionMode.Course)?.ids?.withIndex()?.associate { (i, id) -> id to i }
+        if (courseOrder != null) pool = pool.filter { it.id in courseOrder }
+
+        if (courseOrder != null) {
+            // A course is a walk: every stop in the order you meet it on the street, not capped at 10 (FR-131).
+            return pool.sortedBy { courseOrder.getValue(it.id) }.map { QueueItem(it.id, if (p(it).isSeen) CardKind.REVIEW else CardKind.NEW) }
+        }
 
         if (mode is SessionMode.Saved || mode is SessionMode.Practice) {
             if (mode is SessionMode.Saved) pool = pool.filter { it.id in mode.ids.toSet() }

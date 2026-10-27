@@ -1,0 +1,363 @@
+package com.signswipe.app.ui.scan
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.util.Size
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.ImageProxy
+import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.NoPhotography
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.signswipe.app.R
+import com.signswipe.app.adapter.ocr.PhotoLoader
+import com.signswipe.app.ui.answer.SyllableBreakdown
+import com.signswipe.app.ui.audio.Speaker
+import com.signswipe.app.ui.audio.SpeakerEvent
+import com.signswipe.app.ui.audio.TtsMissingDialog
+import com.signswipe.app.ui.common.AssetImage
+import com.signswipe.app.ui.common.currentLang
+import com.signswipe.app.ui.components.BackBar
+import com.signswipe.app.ui.components.PopButton
+import com.signswipe.app.ui.components.PopIconButton
+import com.signswipe.app.ui.components.PopStyle
+import com.signswipe.app.ui.navigation.LocalAppContainer
+import com.signswipe.app.ui.navigation.LocalToast
+import com.signswipe.app.ui.theme.Dimens
+import com.signswipe.app.ui.theme.Palette
+import com.signswipe.app.ui.theme.popShadow
+import com.signswipe.core.domain.model.SignId
+import com.signswipe.core.domain.scan.ScanMatch
+import com.signswipe.core.domain.scan.ScanOutcome
+
+/** SCR-60 (v1.5 FR-140~143): point the camera at a real sign or pick a photo; on-device OCR finds the bundled sign. */
+@Composable
+fun ScanRoute(onBack: () -> Unit, onOpenSign: (SignId) -> Unit) {
+    val c = LocalAppContainer.current
+    val vm: ScanViewModel = viewModel(factory = viewModelFactory {
+        initializer { ScanViewModel(c.textReader, c.matchScan) { scope -> Speaker(c.pronounce, c.voices, c.updateSettings, scope) } }
+    })
+    val state by vm.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val toast = LocalToast.current
+    var ttsDialog by rememberSaveable { mutableStateOf(false) }
+    vm.speaker?.let { sp ->
+        LaunchedEffect(sp) {
+            sp.event.collect {
+                when (it) {
+                    SpeakerEvent.NeedsTtsInstall -> ttsDialog = true
+                    SpeakerEvent.TtsUnavailable -> toast.show(context.getString(R.string.toast_noKoVoice))
+                }
+            }
+        }
+    }
+    var granted by remember {
+        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+    }
+    val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
+    // FR-143: the system photo picker needs no storage permission and only hands over the one photo chosen.
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) PhotoLoader.load(context.contentResolver, uri)?.let { vm.read(it, 0) } ?: vm.failed()
+    }
+    val capture = remember { ImageCapture.Builder().setResolutionSelector(captureResolution()).build() }
+    val shutter = {
+        capture.takePicture(ContextCompat.getMainExecutor(context), object : ImageCapture.OnImageCapturedCallback() {
+            override fun onCaptureSuccess(image: ImageProxy) {
+                val rotation = image.imageInfo.rotationDegrees
+                val bitmap = runCatching { image.toBitmap() }.getOrNull()
+                image.close()
+                if (bitmap != null) vm.read(bitmap, rotation) else vm.failed()
+            }
+            override fun onError(exception: ImageCaptureException) = vm.failed()
+        })
+    }
+    ScanScreen(
+        state = state,
+        cameraAllowed = granted,
+        onBack = onBack,
+        onShutter = { shutter() },
+        onGallery = { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        onAllowCamera = { askCamera.launch(Manifest.permission.CAMERA) },
+        onAgain = vm::again,
+        onOpenSign = onOpenSign,
+        onSay = { vm.say(it) },
+        preview = { m -> CameraPreview(capture, m) },
+    )
+    if (ttsDialog) TtsMissingDialog(onDismiss = { ttsDialog = false })
+}
+
+private fun captureResolution() = ResolutionSelector.Builder()
+    .setResolutionStrategy(ResolutionStrategy(Size(1920, 1440), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER))
+    .build()
+
+/** CameraX back camera bound to this screen's lifecycle: preview + still capture. Unbound when the screen leaves. */
+@Composable
+private fun CameraPreview(capture: ImageCapture, modifier: Modifier) {
+    val context = LocalContext.current
+    val owner = LocalLifecycleOwner.current
+    val view = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    DisposableEffect(owner) {
+        val future = ProcessCameraProvider.getInstance(context)
+        var provider: ProcessCameraProvider? = null
+        future.addListener({
+            provider = runCatching { future.get() }.getOrNull()
+            val preview = Preview.Builder().build().also { it.surfaceProvider = view.surfaceProvider }
+            runCatching {
+                provider?.unbindAll()
+                provider?.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
+            }
+        }, ContextCompat.getMainExecutor(context))
+        onDispose { provider?.unbindAll() }
+    }
+    AndroidView({ view }, modifier)
+}
+
+@Composable
+fun ScanScreen(
+    state: ScanUi,
+    cameraAllowed: Boolean,
+    onBack: () -> Unit,
+    onShutter: () -> Unit,
+    onGallery: () -> Unit,
+    onAllowCamera: () -> Unit,
+    onAgain: () -> Unit,
+    onOpenSign: (SignId) -> Unit,
+    onSay: (String) -> Unit,
+    preview: @Composable (Modifier) -> Unit,
+) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:scan")) {
+        BackBar(stringResource(R.string.scan_title), stringResource(R.string.common_back), onBack)
+        when (state) {
+            is ScanUi.Done -> ResultPanel(state.outcome, onAgain, onOpenSign, onSay, Modifier.weight(1f))
+            ScanUi.Failed -> Message(stringResource(R.string.scan_failed), onAgain, Modifier.weight(1f))
+            else -> {
+                Viewfinder(cameraAllowed, state == ScanUi.Reading, onAllowCamera, preview, Modifier.weight(1f).padding(horizontal = 16.dp))
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    PopIconButton(Icons.Rounded.PhotoLibrary, stringResource(R.string.scan_gallery), onGallery, modifier = Modifier.testTag("scan:gallery"))
+                    Shutter(enabled = cameraAllowed && state != ScanUi.Reading, onShutter)
+                    Spacer(Modifier.size(Dimens.minTouch))
+                }
+                Text(
+                    stringResource(R.string.scan_privacy),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Palette.textSub,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 10.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Viewfinder(cameraAllowed: Boolean, reading: Boolean, onAllow: () -> Unit, preview: @Composable (Modifier) -> Unit, modifier: Modifier) {
+    val shape = RoundedCornerShape(24.dp)
+    Box(modifier.fillMaxWidth().clip(shape).background(Palette.ink).border(Dimens.border, Palette.outline, shape), contentAlignment = Alignment.Center) {
+        if (cameraAllowed) {
+            preview(Modifier.fillMaxSize().testTag("scan:preview"))
+            // the guide frame: signs read best straight on and filling most of it
+            Box(
+                Modifier
+                    .fillMaxWidth(0.84f)
+                    .height(170.dp)
+                    .drawBehind {
+                        drawRoundRect(
+                            Color.White,
+                            cornerRadius = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx()),
+                            style = Stroke(3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))),
+                        )
+                    }
+                    .testTag("scan:frame"),
+            )
+            Text(
+                stringResource(R.string.scan_hint),
+                style = MaterialTheme.typography.labelLarge,
+                color = Palette.ink,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = 14.dp)
+                    .background(Color.White.copy(alpha = 0.92f), RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp),
+            )
+        } else {
+            Column(Modifier.padding(24.dp).testTag("scan:noPermission"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Icon(Icons.Rounded.NoPhotography, null, tint = Palette.brand, modifier = Modifier.size(48.dp))
+                Text(stringResource(R.string.scan_permission), style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center)
+                PopButton(stringResource(R.string.scan_allow), onAllow, style = PopStyle.Cyan, icon = Icons.Rounded.PhotoCamera)
+            }
+        }
+        if (reading) {
+            Column(
+                Modifier.fillMaxSize().background(Palette.scrim).semantics { liveRegion = LiveRegionMode.Polite }.testTag("scan:reading"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+            ) {
+                CircularProgressIndicator(color = Palette.brand)
+                Text(stringResource(R.string.scan_reading), style = MaterialTheme.typography.titleMedium, color = Color.White)
+            }
+        }
+    }
+}
+
+/** 72dp round shutter, 3D like the answer buttons. */
+@Composable
+private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
+    val label = stringResource(R.string.scan_shutter)
+    Box(
+        Modifier
+            .size(76.dp)
+            .semantics { contentDescription = label }
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .testTag("scan:shutter"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier.size(72.dp).popShadow(Dimens.popMd, 36.dp)
+                .background(if (enabled) Palette.known else Palette.line, CircleShape)
+                .border(Dimens.border, Palette.outline, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Rounded.PhotoCamera, null, tint = Palette.ink, modifier = Modifier.size(32.dp)) }
+    }
+}
+
+@Composable
+private fun ResultPanel(outcome: ScanOutcome, onAgain: () -> Unit, onOpenSign: (SignId) -> Unit, onSay: (String) -> Unit, modifier: Modifier) {
+    if (outcome.nothingRead) {
+        Message(stringResource(R.string.scan_nothing), onAgain, modifier)
+        return
+    }
+    Column(modifier.fillMaxWidth()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).testTag("scan:result")) {
+            Text(stringResource(R.string.scan_read), style = MaterialTheme.typography.labelLarge, color = Palette.textSub)
+            Text(
+                outcome.lines.joinToString("  "),
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).testTag("scan:lines"),
+            )
+            if (outcome.matches.isNotEmpty()) {
+                Text(stringResource(R.string.scan_found), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.knownText)
+                Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    outcome.matches.forEach { MatchRow(it) { onOpenSign(it.sign.id) } }
+                }
+            } else {
+                Text(stringResource(R.string.scan_notInApp), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.brandDark)
+                SyllableBreakdown(outcome.hangul, Modifier.padding(top = 12.dp).testTag("scan:syllables")) {
+                    PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(outcome.hangul) }, modifier = Modifier.testTag("scan:listen"))
+                }
+            }
+        }
+        Box(Modifier.padding(16.dp)) { PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again")) }
+    }
+}
+
+@Composable
+private fun MatchRow(m: ScanMatch, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    val text = m.sign.text(currentLang())
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 76.dp)
+            .popShadow(Dimens.popSm, 18.dp)
+            .clip(shape)
+            .background(Palette.surface, shape)
+            .border(Dimens.border, Palette.outline, shape)
+            .semantics(mergeDescendants = true) { contentDescription = "${m.sign.hangul}, ${text.meaning}" }
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(8.dp)
+            .testTag("scan:match:${m.sign.id.value}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AssetImage(m.sign.image, null, Modifier.size(60.dp).clip(RoundedCornerShape(12.dp)))
+        Column(Modifier.weight(1f)) {
+            Text(m.sign.hangul, style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Text(text.meaning, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Icon(Icons.Rounded.ChevronRight, null, tint = Palette.textSub)
+    }
+}
+
+@Composable
+private fun Message(text: String, onAgain: () -> Unit, modifier: Modifier) {
+    Column(modifier.fillMaxWidth().padding(24.dp).testTag("scan:message"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
+        Icon(Icons.Rounded.NoPhotography, null, tint = Palette.textSub, modifier = Modifier.size(48.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again"))
+    }
+}

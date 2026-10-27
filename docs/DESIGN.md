@@ -551,3 +551,15 @@ SessionRoute (ViewModel: SessionViewModel)
 | 사진 확대 | 닫기 버튼 왼쪽 위(모든 뒤로 가기·닫기와 통일) | `AnswerSheet.kt` |
 | 크레딧 | 한글 18sp Bold, 뜻 12sp, 출처 11sp | `Credits.kt` |
 | 음성 도구 | 클립 끝 여유 0.15초 + apad, `--batch 20` | `tools/gemini_tts.py` |
+
+## 부록: v1.3 설계 변경 (TOP 10 지역 코스 · 보안)
+| 계층 | 변경 |
+|---|---|
+| core/model | `Category.LOCAL("local","🗺️")`, `Course(id, region, signIds, l10n, rank, visitShare)` + `CourseText`, `SessionMode.Course(courseId, ids)` |
+| core/port | `ContentRepository.courses()` (기본값 빈 목록 — 기존 가짜 저장소 그대로 동작) |
+| core/learning | `QueueBuilder`: Course 모드는 활성 주제를 무시하고 코스의 모든 간판을 코스 순서로 반환(새 카드 10장 제한 없음, 본 간판은 REVIEW) |
+| app/adapter | `content/courses.json` → `CourseDto` → `ContentMapper.parseCourses`(없는 간판 id면 `ContentFormatException`), `AssetContentRepository.courses()` 지연 로드 |
+| app/adapter/audio | `AssetVoiceCatalog(opener)`: manifest의 `sha256` 표로 첫 재생 때 한 번 해시 검증·캐시, 불일치 시 `has()=false` → 기존 대체 순서(다음 음성 → 기기 TTS) |
+| app/ui/home | `CourseRow`(가로 LazyRow 216×156dp): 순위 원·지역 알약, 방문율 칩, 제목 2줄, 간판 수, 아래 출처 문구. 오늘의 세션 바로 아래 배치 |
+| tools | `gemini_tts.py`가 manifest에 `sha256` 기록. `build_prototype.py`가 `courses.json`을 HTML에 주입 |
+| 테스트 | `SecurityAuditTest`(SEC-01·03·04), `AssetVoiceCatalogTest`(SEC-02), `CourseTest`, 코스 큐·홈·저장소 테스트 |

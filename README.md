@@ -6,15 +6,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.4.0 (versionCode 8) |
-| 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음) |
+| 버전 | 1.5.0 (versionCode 9) |
+| 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음, 카메라 권한은 간판 읽기용) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어, 중국어(간체, v1.4). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 449개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 482개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
-- [PRD + SRS v1.4](docs/PRD_SRS.md)
+- [PRD + SRS v1.5](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
@@ -74,6 +74,7 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
 - **발음 음성:** Typecast 성우 **필재**, Gemini TTS **Kore**, 기기 TTS 중에서 골라요.
   - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요.
   - 실행 중에는 네트워크를 쓰지 않아요.
+  - **카메라(v1.5):** 진짜 간판을 찍거나 사진을 고르면 폰 안에서 한국어 OCR(ML Kit, 모델 내장)로 읽고 180장 중 같은 간판을 찾아 줘요. 없는 간판은 음절 분해와 발음을 보여 줘요. 사진은 저장하지 않아요.
   - **보안(v1.3):** 내려받은 음성마다 SHA-256을 manifest에 기록하고, 앱이 재생 전에 확인해요. 끊기거나 바뀐 파일은 재생하지 않고 기기 음성으로 대신해요. `SecurityAuditTest`가 INTERNET 권한·외부 노출 화면·저장소 속 API 키를 검사해요.
   - 해당 음성 파일이 없으면 기기 TTS로 읽어요.
 

@@ -563,3 +563,14 @@ SessionRoute (ViewModel: SessionViewModel)
 | app/ui/home | `CourseRow`(가로 LazyRow 216×156dp): 순위 원·지역 알약, 방문율 칩, 제목 2줄, 간판 수, 아래 출처 문구. 오늘의 세션 바로 아래 배치 |
 | tools | `gemini_tts.py`가 manifest에 `sha256` 기록. `build_prototype.py`가 `courses.json`을 HTML에 주입 |
 | 테스트 | `SecurityAuditTest`(SEC-01·03·04), `AssetVoiceCatalogTest`(SEC-02), `CourseTest`, 코스 큐·홈·저장소 테스트 |
+
+## 부록: v1.5 설계 변경 (카메라 간판 읽기)
+| 계층 | 변경 |
+|---|---|
+| core/domain/scan | `SignMatcher`(한글만 추출, 그대로 포함 > ○○집 음식 이름 > 자모 편집거리, 줄 이어 붙이기), `ScanMatch`, `ScanOutcome` |
+| core/application | `MatchScannedText(content)` |
+| app/adapter/ocr | `TextReader` 포트(fun interface), `MlKitTextReader`(ML Kit 한국어, 모델 내장), `PhotoLoader`(갤러리 사진 축소·회전) |
+| app/ui/scan | `ScanViewModel`(Aiming/Reading/Done/Failed), `ScanScreen`(미리보기 슬롯 주입 — 테스트는 가짜 미리보기), `ScanRoute`(CameraX Preview+ImageCapture, 권한, 사진 선택기) |
+| 매니페스트 | CAMERA 추가, `android.hardware.camera.any` 선택, INTERNET `tools:node="remove"` |
+| DI | `Overrides.textReader`, `AppContainer.textReader`/`matchScan` |
+

@@ -32,7 +32,7 @@ open class CoreScreensShots : Shots() {
             Greeting.BACK, 3, (0..6).map { WeekDay(today.minusDays(2L - it), it < 2, it == 2) },
             HeroMode.Start(10, 3, 10, 3), false, signs.take(3).map { it.id }, Overall(2, 5, 13), Category.entries.take(4),
         )
-        render("10-home") { HomeScreen(s, signs.associateBy { it.id }, {}, {}) }
+        render("10-home") { HomeScreen(s, signs.associateBy { it.id }, {}, {}, t.container.content.courses()) }
     }
 
     private fun session(flipped: Boolean) = SessionUiState(

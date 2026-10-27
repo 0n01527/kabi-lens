@@ -9,6 +9,9 @@ enum class Category(val key: String, val emoji: String) {
     SERVICE("service", "✂️"),
     PUBLIC("public", "🚻"),
     SIGHTS("sights", "🏯"),
+
+    /** v1.3: regional specialties met on a local food course (FR-130). */
+    LOCAL("local", "🗺️"),
     ;
 
     companion object {

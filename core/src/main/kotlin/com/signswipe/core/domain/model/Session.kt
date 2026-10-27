@@ -18,6 +18,12 @@ sealed interface SessionMode {
 
     /** "Practice these": the given saved signs, shuffled, any topic. */
     data class Saved(val ids: List<SignId>) : SessionMode
+
+    /**
+     * v1.3 (FR-131): a regional course — only the course's signs, any topic. Due cards come first like a
+     * normal session; new cards keep the course order (specialties first, then the signs seen on the way).
+     */
+    data class Course(val courseId: String, val ids: List<SignId>) : SessionMode
 }
 
 enum class Answer { KNOWN, UNKNOWN }

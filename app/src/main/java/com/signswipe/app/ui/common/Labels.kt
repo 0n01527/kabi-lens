@@ -18,3 +18,10 @@ fun categoryLabelRes(c: Category): Int = when (c) {
 
 @Composable
 fun categoryLabel(c: Category): String = stringResource(categoryLabelRes(c))
+
+/** v1.7 English-first UI: a voice actor's Korean name is shown in the reader's script (Hangul only in what is being taught). */
+@androidx.compose.runtime.Composable
+fun speakerLabel(name: String?): String? = when (name) {
+    "필재" -> if (currentLang() == com.signswipe.core.domain.model.Lang.JA) "ピルジェ" else "Piljae"
+    else -> name
+}

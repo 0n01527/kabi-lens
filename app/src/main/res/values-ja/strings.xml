@@ -179,6 +179,10 @@
     <string name="settings_topicsAll">すべて</string>
     <string name="settings_topicsN">%1$d個を選択中</string>
     <string name="settings_language">表示言語</string>
+    <string name="settings_theme">テーマカラー</string>
+    <string name="theme_sky">ソウルの空</string>
+    <string name="theme_sakura">桜</string>
+    <string name="theme_lantern">灯籠の赤</string>
     <string name="settings_sound">サウンド</string>
     <string name="settings_soundFx">効果音と音声</string>
     <string name="settings_auto">発音を自動で再生</string>

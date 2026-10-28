@@ -61,6 +61,9 @@
     <string name="home_courseShare">%1$s%% of visitors</string>
     <string name="home_courseRank">No. %1$d</string>
     <string name="home_coursesSource">Ranked by the share of foreign visitors who went there (2025 Inbound Tourist Survey, Q4 preliminary, KCTI).</string>
+    <string name="home_spots">Top 10 spots visitors loved</string>
+    <string name="home_spotShare">%1$s%% loved it most</string>
+    <string name="home_spotsSource">Ranked by “the place I liked most” (2025 Inbound Tourist Survey, Q4 preliminary, KCTI).</string>
     <plurals name="home_courseSigns">
         <item quantity="one">%1$d sign you will see</item>
         <item quantity="other">%1$d signs you will see</item>
@@ -75,7 +78,7 @@
     <string name="scan_reading">Reading the sign…</string>
     <string name="scan_read">We read</string>
     <string name="scan_found">This sign is in Sign Swipe</string>
-    <string name="scan_notInApp">Not one of the 180 signs yet — here’s how to read it</string>
+    <string name="scan_notInApp">Not in Sign Swipe yet — here’s how to read it</string>
     <string name="scan_nothing">No Korean text found. Move closer, face the sign and use good light.</string>
     <string name="scan_failed">Couldn’t read this photo. Try another one.</string>
     <string name="scan_again">Scan again</string>
@@ -214,7 +217,7 @@
     <string name="credits_title">Credits</string>
     <string name="credits_photos">Photos are real street photos from Wikimedia Commons and Flickr (Creative Commons). Where a sign was not readable, Sign Swipe added a Korean sign panel.</string>
     <string name="credits_voices">Voices (downloaded once, played offline):</string>
-    <string name="credits_typecast">필재 (Piljae) by Typecast — personal, non-commercial learning use.</string>
+    <string name="credits_typecast">Piljae (Typecast voice actor) — personal, non-commercial learning use.</string>
     <string name="credits_gemini">%1$s by Google Gemini TTS (%2$s)</string>
     <string name="credits_device">Phone — your device’s Korean text-to-speech</string>
     <string name="credits_notDownloaded">(not downloaded yet)</string>

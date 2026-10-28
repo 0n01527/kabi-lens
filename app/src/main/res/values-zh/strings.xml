@@ -58,6 +58,9 @@
     <string name="home_courseShare">到访率 %1$s%%</string>
     <string name="home_courseRank">第%1$d名</string>
     <string name="home_coursesSource">排名依据：到访该地区的外国游客比例（2025年入境游客调查第四季度暂定值，韩国文化观光研究院）。</string>
+    <string name="home_spots">外国游客最爱景点 TOP10</string>
+    <string name="home_spotShare">%1$s%% 选为最爱</string>
+    <string name="home_spotsSource">排名依据：“最喜欢的地方”回答比例（2025年入境游客调查第四季度暂定值，韩国文化观光研究院）。</string>
     <plurals name="home_courseSigns">
         <item quantity="other">常见招牌 %1$d 张</item>
     </plurals>
@@ -71,7 +74,7 @@
     <string name="scan_reading">正在识别招牌…</string>
     <string name="scan_read">识别到的文字</string>
     <string name="scan_found">这块招牌在 Sign Swipe 里学得到</string>
-    <string name="scan_notInApp">还不在 180 块招牌里——读法如下</string>
+    <string name="scan_notInApp">Sign Swipe 里还没有这块招牌——读法如下</string>
     <string name="scan_nothing">没有识别到韩文。请靠近一点、正对招牌、在光线充足的地方再拍一次。</string>
     <string name="scan_failed">这张照片识别失败，换一张试试。</string>
     <string name="scan_again">再拍一次</string>
@@ -208,7 +211,7 @@
     <string name="credits_title">致谢</string>
     <string name="credits_photos">照片均为维基共享资源和 Flickr 上的真实街景（知识共享许可）。招牌看不清时，Sign Swipe 加上了韩文招牌面板。</string>
     <string name="credits_voices">语音（下载一次，离线播放）：</string>
-    <string name="credits_typecast">필재 (Piljae) · Typecast —— 仅限个人非商业学习使用。</string>
+    <string name="credits_typecast">Piljae · Typecast —— 仅限个人非商业学习使用。</string>
     <string name="credits_gemini">%1$s · Google Gemini TTS（%2$s）</string>
     <string name="credits_device">手机 —— 设备自带的韩语语音</string>
     <string name="credits_notDownloaded">（尚未下载）</string>

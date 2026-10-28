@@ -37,12 +37,19 @@ import com.signswipe.app.ui.theme.Palette
 import com.signswipe.app.ui.theme.popShadow
 
 /** `.btn3d` variants (HTML). */
-enum class PopStyle(val fill: Color, val content: Color, val border: Color, val shadow: Color, val shadowDepth: Dp) {
-    Mint(Palette.known, Palette.ink, Palette.outline, Palette.outline, Dimens.popMd),
-    Cyan(Palette.brand, Palette.ink, Palette.outline, Palette.outline, Dimens.popMd),
-    CoralOutline(Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Dimens.popMd),
-    Ghost(Palette.surface, Palette.ink, Palette.outline, Palette.outline, Dimens.popSm),
-    Danger(Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Dimens.popMd),
+/** Colours are read on use (not frozen at enum creation) so the language theme (v1.6 FR-150) reaches every button. */
+enum class PopStyle(private val f: () -> Color, private val c: () -> Color, private val b: () -> Color, private val sh: () -> Color, val shadowDepth: Dp) {
+    Mint({ Palette.known }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popMd),
+    Cyan({ Palette.brand }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popMd),
+    CoralOutline({ Palette.surface }, { Palette.unknown }, { Palette.unknown }, { Palette.unknownDark }, Dimens.popMd),
+    Ghost({ Palette.surface }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popSm),
+    Danger({ Palette.surface }, { Palette.unknown }, { Palette.unknown }, { Palette.unknownDark }, Dimens.popMd),
+    ;
+
+    val fill: Color get() = f()
+    val content: Color get() = c()
+    val border: Color get() = b()
+    val shadow: Color get() = sh()
 }
 
 /**

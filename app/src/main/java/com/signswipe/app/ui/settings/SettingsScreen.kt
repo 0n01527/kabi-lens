@@ -132,7 +132,7 @@ fun SettingsScreen(
                 SettingRow(stringResource(R.string.settings_language), onClick = { picker = Picker.LANG }) { chevron(langLabel(st.lang)) }
                 Divider()
                 // v1.6 FR-150: the colour theme follows the language; the row shows which one and opens the language choice.
-                val theme = com.signswipe.app.ui.theme.LangTheme.forLang(st.lang)
+                val theme = com.signswipe.app.ui.theme.Palette.theme // the theme actually on screen
                 SettingRow(stringResource(R.string.settings_theme), modifier = Modifier.testTag("settings:theme"), onClick = { picker = Picker.LANG }) {
                     androidx.compose.foundation.layout.Box(
                         Modifier.size(18.dp).background(theme.brand, androidx.compose.foundation.shape.CircleShape)
@@ -253,7 +253,7 @@ private fun voiceLabel(v: VoiceRow): String {
             Voice.DEVICE -> R.string.voice_device
         },
     )
-    return "$name · ${v.speaker ?: stringResource(R.string.voice_deviceSub)}"
+    return "$name · ${com.signswipe.app.ui.common.speakerLabel(v.speaker) ?: stringResource(R.string.voice_deviceSub)}"
 }
 
 private fun rateText(r: Float) = if (r == 1f) "1.0" else r.toString().trimEnd('0').trimEnd('.')

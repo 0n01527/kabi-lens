@@ -116,7 +116,7 @@ class SettingsTest {
     @Test fun `FR-87 voice picker lists only bundled voices`() {
         show()
         row("Voice").performClick()
-        compose.onNodeWithText("Typecast · 필재").assertDoesNotExist()
+        compose.onNodeWithText("Typecast · Piljae").assertDoesNotExist()
         compose.onNodeWithText("Phone · device voice").performClick()
         compose.waitUntil(2_000) { t.settings.value?.voice == Voice.DEVICE }
     }

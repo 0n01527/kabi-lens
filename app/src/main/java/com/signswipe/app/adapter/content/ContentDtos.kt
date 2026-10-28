@@ -59,7 +59,8 @@ internal data class CourseDto(
     val l10n: Map<String, CourseTextDto>,
     val rank: Int = 0,
     @SerialName("visit_share") val visitShare: Double? = null,
+    val kind: String? = null,
 )
 
 @Serializable
-internal data class CourseTextDto(val title: String = "", val description: String = "")
+internal data class CourseTextDto(val title: String = "", val description: String = "", val place: String = "")

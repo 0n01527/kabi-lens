@@ -58,6 +58,9 @@
     <string name="home_courseShare">訪問率 %1$s%%</string>
     <string name="home_courseRank">%1$d位</string>
     <string name="home_coursesSource">順位は訪韓外国人のうちその地域を訪れた人の割合(2025年 外来観光客調査 第4四半期・暫定値、韓国文化観光研究院)。</string>
+    <string name="home_spots">外国人が選んだ人気スポット TOP10</string>
+    <string name="home_spotShare">%1$s%%が一番に</string>
+    <string name="home_spotsSource">順位は「一番よかった場所」の回答割合（2025年 外来観光客調査 第4四半期・暫定値、韓国文化観光研究院）。</string>
     <plurals name="home_courseSigns">
         <item quantity="one">よく見る看板 %1$d枚</item>
         <item quantity="other">よく見る看板 %1$d枚</item>
@@ -72,7 +75,7 @@
     <string name="scan_reading">看板を読んでいます…</string>
     <string name="scan_read">読み取った文字</string>
     <string name="scan_found">Sign Swipeで学べる看板です</string>
-    <string name="scan_notInApp">まだ180枚にない看板です。読み方はこちら</string>
+    <string name="scan_notInApp">まだSign Swipeにない看板です。読み方はこちら</string>
     <string name="scan_nothing">韓国語が見つかりませんでした。近づいて、正面から、明るい場所で撮ってみてください。</string>
     <string name="scan_failed">この写真は読み取れませんでした。別の写真で試してください。</string>
     <string name="scan_again">もう一度撮る</string>
@@ -209,7 +212,7 @@
     <string name="credits_title">クレジット</string>
     <string name="credits_photos">写真はウィキメディア・コモンズとFlickrの実際の街の写真(クリエイティブ・コモンズ)です。看板が読みにくい写真には、Sign Swipeが韓国語の看板パネルを加えています。</string>
     <string name="credits_voices">音声(一度だけダウンロードし、オフラインで再生):</string>
-    <string name="credits_typecast">필재(ピルジェ)/Typecast — 個人の学習目的(非商用)で使用しています。</string>
+    <string name="credits_typecast">ピルジェ(Typecast) — 個人の学習目的(非商用)で使用しています。</string>
     <string name="credits_gemini">%1$s/Google Gemini TTS(%2$s)</string>
     <string name="credits_device">端末 — スマホに入っている韓国語の読み上げ機能</string>
     <string name="credits_notDownloaded">(未ダウンロード)</string>

@@ -6,15 +6,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.6.0 (versionCode 10) |
+| 버전 | 1.7.0 (versionCode 11) |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 오프라인 전용(INTERNET 권한 없음, 카메라 권한은 간판 읽기용) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어, 중국어(간체, v1.4). 언어마다 테마 색(v1.6: 서울 하늘·사쿠라·등롱 빨강). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 485개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 488개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
-- [PRD + SRS v1.6](docs/PRD_SRS.md)
+- [PRD + SRS v1.7](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
@@ -63,7 +63,7 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
 
 ## 콘텐츠
 
-- **간판 사진:** 7개 주제마다 20장에 지역 간판 40장을 더해 모두 180장이에요(`assets/signs/`).
+- **간판 사진:** 7개 주제마다 20장에 지역 간판 40장과 명소 간판(우도)을 더해 모두 181장이에요(`assets/signs/`).
   - **v1.3 외국인 방문 TOP 10 지역 코스:** 2025 외래관광객조사(4분기 잠정치) 시도별 방문율 순위 1~10위(서울·부산·경기·제주·인천·강원·경북·경남·대구·울산)마다 특산·명소 간판과 그 지역에서 자주 보게 될 공통 간판을 묶었어요(`content/courses.json`).
   - 외국인 방문 통계 상위 장소와 가게(명동, 경복궁, 광장시장, 올리브영, 다이소 등)를 골랐어요.
   - 음식 주제는 음식 이름이 아니라 간판에 쓰이는 음식점 이름(분식집, 고깃집, 횟집 등)이에요.
@@ -74,6 +74,7 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
 - **발음 음성:** Typecast 성우 **필재**, Gemini TTS **Kore**, 기기 TTS 중에서 골라요.
   - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요.
   - 실행 중에는 네트워크를 쓰지 않아요.
+  - **명소 TOP 10(v1.7):** 같은 조사의 '가장 좋았던 방문지' 1~10위(명동·경복궁·홍대·성수동·강남·우도·해운대·부산 시내·동대문·N서울타워)마다 그곳에서 보게 될 간판을 묶었어요. 장소 이름은 읽는 사람의 언어로, 한글은 배우는 간판에만 써요.
   - **카메라(v1.5):** 진짜 간판을 찍거나 사진을 고르면 폰 안에서 한국어 OCR(ML Kit, 모델 내장)로 읽고 180장 중 같은 간판을 찾아 줘요. 없는 간판은 음절 분해와 발음을 보여 줘요. 사진은 저장하지 않아요.
   - **보안(v1.3):** 내려받은 음성마다 SHA-256을 manifest에 기록하고, 앱이 재생 전에 확인해요. 끊기거나 바뀐 파일은 재생하지 않고 기기 음성으로 대신해요. `SecurityAuditTest`가 INTERNET 권한·외부 노출 화면·저장소 속 API 키를 검사해요.
   - 해당 음성 파일이 없으면 기기 TTS로 읽어요.

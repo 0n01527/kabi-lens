@@ -7918,5 +7918,49 @@
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=129267693",
       "modified": "cropped; Korean sign \"태화강\" added by Sign Swipe"
     }
+  },
+  {
+    "id": "s198",
+    "text": "우도",
+    "romanization": "udo",
+    "pronunciation": "[우도]",
+    "category": "local",
+    "difficulty": 1,
+    "is_loanword": false,
+    "image": "signs/s198.webp",
+    "target_box": [
+      0.1667,
+      0.07,
+      0.6667,
+      0.14
+    ],
+    "l10n": {
+      "en": {
+        "reading": "udo",
+        "meaning": "Udo Island (Jeju)",
+        "description": "A small island a 15-minute ferry ride off Jeju’s east coast: white-sand beaches, cliffs and peanut ice cream.",
+        "tip": "도 = island (島), as in 제주도 and 월미도."
+      },
+      "ja": {
+        "reading": "ウド",
+        "meaning": "牛島(ウド)",
+        "description": "済州島の東からフェリーで15分の小さな島。白い砂浜と断崖、ピーナッツアイスが名物です。",
+        "tip": "도=島。제주도・월미도の도と同じです。"
+      },
+      "zh": {
+        "reading": "udo",
+        "meaning": "牛岛（济州）",
+        "description": "济州岛东边坐船15分钟就到的小岛：白沙滩、海边悬崖，还有花生冰淇淋。",
+        "tip": "도＝岛：“牛岛”。和 제주도（济州岛）、월미도（月尾岛）的도一样。"
+      }
+    },
+    "image_credit": {
+      "title": "Udo, Jeju Province, South Korea 13.jpg",
+      "author": "Jeju Visual Culture Industry Promotion Agency (제주영상문화산업진흥원)",
+      "license": "KOGL Type 1",
+      "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AUdo%2C_Jeju_Province%2C_South_Korea_13.jpg",
+      "modified": "cropped; Korean sign \"우도\" added by Sign Swipe"
+    }
   }
 ]

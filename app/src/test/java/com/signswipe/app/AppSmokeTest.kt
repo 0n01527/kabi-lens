@@ -21,7 +21,7 @@ class AppSmokeTest {
     @Test fun `content assets are packaged`() {
         val assets = compose.activity.assets
         val signs = assets.list("signs").orEmpty()
-        kotlin.test.assertEquals(180, signs.count { it.endsWith(".webp") })
+        kotlin.test.assertEquals(181, signs.count { it.endsWith(".webp") })
         kotlin.test.assertTrue(assets.list("content").orEmpty().contains("signs.json"))
         kotlin.test.assertTrue(assets.list("voice/gemini").orEmpty().contains("manifest.json"))
     }

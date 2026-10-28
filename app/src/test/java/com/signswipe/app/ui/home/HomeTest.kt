@@ -111,6 +111,9 @@ class HomeTest {
         compose.onNodeWithText("17.2% of visitors").assertExists()
         compose.onNodeWithTag("course:seoul:rank", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("home:coursesSource").performScrollTo().assertExists()
+        compose.onNodeWithText("Top 10 spots visitors loved").performScrollTo().assertExists()
+        compose.onNodeWithText("17.7% loved it most").assertExists()
+        compose.onNodeWithText("Busan").assertExists() // place names in English, Hangul only on the signs
     }
 
     @Test fun `FR-131 view model starts a course session in the course's own order`() = runTest {

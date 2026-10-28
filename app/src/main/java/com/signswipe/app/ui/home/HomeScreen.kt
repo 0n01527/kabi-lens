@@ -140,15 +140,18 @@ fun HomeScreen(
                 Modifier.padding(horizontal = 16.dp).testTag("home:scanText"), color = Palette.brandDark,
             )
             // v1.3: the TOP 10 regions sit right under today's session — the new feature should be seen first.
-            if (courses.isNotEmpty()) {
+            val regions = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.REGION }
+            val spots = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
+            if (regions.isNotEmpty()) {
                 SectionHeader(stringResource(R.string.home_courses))
-                CourseRow(courses, signs) { onAction(HomeAction.Course(it)) }
-                Text(
-                    stringResource(R.string.home_coursesSource),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Palette.textSub,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp).testTag("home:coursesSource"),
-                )
+                CourseRow(regions, signs, Modifier.testTag("home:courses"), { stringResource(R.string.home_courseShare, it) }) { onAction(HomeAction.Course(it)) }
+                SourceNote(stringResource(R.string.home_coursesSource), "home:coursesSource")
+            }
+            // v1.7 FR-160: the TOP 10 spots visitors liked most, each a walk of the signs met there.
+            if (spots.isNotEmpty()) {
+                SectionHeader(stringResource(R.string.home_spots))
+                CourseRow(spots, signs, Modifier.testTag("home:spots"), { stringResource(R.string.home_spotShare, it) }) { onAction(HomeAction.Course(it)) }
+                SourceNote(stringResource(R.string.home_spotsSource), "home:spotsSource")
             }
             SectionHeader(stringResource(R.string.home_progress))
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -236,11 +239,27 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
  * Horizontally scrollable so the home screen stays short.
  */
 @Composable
-fun CourseRow(courses: List<com.signswipe.core.domain.model.Course>, signs: Map<SignId, Sign>, onOpen: (com.signswipe.core.domain.model.Course) -> Unit) {
+private fun SourceNote(text: String, tag: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelSmall,
+        color = Palette.textSub,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp).testTag(tag),
+    )
+}
+
+@Composable
+fun CourseRow(
+    courses: List<com.signswipe.core.domain.model.Course>,
+    signs: Map<SignId, Sign>,
+    modifier: Modifier = Modifier,
+    shareLabel: @Composable (String) -> String = { stringResource(R.string.home_courseShare, it) },
+    onOpen: (com.signswipe.core.domain.model.Course) -> Unit,
+) {
     val lang = com.signswipe.app.ui.common.currentLang()
     val shape = RoundedCornerShape(18.dp)
     androidx.compose.foundation.lazy.LazyRow(
-        Modifier.testTag("home:courses"),
+        modifier,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -275,11 +294,11 @@ fun CourseRow(courses: List<com.signswipe.core.domain.model.Course>, signs: Map<
                                 contentAlignment = Alignment.Center,
                             ) { Text("${course.rank}", style = MaterialTheme.typography.labelSmall, color = Color.White) }
                         }
-                        Text(course.region, style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Palette.ink)
+                        Text(course.place(lang), style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Palette.ink)
                     }
                     course.visitShare?.let { share ->
                         Text(
-                            stringResource(R.string.home_courseShare, java.text.DecimalFormat("0.#").format(share)),
+                            shareLabel(java.text.DecimalFormat("0.#").format(share)),
                             style = MaterialTheme.typography.labelSmall,
                             color = Palette.ink,
                             maxLines = 1,

@@ -22,10 +22,10 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A06 bundled signs are complete and consistent`() {
         val signs = repo.signs()
-        assertEquals(180, signs.size)
+        assertEquals(181, signs.size)
         // v1.1: every topic has 20 signs; v1.3 adds 40 signs from the TOP 10 regions (FR-130).
         val perTopic = signs.groupingBy { it.category }.eachCount()
-        assertEquals(40, perTopic[Category.LOCAL])
+        assertEquals(41, perTopic[Category.LOCAL]) // + 우도 for the TOP 10 spots (v1.7)
         assertTrue(perTopic.filterKeys { it != Category.LOCAL }.values.all { it == 20 })
         assertEquals(signs.size, signs.map { it.id }.toSet().size)
         val images = ctx.assets.list("signs").orEmpty().toSet()
@@ -37,7 +37,7 @@ class AssetContentRepositoryTest {
     }
 
     @Test fun `FR-131 TOP 10 region courses are ranked by visit share and mix specialties with everyday signs`() {
-        val courses = repo.courses()
+        val courses = repo.courses().filter { it.kind == com.signswipe.core.domain.model.CourseKind.REGION }
         assertEquals(
             listOf("seoul", "busan", "gyeonggi", "jeju", "incheon", "gangwon", "gyeongbuk", "gyeongnam", "daegu", "ulsan"),
             courses.map { it.id },
@@ -54,7 +54,30 @@ class AssetContentRepositoryTest {
             listOf(Lang.EN, Lang.JA, Lang.ZH).forEach { l -> assertTrue(c.text(l).title.isNotBlank() && c.text(l).description.isNotBlank()) }
         }
         assertEquals("돼지국밥", byId.getValue(courses.first { it.id == "busan" }.signIds.first()).hangul)
-        assertTrue(repo.signs().filter { it.category == Category.LOCAL }.all { s -> courses.any { s.id in it.signIds } }, "every regional sign is on a course")
+        assertTrue(repo.signs().filter { it.category == Category.LOCAL }.all { s -> repo.courses().any { s.id in it.signIds } }, "every regional sign is on a course")
+    }
+
+    @Test fun `FR-160 TOP 10 spots visitors liked most are ranked 1 to 10 with their share`() {
+        val spots = repo.courses().filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
+        assertEquals(
+            listOf("myeongdong", "gyeongbokgung", "hongdae", "seongsu", "gangnam", "udo", "haeundae", "busancity", "dongdaemun", "nseoultower"),
+            spots.map { it.id },
+        )
+        assertEquals((1..10).toList(), spots.map { it.rank })
+        assertEquals(17.7, spots.first().visitShare)
+        val shares = spots.map { assertNotNull(it.visitShare) }
+        assertEquals(shares.sortedDescending(), shares)
+        spots.forEach { assertTrue(it.signIds.size in 8..12, "${it.id} has ${it.signIds.size} stops") }
+    }
+
+    @Test fun `v1_7 English-first - every course place name is in the reader's script, Hangul only in the signs`() {
+        val hangul = Regex("[\\uAC00-\\uD7A3]")
+        repo.courses().forEach { c ->
+            listOf(Lang.EN, Lang.JA, Lang.ZH).forEach { l ->
+                val t = c.text(l)
+                assertTrue(!hangul.containsMatchIn(c.place(l) + t.title + t.description), "${c.id}/${l.code}: ${c.place(l)} ${t.title}")
+            }
+        }
     }
 
     @Test fun `parseCourses rejects a course that names an unknown sign`() {

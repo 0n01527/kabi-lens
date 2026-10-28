@@ -698,7 +698,7 @@ const GEMINI_DIR='../voice_cache/gemini/';
 const TC=()=>window.TYPECAST_VOICE&&window.TYPECAST_VOICE.files||{};
 const GM=()=>window.GEMINI_VOICE&&window.GEMINI_VOICE.files||{};
 /* Voice choice (downloaded once, never streamed): typecast | gemini | device */
-const VOICES=[{k:'typecast',get l(){return t('voice.typecast')},sub:'필재',has:()=>Object.keys(TC()).length>0,map:TC,dir:()=>VOICE_DIR},
+const VOICES=[{k:'typecast',get l(){return t('voice.typecast')},get sub(){return lang()==='ja'?'ピルジェ':'Piljae'},has:()=>Object.keys(TC()).length>0,map:TC,dir:()=>VOICE_DIR},
   {k:'gemini',get l(){return t('voice.gemini')},sub:(window.GEMINI_VOICE&&window.GEMINI_VOICE.voice)||'Kore',has:()=>Object.keys(GM()).length>0,map:GM,dir:()=>GEMINI_DIR},
   {k:'device',get l(){return t('voice.device')},get sub(){return t('voice.deviceSub')},has:()=>true}];
 const curVoice=()=>{const v=VOICES.find(x=>x.k===S.settings.voice);return v&&v.has()?v:(VOICES.find(x=>x.has()))};
@@ -729,6 +729,12 @@ function counts(){const cats=activeCats(),pool=SIGNS.filter(s=>cats.includes(s.c
 function overall(){let m=0,l=0,n=0;SIGNS.forEach(s=>{const p=S.progress[s.id];if(!p||!p.seen)n++;else if(p.mastered)m++;else l++});return{m,l,n}}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+/* v1.3 FR-130 regions / v1.7 FR-160 spots: a horizontal row of ranked course cards. Place names in the reader's language. */
+function courseSection(kind,title,shareKey,srcKey){const list=COURSES.filter(c=>(c.kind||'region')===kind);if(!list.length)return '';
+  return `<div class="sec">${t(title)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
+   return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place} ${tx.title}"><img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
+   <span class="ctop"><span class="rpill"><b>${c.rank}</b>${place}</span><span class="share">${t(shareKey,{p:c.visit_share})}</span></span>
+   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div><p class="csrc">${t(srcKey)}</p>`}
 /* Session builder (FR-30~34) */
 function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t=now();
   if(o.course){const c=COURSES.find(x=>x.id===o.course);return c?c.signs.filter(id=>BY[id]).map(id=>({id,kind:P(id).seen?'review':'new'})):[]} /* FR-131: every stop, in order, not capped */
@@ -812,12 +818,8 @@ home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.mi
    <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
   <div class="pad"><button class="textbtn" data-go="scan" style="color:var(--brandDk)">📷 ${t('scan.open')}</button></div>
-  ${COURSES.length?`<div class="sec">${t('home.courses')}</div>
-  <div class="courses">${COURSES.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,cv=BY[c.signs[0]];return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${c.region} ${tx.title}">
-   <img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
-   <span class="ctop"><span class="rpill"><b>${c.rank}</b>${c.region}</span><span class="share">${t('home.courseShare',{p:c.visit_share})}</span></span>
-   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div>
-  <p class="csrc">${t('home.coursesSource')}</p>`:''}
+  ${courseSection('region','home.courses','home.courseShare','home.coursesSource')}
+  ${courseSection('spot','home.spots','home.spotShare','home.spotsSource')}
   <div class="sec">${t('home.progress')}</div>
   <div class="stats3"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>${t('stat.learning')}</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>${t('stat.new')}</span></div></div></div>
   <div class="sec">${t('home.byTopic')}<small data-go="progress" style="cursor:pointer">${t('home.seeAll')}</small></div>

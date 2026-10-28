@@ -1,7 +1,16 @@
 package com.signswipe.core.domain.model
 
-/** Title and one-line pitch of a course in one language. */
-data class CourseText(val title: String, val description: String)
+/** Title, one-line pitch and the place name of a course in one language (v1.7: [place] so English readers see "Seoul", not 서울). */
+data class CourseText(val title: String, val description: String, val place: String = "")
+
+/** v1.7: TOP 10 regions (FR-130) or TOP 10 spots visitors loved most (FR-160). */
+enum class CourseKind(val key: String) {
+    REGION("region"), SPOT("spot");
+
+    companion object {
+        fun fromKey(key: String?): CourseKind = entries.firstOrNull { it.key == key } ?: REGION
+    }
+}
 
 /**
  * v1.3 (FR-130): a region course — one of the TOP 10 regions foreign visitors go to, with that region's
@@ -16,6 +25,7 @@ data class Course(
     val l10n: Map<Lang, CourseText>,
     val rank: Int = 0,
     val visitShare: Double? = null,
+    val kind: CourseKind = CourseKind.REGION,
 ) {
     init {
         require(id.isNotBlank()) { "course has no id" }
@@ -26,4 +36,7 @@ data class Course(
     }
 
     fun text(lang: Lang): CourseText = l10n[lang] ?: l10n[Lang.EN] ?: CourseText(region, "")
+
+    /** The place name for a reader of [lang]; Hangul only as the last fallback (v1.7 English-first UI). */
+    fun place(lang: Lang): String = text(lang).place.ifBlank { l10n[Lang.EN]?.place.orEmpty() }.ifBlank { region }
 }

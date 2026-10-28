@@ -534,6 +534,12 @@ html:lang(zh){--ui:"Plus Jakarta Sans","Noto Sans SC","Noto Sans KR",system-ui,s
   --pop-sm:0 2px 0 0 var(--outline); --pop-md:0 4px 0 0 var(--outline);
   --dots:radial-gradient(rgba(137,191,224,.20) 1.2px,transparent 1.2px);
 }
+/* v1.6 FR-150: the accent follows the language — sakura for Japanese, a soft lantern red with lacquer brown for Chinese.
+   Answer colours (mint / rose) never change. */
+html:lang(ja){--brand:#F6B7C9;--brandDk:#B0466A;--brandSoft:#FDE8EF;--bg:#FFF6F9;--bg2:#FBE9F0;--stage:#FFF6F9;--outline:#3D3A5C;
+  --dots:radial-gradient(rgba(231,161,184,.22) 1.2px,transparent 1.2px)}
+html:lang(zh){--brand:#F4A99A;--brandDk:#B5372B;--brandSoft:#FDE5DD;--bg:#FFF8F0;--bg2:#FCEBDD;--stage:#FFF8F0;--outline:#4A2B26;
+  --dots:radial-gradient(rgba(232,180,138,.24) 1.2px,transparent 1.2px)}
 .btn3d,.iconbtn,.pill,.face,.badge,.speak,.act .circle,.sheet,.syl,.jamo .j,.dialog,.dialog .opt,.card,.stat,.set-group,.frow,.jcell,.chip,.hero,.thumb,.ctile,.done-badge,.week i,.rtile,.tabs button.on,.seg,.switch,.switch::after,.vswitch button,.collage .ph,.demo .ph,.logo,.ob-dots i{border-color:var(--outline)!important}
 .btn3d,.act .circle,.face,.speak,.dialog,.syl{border-width:2px}
 .card,.stat,.set-group,.frow,.jcell,.hero,.thumb,.ctile,.rtile{border-width:2px!important}

@@ -3,6 +3,7 @@ package com.signswipe.app.adapter.content
 import com.signswipe.core.domain.model.Box
 import com.signswipe.core.domain.model.Category
 import com.signswipe.core.domain.model.Course
+import com.signswipe.core.domain.model.CourseKind
 import com.signswipe.core.domain.model.CourseText
 import com.signswipe.core.domain.model.FinalRow
 import com.signswipe.core.domain.model.HangulChart
@@ -51,7 +52,7 @@ internal object ContentMapper {
             val missing = ids.filterNot { it in known }
             if (missing.isNotEmpty()) throw ContentFormatException("course '${dto.id}': unknown signs ${missing.map { it.value }}")
             runCatching {
-                Course(dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description) }, dto.rank, dto.visitShare)
+                Course(dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description, v.place) }, dto.rank, dto.visitShare, CourseKind.fromKey(dto.kind))
             }.getOrElse { throw ContentFormatException("course '${dto.id}': ${it.message}", it) }
         }
     }

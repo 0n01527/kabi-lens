@@ -124,7 +124,7 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
             val sub = when {
                 !o.available -> stringResource(R.string.voice_notDownloaded)
                 o.voice == Voice.DEVICE -> stringResource(R.string.voice_deviceSub)
-                else -> o.speaker.orEmpty()
+                else -> com.signswipe.app.ui.common.speakerLabel(o.speaker).orEmpty()
             }
             Column(
                 Modifier

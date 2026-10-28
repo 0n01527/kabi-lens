@@ -21,17 +21,21 @@
     "l10n": {
       "en": {
         "title": "Seoul: the first-trip classics",
-        "description": "Palaces, Myeongdong and the markets: the signs nearly every visitor reads first."
+        "description": "Palaces, Myeongdong and the markets: the signs nearly every visitor reads first.",
+        "place": "Seoul"
       },
       "ja": {
         "title": "ソウル 定番のはじめて旅",
-        "description": "王宮、明洞、市場。ほぼ全員が最初に目にする看板です。"
+        "description": "王宮、明洞、市場。ほぼ全員が最初に目にする看板です。",
+        "place": "ソウル"
       },
       "zh": {
         "title": "首尔：第一次来必看",
-        "description": "王宫、明洞和传统市场——几乎每位游客最先读到的招牌。"
+        "description": "王宫、明洞和传统市场——几乎每位游客最先读到的招牌。",
+        "place": "首尔"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "busan",
@@ -54,17 +58,21 @@
     "l10n": {
       "en": {
         "title": "Busan: seafood & street food",
-        "description": "Fish market, pork soup and seed hotteok, plus the beach and bus signs on the way."
+        "description": "Fish market, pork soup and seed hotteok, plus the beach and bus signs on the way.",
+        "place": "Busan"
       },
       "ja": {
         "title": "釜山 海鮮と屋台めし",
-        "description": "市場、豚クッパ、屋台のホットク。海辺やバスの看板も一緒に。"
+        "description": "市場、豚クッパ、屋台のホットク。海辺やバスの看板も一緒に。",
+        "place": "釜山"
       },
       "zh": {
         "title": "釜山：海鲜与街头小吃",
-        "description": "鱼市场、猪肉汤饭和坚果糖饼，加上海滩和公交路上的招牌。"
+        "description": "鱼市场、猪肉汤饭和坚果糖饼，加上海滩和公交路上的招牌。",
+        "place": "釜山"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "gyeonggi",
@@ -86,17 +94,21 @@
     "l10n": {
       "en": {
         "title": "Gyeonggi: Suwon fortress day trip",
-        "description": "A fortress walk, king-size ribs and Chicken Street, one subway ride from Seoul."
+        "description": "A fortress walk, king-size ribs and Chicken Street, one subway ride from Seoul.",
+        "place": "Gyeonggi"
       },
       "ja": {
         "title": "京畿 水原華城日帰り",
-        "description": "城壁歩きと特大カルビ、チキン通り。ソウルから地下鉄で一本です。"
+        "description": "城壁歩きと特大カルビ、チキン通り。ソウルから地下鉄で一本です。",
+        "place": "京畿"
       },
       "zh": {
         "title": "京畿：水原华城一日游",
-        "description": "城墙散步、特大排骨和炸鸡一条街，从首尔坐地铁直达。"
+        "description": "城墙散步、特大排骨和炸鸡一条街，从首尔坐地铁直达。",
+        "place": "京畿"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "jeju",
@@ -118,17 +130,21 @@
     "l10n": {
       "en": {
         "title": "Jeju: island flavours",
-        "description": "Black pork, pork noodles and tangerines, plus the airport and bus signs."
+        "description": "Black pork, pork noodles and tangerines, plus the airport and bus signs.",
+        "place": "Jeju"
       },
       "ja": {
         "title": "済州 島の味",
-        "description": "黒豚、コギグクス、みかん。空港やバスの看板も。"
+        "description": "黒豚、コギグクス、みかん。空港やバスの看板も。",
+        "place": "済州"
       },
       "zh": {
         "title": "济州：岛上的味道",
-        "description": "黑猪、肉面和柑橘，还有机场和公交的招牌。"
+        "description": "黑猪、肉面和柑橘，还有机场和公交的招牌。",
+        "place": "济州"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "incheon",
@@ -150,17 +166,21 @@
     "l10n": {
       "en": {
         "title": "Incheon: airport to Chinatown",
-        "description": "Your first signs in Korea, then black-bean noodles where they were born."
+        "description": "Your first signs in Korea, then black-bean noodles where they were born.",
+        "place": "Incheon"
       },
       "ja": {
         "title": "仁川 空港からチャイナタウンへ",
-        "description": "韓国で最初に見る看板と、チャジャン麺の発祥地。"
+        "description": "韓国で最初に見る看板と、チャジャン麺の発祥地。",
+        "place": "仁川"
       },
       "zh": {
         "title": "仁川：从机场到中华街",
-        "description": "你在韩国读到的第一批招牌，再去炸酱面的诞生地。"
+        "description": "你在韩国读到的第一批招牌，再去炸酱面的诞生地。",
+        "place": "仁川"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "gangwon",
@@ -183,17 +203,21 @@
     "l10n": {
       "en": {
         "title": "Gangwon: dakgalbi, tofu & coffee",
-        "description": "Chuncheon's spicy chicken and Nami Island, then Gangneung's tofu, coffee street and beach."
+        "description": "Chuncheon's spicy chicken and Nami Island, then Gangneung's tofu, coffee street and beach.",
+        "place": "Gangwon"
       },
       "ja": {
         "title": "江原 タッカルビ・豆腐・コーヒー",
-        "description": "春川のタッカルビと南怡島、江陵の豆腐とコーヒー通り、海辺へ。"
+        "description": "春川のタッカルビと南怡島、江陵の豆腐とコーヒー通り、海辺へ。",
+        "place": "江原"
       },
       "zh": {
         "title": "江原：鸡排、豆腐和咖啡",
-        "description": "春川辣炒鸡排和南怡岛，再到江陵的嫩豆腐、咖啡街和海滩。"
+        "description": "春川辣炒鸡排和南怡岛，再到江陵的嫩豆腐、咖啡街和海滩。",
+        "place": "江原"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "gyeongbuk",
@@ -215,17 +239,21 @@
     "l10n": {
       "en": {
         "title": "Gyeongbuk: Gyeongju & Andong",
-        "description": "A thousand-year-old capital: temples, hanok café streets and Andong's braised chicken."
+        "description": "A thousand-year-old capital: temples, hanok café streets and Andong's braised chicken.",
+        "place": "Gyeongbuk"
       },
       "ja": {
         "title": "慶北 慶州と安東",
-        "description": "千年の古都。寺院、韓屋カフェ通り、安東チムタク。"
+        "description": "千年の古都。寺院、韓屋カフェ通り、安東チムタク。",
+        "place": "慶北"
       },
       "zh": {
         "title": "庆北：庆州与安东",
-        "description": "千年古都：寺庙、韩屋咖啡街和安东炖鸡。"
+        "description": "千年古都：寺庙、韩屋咖啡街和安东炖鸡。",
+        "place": "庆北"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "gyeongnam",
@@ -247,17 +275,21 @@
     "l10n": {
       "en": {
         "title": "Gyeongnam: Tongyeong harbour",
-        "description": "Fishermen's gimbap, a mural village and a sea-view cable car."
+        "description": "Fishermen's gimbap, a mural village and a sea-view cable car.",
+        "place": "Gyeongnam"
       },
       "ja": {
         "title": "慶南 統営の港町",
-        "description": "漁師のキンパ、壁画村、海を見下ろすロープウェイ。"
+        "description": "漁師のキンパ、壁画村、海を見下ろすロープウェイ。",
+        "place": "慶南"
       },
       "zh": {
         "title": "庆南：统营港口",
-        "description": "渔民的紫菜包饭、壁画村和海景缆车。"
+        "description": "渔民的紫菜包饭、壁画村和海景缆车。",
+        "place": "庆南"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "daegu",
@@ -279,17 +311,21 @@
     "l10n": {
       "en": {
         "title": "Daegu: night food",
-        "description": "Grilled makchang, flat dumplings and spicy ribs in Korea's hottest city."
+        "description": "Grilled makchang, flat dumplings and spicy ribs in Korea's hottest city.",
+        "place": "Daegu"
       },
       "ja": {
         "title": "大邱 夜ごはん巡り",
-        "description": "マクチャン、ナプチャクマンドゥ、辛いカルビ蒸し。"
+        "description": "マクチャン、ナプチャクマンドゥ、辛いカルビ蒸し。",
+        "place": "大邱"
       },
       "zh": {
         "title": "大邱：夜宵巡礼",
-        "description": "烤猪大肠头、扁饺子和辣蒸排骨，在韩国最热的城市。"
+        "description": "烤猪大肠头、扁饺子和辣蒸排骨，在韩国最热的城市。",
+        "place": "大邱"
       }
-    }
+    },
+    "kind": "region"
   },
   {
     "id": "ulsan",
@@ -311,15 +347,367 @@
     "l10n": {
       "en": {
         "title": "Ulsan: sea cliffs & bulgogi",
-        "description": "Charcoal bulgogi, red rocks on the sea and a riverside bamboo garden."
+        "description": "Charcoal bulgogi, red rocks on the sea and a riverside bamboo garden.",
+        "place": "Ulsan"
       },
       "ja": {
         "title": "蔚山 海の岩とプルコギ",
-        "description": "炭火プルコギ、海の赤い岩、竹林の川辺の庭園。"
+        "description": "炭火プルコギ、海の赤い岩、竹林の川辺の庭園。",
+        "place": "蔚山"
       },
       "zh": {
         "title": "蔚山：海边奇岩与烤肉",
-        "description": "炭火烤肉、海上红岩和江边竹林庭园。"
+        "description": "炭火烤肉、海上红岩和江边竹林庭园。",
+        "place": "蔚山"
+      }
+    },
+    "kind": "region"
+  },
+  {
+    "id": "myeongdong",
+    "kind": "spot",
+    "region": "명동",
+    "rank": 1,
+    "visit_share": 17.7,
+    "signs": [
+      "s126",
+      "s03",
+      "s20",
+      "s07",
+      "s064",
+      "s093",
+      "s052",
+      "s17",
+      "s04",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Myeongdong: beauty & street food",
+        "description": "Cosmetics, tax refunds, money exchange and food stalls on Seoul’s busiest street.",
+        "place": "Myeongdong"
+      },
+      "ja": {
+        "title": "明洞 コスメと屋台",
+        "description": "コスメ、免税、両替、屋台。ソウルで一番にぎわう通り。",
+        "place": "明洞"
+      },
+      "zh": {
+        "title": "明洞：美妆与小吃",
+        "description": "化妆品、退税、换钱和小吃摊，首尔最热闹的街。",
+        "place": "明洞"
+      }
+    }
+  },
+  {
+    "id": "gyeongbokgung",
+    "kind": "spot",
+    "region": "경복궁",
+    "rank": 2,
+    "visit_share": 6.9,
+    "signs": [
+      "s19",
+      "s11",
+      "s047",
+      "s110",
+      "s02",
+      "s129",
+      "s18",
+      "s039",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gyeongbokgung: palace in hanbok",
+        "description": "Rent a hanbok, buy a ticket and walk on to Bukchon and Insadong.",
+        "place": "Gyeongbokgung"
+      },
+      "ja": {
+        "title": "景福宮 韓服で王宮へ",
+        "description": "韓服を借りてチケットを買い、北村・仁寺洞まで歩こう。",
+        "place": "景福宮"
+      },
+      "zh": {
+        "title": "景福宫：穿韩服逛王宫",
+        "description": "租韩服、买门票，再一路走到北村和仁寺洞。",
+        "place": "景福宫"
+      }
+    }
+  },
+  {
+    "id": "hongdae",
+    "kind": "spot",
+    "region": "홍대",
+    "rank": 3,
+    "visit_share": 6.1,
+    "signs": [
+      "s127",
+      "s033",
+      "s038",
+      "s092",
+      "s09",
+      "s100",
+      "s053",
+      "s142",
+      "s148"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Hongdae: buskers & photo booths",
+        "description": "Photo booths, karaoke and arcades by Hongik Univ. Station — the airport train stops here.",
+        "place": "Hongdae"
+      },
+      "ja": {
+        "title": "弘大 路上ライブとプリ",
+        "description": "プリ、カラオケ、ゲーセン。空港鉄道も止まる弘大入口駅。",
+        "place": "弘大"
+      },
+      "zh": {
+        "title": "弘大：街头表演与自拍馆",
+        "description": "自拍馆、KTV、游戏厅，机场铁路也停弘大入口站。",
+        "place": "弘大"
+      }
+    }
+  },
+  {
+    "id": "seongsu",
+    "kind": "spot",
+    "region": "성수동",
+    "rank": 4,
+    "visit_share": 5.5,
+    "signs": [
+      "s136",
+      "s138",
+      "s15",
+      "s147",
+      "s053",
+      "s065",
+      "s060",
+      "s039",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Seongsu: cafés & pop-ups",
+        "description": "Old factories turned cafés, bakeries and new-brand stores next to Seoul Forest.",
+        "place": "Seongsu-dong"
+      },
+      "ja": {
+        "title": "聖水 カフェとポップアップ",
+        "description": "工場跡のカフェ、パン屋、新ブランド。ソウルの森のすぐ隣。",
+        "place": "聖水洞"
+      },
+      "zh": {
+        "title": "圣水：咖啡店与快闪店",
+        "description": "旧工厂改造的咖啡店、面包店和新品牌店，紧挨首尔林。",
+        "place": "圣水洞"
+      }
+    }
+  },
+  {
+    "id": "gangnam",
+    "kind": "spot",
+    "region": "강남",
+    "rank": 5,
+    "visit_share": 4.2,
+    "signs": [
+      "s035",
+      "s072",
+      "s073",
+      "s055",
+      "s132",
+      "s036",
+      "s066",
+      "s067",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Gangnam: clinics & malls",
+        "description": "Skin and beauty clinics, department stores and COEX around Gangnam and Samseong stations.",
+        "place": "Gangnam"
+      },
+      "ja": {
+        "title": "江南 クリニックとモール",
+        "description": "皮膚科・美容クリニック、百貨店、COEX。江南駅と三成駅の周り。",
+        "place": "江南"
+      },
+      "zh": {
+        "title": "江南：诊所与商场",
+        "description": "皮肤科、整形外科、百货店和 COEX，就在江南站和三成站一带。",
+        "place": "江南"
+      }
+    }
+  },
+  {
+    "id": "udo",
+    "kind": "spot",
+    "region": "우도",
+    "rank": 6,
+    "visit_share": 2.8,
+    "signs": [
+      "s198",
+      "s047",
+      "s046",
+      "s040",
+      "s110",
+      "s178",
+      "s182",
+      "s15",
+      "s02"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Udo: island by ferry",
+        "description": "Ferry ticket, island bus and Jeju flavours on a small island off Jeju’s east coast.",
+        "place": "Udo Island"
+      },
+      "ja": {
+        "title": "牛島 フェリーで島へ",
+        "description": "済州東の小島へ。乗船券、島バス、済州の味。",
+        "place": "牛島"
+      },
+      "zh": {
+        "title": "牛岛：坐船上小岛",
+        "description": "济州东边的小岛：船票、环岛巴士和济州美食。",
+        "place": "牛岛"
+      }
+    }
+  },
+  {
+    "id": "haeundae",
+    "kind": "spot",
+    "region": "해운대",
+    "rank": 7,
+    "visit_share": 2.6,
+    "signs": [
+      "s139",
+      "s146",
+      "s161",
+      "s160",
+      "s158",
+      "s04",
+      "s040",
+      "s02"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Haeundae: beach & seafood",
+        "description": "Busan’s famous beach: raw fish, fish cakes and seed hotteok after a swim.",
+        "place": "Haeundae"
+      },
+      "ja": {
+        "title": "海雲台 ビーチと海鮮",
+        "description": "釜山の有名ビーチ。刺身、おでん、シアッホットク。",
+        "place": "海雲台"
+      },
+      "zh": {
+        "title": "海云台：海滩与海鲜",
+        "description": "釜山最有名的海滩：生鱼片、鱼糕和坚果糖饼。",
+        "place": "海云台"
+      }
+    }
+  },
+  {
+    "id": "busancity",
+    "kind": "spot",
+    "region": "부산 시내",
+    "rank": 8,
+    "visit_share": 2.1,
+    "signs": [
+      "s162",
+      "s140",
+      "s159",
+      "s158",
+      "s039",
+      "s045",
+      "s042",
+      "s110"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Busan city: markets & murals",
+        "description": "Jagalchi fish market, Gamcheon’s painted hills and wheat noodles, all by subway.",
+        "place": "Busan city"
+      },
+      "ja": {
+        "title": "釜山の街 市場と壁画村",
+        "description": "チャガルチ市場、甘川の壁画村、ミルミョン。地下鉄で回れます。",
+        "place": "釜山の街"
+      },
+      "zh": {
+        "title": "釜山市区：市场与壁画村",
+        "description": "札嘎其鱼市、甘川文化村和小麦冷面，坐地铁就能逛。",
+        "place": "釜山市区"
+      }
+    }
+  },
+  {
+    "id": "dongdaemun",
+    "kind": "spot",
+    "region": "동대문",
+    "rank": 9,
+    "visit_share": 2.0,
+    "signs": [
+      "s058",
+      "s130",
+      "s056",
+      "s061",
+      "s063",
+      "s062",
+      "s17",
+      "s039",
+      "s043"
+    ],
+    "l10n": {
+      "en": {
+        "title": "Dongdaemun: fashion till late",
+        "description": "Wholesale fashion malls, the DDP and late-night food stalls.",
+        "place": "Dongdaemun"
+      },
+      "ja": {
+        "title": "東大門 深夜までファッション",
+        "description": "卸売ファッションビル、DDP、夜の屋台。",
+        "place": "東大門"
+      },
+      "zh": {
+        "title": "东大门：逛到深夜的时尚街",
+        "description": "服装批发商场、DDP 和深夜小吃摊。",
+        "place": "东大门"
+      }
+    }
+  },
+  {
+    "id": "nseoultower",
+    "kind": "spot",
+    "region": "N서울타워",
+    "rank": 10,
+    "visit_share": 1.8,
+    "signs": [
+      "s128",
+      "s193",
+      "s047",
+      "s111",
+      "s112",
+      "s059",
+      "s040",
+      "s03"
+    ],
+    "l10n": {
+      "en": {
+        "title": "N Seoul Tower: cable car & views",
+        "description": "Take the cable car up Namsan for love locks and the city at night.",
+        "place": "N Seoul Tower"
+      },
+      "ja": {
+        "title": "Nソウルタワー ケーブルカーと夜景",
+        "description": "ケーブルカーで南山へ。愛の南京錠と夜景。",
+        "place": "Nソウルタワー"
+      },
+      "zh": {
+        "title": "N首尔塔：缆车与夜景",
+        "description": "坐缆车上南山，看爱情锁和城市夜景。",
+        "place": "N首尔塔"
       }
     }
   }

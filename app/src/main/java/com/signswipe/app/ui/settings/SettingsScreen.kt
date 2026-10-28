@@ -131,6 +131,16 @@ fun SettingsScreen(
             Group {
                 SettingRow(stringResource(R.string.settings_language), onClick = { picker = Picker.LANG }) { chevron(langLabel(st.lang)) }
                 Divider()
+                // v1.6 FR-150: the colour theme follows the language; the row shows which one and opens the language choice.
+                val theme = com.signswipe.app.ui.theme.LangTheme.forLang(st.lang)
+                SettingRow(stringResource(R.string.settings_theme), modifier = Modifier.testTag("settings:theme"), onClick = { picker = Picker.LANG }) {
+                    androidx.compose.foundation.layout.Box(
+                        Modifier.size(18.dp).background(theme.brand, androidx.compose.foundation.shape.CircleShape)
+                            .border(1.5.dp, theme.outline, androidx.compose.foundation.shape.CircleShape),
+                    )
+                    chevron(themeLabel(theme))
+                }
+                Divider()
                 SettingRow(stringResource(R.string.settings_size), onClick = { picker = Picker.SIZE }) { chevron("${st.sessionSize}") }
                 Divider()
                 SettingRow(stringResource(R.string.settings_target), toggle = st.highlight, onClick = { onChange(SettingsChange.Highlight(!st.highlight)) })
@@ -217,6 +227,15 @@ fun SettingsScreen(
         )
     }
 }
+
+@Composable
+private fun themeLabel(t: com.signswipe.app.ui.theme.LangTheme) = stringResource(
+    when (t) {
+        com.signswipe.app.ui.theme.LangTheme.SAKURA -> R.string.theme_sakura
+        com.signswipe.app.ui.theme.LangTheme.LANTERN -> R.string.theme_lantern
+        else -> R.string.theme_sky
+    },
+)
 
 @Composable
 private fun langLabel(l: Lang) = when (l) {

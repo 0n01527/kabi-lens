@@ -574,3 +574,8 @@ SessionRoute (ViewModel: SessionViewModel)
 | 매니페스트 | CAMERA 추가, `android.hardware.camera.any` 선택, INTERNET `tools:node="remove"` |
 | DI | `Overrides.textReader`, `AppContainer.textReader`/`matchScan` |
 
+## 부록: v1.6 설계 변경 (언어별 테마)
+- `LangTheme`(sky·sakura·lantern) 8개 강조 토큰. `Palette`의 해당 토큰은 활성 테마 스냅샷 상태를 읽는 getter → 언어가 바뀌면 읽은 화면만 다시 그림.
+- `SignSwipeTheme(lang)`이 현재 로캘로 테마 선택. `PopStyle`은 색을 람다로 보관해 사용 시점에 읽음.
+- 정답 색·경고 색·글자색은 고정. HTML 시안은 `html:lang(ja|zh)` CSS 변수 재정의.
+

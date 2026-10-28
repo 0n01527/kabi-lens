@@ -184,6 +184,10 @@
     <string name="settings_topicsAll">All</string>
     <string name="settings_topicsN">%1$d selected</string>
     <string name="settings_language">App language</string>
+    <string name="settings_theme">Colour theme</string>
+    <string name="theme_sky">Seoul Sky</string>
+    <string name="theme_sakura">Sakura</string>
+    <string name="theme_lantern">Lantern Red</string>
     <string name="settings_sound">Sound</string>
     <string name="settings_soundFx">Sound effects &amp; voice</string>
     <string name="settings_auto">Auto-play pronunciation</string>

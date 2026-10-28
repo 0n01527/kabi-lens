@@ -5,6 +5,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -13,10 +14,49 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.signswipe.app.R
+import com.signswipe.core.domain.model.Lang
 
-/** Design tokens copied from design/prototype.html `:root` (PRD §12.1). */
+/**
+ * v1.6 FR-150: the accent colours follow the app language, each a palette that feels at home for its readers.
+ * Answer colours (mint = can read, rose = not yet) never change: they carry meaning.
+ */
 @Immutable
+data class LangTheme(
+    val key: String,
+    val brand: Color,
+    val brandDark: Color,
+    val brandSoft: Color,
+    val bg: Color,
+    val bg2: Color,
+    val dots: Color,
+    val outline: Color,
+    val jamoFill: Color,
+) {
+    companion object {
+        /** English / default — Seoul sky: pastel sky blue on a pale sky page. */
+        val SKY = LangTheme("sky", Color(0xFF8FD3F8), Color(0xFF1F78B4), Color(0xFFDDF1FD), Color(0xFFEEF8FE), Color(0xFFE3F2FC), Color(0x3389BFE0), Color(0xFF2B3D5C), Color(0xFFEAF6FE))
+        /** Japanese — sakura: soft cherry-blossom pink with a sumi-indigo outline. */
+        val SAKURA = LangTheme("sakura", Color(0xFFF6B7C9), Color(0xFFB0466A), Color(0xFFFDE8EF), Color(0xFFFFF6F9), Color(0xFFFBE9F0), Color(0x38E7A1B8), Color(0xFF3D3A5C), Color(0xFFFDEFF4))
+        /**
+         * Chinese — lantern: a soft coral red (lucky red, never alarm red) on warm ivory, lacquer-brown outlines;
+         * the gold of the streak and stars sits naturally beside it.
+         */
+        val LANTERN = LangTheme("lantern", Color(0xFFF4A99A), Color(0xFFB5372B), Color(0xFFFDE5DD), Color(0xFFFFF8F0), Color(0xFFFCEBDD), Color(0x3DE8B48A), Color(0xFF4A2B26), Color(0xFFFFF1E6))
+
+        fun forLang(lang: Lang): LangTheme = when (lang) {
+            Lang.JA -> SAKURA
+            Lang.ZH -> LANTERN
+            else -> SKY
+        }
+    }
+}
+
+/** Design tokens copied from design/prototype.html `:root` (PRD §12.1). Accent tokens read the active [LangTheme]. */
 object Palette {
+    private val active = mutableStateOf(LangTheme.SKY)
+    val theme: LangTheme get() = active.value
+    internal fun use(t: LangTheme) { if (active.value != t) active.value = t }
+
     val ink = Color(0xFF0F172A)
     val known = Color(0xFF34D399)
     val knownDark = Color(0xFF047857)
@@ -26,30 +66,30 @@ object Palette {
     val unknownDark = Color(0xFFBE123C)
     val unknownSoft = Color(0xFFFFF1F2)
     // v1.1: pastel sky blue is the main accent (was bright cyan)
-    val brand = Color(0xFF8FD3F8)
-    val brandDark = Color(0xFF1F78B4)
-    val brandSoft = Color(0xFFDDF1FD)
+    val brand: Color get() = active.value.brand
+    val brandDark: Color get() = active.value.brandDark
+    val brandSoft: Color get() = active.value.brandSoft
     val amber = Color(0xFFF59E0B)
     val amberSoft = Color(0xFFFEF3C7)
     val amberText = Color(0xFF78350F)
     val amberDeep = Color(0xFFB45309)
-    val bg = Color(0xFFEEF8FE) // pastel sky page background
-    val bg2 = Color(0xFFE3F2FC)
+    val bg: Color get() = active.value.bg
+    val bg2: Color get() = active.value.bg2
     val surface = Color(0xFFFFFFFF)
     val line = Color(0xFFE2E8F0)
     val lineStrong = Color(0xFFCBD5E1)
     val text = Color(0xFF0F172A)
     val textSub = Color(0xFF64748B)
     val textBody = Color(0xFF334155)
-    val dots = Color(0x3389BFE0) // soft sky dots
+    val dots: Color get() = active.value.dots
     /** Outlines and hard shadows: a soft navy instead of pure ink, so edges read clean rather than heavy. */
-    val outline = Color(0xFF2B3D5C)
+    val outline: Color get() = active.value.outline
     val scrim = Color(0x73000000)
     val stampYes = Color(0xFF059669)
     val stampNo = Color(0xFFE11D48)
     val tagFill = Color(0xFFECFDF5)
     val tagLine = Color(0xFF6EE7B7)
-    val jamoFill = Color(0xFFEAF6FE)
+    val jamoFill: Color get() = active.value.jamoFill
 }
 
 object Dimens {
@@ -91,7 +131,9 @@ val SignSwipeTypography = Typography(
 )
 
 @Composable
-fun SignSwipeTheme(content: @Composable () -> Unit) {
+fun SignSwipeTheme(lang: Lang? = null, content: @Composable () -> Unit) {
+    val theme = LangTheme.forLang(lang ?: com.signswipe.app.ui.common.currentLang())
+    Palette.use(theme) // a snapshot write: screens reading Palette recompose with the new colours
     MaterialTheme(
         colorScheme = lightColorScheme(
             primary = Palette.known, onPrimary = Palette.ink, secondary = Palette.brand, onSecondary = Palette.ink,

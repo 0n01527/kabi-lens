@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.5의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.6의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -123,4 +123,5 @@ PRD_SRS v1.5의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-141 | 결과 목록 → 상세 | ScanScreen.ResultPanel/MatchRow | ScanTest(FR-141 ×2) |
 | FR-142 | 없는 간판 음절 분해·발음, 한글 없음 안내 | SyllableBreakdown, ScanViewModel.say | MatchScannedTextTest, ScanTest(FR-142 ×2) |
 | FR-143 | 권한 없음·갤러리·사진 미저장 | ScanRoute(PickVisualMedia), PhotoLoader, AndroidManifest(CAMERA, INTERNET remove) | ScanTest(FR-143), SecurityAuditTest(SEC-01) |
+| FR-150 | 언어별 테마 | LangTheme, Palette(활성 테마 상태), SignSwipeTheme(lang), PopStyle(사용 시점 색), SettingsScreen(settings:theme), prototype `html:lang()` | LangThemeTest(×3), Ja/Zh 화면 캡처 |
 

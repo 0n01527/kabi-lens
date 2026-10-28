@@ -35,9 +35,14 @@ class ScreenshotProbe {
         compose.mainClock.autoAdvance = false
         compose.mainClock.advanceTimeBy(300)
         shot("00-splash")
-        compose.mainClock.advanceTimeBy(1_500)
-        Thread.sleep(500)
-        compose.mainClock.advanceTimeBy(500)
+        // the splash waits for real file I/O before navigating: keep the clock moving until a screen replaces it
+        val deadline = System.currentTimeMillis() + 10_000
+        fun left() = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("screen:splash")).fetchSemanticsNodes().isEmpty()
+        while (!left() && System.currentTimeMillis() < deadline) {
+            compose.mainClock.advanceTimeBy(250)
+            Thread.sleep(50)
+        }
+        compose.mainClock.advanceTimeBy(800)
         shot("01-onboarding")
     }
 }

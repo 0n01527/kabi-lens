@@ -32,6 +32,17 @@ class LearningUseCasesTest {
         assertEquals(s, app.sessionRepo.value)
     }
 
+    @Test fun `FR-171 a session starts with the signs picked for the learner's age range`() = runTest {
+        val app = TestApp()
+        val last = app.content.signs().last().id
+        app.content.ages = mapOf(com.signswipe.core.domain.model.AgeGroup.SENIOR to com.signswipe.core.domain.model.AgeProfile(com.signswipe.core.domain.model.AgeGroup.SENIOR, listOf(last), emptyList()))
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5, ageGroup = com.signswipe.core.domain.model.AgeGroup.SENIOR)
+        assertEquals(last, app.startSession()!!.queue.first().id)
+        app.settingsRepo.value = Settings(lang = Lang.EN, sessionSize = 5)
+        app.sessionRepo.value = null
+        assertTrue(app.startSession()!!.queue.none { it.id == last }) // not set: same order as before
+    }
+
     @Test fun `start returns null and keeps the old session when nothing is due`() = runTest {
         val app = TestApp()
         app.progressRepo.value = app.content.signs().associate { it.id to CardProgress(box = 5, seen = 6, mastered = true) }

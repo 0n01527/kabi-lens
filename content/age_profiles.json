@@ -1,0 +1,34 @@
+[
+  {
+    "group": "10s",
+    "note": "Snacks, photo booths and games first; Hongdae and Myeongdong lead.",
+    "focus": ["s141", "s157", "s04", "s092", "s09", "s100", "s088", "s099", "s052", "s20", "s127", "s126"],
+    "courses": ["hongdae", "myeongdong", "dongdaemun", "nseoultower", "busancity", "seoul"],
+    "session_size": 10,
+    "rate": 0.75
+  },
+  {
+    "group": "20s",
+    "note": "Cafes, pop-up streets, beauty shops and nightlife first; Seongsu and Hongdae lead.",
+    "focus": ["s15", "s136", "s07", "s20", "s053", "s092", "s148", "s17", "s064", "s060", "s093", "s135"],
+    "courses": ["seongsu", "hongdae", "myeongdong", "gangnam", "busan", "jeju"],
+    "session_size": 10,
+    "rate": 0.75
+  },
+  {
+    "group": "30s40s",
+    "note": "Family meals, pharmacy and clinic, transport and palaces first; Gyeongbokgung, Busan and Jeju lead.",
+    "focus": ["s01", "s069", "s080", "s143", "s149", "s155", "s042", "s045", "s111", "s120", "s055", "s19"],
+    "courses": ["gyeongbokgung", "busan", "jeju", "gyeonggi", "haeundae", "gangwon"],
+    "session_size": 10,
+    "rate": 0.75
+  },
+  {
+    "group": "50plus",
+    "note": "Pharmacy, hospital, restroom, exits and traditional markets first; fewer cards and slower speech.",
+    "focus": ["s01", "s069", "s071", "s02", "s043", "s044", "s111", "s112", "s085", "s08", "s057", "s19"],
+    "courses": ["gyeongbokgung", "seoul", "gyeongbuk", "busan", "jeju", "udo"],
+    "session_size": 5,
+    "rate": 0.5
+  }
+]

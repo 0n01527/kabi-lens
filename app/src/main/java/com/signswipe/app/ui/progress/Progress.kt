@@ -78,25 +78,47 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import com.signswipe.app.ui.common.currentLang
+import com.signswipe.core.domain.model.Lang
+import com.signswipe.core.domain.model.SignId
+import com.signswipe.core.domain.stats.CalendarDay
+import com.signswipe.core.domain.stats.PodiumEntry
+import java.time.DayOfWeek
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
 
 sealed interface ProgressEffect {
     data object OpenSession : ProgressEffect
     data object NothingToStudy : ProgressEffect
 }
 
-/** SCR-40 (FR-70~73). */
+/** SCR-40 (FR-70~73). v1.11 FR-190/191: a study calendar and the top-3 podium. */
 class ProgressViewModel(private val stats: GetProgressStats, private val startSession: StartSession) : ViewModel() {
     private val _state = MutableStateFlow<ProgressStats?>(null)
     val state: StateFlow<ProgressStats?> = _state.asStateFlow()
     private val effects = Channel<ProgressEffect>(Channel.BUFFERED)
     val effect = effects.receiveAsFlow()
     private var starting = false
+    private var month: YearMonth? = null
 
     fun refresh() {
-        viewModelScope.launch { _state.value = stats() }
+        viewModelScope.launch { _state.value = stats(month) }
     }
 
-    /** FR-72 topic row → that topic's session; FR-73 empty-state Start → a normal session. */
+    /** FR-190: ‹ › move one month; the calendar never goes past this month. */
+    fun showMonth(m: YearMonth) {
+        month = m
+        refresh()
+    }
+
+    /** FR-73 empty-state Start → a normal session. */
     fun start(topic: Category?) {
         if (starting) return
         starting = true
@@ -112,7 +134,7 @@ class ProgressViewModel(private val stats: GetProgressStats, private val startSe
 }
 
 @Composable
-fun ProgressRoute(onOpenSession: () -> Unit) {
+fun ProgressRoute(onOpenSign: (SignId) -> Unit = {}, onOpenSession: () -> Unit) {
     val c = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = viewModelFactory { initializer { ProgressViewModel(c.progressStats, c.startSession) } })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -128,31 +150,35 @@ fun ProgressRoute(onOpenSession: () -> Unit) {
             }
         }
     }
-    val covers = remember(c) { c.content.signs().groupBy { it.category }.mapValues { it.value.first() } }
-    state?.let { ProgressScreen(it, covers, vm::start) }
+    val signs = remember(c) { c.content.signs().associateBy { it.id } }
+    state?.let { ProgressScreen(it, signs, { vm.start(null) }, vm::showMonth, onOpenSign) }
 }
 
 @Composable
-fun ProgressScreen(s: ProgressStats, covers: Map<Category, Sign>, onStart: (Category?) -> Unit) {
+fun ProgressScreen(
+    s: ProgressStats,
+    signs: Map<SignId, Sign>,
+    onStart: () -> Unit,
+    onMonth: (YearMonth) -> Unit = {},
+    onOpenSign: (SignId) -> Unit = {},
+) {
     Column(Modifier.fillMaxSize().testTag("progress:content")) {
         TopBar(stringResource(R.string.progress_title))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile(Icons.Rounded.LocalFireDepartment, Palette.amber, s.streak, stringResource(R.string.stat_streak), Modifier.weight(1f))
-                StatTile(Icons.Rounded.Visibility, Palette.brand, s.studied, stringResource(R.string.stat_studied), Modifier.weight(1f))
-                StatTile(Icons.Rounded.Verified, Palette.known, s.mastered, stringResource(R.string.stat_mastered), Modifier.weight(1f))
-            }
+            CalendarCard(s, onMonth, Modifier.padding(horizontal = 16.dp))
             if (s.isEmpty) {
                 EmptyState("📈", stringResource(R.string.progress_empty_title), stringResource(R.string.progress_empty_body)) {
-                    PopButton(stringResource(R.string.progress_start), { onStart(null) })
+                    PopButton(stringResource(R.string.progress_start), onStart)
                 }
             } else {
-                Section(stringResource(R.string.progress_week))
-                WeekBars(s.week)
-                Section(stringResource(R.string.progress_byTopic))
-                s.topics.forEach { t -> TopicRow(t, covers[t.category], { onStart(t.category) }) }
+                Section(stringResource(R.string.progress_podium))
+                Text(
+                    stringResource(R.string.progress_podiumSub), style = MaterialTheme.typography.bodyMedium, color = Palette.textSub,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                )
+                Podium(s.podium, signs, onOpenSign)
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(24.dp))
         }
     }
 }
@@ -161,109 +187,141 @@ fun ProgressScreen(s: ProgressStats, covers: Map<Category, Sign>, onStart: (Cate
 private fun Section(title: String) = Text(
     title,
     style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
-    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 12.dp).semantics { heading() },
+    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 4.dp).semantics { heading() },
 )
 
-/** FR-71: 7 bars, today highlighted; a tap shows "n cards" for 1.5 s. */
+private fun Lang.locale(): Locale = when (this) {
+    Lang.JA -> Locale.JAPANESE
+    Lang.ZH -> Locale.SIMPLIFIED_CHINESE
+    else -> Locale.ENGLISH
+}
+
+/** Month title in the reader's language: "October 2026", "2026年10月". */
+fun monthTitle(m: YearMonth, lang: Lang): String =
+    if (lang == Lang.EN) m.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)) else "${m.year}年${m.monthValue}月"
+
+/** Weekday headers, Monday first, as short words ("Mon", "月", "周一") — single letters read as a puzzle. */
+fun weekdayHeaders(lang: Lang): List<String> =
+    DayOfWeek.entries.map { it.getDisplayName(TextStyle.SHORT, lang.locale()) }
+
+/** FR-190: Duolingo-style month — studied days filled, today ringed, streak and days studied on top. */
 @Composable
-private fun WeekBars(week: List<DayBar>) {
-    val initials = stringResource(R.string.week_initials).codePoints().toArray().map { String(Character.toChars(it)) }
-    var tip by remember { mutableStateOf<Int?>(null) }
-    var tipId by remember { mutableStateOf(0) }
-    LaunchedEffect(tipId) {
-        if (tip != null) {
-            delay(TIP_MS)
-            tip = null
-        }
-    }
+private fun CalendarCard(s: ProgressStats, onMonth: (YearMonth) -> Unit, modifier: Modifier) {
+    val lang = currentLang()
+    val m = s.month
     val shape = RoundedCornerShape(20.dp)
-    Row(
-        Modifier
-            .padding(horizontal = 16.dp)
-            .fillMaxWidth()
-            .popShadow(Dimens.popSm, 20.dp)
-            .background(Palette.surface, shape)
-            .border(1.dp, Palette.outline, shape)
-            .padding(16.dp)
-            .height(130.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        week.forEachIndexed { i, d ->
-            val label = initials.getOrElse((d.date.dayOfWeek.value - 1)) { "" }
-            val cards = pluralStringResource(R.plurals.progress_cards, d.count, d.count)
-            Column(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .testTag("bar:$i")
-                    .semantics(mergeDescendants = true) { contentDescription = "$label, $cards" }
-                    .clickable(role = Role.Button) { tip = i; tipId++ },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom),
-            ) {
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-                    val barShape = RoundedCornerShape(8.dp)
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 6.dp) // empty days still show a stub (HTML min-height: 6px)
-                            .fillMaxHeight(d.height.coerceIn(0f, 1f))
-                            .then(
-                                if (d.isToday) {
-                                    Modifier.background(Brush.verticalGradient(listOf(Palette.known, Palette.brand)), barShape).border(1.dp, Palette.outline, barShape)
-                                } else {
-                                    Modifier.background(Palette.line, barShape)
-                                },
-                            ),
-                    )
-                    if (tip == i) {
-                        Text(
-                            cards,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                            color = Palette.bg,
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier.align(Alignment.TopCenter).testTag("bar:tip").background(Palette.text, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-                        )
-                    }
-                }
-                Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp), color = Palette.textSub)
+    Column(modifier.fillMaxWidth().testTag("progress:calendar").background(Palette.bg2, shape).padding(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.progress_calendar), style = MaterialTheme.typography.labelLarge, color = Palette.textSub)
+                Text(monthTitle(m.month, lang), style = MaterialTheme.typography.titleLarge, color = Palette.ink, modifier = Modifier.testTag("cal:title"))
+            }
+            MonthArrow(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.progress_prevMonth), m.hasPrev, "cal:prev") { onMonth(m.month.minusMonths(1)) }
+            MonthArrow(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.progress_nextMonth), m.hasNext, "cal:next") { onMonth(m.month.plusMonths(1)) }
+        }
+        Row(Modifier.padding(top = 10.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill(stringResource(R.string.progress_streakLine, s.streak), Palette.amberSoft, "cal:streak")
+            Pill(pluralStringResource(R.plurals.progress_days, m.studiedDays, m.studiedDays), Palette.surface, "cal:days")
+        }
+        Row(Modifier.fillMaxWidth()) {
+            weekdayHeaders(lang).forEach { d ->
+                Text(d, style = MaterialTheme.typography.labelMedium, color = Palette.textSub, textAlign = TextAlign.Center, maxLines = 1, modifier = Modifier.weight(1f).testTag("cal:wd"))
+            }
+        }
+        val cells: List<CalendarDay?> = List(m.leadingBlanks) { null } + m.days
+        cells.chunked(7).forEach { week ->
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                week.forEach { d -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { if (d != null) DayCell(d, lang) } }
+                repeat(7 - week.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
 
-const val TIP_MS = 1_500L
-
-/** FR-72: topic icon, name, studied/total, two-colour bar (mastered mint + learning cyan). Tap → topic session. */
 @Composable
-private fun TopicRow(t: TopicProgress, cover: Sign?, onClick: () -> Unit) {
-    val name = categoryLabel(t.category)
-    Row(
+private fun Pill(text: String, bg: androidx.compose.ui.graphics.Color, tag: String) = Text(
+    text, style = MaterialTheme.typography.labelLarge, color = Palette.ink,
+    modifier = Modifier.testTag(tag).background(bg, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
+)
+
+@Composable
+private fun MonthArrow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean, tag: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape).testTag(tag)
+            .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, null, tint = if (enabled) Palette.ink else Palette.line, modifier = Modifier.size(26.dp)) }
+}
+
+@Composable
+private fun DayCell(d: CalendarDay, lang: Lang) {
+    val circle = androidx.compose.foundation.shape.CircleShape
+    val state = when {
+        d.studied -> "studied"
+        d.isToday -> "today"
+        d.isFuture -> "future"
+        else -> "none"
+    }
+    val desc = d.date.format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(lang.locale())) +
+        if (d.count > 0) ", " + pluralStringResource(R.plurals.progress_cards, d.count, d.count) else ""
+    Box(
         Modifier
-            .fillMaxWidth()
-            .testTag("topic:${t.category.key}")
-            .semantics(mergeDescendants = true) {}
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .size(36.dp)
+            .testTag("cal:${d.date.dayOfMonth}:$state")
+            .semantics { contentDescription = desc }
+            // studied = streak orange (full when a session was finished, soft when only some cards were answered); today = ink ring
+            .then(if (d.studied) Modifier.background(if (d.done) Palette.amber else Palette.amberSoft, circle) else Modifier)
+            .then(if (d.isToday) Modifier.border(2.dp, Palette.ink, circle) else Modifier),
+        contentAlignment = Alignment.Center,
     ) {
-        // v1.10.2: the topic icon on a soft circle instead of a busy street photo
-        Box(Modifier.size(44.dp).background(Palette.bg2, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
-            Text(t.category.emoji, style = MaterialTheme.typography.titleMedium)
-        }
-        Column(Modifier.weight(1f)) {
-            Row {
-                Text(name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1)
-                Text("${t.mastered + t.learning}/${t.total}", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Palette.textSub)
-            }
-            val barShape = RoundedCornerShape(6.dp)
-            Row(Modifier.padding(top = 8.dp).fillMaxWidth().height(12.dp).clip(barShape).background(Palette.line).border(1.dp, Palette.outline, barShape)) {
-                if (t.mastered > 0) Box(Modifier.fillMaxHeight().weight(t.masteredFraction).background(Palette.known))
-                if (t.learning > 0) Box(Modifier.fillMaxHeight().weight(t.learningFraction).background(Palette.brand))
-                val rest = 1f - t.masteredFraction - t.learningFraction
-                if (rest > 0f) Spacer(Modifier.weight(rest))
+        Text(
+            "${d.date.dayOfMonth}",
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (d.studied || d.isToday) FontWeight.Bold else FontWeight.Normal),
+            color = if (d.isFuture) Palette.textSub.copy(alpha = 0.5f) else Palette.ink,
+        )
+    }
+}
+
+private val GOLD = androidx.compose.ui.graphics.Color(0xFFF6C744)
+private val SILVER = androidx.compose.ui.graphics.Color(0xFFC9D1DA)
+private val BRONZE = androidx.compose.ui.graphics.Color(0xFFE0A774)
+
+/** FR-191: 2nd · 1st · 3rd on steps of different heights, like a winners' podium. */
+@Composable
+private fun Podium(top: List<PodiumEntry>, signs: Map<SignId, Sign>, onOpen: (SignId) -> Unit) {
+    if (top.isEmpty()) {
+        Text(
+            stringResource(R.string.progress_podiumEmpty), style = MaterialTheme.typography.bodyLarge, color = Palette.textSub,
+            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(24.dp).testTag("podium:empty"),
+        )
+        return
+    }
+    val places = listOf(1, 0, 2) // left: 2nd, middle: 1st, right: 3rd
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("podium"), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        places.forEach { i ->
+            val e = top.getOrNull(i)
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (e != null) {
+                    val sign = signs[e.id]
+                    val label = sign?.hangul.orEmpty() + ", " + stringResource(R.string.progress_timesRight, e.known)
+                    if (i == 0) Text("👑", fontSize = 24.sp)
+                    Box(
+                        Modifier.size(if (i == 0) 72.dp else 60.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                            .border(3.dp, listOf(GOLD, SILVER, BRONZE)[i], androidx.compose.foundation.shape.CircleShape)
+                            .background(Palette.bg2)
+                            .clickable(role = Role.Button) { onOpen(e.id) }
+                            .semantics { contentDescription = label }
+                            .testTag("podium:${i + 1}:${e.id.value}"),
+                    ) { sign?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) } }
+                    Text(sign?.hangul.orEmpty(), style = MaterialTheme.typography.titleMedium, color = Palette.ink, maxLines = 1, modifier = Modifier.padding(top = 6.dp))
+                    Text(stringResource(R.string.progress_timesRight, e.known), style = MaterialTheme.typography.labelMedium, color = Palette.textSub, maxLines = 1)
+                }
+                Box(
+                    Modifier.padding(top = 8.dp).fillMaxWidth().height(listOf(96.dp, 68.dp, 48.dp)[i])
+                        .background(listOf(GOLD, SILVER, BRONZE)[i], RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)),
+                    contentAlignment = Alignment.TopCenter,
+                ) { Text("${i + 1}", style = MaterialTheme.typography.headlineSmall, color = Palette.ink, modifier = Modifier.padding(top = 8.dp)) }
             }
         }
     }

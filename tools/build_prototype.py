@@ -51,12 +51,58 @@ def build(bundle: bool) -> str:
     return html
 
 
+WEBAPP_HEAD = """<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sign Swipe">
+<meta name="theme-color" content="#FFFFFF">
+"""
+
+WEBAPP_CSS = """
+/* v1.10.2 web app (iPhone / any phone browser): the app fills the screen — no prototype panel, no fake status bar */
+body.webapp{background:#fff;overflow:hidden}
+body.webapp .layout{padding:0;display:block;height:100dvh}
+body.webapp .panel,body.webapp .panel-fab,body.webapp .scr-id,body.webapp .statusbar{display:none!important}
+body.webapp .stage{height:100dvh;display:block}
+body.webapp .phone-wrap{transform:none!important;margin:0!important;width:100%;height:100%}
+body.webapp .phone{width:100%;height:100%;max-width:520px;margin:0 auto;border-radius:0;box-shadow:none}
+body.webapp .tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(64px + env(safe-area-inset-bottom))}
+"""
+
+WEBAPP_JS = """
+/* v1.10.2 web app: keep learning on this phone (progress, settings, saved signs). Storage can be off (private mode) -> app still works. */
+(function(){document.body.classList.add('webapp');const KEY='signswipe.v1';
+  try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);const f=freshState();S=Object.assign(f,o,{settings:Object.assign(f.settings,o.settings||{}),scan:f.scan,screen:o.onboardingDone?'home':'splash'})}}catch(e){}
+  const save=()=>{try{const {scan,...keep}=S;localStorage.setItem(KEY,JSON.stringify(keep))}catch(e){}};
+  const r0=render;render=function(){const out=r0.apply(this,arguments);save();return out};
+  addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+  if(innerWidth>760)fit=function(){};
+  render();setLang(S.settings.lang);})();
+"""
+
+
+def webapp(html: str, icon: str | None) -> str:
+    head = WEBAPP_HEAD + (f'<link rel="apple-touch-icon" href="{icon}">\n<link rel="icon" href="{icon}">\n' if icon else "")
+    html = html.replace("<title>", head + "<title>", 1)
+    html = html.replace("</style>", WEBAPP_CSS + "</style>", 1)
+    i = html.rindex("</script>")
+    return html[:i] + WEBAPP_JS + html[i:]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bundle", help="write a self-contained copy to this path")
+    ap.add_argument("--webapp", action="store_true", help="with --bundle: full-screen web app for iPhone/any browser (no prototype panel)")
+    ap.add_argument("--icon", help="PNG used as the home-screen icon (web app)")
     a = ap.parse_args()
     if a.bundle:
-        Path(a.bundle).write_text(build(True), encoding="utf-8")
+        html = build(True)
+        if a.webapp:
+            icon = None
+            if a.icon:
+                icon = "data:image/png;base64," + base64.b64encode(Path(a.icon).read_bytes()).decode()
+            html = webapp(html, icon)
+        Path(a.bundle).write_text(html, encoding="utf-8")
         print("bundle ->", a.bundle)
     else:
         out = ROOT / "design" / "prototype.html"

@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -122,7 +123,7 @@ fun CategoriesScreen(
             }
             items(Category.entries) { cat ->
                 val on = cat in chosen
-                CategoryTile(cat, signs.firstOrNull { it.category == cat }, on) {
+                CategoryTile(cat, signs.firstOrNull { it.category == cat }, on, count = signs.count { it.category == cat }) {
                     selected = if (on) selected - cat.key else selected + cat.key
                 }
             }
@@ -134,42 +135,43 @@ fun CategoriesScreen(
     }
 }
 
-/** Photo tile with topic name and a check circle (HTML `.ctile`). */
+/**
+ * Topic tile (HTML `.ctile`). v1.10.2: no photo — a busy street photo per topic was hard to read at a glance.
+ * A calm card instead: the topic icon in a white circle, the name, how many signs it has, and a check when chosen.
+ */
 @Composable
-fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier: Modifier = Modifier, selectable: Boolean = true, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Box(
+fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier: Modifier = Modifier, selectable: Boolean = true, count: Int? = null, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
         modifier
             .fillMaxWidth()
-            .height(96.dp)
-            .popShadow(Dimens.popMd, 18.dp)
+            .height(72.dp)
             .clip(shape)
-            .border(1.dp, Palette.outline, shape)
+            .background(if (selectable && selected) Palette.brandSoft else Palette.bg2, shape)
+            .then(if (selectable && selected) Modifier.border(2.dp, Palette.brand, shape) else Modifier)
             .testTag("tile:${category.key}")
             .then(
                 if (selectable) Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.clickable(role = Role.Button, onClick = onClick),
-            ),
+            )
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (sample != null) AssetImage(sample.image, null, Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.2f to Color.Transparent, 1f to Color(0xB3000000))))
-        if (selected) Box(Modifier.fillMaxSize().padding(4.dp).border(3.dp, Palette.brand, RoundedCornerShape(14.dp)))
-        Text(
-            "${category.emoji} ${categoryLabel(category)}",
-            style = MaterialTheme.typography.titleSmall,
-            color = Color.White,
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 10.dp),
-        )
-        // v1.2.2: the check circle only appears where tiles are chosen (onboarding, topic settings), not on home.
-        if (selectable) Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .padding(8.dp)
-                .size(28.dp)
-                .background(if (selected) Palette.brand else Color.White.copy(alpha = 0.85f), CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (selected) Icon(Icons.Rounded.Check, null, tint = Palette.onBrand, modifier = Modifier.size(20.dp))
+        // The icon circle turns into the check when chosen, so the name keeps the full width on narrow phones.
+        val chosen = selectable && selected
+        Box(Modifier.size(40.dp).background(if (chosen) Palette.brand else Palette.surface, CircleShape), contentAlignment = Alignment.Center) {
+            if (chosen) Icon(Icons.Rounded.Check, null, tint = Palette.onBrand, modifier = Modifier.size(22.dp))
+            else Text(category.emoji, style = MaterialTheme.typography.titleMedium)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(categoryLabel(category), style = MaterialTheme.typography.titleSmall, color = Palette.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if (count != null) {
+                Text(
+                    androidx.compose.ui.res.pluralStringResource(R.plurals.progress_cards, count, count),
+                    style = MaterialTheme.typography.bodySmall, color = Palette.textSub, maxLines = 1,
+                )
+            }
         }
     }
 }

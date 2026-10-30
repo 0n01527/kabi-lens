@@ -42,6 +42,7 @@ fun TopicsRoute(onBack: () -> Unit, vm: SettingsViewModel = settingsViewModel())
     LaunchedEffect(Unit) { vm.load() }
     LaunchedEffect(vm) { vm.effect.collect { if (it is SettingsEffect.Toast) toast.show(it.text.asString(context.resources)) } }
     val samples = remember(c) { c.content.signs().groupBy { it.category }.mapValues { it.value.first() } }
+    val counts = remember(c) { c.content.signs().groupingBy { it.category }.eachCount() }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:topics")) {
         BackBar(stringResource(R.string.setcats_title), stringResource(R.string.common_back), onBack)
         val topics = state?.settings?.topics ?: return@Column
@@ -55,7 +56,7 @@ fun TopicsRoute(onBack: () -> Unit, vm: SettingsViewModel = settingsViewModel())
                 Text(stringResource(R.string.setcats_body), style = MaterialTheme.typography.bodyLarge, color = Palette.textSub, modifier = Modifier.padding(bottom = 6.dp))
             }
             items(Category.entries) { cat ->
-                CategoryTile(cat, samples[cat], topics.isEmpty() || cat in topics) { vm.toggleTopic(cat) }
+                CategoryTile(cat, samples[cat], topics.isEmpty() || cat in topics, count = counts[cat]) { vm.toggleTopic(cat) }
             }
         }
     }

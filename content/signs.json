@@ -5413,37 +5413,37 @@
   },
   {
     "id": "s141",
-    "text": "분식집",
-    "romanization": "bunsikjip",
-    "pronunciation": "[분식찝]",
+    "text": "나도먹고 너도먹고",
+    "romanization": "nado meokgo neodo meokgo",
+    "pronunciation": "[나도먹꼬 너도먹꼬]",
     "category": "food",
-    "difficulty": 2,
+    "difficulty": 3,
     "is_loanword": false,
     "image": "signs/s141.webp",
     "target_box": [
-      0.2867,
-      0.3,
-      0.4267,
-      0.11
+      0.09,
+      0.1,
+      0.82,
+      0.1
     ],
     "l10n": {
       "en": {
-        "reading": "bunsikjip",
-        "meaning": "Snack bar",
-        "description": "Cheap snack shop for tteokbokki, gimbap, fried bits (튀김) and fish cakes. You'll find one near every school.",
-        "tip": "분식 = flour food (粉食), 집 = house/shop. After ㄱ, 집 sounds tense: [찝]."
+        "reading": "nado meokgo neodo meokgo",
+        "meaning": "I eat, you eat too (snack bar name)",
+        "description": "A playful snack-bar name: “I eat it, and you eat it too.” Under the awning you can read 빨간오뎅 (spicy fish cake), 오뎅, 와플 and 호떡 — a classic 분식집 (snack bar).",
+        "tip": "먹고 = eat and… (먹다 + 고), 도 = too. After ㄱ, 고 sounds tense: [먹꼬]."
       },
       "ja": {
-        "reading": "プンシクチプ",
-        "meaning": "軽食屋",
-        "description": "トッポッキやキンパ、天ぷら、おでんが安く食べられる店。学校の近くには必ずあります。",
-        "tip": "분식=粉食、집=家・店。「〇〇집」は「〇〇屋」という意味です。"
+        "reading": "ナド モッコ ノド モッコ",
+        "meaning": "私も食べて君も食べて（軽食屋の店名）",
+        "description": "「私も食べるし、君も食べる」という遊び心のある店名。下には빨간오뎅（辛いおでん）、오뎅、와플、호떡。典型的な분식집（軽食屋）です。",
+        "tip": "먹고＝食べて（먹다＋고）、도＝〜も。ㄱの後の고は濃音で[먹꼬]。"
       },
       "zh": {
-        "reading": "bunsikjip",
-        "meaning": "小吃店",
-        "description": "卖炒年糕、紫菜包饭、炸物（튀김）和鱼糕的平价小店，学校附近一定有。",
-        "tip": "분식＝粉食（面食小吃），집＝店。ㄱ后的집读紧音[찝]。"
+        "reading": "nado meokgo neodo meokgo",
+        "meaning": "我也吃你也吃（小吃店名）",
+        "description": "俏皮的店名：“我也吃，你也吃”。遮阳棚下写着빨간오뎅（辣鱼糕）、오뎅、와플、호떡，是典型的분식집（小吃店）。",
+        "tip": "먹고＝吃了…（먹다＋고），도＝也。ㄱ后的고读紧音[먹꼬]。"
       }
     },
     "image_credit": {
@@ -5452,7 +5452,7 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754458",
-      "modified": "cropped; Korean sign \"분식집\" added by Sign Swipe"
+      "modified": "cropped"
     }
   },
   {

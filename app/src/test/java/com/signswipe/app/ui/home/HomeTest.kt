@@ -81,7 +81,7 @@ class HomeTest {
     @Test fun `topic tile starts a topic session`() {
         var action: HomeAction? = null
         show(summary(HeroMode.Start(10, 0, 10, 3))) { action = it }
-        compose.onNodeWithText("💊 Health").performScrollTo().performClick()
+        compose.onNodeWithTag("tile:health").performScrollTo().performClick()
         assertEquals(HomeAction.Topic(Category.HEALTH), action)
     }
 
@@ -108,12 +108,12 @@ class HomeTest {
         compose.onNodeWithTag("course:busan").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         assertEquals(HomeAction.Course(busan), action)
         compose.onNodeWithText("${busan.signIds.size} signs you will see").assertExists()
-        compose.onNodeWithText("17.2% of visitors").assertExists()
+        compose.onNodeWithText("Busan · 17.2% of visitors").assertExists()
         compose.onNodeWithTag("course:seoul:rank", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("home:coursesSource").performScrollTo().assertExists()
         compose.onNodeWithText("Top 10 spots visitors loved").performScrollTo().assertExists()
-        compose.onNodeWithText("17.7% loved it most").assertExists()
-        compose.onNodeWithText("Busan").assertExists() // place names in English, Hangul only on the signs
+        compose.onNodeWithText("Myeongdong · 17.7% loved it most").assertExists()
+        compose.onNodeWithText("Busan ·", substring = true).assertExists() // place names in English, Hangul only on the signs
     }
 
     @Test fun `FR-131 view model starts a course session in the course's own order`() = runTest {

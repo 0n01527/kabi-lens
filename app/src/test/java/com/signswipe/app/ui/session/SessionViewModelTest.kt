@@ -54,15 +54,19 @@ class SessionViewModelTest {
         assertTrue(vm.state.value!!.canUndo)
     }
 
-    @Test fun `not yet opens the sheet and the deck already shows the next card`() = runTest {
+    @Test fun `v1_10_2 not yet keeps the missed card under its sheet, the next card comes when the sheet closes`() = runTest {
         started()
+        val first = app.sessionRepo.value!!.queue[0].id
         val second = app.sessionRepo.value!!.queue[1].id
         vm.onAction(SessionAction.Swiped(Answer.UNKNOWN)); idle()
         assertIs<SessionEffect.OpenSheet>(vm.effect.first())
-        assertEquals(second, vm.state.value!!.top.sign.id)
+        // the deck must not show the next sign's photo (and its READ THIS box) above the answer for the missed one
+        assertEquals(first, vm.state.value!!.top.sign.id)
+        assertEquals(first, vm.sheet.value!!.sign.id)
         vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle() // ignored while the sheet is open
         assertEquals(1, app.sessionRepo.value!!.index)
         vm.onAction(SessionAction.SheetClosed); idle()
+        assertEquals(second, vm.state.value!!.top.sign.id)
         vm.onAction(SessionAction.Swiped(Answer.KNOWN)); idle()
         assertEquals(2, app.sessionRepo.value!!.index)
     }

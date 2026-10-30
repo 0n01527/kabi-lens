@@ -1,5 +1,7 @@
 package com.signswipe.app.adapter.content
 
+import com.signswipe.core.domain.model.AgeGroup
+import com.signswipe.core.domain.model.AgeProfile
 import com.signswipe.core.domain.model.Box
 import com.signswipe.core.domain.model.Category
 import com.signswipe.core.domain.model.Course
@@ -54,6 +56,26 @@ internal object ContentMapper {
             runCatching {
                 Course(dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description, v.place) }, dto.rank, dto.visitShare, CourseKind.fromKey(dto.kind))
             }.getOrElse { throw ContentFormatException("course '${dto.id}': ${it.message}", it) }
+        }
+    }
+
+    /** v1.9 FR-170: every focus sign and course must exist, so a typo never silently drops a recommendation. */
+    fun parseAgeProfiles(text: String, signs: List<Sign>, courses: List<Course>): Map<AgeGroup, AgeProfile> {
+        val knownSigns = signs.map { it.id }.toSet()
+        val knownCourses = courses.map { it.id }.toSet()
+        val dtos = runCatching { json.decodeFromString<List<AgeProfileDto>>(text) }
+            .getOrElse { throw ContentFormatException("age_profiles.json is not valid", it) }
+        return dtos.associate { dto ->
+            val group = AgeGroup.fromKey(dto.group)
+            if (group == AgeGroup.UNSET) throw ContentFormatException("age profile '${dto.group}': unknown age range")
+            val focus = dto.focus.map(::SignId)
+            val badSigns = focus.filterNot { it in knownSigns }
+            val badCourses = dto.courses.filterNot { it in knownCourses }
+            if (badSigns.isNotEmpty() || badCourses.isNotEmpty()) {
+                throw ContentFormatException("age profile '${dto.group}': unknown signs ${badSigns.map { it.value }} / courses $badCourses")
+            }
+            group to runCatching { AgeProfile(group, focus, dto.courses, dto.sessionSize, dto.rate) }
+                .getOrElse { throw ContentFormatException("age profile '${dto.group}': ${it.message}", it) }
         }
     }
 

@@ -1,11 +1,11 @@
-# Sign Swipe — Android 구현 설계서 v1.2
+# Sign Swipe — Android 구현 설계서 v1.10
 
 | 항목 | 내용 |
 |---|---|
-| 입력 문서 | `docs/PRD_SRS.md` v1.2, `design/prototype.html` v1.2 (화면·동작 최우선 기준) |
+| 입력 문서 | `docs/PRD_SRS.md` v1.10, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
 | 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
 | 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
-| 다국어 | 영어(기본), 일본어. 이후 언어는 데이터만 추가 (§6) |
+| 다국어 | 영어(기본), 일본어, 중국어 간체(v1.4). 이후 언어는 데이터만 추가 (§6) |
 | 후속 문서 | `docs/IMPLEMENTATION_PLAN.md` (Phase 단위 계획) |
 
 ---

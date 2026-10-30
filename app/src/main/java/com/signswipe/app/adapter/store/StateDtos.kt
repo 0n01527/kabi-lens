@@ -77,3 +77,14 @@ internal data class SessionDto(
 
 @Serializable
 internal data class AppFlagsDto(val onboardingDone: Boolean = false, val ttsWarned: Boolean = false)
+
+/** v1.10 FR-181: today's AI request count and cached answers (state/ai.json — not backed up). */
+@Serializable
+internal data class AiUsageDto(
+    val day: String? = null,
+    val used: Int = 0,
+    val cache: Map<String, AiReadingDto> = emptyMap(),
+)
+
+@Serializable
+internal data class AiReadingDto(val hangul: String, val romanization: String = "", val meaning: String = "", val explanation: String = "")

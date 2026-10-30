@@ -98,7 +98,7 @@ fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel())
         if (needs) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.change(SettingsChange.Reminder(true))
     }
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "1.0.0" }
-    state?.let { SettingsScreen(it, c.content.languages(), version, vm::change, reminderOn, vm::resetProgress, nav) }
+    state?.let { SettingsScreen(it, c.content.languages(), version, vm::change, reminderOn, vm::resetProgress, nav) { AiSettingsSection() } }
 }
 
 private enum class Picker { LANG, SIZE, VOICE, RATE, TIME, AGE }
@@ -113,6 +113,7 @@ fun SettingsScreen(
     onReminderOn: () -> Unit,
     onReset: () -> Unit,
     nav: SettingsNav,
+    ai: @Composable () -> Unit = {},
 ) {
     val st = s.settings
     var picker by rememberSaveable { mutableStateOf<Picker?>(null) }
@@ -164,6 +165,7 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(stringResource(R.string.settings_rate), onClick = { picker = Picker.RATE }) { chevron("${rateText(st.rate)}x") }
             }
+            ai() // v1.10 FR-182: AI sign reading (key + today's count)
             Header(stringResource(R.string.settings_reminder))
             Group {
                 SettingRow(stringResource(R.string.settings_dailyReminder), toggle = st.reminder, onClick = {

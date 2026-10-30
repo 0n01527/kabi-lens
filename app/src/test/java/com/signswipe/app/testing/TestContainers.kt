@@ -34,12 +34,31 @@ class TestContainer(onboardingDone: Boolean = true, splashMillis: Long = 1_000) 
     var ocrLines: List<String> = emptyList()
     var ocrFails = false
     val textReader = com.signswipe.app.adapter.ocr.TextReader { _, _ -> if (ocrFails) error("ocr failed") else ocrLines }
+    // v1.10 AI fakes: no real key store (Robolectric has no Android Keystore) and no network.
+    val aiKeys = FakeAiKeys()
+    val aiUsage = FakeAiUsage()
+    var aiResult: com.signswipe.core.domain.scan.ExplainResult = com.signswipe.core.domain.scan.ExplainResult.NoKorean
+    var aiCalls = 0
     val container = AppContainer(
         ApplicationProvider.getApplicationContext<Context>(),
         Overrides(
             clock = clock, random = IdentityShuffle, settings = settings, progress = progress, stats = stats, session = session,
             flags = flags, appLocale = locale, reminders = reminders, splashMillis = splashMillis, feedback = feedback,
             voices = voices, clips = clips, tts = tts, textReader = textReader,
+            explainer = { _, _, _ -> aiCalls++; aiResult }, aiKeys = aiKeys, aiUsage = aiUsage,
         ),
     )
+}
+
+class FakeAiKeys : com.signswipe.core.port.AiKeyStore {
+    var key: String? = null
+    override fun get() = key
+    override fun set(key: String) { this.key = key }
+    override fun clear() { key = null }
+}
+
+class FakeAiUsage : com.signswipe.core.port.AiUsageRepository {
+    var usage = com.signswipe.core.domain.scan.AiUsage()
+    override suspend fun load() = usage
+    override suspend fun save(usage: com.signswipe.core.domain.scan.AiUsage) { this.usage = usage }
 }

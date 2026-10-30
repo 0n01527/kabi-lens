@@ -107,9 +107,15 @@ import com.signswipe.core.domain.scan.ScanOutcome
 fun ScanRoute(onBack: () -> Unit, onOpenSign: (SignId) -> Unit) {
     val c = LocalAppContainer.current
     val vm: ScanViewModel = viewModel(factory = viewModelFactory {
-        initializer { ScanViewModel(c.textReader, c.matchScan) { scope -> Speaker(c.pronounce, c.voices, c.updateSettings, scope) } }
+        initializer {
+            ScanViewModel(
+                c.textReader, c.matchScan, { scope -> Speaker(c.pronounce, c.voices, c.updateSettings, scope) },
+                c.explainWithAi, c.aiStatus, { c.settings.current().lang },
+            )
+        }
     })
     val state by vm.state.collectAsStateWithLifecycle()
+    val ai by vm.ai.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val toast = LocalToast.current
     var ttsDialog by rememberSaveable { mutableStateOf(false) }
@@ -153,6 +159,8 @@ fun ScanRoute(onBack: () -> Unit, onOpenSign: (SignId) -> Unit) {
         onAgain = vm::again,
         onOpenSign = onOpenSign,
         onSay = { vm.say(it) },
+        ai = ai,
+        onAskAi = vm::askAi,
         preview = { m -> CameraPreview(capture, m) },
     )
     if (ttsDialog) TtsMissingDialog(onDismiss = { ttsDialog = false })
@@ -195,12 +203,14 @@ fun ScanScreen(
     onAgain: () -> Unit,
     onOpenSign: (SignId) -> Unit,
     onSay: (String) -> Unit,
+    ai: AiUi = AiUi.Hidden,
+    onAskAi: () -> Unit = {},
     preview: @Composable (Modifier) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:scan")) {
         BackBar(stringResource(R.string.scan_title), stringResource(R.string.common_back), onBack)
         when (state) {
-            is ScanUi.Done -> ResultPanel(state.outcome, onAgain, onOpenSign, onSay, Modifier.weight(1f))
+            is ScanUi.Done -> ResultPanel(state.outcome, onAgain, onOpenSign, onSay, Modifier.weight(1f), ai, onAskAi)
             ScanUi.Failed -> Message(stringResource(R.string.scan_failed), onAgain, Modifier.weight(1f))
             else -> {
                 Viewfinder(cameraAllowed, state == ScanUi.Reading, onAllowCamera, preview, Modifier.weight(1f).padding(horizontal = 16.dp))
@@ -294,9 +304,15 @@ private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ResultPanel(outcome: ScanOutcome, onAgain: () -> Unit, onOpenSign: (SignId) -> Unit, onSay: (String) -> Unit, modifier: Modifier) {
+private fun ResultPanel(
+    outcome: ScanOutcome, onAgain: () -> Unit, onOpenSign: (SignId) -> Unit, onSay: (String) -> Unit, modifier: Modifier,
+    ai: AiUi = AiUi.Hidden, onAskAi: () -> Unit = {},
+) {
     if (outcome.nothingRead) {
-        Message(stringResource(R.string.scan_nothing), onAgain, modifier)
+        Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            Message(stringResource(R.string.scan_nothing), onAgain, Modifier)
+            AiCard(ai, onAskAi, onSay, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        }
         return
     }
     Column(modifier.fillMaxWidth()) {
@@ -319,6 +335,7 @@ private fun ResultPanel(outcome: ScanOutcome, onAgain: () -> Unit, onOpenSign: (
                 SyllableBreakdown(outcome.hangul, Modifier.padding(top = 12.dp).testTag("scan:syllables")) {
                     PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(outcome.hangul) }, modifier = Modifier.testTag("scan:listen"))
                 }
+                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp))
             }
         }
         Box(Modifier.padding(16.dp)) { PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again")) }
@@ -361,3 +378,85 @@ private fun Message(text: String, onAgain: () -> Unit, modifier: Modifier) {
         PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again"))
     }
 }
+
+/**
+ * v1.10 FR-180~182: "Not in Sign Swipe? Ask AI" — shown only when the free on-device match found nothing.
+ * The button says how many of today's 5 readings are left; the note says exactly what is sent where.
+ */
+@Composable
+fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modifier = Modifier) {
+    if (ai == AiUi.Hidden) return
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier.fillMaxWidth().background(Palette.brandSoft, shape).padding(16.dp).testTag("ai:card"),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(stringResource(R.string.ai_title), style = MaterialTheme.typography.titleSmall, color = Palette.ink)
+        when (ai) {
+            is AiUi.Ready -> AiAskOrWhy(ai.status, onAsk)
+            AiUi.Asking -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("ai:asking")) {
+                androidx.compose.material3.CircularProgressIndicator(color = Palette.brand, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                Text(stringResource(R.string.ai_asking), style = MaterialTheme.typography.bodyMedium, color = Palette.textBody)
+            }
+            is AiUi.Answered -> AiAnswerView(ai.answer, onAsk, onSay)
+            AiUi.Hidden -> Unit
+        }
+    }
+}
+
+@Composable
+private fun AiAskOrWhy(status: com.signswipe.core.application.AiStatus, onAsk: () -> Unit) {
+    when {
+        !status.hasKey -> AiNote(stringResource(R.string.ai_noKey), "ai:noKey")
+        status.remaining == 0 -> AiNote(stringResource(R.string.ai_limit), "ai:limit")
+        else -> {
+            PopButton(stringResource(R.string.ai_ask, status.remaining), onAsk, style = com.signswipe.app.ui.components.PopStyle.Cyan, modifier = Modifier.testTag("ai:ask"))
+            Text(stringResource(R.string.ai_note), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+        }
+    }
+}
+
+@Composable
+private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk: () -> Unit, onSay: (String) -> Unit) {
+    when (answer) {
+        is com.signswipe.core.application.AiAnswer.Read -> {
+            val r = answer.reading
+            Column(Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(16.dp)).padding(14.dp).testTag("ai:reading"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(r.hangul, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+                    PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(r.hangul) }, modifier = Modifier.testTag("ai:listen"))
+                }
+                if (r.romanization.isNotBlank()) Text(r.romanization, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub)
+                if (r.meaning.isNotBlank()) Text(r.meaning, style = MaterialTheme.typography.titleMedium)
+                if (r.explanation.isNotBlank()) Text(r.explanation, style = MaterialTheme.typography.bodyMedium, color = Palette.textBody)
+            }
+            Text(
+                if (answer.cached) stringResource(R.string.ai_cached) else stringResource(R.string.ai_left, answer.remaining),
+                style = MaterialTheme.typography.bodySmall, color = Palette.textSub, modifier = Modifier.testTag("ai:left"),
+            )
+        }
+        is com.signswipe.core.application.AiAnswer.NoKorean -> AiNote(stringResource(R.string.ai_noKorean) + " " + stringResource(R.string.ai_left, answer.remaining), "ai:noKorean")
+        com.signswipe.core.application.AiAnswer.NoKey -> AiNote(stringResource(R.string.ai_noKey), "ai:noKey")
+        com.signswipe.core.application.AiAnswer.LimitReached -> AiNote(stringResource(R.string.ai_limit), "ai:limit")
+        is com.signswipe.core.application.AiAnswer.Failed -> {
+            AiNote(
+                stringResource(
+                    when (answer.reason) {
+                        com.signswipe.core.domain.scan.ExplainResult.Reason.NETWORK -> R.string.ai_failNetwork
+                        com.signswipe.core.domain.scan.ExplainResult.Reason.KEY -> R.string.ai_failKey
+                        com.signswipe.core.domain.scan.ExplainResult.Reason.BUSY -> R.string.ai_failBusy
+                        com.signswipe.core.domain.scan.ExplainResult.Reason.BAD_ANSWER -> R.string.ai_failBad
+                    },
+                ),
+                "ai:failed",
+            )
+            if (answer.remaining > 0 && answer.reason != com.signswipe.core.domain.scan.ExplainResult.Reason.KEY) {
+                PopButton(stringResource(R.string.ai_ask, answer.remaining), onAsk, style = com.signswipe.app.ui.components.PopStyle.Ghost, modifier = Modifier.testTag("ai:retry"))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiNote(text: String, tag: String) =
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = Palette.textBody, modifier = Modifier.testTag(tag))

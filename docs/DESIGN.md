@@ -594,3 +594,10 @@ SessionRoute (ViewModel: SessionViewModel)
 - `QueueBuilder.build(..., focus)`: 새 카드만 focus 순서 우선, 복습은 그대로. `SettingsChange.Age`가 프로필 기본값 적용. `GetAgeRecommendation` → `HomeViewModel.forYou`.
 - UI: 온보딩 주제 화면 `AgePicker`(칩, 선택 안 해도 됨), 설정 "Age range" 선택 대화상자, 홈 `CourseRow(ranked = false, tag = "forYou")`.
 - 개인정보: 연령대 키만 `settings.json`에 저장(생년월일 없음, 전송 없음).
+
+## 부록: v1.10 설계 변경 (AI로 사진 읽기 · 하루 5회)
+- core/domain/scan `AiReading`, `ExplainResult`(Read·NoKorean·Failed[NETWORK·KEY·BUSY·BAD_ANSWER]), `AiUsage`, `AiQuota`(LIMIT 5, CACHE_MAX 50, 한글만 남긴 캐시 키).
+- 포트 `SignExplainer`, `AiKeyStore`, `AiUsageRepository`. 유스케이스 `ExplainWithAi`(키 없음 → 캐시 → 한도 → 호출 → 실제 응답만 차감), `GetAiStatus`, `UpdateAiKey`.
+- 어댑터 `GeminiSignExplainer`(HttpPost 주입 → 테스트에서 가짜 HTTP, 키는 x-goog-api-key 헤더, JSON 응답 강제), `UrlConnectionPost`(https만), `KeystoreAiKeyStore`(AndroidKeyStore AES-256-GCM), `JsonAiUsageRepository`(state/ai.json, 백업 제외).
+- UI: `ScanViewModel`이 매칭 실패 때만 사진을 메모리에 보관하고 `AiUi`(Hidden·Ready·Asking·Answered) 노출, `AiCard`, 설정 `AiSettingsSection`.
+- 매니페스트: INTERNET 추가, datatransport 서비스·리시버 제거, `networkSecurityConfig`(평문 금지·시스템 CA만).

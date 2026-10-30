@@ -49,3 +49,19 @@ class JsonAppFlagsRepository(private val store: JsonFileStore) : AppFlagsReposit
     override suspend fun load(): AppFlags = store.read("app", AppFlagsDto.serializer()) { AppFlagsDto() }.toDomain()
     override suspend fun save(flags: AppFlags) = store.write("app", AppFlagsDto.serializer(), flags.toDto())
 }
+
+/** v1.10 FR-181: AI usage for the day. A broken file just means "nothing used yet" (it only ever under-counts by a day). */
+class JsonAiUsageRepository(private val store: JsonFileStore) : com.signswipe.core.port.AiUsageRepository {
+    override suspend fun load(): com.signswipe.core.domain.scan.AiUsage = store.read("ai", AiUsageDto.serializer()) { AiUsageDto() }.let { d ->
+        com.signswipe.core.domain.scan.AiUsage(
+            day = d.day?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() },
+            used = d.used.coerceIn(0, com.signswipe.core.domain.scan.AiQuota.LIMIT),
+            cache = d.cache.mapValues { (_, r) -> com.signswipe.core.domain.scan.AiReading(r.hangul, r.romanization, r.meaning, r.explanation) },
+        )
+    }
+
+    override suspend fun save(usage: com.signswipe.core.domain.scan.AiUsage) = store.write(
+        "ai", AiUsageDto.serializer(),
+        AiUsageDto(usage.day?.toString(), usage.used, usage.cache.mapValues { (_, r) -> AiReadingDto(r.hangul, r.romanization, r.meaning, r.explanation) }),
+    )
+}

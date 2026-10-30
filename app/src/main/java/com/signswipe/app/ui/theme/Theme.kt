@@ -33,15 +33,17 @@ data class LangTheme(
     val jamoFill: Color,
 ) {
     companion object {
-        /** English / default — Seoul sky: pastel sky blue on a pale sky page. */
-        val SKY = LangTheme("sky", Color(0xFF8FD3F8), Color(0xFF1F78B4), Color(0xFFDDF1FD), Color(0xFFEEF8FE), Color(0xFFE3F2FC), Color(0x3389BFE0), Color(0xFF2B3D5C), Color(0xFFEAF6FE))
-        /** Japanese — sakura: soft cherry-blossom pink with a sumi-indigo outline. */
-        val SAKURA = LangTheme("sakura", Color(0xFFF6B7C9), Color(0xFFB0466A), Color(0xFFFDE8EF), Color(0xFFFFF6F9), Color(0xFFFBE9F0), Color(0x38E7A1B8), Color(0xFF3D3A5C), Color(0xFFFDEFF4))
-        /**
-         * Chinese — lantern: a soft coral red (lucky red, never alarm red) on warm ivory, lacquer-brown outlines;
-         * the gold of the streak and stars sits naturally beside it.
-         */
-        val LANTERN = LangTheme("lantern", Color(0xFFF4A99A), Color(0xFFB5372B), Color(0xFFFDE5DD), Color(0xFFFFF8F0), Color(0xFFFCEBDD), Color(0x3DE8B48A), Color(0xFF4A2B26), Color(0xFFFFF1E6))
+        // v1.8 (docs/REDESIGN_V2.md): flat design — white page, 1dp hairlines, one strong accent per language
+        // (white text on it), a pale tint of the same hue for summary cards. Hairline and band are shared.
+        private val HAIRLINE = Color(0xFFEBEDF0)
+        private val BAND = Color(0xFFF5F6F8)
+
+        /** English / default — Seoul sky blue. */
+        val SKY = LangTheme("sky", Color(0xFF1B64DA), Color(0xFF1554C0), Color(0xFFEEF4FF), Color.White, BAND, Color.Transparent, HAIRLINE, Color(0xFFEEF4FF))
+        /** Japanese — sakura: a deep cherry-blossom rose. */
+        val SAKURA = LangTheme("sakura", Color(0xFFC2416B), Color(0xFFA3345A), Color(0xFFFDF0F4), Color.White, BAND, Color.Transparent, HAIRLINE, Color(0xFFFDF0F4))
+        /** Chinese — lantern: a warm lucky red, softened towards terracotta (never alarm red). */
+        val LANTERN = LangTheme("lantern", Color(0xFFC24A3A), Color(0xFFA33A2C), Color(0xFFFDF1EC), Color.White, BAND, Color.Transparent, HAIRLINE, Color(0xFFFDF1EC))
 
         fun forLang(lang: Lang): LangTheme = when (lang) {
             Lang.JA -> SAKURA
@@ -57,13 +59,17 @@ object Palette {
     val theme: LangTheme get() = active.value
     internal fun use(t: LangTheme) { if (active.value != t) active.value = t }
 
-    val ink = Color(0xFF0F172A)
+    val ink = Color(0xFF111111)
+    /** v1.8: text and icons on the accent fill. */
+    val onBrand = Color.White
+    /** v1.8: grey fill of chips, search fields and secondary buttons. */
+    val fill = Color(0xFFF2F4F6)
     val known = Color(0xFF34D399)
-    val knownDark = Color(0xFF047857)
+    val knownDark = Color(0xFF0B7A55)
     val knownSoft = Color(0xFFD1FAE5)
     val knownText = Color(0xFF065F46)
     val unknown = Color(0xFFF43F5E)
-    val unknownDark = Color(0xFFBE123C)
+    val unknownDark = Color(0xFFC2410C)
     val unknownSoft = Color(0xFFFFF1F2)
     // v1.1: pastel sky blue is the main accent (was bright cyan)
     val brand: Color get() = active.value.brand
@@ -76,13 +82,13 @@ object Palette {
     val bg: Color get() = active.value.bg
     val bg2: Color get() = active.value.bg2
     val surface = Color(0xFFFFFFFF)
-    val line = Color(0xFFE2E8F0)
-    val lineStrong = Color(0xFFCBD5E1)
-    val text = Color(0xFF0F172A)
-    val textSub = Color(0xFF64748B)
-    val textBody = Color(0xFF334155)
+    val line = Color(0xFFEBEDF0)
+    val lineStrong = Color(0xFFD1D6DB)
+    val text = Color(0xFF111111)
+    val textSub = Color(0xFF5F6B78)
+    val textBody = Color(0xFF333D4B)
     val dots: Color get() = active.value.dots
-    /** Outlines and hard shadows: a soft navy instead of pure ink, so edges read clean rather than heavy. */
+    /** v1.8: 1dp hairline (#EBEDF0) for card edges and dividers; hard shadows are gone. */
     val outline: Color get() = active.value.outline
     val scrim = Color(0x73000000)
     val stampYes = Color(0xFF059669)
@@ -93,13 +99,15 @@ object Palette {
 }
 
 object Dimens {
-    val gutter = 16.dp
-    val border = 2.dp
-    val borderThin = 1.5.dp
-    val popSm = 2.dp
-    val popMd = 4.dp
-    val buttonHeight = 50.dp
-    val buttonRadius = 16.dp
+    val gutter = 20.dp
+    val border = 1.dp
+    val borderThin = 1.dp
+    val popSm = 0.dp
+    val popMd = 0.dp
+    val buttonHeight = 52.dp
+    val buttonRadius = 14.dp
+    val chipRadius = 999.dp
+    val band = 8.dp
     val cardRadius = 24.dp
     val minTouch = 48.dp
     val tabBarHeight = 64.dp
@@ -115,19 +123,20 @@ val Jakarta = FontFamily(
 private val base = TextStyle(fontFamily = Jakarta, color = Palette.text)
 
 val SignSwipeTypography = Typography(
-    displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 52.sp),
-    headlineLarge = base.copy(fontSize = 28.sp, fontWeight = FontWeight.Black, lineHeight = 34.sp),
-    headlineMedium = base.copy(fontSize = 24.sp, fontWeight = FontWeight.Black, lineHeight = 30.sp),
-    headlineSmall = base.copy(fontSize = 22.sp, fontWeight = FontWeight.Black, lineHeight = 28.sp),
-    titleLarge = base.copy(fontSize = 20.sp, fontWeight = FontWeight.Black, lineHeight = 26.sp),
-    titleMedium = base.copy(fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 24.sp),
-    titleSmall = base.copy(fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 22.sp),
-    bodyLarge = base.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 24.sp),
-    bodyMedium = base.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold, lineHeight = 22.sp),
-    bodySmall = base.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp),
-    labelLarge = base.copy(fontSize = 15.sp, fontWeight = FontWeight.Black, letterSpacing = 0.6.sp),
-    labelMedium = base.copy(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp),
-    labelSmall = base.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.8.sp),
+    // v1.8: lighter weights and no tracking — bold is kept for titles, body text is medium (REDESIGN_V2 §2.5).
+    displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 52.sp, letterSpacing = (-0.5).sp),
+    headlineLarge = base.copy(fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 32.sp, letterSpacing = (-0.3).sp),
+    headlineMedium = base.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 30.sp, letterSpacing = (-0.3).sp),
+    headlineSmall = base.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 28.sp, letterSpacing = (-0.2).sp),
+    titleLarge = base.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp),
+    titleMedium = base.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 24.sp),
+    titleSmall = base.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 22.sp),
+    bodyLarge = base.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium, lineHeight = 25.sp),
+    bodyMedium = base.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 24.sp),
+    bodySmall = base.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 19.sp),
+    labelLarge = base.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
+    labelMedium = base.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold),
+    labelSmall = base.copy(fontSize = 11.sp, fontWeight = FontWeight.Bold),
 )
 
 @Composable
@@ -136,7 +145,7 @@ fun SignSwipeTheme(lang: Lang? = null, content: @Composable () -> Unit) {
     Palette.use(theme) // a snapshot write: screens reading Palette recompose with the new colours
     MaterialTheme(
         colorScheme = lightColorScheme(
-            primary = Palette.known, onPrimary = Palette.ink, secondary = Palette.brand, onSecondary = Palette.ink,
+            primary = Palette.brand, onPrimary = Palette.onBrand, secondary = Palette.brand, onSecondary = Palette.onBrand,
             error = Palette.unknown, background = Palette.bg, onBackground = Palette.text, surface = Palette.surface, onSurface = Palette.text,
         ),
         typography = SignSwipeTypography,

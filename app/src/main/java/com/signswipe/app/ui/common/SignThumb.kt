@@ -43,7 +43,7 @@ fun SignThumb(sign: Sign, onClick: () -> Unit, modifier: Modifier = Modifier) {
             .popShadow(Dimens.popMd, 18.dp)
             .clip(shape)
             .background(Color(0xFF222222))
-            .border(2.dp, Palette.outline, shape)
+            .border(1.dp, Palette.outline, shape)
             .semantics(mergeDescendants = true) { contentDescription = "${sign.hangul}, $meaning" }
             .clickable(role = Role.Button, onClick = onClick),
     ) {

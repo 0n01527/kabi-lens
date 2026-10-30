@@ -32,18 +32,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.signswipe.app.ui.theme.Dimens
 import com.signswipe.app.ui.theme.Palette
 import com.signswipe.app.ui.theme.popShadow
 
-/** `.btn3d` variants (HTML). */
-/** Colours are read on use (not frozen at enum creation) so the language theme (v1.6 FR-150) reaches every button. */
+/**
+ * Button variants. Colours are read on use (not frozen at enum creation) so the language theme (v1.6 FR-150)
+ * reaches every button. v1.8 (REDESIGN_V2 §3): flat fills, no outline, no hard shadow —
+ * Mint/Cyan are the primary accent button (white text), CoralOutline is the grey "not yet" button with
+ * the orange answer colour, Ghost is the grey secondary button, Danger is a pale red destructive button.
+ */
 enum class PopStyle(private val f: () -> Color, private val c: () -> Color, private val b: () -> Color, private val sh: () -> Color, val shadowDepth: Dp) {
-    Mint({ Palette.known }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popMd),
-    Cyan({ Palette.brand }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popMd),
-    CoralOutline({ Palette.surface }, { Palette.unknown }, { Palette.unknown }, { Palette.unknownDark }, Dimens.popMd),
-    Ghost({ Palette.surface }, { Palette.ink }, { Palette.outline }, { Palette.outline }, Dimens.popSm),
-    Danger({ Palette.surface }, { Palette.unknown }, { Palette.unknown }, { Palette.unknownDark }, Dimens.popMd),
+    Mint({ Palette.brand }, { Palette.onBrand }, { Color.Transparent }, { Color.Transparent }, Dimens.popMd),
+    Cyan({ Palette.brand }, { Palette.onBrand }, { Color.Transparent }, { Color.Transparent }, Dimens.popMd),
+    CoralOutline({ Palette.fill }, { Palette.unknownDark }, { Color.Transparent }, { Color.Transparent }, Dimens.popMd),
+    Ghost({ Palette.fill }, { Palette.ink }, { Color.Transparent }, { Color.Transparent }, Dimens.popSm),
+    Danger({ Palette.unknownSoft }, { Palette.unknownDark }, { Color.Transparent }, { Color.Transparent }, Dimens.popMd),
     ;
 
     val fill: Color get() = f()
@@ -53,8 +58,8 @@ enum class PopStyle(private val f: () -> Color, private val c: () -> Color, priv
 }
 
 /**
- * Tactile 3D button: outline, solid shadow underneath, sinks into the shadow while pressed.
- * Disabled: grey fill and shadow, not clickable.
+ * Flat button (v1.8): filled rounded rectangle, 52dp, slightly see-through while pressed.
+ * Disabled: grey fill and grey text, not clickable.
  */
 @Composable
 fun PopButton(
@@ -68,10 +73,10 @@ fun PopButton(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val shape = RoundedCornerShape(Dimens.buttonRadius)
-    val fill = if (enabled) style.fill else Palette.line
+    val fill = (if (enabled) style.fill else Palette.fill).let { if (pressed && enabled) it.copy(alpha = 0.85f) else it }
     val content = if (enabled) style.content else Palette.textSub
-    val border = if (enabled) style.border else Palette.lineStrong
-    val shadow = if (enabled) style.shadow else Palette.lineStrong
+    val border = if (enabled) style.border else Color.Transparent
+    val shadow = if (enabled) style.shadow else Color.Transparent
     val sink = if (pressed && enabled) style.shadowDepth else 0.dp
     Box(
         modifier
@@ -91,24 +96,24 @@ fun PopButton(
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 12.dp)) {
                 if (icon != null) Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
-                com.signswipe.app.ui.common.AutoSizeText(text.uppercase(), MaterialTheme.typography.labelLarge, color = content, textAlign = TextAlign.Center)
+                com.signswipe.app.ui.common.AutoSizeText(text, MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp), color = content, textAlign = TextAlign.Center)
             }
         }
     }
 }
 
-/** `.textbtn`: secondary action under a primary button. */
+/** Text button: secondary action under a primary button. */
 @Composable
-fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Palette.knownDark) {
+fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Palette.brandDark) {
     Box(
         modifier.fillMaxWidth().height(Dimens.minTouch).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        com.signswipe.app.ui.common.AutoSizeText(text.uppercase(), MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center)
+        com.signswipe.app.ui.common.AutoSizeText(text, MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center)
     }
 }
 
-/** `.iconbtn`: 38dp white circle with outline and small hard shadow, 48dp touch target. */
+/** Icon button: 40dp white circle with a hairline, 48dp touch target (v1.8: no hard shadow). */
 @Composable
 fun PopIconButton(
     icon: ImageVector,
@@ -117,7 +122,7 @@ fun PopIconButton(
     modifier: Modifier = Modifier,
     tint: Color = Palette.ink,
     fill: Color = Palette.surface,
-    visual: Dp = 38.dp,
+    visual: Dp = 40.dp,
 ) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -135,7 +140,7 @@ fun PopIconButton(
                 .size(visual)
                 .popShadow(Dimens.popSm - sink, visual / 2)
                 .background(fill, CircleShape)
-                .border(Dimens.borderThin, Palette.outline, CircleShape),
+                .border(1.dp, Palette.outline, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))

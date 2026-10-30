@@ -34,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -196,9 +197,10 @@ private fun Tile(label: String, value: String, color: Color, dark: Color, modifi
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         com.signswipe.app.ui.common.AutoSizeText(
-            label.uppercase(),
-            MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 0.6.sp),
-            color = Palette.ink, textAlign = TextAlign.Center,
+            label,
+            MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            // v1.8: the accent is now dark, so its header needs white text (ink on the light answer colours)
+            color = if (color.luminance() < 0.2f) Palette.onBrand else Palette.ink, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().background(color, RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)).padding(horizontal = 4.dp, vertical = 4.dp),
         )
         Text(value, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, fontWeight = FontWeight.Black), color = dark, modifier = Modifier.padding(vertical = 10.dp))

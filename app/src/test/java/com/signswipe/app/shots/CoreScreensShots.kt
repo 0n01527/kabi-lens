@@ -53,6 +53,37 @@ open class CoreScreensShots : Shots() {
         com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}) { }
     }
 
+    /** v1.10 FR-180: no bundled sign matched -> the AI reading (fake answer, no network). */
+    @Test fun scanAi() = render("63-scan-ai") {
+        val outcome = t.container.matchScan(listOf("하늘 라면"))
+        val ai = com.signswipe.app.ui.scan.AiUi.Answered(
+            com.signswipe.core.application.AiAnswer.Read(
+                com.signswipe.core.domain.scan.AiReading("하늘라면", "haneul ramyeon", "Sky Ramen", "A small ramen shop. Order at the counter; most have spicy and mild ramen."), 4, false,
+            ),
+        )
+        com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}, ai) { }
+    }
+
+    /** v1.9 FR-170: onboarding topic screen with the age picker (50+ picked). */
+    @Test fun categoriesAge() = render("02-categories-age") {
+        com.signswipe.app.ui.onboarding.CategoriesScreen(signs, {}, {}, com.signswipe.core.domain.model.AgeGroup.SENIOR, {})
+    }
+
+    /** v1.9 FR-172: home with the courses picked for the 20s. */
+    @Test fun homeForYou() {
+        val today = LocalDate.of(2026, 10, 21)
+        val s = HomeSummary(
+            Greeting.BACK, 3, (0..6).map { WeekDay(today.minusDays(2L - it), it < 2, it == 2) },
+            HeroMode.Start(10, 3, 10, 3), false, signs.take(3).map { it.id }, Overall(2, 5, 13), Category.entries.take(4),
+        )
+        val courses = t.container.content.courses()
+        val forYou = com.signswipe.core.application.AgeRecommendation(
+            com.signswipe.core.domain.model.AgeGroup.TWENTIES,
+            t.container.content.ageProfiles().getValue(com.signswipe.core.domain.model.AgeGroup.TWENTIES).courseIds.mapNotNull { id -> courses.firstOrNull { it.id == id } },
+        )
+        render("11-home-foryou") { HomeScreen(s, signs.associateBy { it.id }, {}, {}, courses, {}, forYou) }
+    }
+
     private fun session(flipped: Boolean) = SessionUiState(
         SessionCard(signs[1], CardKind.NEW), signs.drop(2).take(3).map { SessionCard(it, CardKind.NEW) }, flipped, 0, 10, 0.04f, 0, 3, false,
         EnterFrom.BEHIND, Settings(lang = Lang.EN),

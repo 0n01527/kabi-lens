@@ -629,6 +629,59 @@ html:lang(zh){--brand:#F4A99A;--brandDk:#B5372B;--brandSoft:#FDE5DD;--bg:#FFF8F0
 .ans-sub+.vswitch{margin-left:0}
 .cred .m{font-size:12px;font-weight:700;color:var(--text);margin-top:2px}
 .cred .a{font-size:11px;font-weight:600;color:var(--textSub)}
+
+/* =========================================================
+   v1.8 (docs/REDESIGN_V2.md) — flat design: white page, 1px hairlines, no outlines or hard shadows,
+   one strong accent per language with white text, black/grey pill chips, underline tabs.
+   ========================================================= */
+:root{--brand:#1B64DA;--brandDk:#1554C0;--brandSoft:#EEF4FF;--bg:#FFFFFF;--bg2:#F5F6F8;--stage:#FFFFFF;--outline:#EBEDF0;--ink:#111111;--text:#111111;--textSub:#5F6B78;--line:#EBEDF0;--fill:#F2F4F6;--unknownDk:#C2410C;--knownDk:#0B7A55;
+  --pop-sm:none;--pop-md:none;--dots:none}
+html:lang(ja){--brand:#C2416B;--brandDk:#A3345A;--brandSoft:#FDF0F4;--bg:#FFFFFF;--bg2:#F5F6F8;--stage:#FFFFFF;--outline:#EBEDF0;--dots:none}
+html:lang(zh){--brand:#C24A3A;--brandDk:#A33A2C;--brandSoft:#FDF1EC;--bg:#FFFFFF;--bg2:#F5F6F8;--stage:#FFFFFF;--outline:#EBEDF0;--dots:none}
+.screen,.screen.dark,.splash{background-image:none!important;background-color:#fff}
+.btn3d,.btn3d.blue{--c:var(--brand)!important;background:var(--brand)!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:800}
+.btn3d:active{transform:none!important;opacity:.85}
+.btn3d.orange,.sheet .foot .btn3d,.btn3d.ghost{background:var(--fill)!important;color:var(--ink)!important}
+.sheet .foot .btn3d,.btn3d.orange{color:var(--unknownDk)!important}
+.btn3d[disabled]{background:var(--fill)!important;color:var(--textSub)!important}
+.textbtn{color:var(--brandDk);text-transform:none!important;letter-spacing:0!important}
+.iconbtn,.pill,.badge,.speak,.done-badge,.flash,.face,.dialog,.card,.stat,.set-group,.frow,.jcell,.hero,.thumb,.ctile,.rtile,.collage .ph,.demo .ph,.logo,.vswitch button,.syl,.jamo .j,.dialog .opt,.week i,.seg,.switch,.switch::after,.ob-dots i{box-shadow:none!important}
+.iconbtn,.badge,.syl,.jamo .j,.dialog .opt,.frow,.jcell,.card,.rtile,.hero,.thumb,.ctile,.face,.dialog,.sheet,.collage .ph,.demo .ph,.logo{border:1px solid var(--line)!important}
+.face{box-shadow:0 8px 24px rgba(17,17,17,.06)!important}
+.pill{border:0!important}
+.speak{background:var(--brandSoft)!important;color:var(--brandDk)!important;border:0!important}
+.chip{border:0!important;box-shadow:none!important;background:var(--fill)!important;color:#333D4B!important}
+.chip.on{background:var(--ink)!important;color:#fff!important}
+.stat{background:var(--bg2)!important;border:0!important}
+.set-group{border:0!important;border-radius:0!important;background:#fff!important;border-bottom:8px solid var(--bg2)!important}
+.set-row{border-top:1px solid var(--line)!important}
+.set-h{text-transform:none!important;letter-spacing:0!important}
+.tabs{border-top:1px solid var(--line)!important}
+.tabs button.on{background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-weight:900}
+.seg{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:#fff!important}
+.seg button.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)!important;border-radius:0!important}
+.switch{border:0!important;background:#D1D6DB!important}.switch.on{background:var(--brand)!important}.switch::after{border:0!important}
+.vswitch button{border:0!important;background:var(--fill)!important}.vswitch button.on{background:var(--brand)!important;color:#fff!important}.vswitch button.on small{color:#fff!important}
+.act .circle{border:0!important;box-shadow:none!important}
+.act.no .circle{background:var(--fill)!important;color:var(--unknownDk)!important}
+.act.yes .circle{background:var(--brand)!important;color:#fff!important}
+.act.undo .circle{background:#fff!important;border:1px solid var(--line)!important;color:var(--textSub)!important}
+.act.no{color:var(--unknownDk)} .act.yes{color:var(--brandDk)}
+/* v1.8: no shouting caps */
+.act,.stat span,.sec small,.set-h,.rtile .h,.badge,.target::after,.tag{text-transform:none!important;letter-spacing:0!important}
+.week i{border:1px solid var(--line)!important}
+.ctile.on{outline-color:var(--brand)}
+/* v1.9 age picker, v1.10 AI card */
+.agepick{margin:-6px 0 18px;display:flex;flex-direction:column;gap:6px}
+.agepick p{font-size:13px;font-weight:600}
+.agepick .chips{display:flex;flex-wrap:wrap;gap:8px}
+.agepick .chip{min-height:44px;padding:0 16px;font-weight:700}
+.ai-card{margin-top:18px;background:var(--brandSoft);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ai-card p{font-size:14px;line-height:1.5}
+.ai-read{background:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
+.ai-read b{font-size:28px;font-weight:800}.ai-read .muted,.ai-read strong,.ai-read p{grid-column:1/3}
+.speak.sm{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.fake-sign{position:absolute;inset:30% 12% auto;height:30%;display:flex;align-items:center;justify-content:center;background:#C8102E;color:#fff;font-size:56px;font-weight:900;border-radius:10px;letter-spacing:4px}
 </style>
 </head>
 <body>
@@ -673,6 +726,11 @@ html:lang(zh){--brand:#F4A99A;--brandDk:#B5372B;--brandSoft:#FDE5DD;--bg:#FFF8F0
 const RAW=/*SIGNS_JSON*/[];
 /* v1.3 FR-130: TOP 10 regions foreign visitors go to (2025 inbound survey), each a walk of signs */
 const COURSES=/*COURSES_JSON*/[];
+/* v1.9 FR-170: age-range profiles (content/age_profiles.json) */
+const AGES=/*AGES_JSON*/[];
+const AGE_KEYS=['10s','20s','30s40s','50plus','none'];
+const ageLabel=k=>t('age.'+k);
+const ageProfile=()=>AGES.find(a=>a.group===S.settings.age);
 const CHART=/*CHART_JSON*/{};
 const STR=/*STRINGS_JSON*/{};
 const LANGS=['en','ja','zh'];
@@ -714,10 +772,13 @@ function decompose(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return nu
 /* State */
 const DAY=864e5, INTERVAL={0:0,1:0,2:1,3:3,4:7,5:21};
 function freshState(){return{scan:{i:0,phase:'aim'},screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],
-  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?'zh':'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true},
-  progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null}}
+  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?'zh':'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none'},
+  progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null,ai:{day:null,used:0,cache:{},state:'ready',key:false}}}
 let S=freshState();
-const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장'];
+const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장','하늘라면']; /* v1.10: the last one is not in the app -> Ask AI */
+const AI_LIMIT=5;
+const AI_DEMO={en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
+function aiLeft(){if(S.ai.day!==today()){S.ai.day=today();S.ai.used=0}return AI_LIMIT-S.ai.used}
 const now=()=>Date.now()+S.dayOffset*DAY;
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const today=()=>dkey(now());
@@ -730,18 +791,24 @@ function overall(){let m=0,l=0,n=0;SIGNS.forEach(s=>{const p=S.progress[s.id];if
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* v1.3 FR-130 regions / v1.7 FR-160 spots: a horizontal row of ranked course cards. Place names in the reader's language. */
+function forYouSection(){const ap=ageProfile();if(!ap)return '';const list=ap.courses.map(id=>COURSES.find(c=>c.id===id)).filter(Boolean);if(!list.length)return '';
+  return `<div class="sec">${t('home.forYou')} · ${ageLabel(S.settings.age)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
+   return `<button class="course" data-course="${c.id}" aria-label="${place} ${tx.title}"><img src="${cv?cv.img:''}" alt=""><span class="shade"></span><span class="ctop"><span class="rpill">${place}</span></span>
+   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div>`}
 function courseSection(kind,title,shareKey,srcKey){const list=COURSES.filter(c=>(c.kind||'region')===kind);if(!list.length)return '';
   return `<div class="sec">${t(title)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
    return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place} ${tx.title}"><img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
    <span class="ctop"><span class="rpill"><b>${c.rank}</b>${place}</span><span class="share">${t(shareKey,{p:c.visit_share})}</span></span>
    <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div><p class="csrc">${t(srcKey)}</p>`}
 /* Session builder (FR-30~34) */
+function setAge(k){S.settings.age=k;const ap=ageProfile();if(ap){if(ap.session_size)S.settings.size=ap.session_size;if(ap.rate)S.settings.rate=ap.rate}}
 function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t=now();
   if(o.course){const c=COURSES.find(x=>x.id===o.course);return c?c.signs.filter(id=>BY[id]).map(id=>({id,kind:P(id).seen?'review':'new'})):[]} /* FR-131: every stop, in order, not capped */
   let pool=SIGNS.filter(s=>cats.includes(s.cat));if(o.ids)pool=pool.filter(s=>o.ids.includes(s.id));
   if(o.ids||o.practice){const src=o.practice?pool.filter(s=>P(s.id).seen):pool;return shuffle(src).slice(0,size).map(s=>({id:s.id,kind:P(s.id).seen?'review':'new'}))}
   const due=pool.filter(s=>{const p=S.progress[s.id];return p&&p.seen&&!p.mastered&&p.next<=t}).sort((a,b)=>P(a.id).next-P(b.id).next);
-  const fresh=pool.filter(s=>!(S.progress[s.id]&&S.progress[s.id].seen)).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id));
+  const ap=ageProfile(),rk=id=>{const i=ap?ap.focus.indexOf(id):-1;return i<0?1e9:i}; /* v1.9 FR-171: age picks first (new cards only) */
+  const fresh=pool.filter(s=>!(S.progress[s.id]&&S.progress[s.id].seen)).sort((a,b)=>rk(a.id)-rk(b.id)||a.d-b.d||a.id.localeCompare(b.id));
   const q=due.slice(0,size).map(s=>({id:s.id,kind:'review'}));fresh.slice(0,Math.max(0,Math.min(10,size-q.length))).forEach(s=>q.push({id:s.id,kind:'new'}));return q}
 function startSession(o={}){const q=buildQueue(o);if(!q.length){toast(t('toast.nothing'));return false}
   S.session={q,i:0,flipped:false,results:{},seenCount:{},missed:[],mastered:[],last:null,hint:3,enter:'up',combo:0,best:0};go('session');return true}
@@ -805,6 +872,7 @@ onboarding:()=>{const i=S.ob,o=OB[i];return `<div class="screen">
 categories:()=>`<div class="screen"><div class="scroll" style="padding-top:24px">
   <h2 class="pad" style="font-size:24px;font-weight:900;line-height:1.2">${t('cat.title')}</h2>
   <p class="pad muted" style="margin:8px 0 20px;font-weight:700">${t('cat.sub')}</p>
+  <div class="pad agepick"><b>${t('age.title')}</b><p class="muted">${t('age.sub')}</p><div class="chips">${AGE_KEYS.map(k=>`<button class="chip ${S.settings.age===k?'on':''}" data-age="${k}">${ageLabel(k)}</button>`).join('')}</div></div>
   <div class="ctiles">${CATS.map(c=>ctile(c,S.selCats.includes(c.k),`data-selcat="${c.k}"`)).join('')}</div><div style="height:16px"></div></div>
   <div class="pad" style="padding:10px 16px 16px;display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--line)">
   <button class="btn3d" data-act="catStart" ${S.selCats.length?'':'disabled'}>${t('cat.start')}</button><button class="textbtn" data-act="catSkip">${t('cat.skip')}</button></div></div>`,
@@ -818,6 +886,7 @@ home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.mi
    <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
   <div class="pad"><button class="textbtn" data-go="scan" style="color:var(--brandDk)">📷 ${t('scan.open')}</button></div>
+  ${forYouSection()}
   ${courseSection('region','home.courses','home.courseShare','home.coursesSource')}
   ${courseSection('spot','home.spots','home.spotShare','home.spotsSource')}
   <div class="sec">${t('home.progress')}</div>
@@ -901,6 +970,7 @@ settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></s
   return `<div class="screen"><div class="topbar"><h1>${t('settings.title')}</h1></div><div class="scroll">
   <div class="set-h">${t('settings.learning')}</div><div class="set-group">
   <button class="set-row" data-act="pickLang"><span>${t('settings.language')}</span><span class="v">${t('lang.'+st.lang)}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-act="pickAge"><span>${t('settings.age')}</span><span class="v">${ageLabel(st.age)}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-act="pickSize"><span>${t('settings.size')}</span><span class="v">${st.size}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-toggle="target"><span>${t('settings.target')}</span>${sw(st.target)}</button>
   <button class="set-row" data-toggle="rom"><span>${t('settings.reading')}</span>${sw(st.rom)}</button>
@@ -910,6 +980,9 @@ settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></s
   <button class="set-row" data-toggle="auto"><span>${t('settings.auto')}</span>${sw(st.auto)}</button>
   <button class="set-row" data-act="pickVoice"><span>${t('settings.voice')}</span><span class="v">${esc(curVoice().l)} · ${curVoice().sub}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-act="pickRate"><span>${t('settings.rate')}</span><span class="v">${st.rate}x<span class="ms">chevron_right</span></span></button></div>
+  <div class="set-h">${t('ai.section')}</div><div class="set-group">
+  <button class="set-row" data-act="aiKey"><span>${t('ai.key')}</span><span class="v">${S.ai.key?t('ai.keySaved'):t('ai.keyNone')}<span class="ms">chevron_right</span></span></button>
+  <div class="set-row"><span>${t('ai.today')}</span><span class="v">${t('ai.left',{n:aiLeft()})}</span></div></div>
   <div class="set-h">${t('settings.reminder')}</div><div class="set-group">
   <button class="set-row" data-toggle="reminder"><span>${t('settings.dailyReminder')}</span>${sw(st.reminder)}</button>
   <button class="set-row" data-act="pickTime" ${st.reminder?'':'disabled'}><span>${t('settings.reminderTime')}</span><span class="v">${st.time}<span class="ms">chevron_right</span></span></button></div>
@@ -936,6 +1009,7 @@ credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scrol
 
 /* v1.5 SCR-60: camera sign reader. The app reads with on-device OCR (ML Kit); this prototype simulates the read on sample photos. */
 scan:()=>{const sc=S.scan,s=SIGNS.find(x=>x.text===SCAN_SAMPLES[sc.i]);
+  if(!s)return scanUnknown(sc); /* v1.10 FR-180: a sign that is not in the app */
   const body=sc.phase==='done'?`<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${s.text}</h3>
     <p class="found">${t('scan.found')}</p>
     <button class="scan-match" data-detail="${s.id}" data-from="scan"><img src="${s.img}" alt=""><span><b class="ko">${s.text}</b><em>${s.en}</em></span><span class="ms">chevron_right</span></button></div>
@@ -951,6 +1025,21 @@ chart:()=>{const ct=S.chartTab,list=ct===0?cons:vow;
    `<p class="pad muted" style="font-size:13px;font-weight:700;margin-bottom:10px">${t('chart.finalsNote')}</p>${fin.map(x=>`<button class="frow" data-say="${x.say}"><b>${x.jamo}</b><span class="mid"><span class="mem">${x.members}</span>${x.example?`<span class="ex">${esc(x.example)}</span>`:''}</span><span class="snd"><span class="ms">volume_up</span></span></button>`).join('')}`}</div></div>`},
 };
 
+/* v1.10 FR-180~182 (prototype): the phone OCR finds no bundled sign -> "Ask AI", 5 a day, the same sign again is free. Simulated: no network here. */
+function scanUnknown(sc){const txt=SCAN_SAMPLES[sc.i];
+  if(sc.phase!=='done')return `<div class="screen">${backbar(t('scan.title'))}<div class="viewfinder"><div class="fake-sign ko">${txt}</div><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading"><span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
+    <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
+    <p class="scan-note">${t('scan.privacy')}</p></div>`;
+  const left=aiLeft(),a=S.ai;let card;
+  if(!a.key)card=`<p>${t('ai.noKey')}</p>`;
+  else if(a.state==='asking')card=`<div class="reading" style="position:static;background:none;color:var(--text)"><span class="spin"></span>${t('ai.asking')}</div>`;
+  else if(a.state==='done'||a.state==='cached')card=`<div class="ai-read"><b class="ko">하늘라면</b><button class="speak sm" data-say="하늘라면" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button><div class="muted">haneul ramyeon</div><strong>${AI_DEMO[lang()][0]}</strong><p>${AI_DEMO[lang()][1]}</p></div><small class="muted">${a.state==='cached'?t('ai.cached'):t('ai.left',{n:left})}</small>`;
+  else if(left<=0)card=`<p>${t('ai.limit')}</p>`;
+  else card=`<button class="btn3d blue" data-act="askAi">${t('ai.ask',{n:left})}</button><small class="muted">${t('ai.note')}</small>`;
+  return `<div class="screen">${backbar(t('scan.title'))}<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${txt}</h3>
+    <p class="found" style="color:var(--brandDk)">${t('scan.notInApp')}</p>
+    <div class="ai-card"><b>${t('ai.title')}</b>${card}</div></div>
+    <div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div></div>`}
 function answerBody(s,withStar=true){const p=P(s.id),c=CAT[s.cat];
   return `<div class="ans-head"><div class="ans-ko" id="ansKo">${[...s.text].map(ch=>ch===' '?'':`<span class="syl" data-syl="${ch}">${ch}</span>`).join('')}</div>
    <button class="speak sm" data-act="speak" data-id="${s.id}" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button>
@@ -1033,9 +1122,10 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{
-  const tg=e.target.closest('[data-act],[data-go],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!tg)return;const d=tg.dataset;
+  const tg=e.target.closest('[data-act],[data-go],[data-age],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],[data-bar],.syl');if(!tg)return;const d=tg.dataset;
   if(tg.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===tg));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
   if(d.go){go(d.go);return}
+  if(d.age){setAge(d.age);render();return}
   if(d.selcat){const k=d.selcat;S.selCats=S.selCats.includes(k)?S.selCats.filter(x=>x!==k):[...S.selCats,k];render();return}
   if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast(t('toast.oneTopic'));return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
   if(d.catstudy){startSession({cats:[d.catstudy]});return}
@@ -1066,11 +1156,14 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'fullphoto':{const s=BY[d.id],fp=document.createElement('div');fp.className='fullphoto';fp.innerHTML=`<img src="${s.img}" alt=""><button class="iconbtn" aria-label="${t('common.close')}"><span class="ms">close</span></button><div class="cr">${credit(s)}</div>`;fp.onclick=()=>fp.remove();document.getElementById('phone').appendChild(fp);break}
     case 'back':go(S.screen==='detail'?S.detailFrom:S.screen==='scan'?'home':'settings');break;
     case 'scanShot':if(S.scan.phase!=='aim')break;S.scan.phase='reading';render();setTimeout(()=>{if(S.screen==='scan'&&S.scan.phase==='reading'){S.scan.phase='done';render()}},800);break;
-    case 'scanNext':S.scan.i=(S.scan.i+1)%SCAN_SAMPLES.length;S.scan.phase='aim';render();break;
-    case 'scanAgain':S.scan.phase='aim';render();break;
+    case 'scanNext':S.scan.i=(S.scan.i+1)%SCAN_SAMPLES.length;S.scan.phase='aim';S.ai.state='ready';render();break;
+    case 'scanAgain':S.scan.phase='aim';if(S.ai.state!=='asking')S.ai.state='ready';render();break;
     case 'sort':choiceDialog(t('sort.title'),[{l:t('sort.recent'),v:'recent'},{l:t('sort.az'),v:'az'},{l:t('sort.hard'),v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
     case 'studySaved':{const ids=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter)).map(s=>s.id);startSession({ids,cats:CATS.map(c=>c.k)});break}
     case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t('lang.'+l),v:l})),S.settings.lang,v=>setLang(v));break;
+    case 'pickAge':choiceDialog(t('settings.age'),AGE_KEYS.map(k=>({l:ageLabel(k),v:k})),S.settings.age,v=>{setAge(v);if(v!=='none')setTimeout(()=>toast(t('age.applied')),50)});break;
+    case 'aiKey':S.ai.key=!S.ai.key;toast(S.ai.key?t('ai.keyDone'):t('ai.keyNone'));render();break;
+    case 'askAi':if(S.ai.state!=='ready'||aiLeft()<=0)break;{const ck=lang()+':하늘라면';if(S.ai.cache[ck]){S.ai.state='cached';render();break}S.ai.state='asking';render();setTimeout(()=>{if(S.screen!=='scan')return;S.ai.used++;S.ai.cache[ck]=1;S.ai.state='done';render()},1200)}break;
     case 'pickSize':choiceDialog(t('settings.size'),[5,10,15],S.settings.size,v=>S.settings.size=v);break;
     case 'voice':e.stopPropagation();if(e.target.closest('[disabled]'))break;S.settings.voice=d.v;document.querySelectorAll('.vswitch button').forEach(b=>{const on=b.dataset.v===d.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});{const id=(document.querySelector('[data-act="speak"]')||{}).dataset;speak(id&&id.id?BY[id.id].text:SIGNS[0].text)}break;
     case 'pickVoice':choiceDialog(t('settings.voice'),VOICES.filter(v=>v.has()).map(v=>({l:`${v.l} · ${v.sub}`,v:v.k})),curVoice().k,v=>{S.settings.voice=v;render();setTimeout(()=>speak(SIGNS[0].text,true),100)});break;

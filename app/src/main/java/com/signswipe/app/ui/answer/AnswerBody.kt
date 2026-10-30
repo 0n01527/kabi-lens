@@ -94,7 +94,7 @@ fun AnswerBody(
         if (text.description.isNotBlank()) Text(text.description, style = MaterialTheme.typography.bodyLarge, color = Palette.ink, modifier = Modifier.padding(top = 6.dp))
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val cat = categoryLabel(sign.category)
-            Tag("${sign.category.emoji} ${if (lang == Lang.EN) cat.uppercase() else cat}")
+            Tag("${sign.category.emoji} $cat")
             val stars = "★".repeat(sign.difficulty) + "☆".repeat(3 - sign.difficulty)
             Tag(stars, stringResource(R.string.answer_difficulty, sign.difficulty))
         }

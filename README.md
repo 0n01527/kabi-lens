@@ -6,11 +6,11 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.7.0 (versionCode 11) |
+| 버전 | 1.10.0 (versionCode 14) |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 학습은 오프라인(카메라는 간판 읽기용, 인터넷은 선택 기능 "Ask AI"만 HTTPS로) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어, 중국어(간체, v1.4). 언어마다 테마 색(v1.6: 서울 하늘·사쿠라·등롱 빨강). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 488개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 533개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
@@ -22,7 +22,7 @@
 - [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
 - [HTML 대조 체크리스트](docs/HTML_PARITY.md)
-- 디자인 기준: [인터랙티브 프로토타입 v1.3](design/prototype.html). 앱은 이 HTML대로 만들었어요.
+- 디자인 기준: [인터랙티브 프로토타입](design/prototype.html)(v1.10 기능·v1.8 디자인 반영, 카메라·AI는 표본으로 흉내). 시각 디자인 기준은 [REDESIGN_V2](docs/REDESIGN_V2.md)예요.
 
 ## 실행하기 (Android Studio)
 
@@ -74,9 +74,11 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
   - 이렇게 고친 사진은 원본이 CC BY-SA이면 같은 BY-SA 조건으로 배포해야 해요.
 - **발음 음성:** Typecast 성우 **필재**, Gemini TTS **Kore**, 기기 TTS 중에서 골라요.
   - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요.
-  - 실행 중에는 네트워크를 쓰지 않아요.
+  - 음성 재생에는 네트워크를 쓰지 않아요.
   - **명소 TOP 10(v1.7):** 같은 조사의 '가장 좋았던 방문지' 1~10위(명동·경복궁·홍대·성수동·강남·우도·해운대·부산 시내·동대문·N서울타워)마다 그곳에서 보게 될 간판을 묶었어요. 장소 이름은 읽는 사람의 언어로, 한글은 배우는 간판에만 써요.
-  - **카메라(v1.5):** 진짜 간판을 찍거나 사진을 고르면 폰 안에서 한국어 OCR(ML Kit, 모델 내장)로 읽고 180장 중 같은 간판을 찾아 줘요. 없는 간판은 음절 분해와 발음을 보여 줘요. 사진은 저장하지 않아요.
+  - **카메라(v1.5):** 진짜 간판을 찍거나 사진을 고르면 폰 안에서 한국어 OCR(ML Kit, 모델 내장)로 읽고 181장 중 같은 간판을 찾아 줘요. 없는 간판은 음절 분해와 발음을 보여 줘요. 사진은 저장하지 않아요.
+  - **연령대 추천(v1.9):** 온보딩·설정에서 연령대(10대·20대·30~40대·50대 이상)를 고르면 그 연령대에 맞는 간판이 먼저 나오고 홈에 추천 코스가 생겨요. 생년월일은 받지 않고 연령대만 폰에 저장해요(`content/age_profiles.json`).
+  - **AI로 사진 읽기(v1.10):** 폰 OCR로 181장 중 못 찾은 간판만 "Ask AI"로 Google Gemini(flash-lite)에게 물어요. 하루 5회, 같은 간판은 저장된 답(차감 없음), 실제로 답한 요청만 차감. 키는 사용자가 설정에서 입력하고 Android Keystore로 암호화해요(앱·저장소에 키 없음). HTTPS 전용, ML Kit 사용 기록 업로더 제거(SEC-05·06).
   - **보안(v1.3):** 내려받은 음성마다 SHA-256을 manifest에 기록하고, 앱이 재생 전에 확인해요. 끊기거나 바뀐 파일은 재생하지 않고 기기 음성으로 대신해요. `SecurityAuditTest`가 INTERNET 권한·외부 노출 화면·저장소 속 API 키를 검사해요.
   - 해당 음성 파일이 없으면 기기 TTS로 읽어요.
 

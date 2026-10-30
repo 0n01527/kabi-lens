@@ -2,11 +2,13 @@ package com.signswipe.app.ui.onboarding
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -70,6 +72,8 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } }
         }
+        compose.onNodeWithTag("age:none").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithText("Start learning").assertIsNotEnabled()
         compose.onNodeWithTag("tile:food").performClick()
         compose.onNodeWithText("Start learning").assertIsEnabled().performClick()
@@ -87,6 +91,8 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } }
         }
+        compose.onNodeWithTag("age:none").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { started != null }
         assertEquals(emptySet(), runBlocking { t.settings.load() }!!.topics)
@@ -98,11 +104,42 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { calls++ }) } }
         }
+        compose.onNodeWithTag("age:none").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithText("Skip for now").performClick()
         compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { calls > 0 }
         compose.waitForIdle()
         assertEquals(1, calls)
         assertEquals(1, t.session.saves)
+    }
+
+    @Test fun `v1_11 the age question has its own page and Continue waits for an answer`() {
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = {}) } }
+        }
+        compose.onNodeWithTag("step:1").assertExists()
+        compose.onNodeWithText("How old are you?").assertExists()
+        compose.onNodeWithTag("tile:food").assertDoesNotExist()
+        compose.onNodeWithTag("age:hint").assertExists()
+        compose.onNodeWithTag("age:next").assertIsNotEnabled()
+        compose.onNodeWithTag("age:20s").performClick()
+        compose.onNodeWithTag("age:hint").assertDoesNotExist()
+        compose.onNodeWithTag("age:next").assertIsEnabled().performClick()
+        compose.onNodeWithTag("step:2").assertExists()
+        compose.onNodeWithTag("tile:food").assertExists()
+        compose.onNodeWithTag("cat:back").performClick()
+        compose.onNodeWithTag("step:1").assertExists()
+        compose.onNodeWithTag("age:20s").assertIsSelected()
+    }
+
+    @Test fun `v1_11 onboarding bodies are split into short lines`() {
+        onboarding {}
+        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        listOf(com.signswipe.app.R.string.ob_1_body, com.signswipe.app.R.string.ob_2_body, com.signswipe.app.R.string.ob_3_body).forEach {
+            val lines = ctx.getString(it).lines()
+            assertTrue(lines.size >= 3, ctx.getString(it))
+            assertTrue(lines.all { l -> l.length <= 48 }, ctx.getString(it))
+        }
     }
 }

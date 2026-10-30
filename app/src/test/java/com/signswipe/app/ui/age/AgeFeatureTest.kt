@@ -45,7 +45,8 @@ class AgeFeatureTest {
         var started: Boolean? = null
         compose.setContent { CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } } }
         compose.onNodeWithTag("age:picker").assertExists()
-        compose.onNodeWithTag("age:50plus").performClick()
+        compose.onNodeWithTag("age:50plus").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { started != null }
         val s = runBlocking { t.settings.load() }!!
@@ -60,6 +61,8 @@ class AgeFeatureTest {
         val t = TestContainer(onboardingDone = false)
         var started: Boolean? = null
         compose.setContent { CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } } }
+        compose.onNodeWithTag("age:none").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { started != null }
         val s = runBlocking { t.settings.load() }!!

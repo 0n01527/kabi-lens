@@ -60,6 +60,7 @@ class SettingsViewModel(
                         is SettingsChange.ReminderTime -> if (r.settings.reminder) toastReminder(r.settings)
                         // Hear the new voice/speed right away (HTML plays the first sign; respects the sound switch).
                         is SettingsChange.VoiceChoice, is SettingsChange.Rate -> pronounce?.invoke(sampleText, manual = false)
+                        is SettingsChange.Age -> if (c.group != com.signswipe.core.domain.model.AgeGroup.UNSET) effects.send(SettingsEffect.Toast(UiText.res(R.string.age_applied)))
                         else -> Unit
                     }
                 }

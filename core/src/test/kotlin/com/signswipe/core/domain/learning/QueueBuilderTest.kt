@@ -144,3 +144,22 @@ class QueueBuilderTest {
         assertEquals(CardKind.REVIEW, q[4].kind)
     }
 }
+
+class QueueBuilderAgeTest {
+    private val now = 1_800_000_000_000L
+    private val builder = QueueBuilder(IdentityShuffle)
+
+    @Test fun `FR-171 signs picked for the age range come first, in the profile order, then the usual order`() {
+        val signs = listOf(TestSigns.sign("a", difficulty = 1), TestSigns.sign("b", difficulty = 1), TestSigns.sign("c", difficulty = 3), TestSigns.sign("d", difficulty = 2))
+        val q = builder.build(SessionMode.Normal, signs, emptyMap(), emptySet(), size = 10, now = now, focus = listOf(SignId("c"), SignId("d")))
+        assertEquals(listOf("c", "d", "a", "b"), q.map { it.id.value })
+    }
+
+    @Test fun `FR-171 reviews are never reordered by age, and an empty focus keeps the old order`() {
+        val signs = listOf(TestSigns.sign("a", difficulty = 1), TestSigns.sign("r"), TestSigns.sign("c", difficulty = 3))
+        val progress = mapOf(SignId("r") to CardProgress(box = 2, seen = 1, next = now - 5))
+        val q = builder.build(SessionMode.Normal, signs, progress, emptySet(), size = 10, now = now, focus = listOf(SignId("c")))
+        assertEquals(listOf("r", "c", "a"), q.map { it.id.value })
+        assertEquals(listOf("r", "a", "c"), builder.build(SessionMode.Normal, signs, progress, emptySet(), size = 10, now = now).map { it.id.value })
+    }
+}

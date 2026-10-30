@@ -101,7 +101,7 @@ fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel())
     state?.let { SettingsScreen(it, c.content.languages(), version, vm::change, reminderOn, vm::resetProgress, nav) }
 }
 
-private enum class Picker { LANG, SIZE, VOICE, RATE, TIME }
+private enum class Picker { LANG, SIZE, VOICE, RATE, TIME, AGE }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -140,6 +140,9 @@ fun SettingsScreen(
                     )
                     chevron(themeLabel(theme))
                 }
+                Divider()
+                // v1.9 FR-170: age range for recommendations
+                SettingRow(stringResource(R.string.settings_age), modifier = Modifier.testTag("settings:age"), onClick = { picker = Picker.AGE }) { chevron(com.signswipe.app.ui.common.ageLabel(st.ageGroup)) }
                 Divider()
                 SettingRow(stringResource(R.string.settings_size), onClick = { picker = Picker.SIZE }) { chevron("${st.sessionSize}") }
                 Divider()
@@ -200,6 +203,11 @@ fun SettingsScreen(
     val cancel = stringResource(R.string.common_cancel)
     when (picker) {
         Picker.LANG -> ChoiceDialog(stringResource(R.string.settings_language), languages.map { Choice(langLabel(it), it) }, st.lang, cancel, { picker = null; onChange(SettingsChange.Language(it)) }, { picker = null })
+        Picker.AGE -> ChoiceDialog(
+            stringResource(R.string.settings_age),
+            com.signswipe.core.domain.model.AgeGroup.entries.map { Choice(com.signswipe.app.ui.common.ageLabel(it), it) },
+            st.ageGroup, cancel, { picker = null; onChange(SettingsChange.Age(it)) }, { picker = null },
+        )
         Picker.SIZE -> ChoiceDialog(stringResource(R.string.settings_size), Settings.SIZES.map { Choice("$it", it) }, st.sessionSize, cancel, { picker = null; onChange(SettingsChange.SessionSize(it)) }, { picker = null })
         Picker.VOICE -> ChoiceDialog(stringResource(R.string.settings_voice), s.voices.map { Choice(voiceLabel(it), it.voice) }, s.voice.voice, cancel, { picker = null; onChange(SettingsChange.VoiceChoice(it)) }, { picker = null })
         Picker.RATE -> ChoiceDialog(

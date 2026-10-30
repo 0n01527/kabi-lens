@@ -33,7 +33,7 @@ class StartSession(
 
     suspend operator fun invoke(mode: SessionMode = SessionMode.Normal): Session? = lock.write {
         val s = settings.current()
-        val queue = builder.build(mode, content.signs(), progress.loadAll(), s.topics, s.sessionSize, clock.nowMillis())
+        val queue = builder.build(mode, content.signs(), progress.loadAll(), s.topics, s.sessionSize, clock.nowMillis(), content.ageProfiles()[s.ageGroup]?.focus.orEmpty())
         if (queue.isEmpty()) return@write null
         Session(queue = queue).also { sessions.save(it) }
     }

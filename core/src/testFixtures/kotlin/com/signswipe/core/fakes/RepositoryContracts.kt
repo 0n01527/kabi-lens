@@ -45,6 +45,7 @@ abstract class StateRepositoriesContract {
         val settings = Settings(
             lang = Lang.JA, sessionSize = 15, highlight = false, showReading = false, topics = setOf(Category.FOOD, Category.SIGHTS),
             sound = false, autoPlay = false, voice = Voice.GEMINI, rate = 0.5f, reminder = true, reminderTime = LocalTime.of(8, 0),
+            ageGroup = com.signswipe.core.domain.model.AgeGroup.SENIOR, // v1.9: the age range survives a restart
         )
         val progress = mapOf(
             SignId("s01") to CardProgress(box = 3, next = 1_800_000_000_123L, seen = 4, known = 3, unknown = 1, saved = true, savedAt = 99),

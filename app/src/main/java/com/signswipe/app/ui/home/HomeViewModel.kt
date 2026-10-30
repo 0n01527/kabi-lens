@@ -34,9 +34,13 @@ class HomeViewModel(
     private val summary: GetHomeSummary,
     private val startSession: StartSession,
     private val finishLeftover: com.signswipe.core.application.FinishSession? = null,
+    private val ageRecommendation: com.signswipe.core.application.GetAgeRecommendation? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow<HomeSummary?>(null)
     val state: StateFlow<HomeSummary?> = _state.asStateFlow()
+    private val _forYou = MutableStateFlow<com.signswipe.core.application.AgeRecommendation?>(null)
+    /** v1.9 FR-172: courses for the learner's age range; null when none is set. */
+    val forYou: StateFlow<com.signswipe.core.application.AgeRecommendation?> = _forYou.asStateFlow()
     private val effects = Channel<HomeEffect>(Channel.BUFFERED)
     val effect = effects.receiveAsFlow()
     private var busy = false
@@ -45,6 +49,7 @@ class HomeViewModel(
         viewModelScope.launch {
             // A session finished but never closed (app killed on the last sheet) still counts toward the streak.
             finishLeftover?.invoke()
+            _forYou.value = ageRecommendation?.invoke()
             _state.value = summary()
         }
     }

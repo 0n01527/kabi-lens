@@ -21,8 +21,8 @@ android {
         applicationId = "com.signswipe.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "1.8.0"
+        versionCode = 13
+        versionName = "1.9.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -99,7 +99,7 @@ kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 /** Copies the single-source content (repo root) into app assets. See DESIGN.md §5.1. */
 val copyContent by tasks.registering(Sync::class) {
     from(rootProject.file("content")) {
-        include("signs.json", "hangul_chart.json", "locales.json", "courses.json")
+        include("signs.json", "hangul_chart.json", "locales.json", "courses.json", "age_profiles.json")
         into("content")
     }
     from(rootProject.file("assets/signs")) { into("signs") }

@@ -16,6 +16,8 @@ internal data class SettingsDto(
     val rate: Float = 0.75f,
     val reminder: Boolean = false,
     val reminderTime: String = "20:00",
+    /** v1.9: an age range key ("20s"), never a birth date. */
+    val ageGroup: String = "none",
 )
 
 @Serializable

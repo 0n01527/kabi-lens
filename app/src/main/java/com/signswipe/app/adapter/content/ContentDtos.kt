@@ -62,5 +62,16 @@ internal data class CourseDto(
     val kind: String? = null,
 )
 
+/** v1.9 content/age_profiles.json (FR-170). */
+@Serializable
+internal data class AgeProfileDto(
+    val group: String,
+    val focus: List<String> = emptyList(),
+    val courses: List<String> = emptyList(),
+    @SerialName("session_size") val sessionSize: Int? = null,
+    val rate: Float? = null,
+    val note: String = "",
+)
+
 @Serializable
 internal data class CourseTextDto(val title: String = "", val description: String = "", val place: String = "")

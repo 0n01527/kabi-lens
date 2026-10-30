@@ -24,7 +24,7 @@ import java.time.LocalTime
 internal object StateMappers {
     fun Settings.toDto() = SettingsDto(
         lang.code, sessionSize, highlight, showReading, topics.map { it.key }, sound, autoPlay, voice.key, rate, reminder,
-        "%02d:%02d".format(reminderTime.hour, reminderTime.minute),
+        "%02d:%02d".format(reminderTime.hour, reminderTime.minute), ageGroup.key,
     )
 
     fun SettingsDto.toDomain() = Settings(
@@ -40,6 +40,7 @@ internal object StateMappers {
         rate = Settings.RATES.firstOrNull { kotlin.math.abs(it - rate) < 0.001f } ?: Settings.DEFAULT_RATE,
         reminder = reminder,
         reminderTime = runCatching { LocalTime.parse(reminderTime) }.getOrDefault(Settings.DEFAULT_REMINDER),
+        ageGroup = com.signswipe.core.domain.model.AgeGroup.fromKey(ageGroup),
     )
 
     fun CardProgress.toDto() = CardProgressDto(box, next, seen, known, unknown, mastered, saved, savedAt)

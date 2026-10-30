@@ -25,3 +25,15 @@ fun speakerLabel(name: String?): String? = when (name) {
     "필재" -> if (currentLang() == com.signswipe.core.domain.model.Lang.JA) "ピルジェ" else "Piljae"
     else -> name
 }
+
+/** v1.9 FR-170: label of an age range ("Prefer not to say" when not set). */
+@androidx.compose.runtime.Composable
+fun ageLabel(g: com.signswipe.core.domain.model.AgeGroup): String = androidx.compose.ui.res.stringResource(
+    when (g) {
+        com.signswipe.core.domain.model.AgeGroup.UNSET -> com.signswipe.app.R.string.age_none
+        com.signswipe.core.domain.model.AgeGroup.TEENS -> com.signswipe.app.R.string.age_10s
+        com.signswipe.core.domain.model.AgeGroup.TWENTIES -> com.signswipe.app.R.string.age_20s
+        com.signswipe.core.domain.model.AgeGroup.MIDDLE -> com.signswipe.app.R.string.age_30s40s
+        com.signswipe.core.domain.model.AgeGroup.SENIOR -> com.signswipe.app.R.string.age_50plus
+    },
+)

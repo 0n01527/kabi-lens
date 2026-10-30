@@ -129,4 +129,20 @@ class SettingsUseCasesTest {
         assertFalse(app.runDailyReminder())
         assertTrue(app.reminders.scheduled.isEmpty())
     }
+
+    @Test fun `FR-170 picking an age range saves it and applies its suggested size and speed`() = runTest {
+        val app = TestApp()
+        app.content.ages = mapOf(
+            com.signswipe.core.domain.model.AgeGroup.SENIOR to com.signswipe.core.domain.model.AgeProfile(com.signswipe.core.domain.model.AgeGroup.SENIOR, emptyList(), emptyList(), sessionSize = 5, rate = 0.5f),
+        )
+        val senior = app.saved(SettingsChange.Age(com.signswipe.core.domain.model.AgeGroup.SENIOR))
+        assertEquals(com.signswipe.core.domain.model.AgeGroup.SENIOR, senior.ageGroup)
+        assertEquals(5, senior.sessionSize)
+        assertEquals(0.5f, senior.rate)
+        // the learner can still change it afterwards, and a range without suggestions leaves the settings alone
+        assertEquals(15, app.saved(SettingsChange.SessionSize(15)).sessionSize)
+        val twenties = app.saved(SettingsChange.Age(com.signswipe.core.domain.model.AgeGroup.TWENTIES))
+        assertEquals(15, twenties.sessionSize)
+        assertEquals(com.signswipe.core.domain.model.AgeGroup.UNSET, app.saved(SettingsChange.Age(com.signswipe.core.domain.model.AgeGroup.UNSET)).ageGroup)
+    }
 }

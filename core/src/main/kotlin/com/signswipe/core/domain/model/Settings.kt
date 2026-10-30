@@ -27,6 +27,8 @@ data class Settings(
     val rate: Float = DEFAULT_RATE,
     val reminder: Boolean = false,
     val reminderTime: LocalTime = DEFAULT_REMINDER,
+    /** v1.9 FR-170: age range for recommendations (UNSET = the app behaves exactly as before). */
+    val ageGroup: AgeGroup = AgeGroup.UNSET,
 ) {
     companion object {
         val SIZES = listOf(5, 10, 15)

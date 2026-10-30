@@ -14,7 +14,7 @@
 
 ## 문서
 
-- [PRD + SRS v1.8](docs/PRD_SRS.md)
+- [PRD + SRS v1.9](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [v2 디자인 명세 (Instagram·KakaoTalk·Woori 참고, v1.8부터 앱에 적용)](docs/REDESIGN_V2.md)

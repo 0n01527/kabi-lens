@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -99,7 +100,7 @@ private fun SessionTopBar(state: SessionUiState, onClose: () -> Unit, onToggleSo
                 .weight(1f)
                 .height(12.dp)
                 .background(Palette.line, RoundedCornerShape(6.dp))
-                .border(1.5.dp, Palette.outline.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                .border(1.dp, Palette.outline.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
                 .padding(2.dp)
                 .testTag("progress:${(state.progress * 100).toInt()}"),
         ) {
@@ -138,7 +139,7 @@ fun BehindCards(state: SessionUiState, progress: Float = 0f) {
                     rotationZ = t.rotationDeg
                 }
                 .popShadow(Dimens.popSm, Dimens.cardRadius)
-                .border(2.dp, Palette.outline, CardShape),
+                .border(1.dp, Palette.outline, CardShape),
         ) {
             CardFront(card.sign, card.kind, highlight = false)
             Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = t.veil), CardShape))
@@ -153,8 +154,9 @@ fun BoxScope.StaticDeck(state: SessionUiState, onAction: (SessionAction) -> Unit
     Box(
         Modifier
             .fillMaxSize()
-            .popShadow(Dimens.popMd, Dimens.cardRadius)
-            .border(2.dp, Palette.outline, CardShape)
+            // v1.8: the swipe card is the one surface with a (soft) shadow — REDESIGN_V2 §2.1
+            .shadow(10.dp, CardShape, clip = false, ambientColor = androidx.compose.ui.graphics.Color(0x14111111), spotColor = androidx.compose.ui.graphics.Color(0x1F111111))
+            .border(1.dp, Palette.outline, CardShape)
             .clickable { onAction(SessionAction.Flip) },
     ) {
         if (state.flipped) CardBack(state.top.sign, state.settings.showReading) else CardFront(state.top.sign, state.top.kind, state.settings.highlight)
@@ -165,15 +167,15 @@ fun BoxScope.StaticDeck(state: SessionUiState, onAction: (SessionAction) -> Unit
 fun ActionButtons(canUndo: Boolean, scale: ButtonScale, onAction: (SessionAction) -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
         RoundAction(
-            Icons.Rounded.Close, stringResource(R.string.session_notYet), 62.dp, Palette.surface, Palette.unknown, Palette.unknown, Palette.unknownDark, Palette.stampNo,
+            Icons.Rounded.Close, stringResource(R.string.session_notYet), 62.dp, Palette.fill, Palette.unknownDark, Color.Transparent, Color.Transparent, Palette.unknownDark,
             scale.no, enabled = true, tag = "btn:no",
         ) { onAction(SessionAction.Swiped(Answer.UNKNOWN)) }
         RoundAction(
-            Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.session_undo), 48.dp, Palette.surface, Palette.ink, Palette.ink, Palette.ink, Palette.ink,
+            Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.session_undo), 48.dp, Palette.surface, Palette.textSub, Palette.outline, Color.Transparent, Palette.textSub,
             1f, enabled = canUndo, tag = "btn:undo", shadow = Dimens.popSm,
         ) { onAction(SessionAction.Undo) }
         RoundAction(
-            Icons.Rounded.Check, stringResource(R.string.session_canRead), 62.dp, Palette.known, Palette.ink, Palette.ink, Palette.ink, Palette.knownDark,
+            Icons.Rounded.Check, stringResource(R.string.session_canRead), 62.dp, Palette.brand, Palette.onBrand, Color.Transparent, Color.Transparent, Palette.brandDark,
             scale.yes, enabled = true, tag = "btn:yes",
         ) { onAction(SessionAction.Swiped(Answer.KNOWN)) }
     }
@@ -203,9 +205,9 @@ private fun RoundAction(
                 .size(size)
                 .popShadow(shadow - sink, size / 2, shadowColor)
                 .background(fill, CircleShape)
-                .border(2.5.dp, border, CircleShape),
+                .border(1.dp, border, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(icon, null, tint = tint, modifier = Modifier.size(size * 0.5f)) }
-        Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = labelColor)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = labelColor)
     }
 }

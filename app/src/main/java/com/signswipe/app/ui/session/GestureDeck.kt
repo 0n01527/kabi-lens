@@ -28,6 +28,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -249,8 +250,9 @@ fun BoxScope.GestureDeck(
                         }
                     }
                 }
-                .popShadow(Dimens.popMd, Dimens.cardRadius)
-                .border(2.dp, Palette.outline, CardShape),
+                // v1.8: the swipe card is the one surface with a (soft) shadow — REDESIGN_V2 §2.1
+                .shadow(10.dp, CardShape, clip = false, ambientColor = androidx.compose.ui.graphics.Color(0x14111111), spotColor = androidx.compose.ui.graphics.Color(0x1F111111))
+                .border(1.dp, Palette.outline, CardShape),
         ) {
             val rot = deck.flip.value
             val back = rot > 90f

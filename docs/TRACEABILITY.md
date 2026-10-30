@@ -129,4 +129,8 @@ PRD_SRS v1.7의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-170 | 연령대 선택·기본값 | AgeGroup, AgeProfile, SettingsChange.Age, age_profiles.json, AgePicker(온보딩), 설정 Age range | AgeTest, SettingsUseCasesTest(FR-170), AgeFeatureTest, StateRepositoriesContract |
 | FR-171 | 연령대 추천 간판 우선 | QueueBuilder(focus), StartSession | QueueBuilderAgeTest, LearningUseCasesTest(FR-171), AgeFeatureTest |
 | FR-172 | 홈 연령대 추천 코스 | GetAgeRecommendation, HomeViewModel.forYou, HomeScreen(home:forYou) | AgeRecommendationTest, AgeFeatureTest |
+| FR-180 | AI로 사진 읽기 | SignExplainer 포트, GeminiSignExplainer, ExplainWithAi, ScanViewModel.askAi, AiCard | GeminiSignExplainerTest, AiTest, ScanTest(FR-180) |
+| FR-181 | 하루 5회·캐시·실제 응답만 차감 | AiQuota, AiUsage, JsonAiUsageRepository, ExplainWithAi | AiTest(FR-181), ScanTest(FR-181) |
+| FR-182 | 사용자 AI 키 | AiKeyStore, KeystoreAiKeyStore, UpdateAiKey, AiSettingsSection | AiTest(FR-182), AiSettingsTest |
+| SEC-05/06 | HTTPS 전용·텔레메트리 제거·키 암호화 | network_security_config, 매니페스트 datatransport 제거, UrlConnectionPost | SecurityAuditTest(SEC-01, SEC-05), GeminiSignExplainerTest(SEC-05) |
 

@@ -103,20 +103,11 @@
         <item quantity="one">%1$d card left</item>
         <item quantity="other">%1$d cards left</item>
     </plurals>
-    <plurals name="home_reviews">
-        <item quantity="one">%1$d review</item>
-        <item quantity="other">%1$d reviews</item>
-    </plurals>
-    <plurals name="home_newSigns">
-        <item quantity="one">%1$d new sign</item>
-        <item quantity="other">%1$d new signs</item>
-    </plurals>
     <string name="home_minutes">~%1$d min</string>
     <string name="home_start">Start · %1$d cards</string>
     <string name="home_continue">Continue</string>
     <string name="home_practice">Practice anyway</string>
     <string name="home_doneBadge">✓ DONE TODAY</string>
-    <string name="home_progress">Your progress</string>
     <string name="home_byTopic">Study by topic</string>
     <string name="home_courses">Top 10 regions for visitors</string>
     <string name="home_courseShare">%1$s%% of visitors</string>
@@ -129,7 +120,6 @@
         <item quantity="one">%1$d sign you will see</item>
         <item quantity="other">%1$d signs you will see</item>
     </plurals>
-    <string name="home_seeAll">See all</string>
     <string name="home_streakTip">Study every day to keep your streak 🔥</string>
     <string name="scan_open">Read a real sign</string>
     <string name="scan_title">Read a real sign</string>
@@ -150,7 +140,6 @@
     <string name="stat_learning">Learning</string>
     <string name="stat_new">New</string>
     <string name="stat_streak">Streak</string>
-    <string name="stat_studied">Studied</string>
     <string name="session_badge_new">NEW</string>
     <string name="session_badge_review">REVIEW</string>
     <string name="session_badge_again">AGAIN</string>
@@ -230,8 +219,6 @@
     <string name="detail_accuracy">Read correctly %1$d%%</string>
     <string name="detail_source">source</string>
     <string name="progress_title">Progress</string>
-    <string name="progress_week">This week</string>
-    <string name="progress_byTopic">By topic</string>
     <string name="progress_empty_title">No stats yet</string>
     <string name="progress_empty_body">Your progress shows up here after your first session.</string>
     <string name="progress_start">Start</string>
@@ -299,7 +286,6 @@
     <string name="dlg_tts_body">Your phone has no Korean voice yet. Install a Korean text-to-speech voice in system settings to hear pronunciations.</string>
     <string name="dlg_tts_open">Open settings</string>
     <string name="dlg_tts_notNow">Not now</string>
-    <string name="week_initials">MTWTFSS</string>
     <string name="notif_channel">Daily reminder</string>
     <string name="notif_title">Time for today’s signs 🔥</string>
     <string name="notif_body">Five minutes keeps your streak alive.</string>

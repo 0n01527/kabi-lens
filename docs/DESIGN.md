@@ -1,11 +1,12 @@
-# Sign Swipe — Android 구현 설계서 v1.10
+# Sign Swipe — Android 구현 설계서 v1.11
 
 | 항목 | 내용 |
 |---|---|
-| 입력 문서 | `docs/PRD_SRS.md` v1.10, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
+| 입력 문서 | `docs/PRD_SRS.md` v1.11, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
 | 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
 | 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
 | 다국어 | 영어(기본), 일본어, 중국어 간체(v1.4). 이후 언어는 데이터만 추가 (§6) |
+| 본문 기준 | §2~§6 본문은 v1.11 현재 코드에 맞춰 고쳤다. 버전별로 무엇이 왜 바뀌었는지는 문서 끝 부록에 남긴다. |
 | 후속 문서 | `docs/IMPLEMENTATION_PLAN.md` (Phase 단위 계획) |
 
 ---
@@ -36,12 +37,15 @@ sign-swipe/
 ├─ core/                         # :core  (kotlin("jvm"), Android 의존성 금지)
 │  └─ src/main/kotlin/com/signswipe/core/
 │     ├─ domain/                 # 엔티티·값 객체·순수 정책 (I/O 없음)
-│     │   ├─ model/              # Sign, Category, Lang, CardProgress, Settings, Stats, Session …
-│     │   ├─ learning/           # LeitnerPolicy, QueueBuilder, SessionEngine, StreakPolicy
+│     │   ├─ model/              # Sign, Category, Lang, CardProgress, Settings, Stats, Session, Course, GeoPoint, AgeGroup/AgeProfile …
+│     │   ├─ learning/           # LeitnerPolicy, QueueBuilder, SessionEngine, StreakPolicy, DayKey
 │     │   ├─ hangul/             # HangulDecomposer
-│     │   ├─ stats/              # HomeSummary, ProgressStats, ResultSummary
-│     │   ├─ swipe/              # SwipeDecider, DeckStack (제스처·더미 수학)
-│     │   └─ l10n/               # LocaleResolver, Localized<T> 대체 규칙
+│     │   ├─ stats/              # HomeSummary, ProgressStats, StudyCalendar, CourseMap, SavedQuery, SignDetail
+│     │   ├─ scan/               # SignMatcher(OCR 글자 → 간판), AiReading·AiQuota (v1.5, v1.10)
+│     │   ├─ reminder/           # ReminderPolicy
+│     │   ├─ dev/                # SampleProgress (디버그 메뉴·HTML과 같은 샘플)
+│     │   ├─ swipe/              # SwipeDecider, DeckGeometry (제스처·더미 수학)
+│     │   └─ l10n/               # LocaleResolver
 │     ├─ port/                   # 아웃바운드 포트 (interface)
 │     └─ application/            # 유스케이스 (포트를 조합하는 얇은 계층)
 │  └─ src/testFixtures/kotlin/   # 가짜 어댑터 (FakeClock, InMemory*Repository …) — app 테스트도 재사용
@@ -53,7 +57,7 @@ sign-swipe/
 │     ├─ ui/                     # 인바운드 어댑터: Compose 화면 + ViewModel
 │     │   ├─ theme/ components/  # 디자인 시스템 (HTML 토큰)
 │     │   ├─ navigation/
-│     │   └─ splash/ onboarding/ home/ session/ result/ saved/ detail/ progress/ settings/ chart/ credits/
+│     │   └─ splash/ onboarding/ home/ map/ session/ answer/ result/ saved/ detail/ progress/ settings/ help/(chart·credits) scan/ audio/ common/
 │     └─ SignSwipeApp.kt         # Application → AppContainer 생성
 │  └─ src/test/                  # Robolectric 어댑터 테스트, Compose UI 테스트
 ├─ content/  assets/signs/  voice_cache/gemini/   # 콘텐츠 단일 원본 (빌드 시 app assets로 복사)
@@ -73,7 +77,7 @@ sign-swipe/
 ### 2.4 포트 목록
 | 포트 | 메서드 (요약) | 어댑터 (app) | 테스트 가짜 (testFixtures) |
 |---|---|---|---|
-| `ContentRepository` | `signs(): List<Sign>`, `chart(): HangulChart`, `languages(): List<Lang>` | `AssetContentRepository` (assets JSON + DTO 매핑) | `FakeContentRepository` (테스트용 간판 목록) |
+| `ContentRepository` | `signs()`, `chart()`, `languages()`, `courses()`(v1.3), `ageProfiles()`(v1.9) | `AssetContentRepository` (assets JSON + DTO 매핑) | `FakeContentRepository` (테스트용 간판 목록) |
 | `SettingsRepository` | `load(): Settings`, `save(Settings)` | `JsonSettingsRepository` | `InMemorySettingsRepository` |
 | `ProgressRepository` | `loadAll(): Map<SignId, CardProgress>`, `saveAll(map)` | `JsonProgressRepository` | `InMemoryProgressRepository` |
 | `StatsRepository` | `load(): Stats`, `save(Stats)` | `JsonStatsRepository` | `InMemoryStatsRepository` |
@@ -86,7 +90,12 @@ sign-swipe/
 | `DeviceTts` | `isKoreanAvailable()`, `speak(text, rate): PlayResult`, `stop()` | `AndroidDeviceTts` | `FakeDeviceTts` |
 | `ReminderScheduler` | `schedule(at: LocalTime)`, `cancel()` | `WorkManagerReminderScheduler` | `FakeReminderScheduler` |
 | `Feedback` | `haptic()`, `sound(SoundCue)` | `AndroidFeedback` (Vibrator + AudioTrack 톤) | `FakeFeedback` |
-| `AppLocale` | `current(): Lang?`, `apply(Lang)` | `AppCompatAppLocale` | `FakeAppLocale` |
+| `AppLocale` | `current(): Lang?`, `apply(Lang)`, `deviceLanguageTags()` | `AppCompatAppLocale` | `FakeAppLocale` |
+| `SignExplainer` (v1.10) | `explain(jpeg, lang, key): ExplainResult` | `GeminiSignExplainer`(+ `UrlConnectionPost`) | 테스트의 가짜 HTTP·`aiResult` |
+| `AiKeyStore` (v1.10) | `get()`, `set(key)`, `clear()` | `KeystoreAiKeyStore` | `FakeAiKeys` |
+| `AiUsageRepository` (v1.10) | `load(): AiUsage`, `save(AiUsage)` | `JsonAiUsageRepository` | `FakeAiUsage` |
+
+카메라 OCR은 core 포트가 아니라 app 안의 `TextReader`(ML Kit `MlKitTextReader`) → 읽은 글자를 core `MatchScannedText`에 넘긴다(사진·카메라는 UI 계층에서만 다룸).
 
 포트는 **필요해질 때 Phase에서 추가**한다. 미리 만들지 않는다(YAGNI).
 
@@ -105,17 +114,24 @@ sign-swipe/
 | `ToggleSaved` | signId | 새 저장 상태 | FR-41, 63 |
 | `GetSavedSigns` | 필터, 정렬 | 목록 | FR-60~62 |
 | `GetSignDetail` | signId | 상세 + 통계 | FR-63 |
-| `GetProgressStats` | — | 주간 막대·주제별 | FR-70~73 |
+| `GetProgressStats` | 보여 줄 달(null = 이번 달) | `ProgressStats`(학습 캘린더 `CalendarMonth`, TOP 3 `PodiumEntry`, 빈 상태) | FR-73, 190, 191 |
 | `UpdateSettings` | 변경 함수 | 저장된 Settings (+ 부수효과: 알림 예약, 언어 적용) | FR-80~89 |
 | `ResetProgress` | — | — | FR-93 |
 | `Pronounce` | text, manual/auto | `PronounceResult`(Played(voice), NeedsTtsInstall, Skipped) | FR-100~104 |
-| `ShouldNotifyToday` | — | Boolean | FR-111 |
+| `ShouldNotifyToday` / `RunDailyReminder` | — | Boolean / 알림 | FR-110~112 |
+| `GetActiveSession` | — | 진행 중 세션(끝난 세션은 결과로) | FR-39a |
+| `CompleteOnboarding` | 주제 | — (온보딩 1단계 나이는 `UpdateSettings(SettingsChange.Age)`) | FR-03, 04, 170 |
+| `SyncLanguage` | 기기·저장 언어 | 적용된 Lang | LR-01, 02 |
+| `MatchScannedText` (v1.5) | OCR 글자 | 맞는 간판 최대 3 | FR-140~142 |
+| `GetAgeRecommendation` (v1.9) | — | 연령대 추천 코스(없으면 null) | FR-172 |
+| `ExplainWithAi` / `GetAiStatus` / `UpdateAiKey` (v1.10) | 사진·언어 / — / 키 | 답·남은 횟수·키 저장 | FR-180~182 |
+| `LoadSampleProgress` | — | 디버그 샘플 | FR-124 |
 
 ### 2.6 도메인 모델 (핵심 타입)
 ```kotlin
 @JvmInline value class SignId(val value: String)
-@JvmInline value class Lang(val code: String) { companion object { val EN = Lang("en"); val JA = Lang("ja") } }
-enum class Category { FOOD, TRANSPORT, SHOPPING, HEALTH, SERVICE, PUBLIC, SIGHTS }
+@JvmInline value class Lang(val code: String) { companion object { val EN = Lang("en"); val JA = Lang("ja"); val ZH = Lang("zh") } }
+enum class Category(val key: String, val emoji: String) { FOOD, TRANSPORT, SHOPPING, HEALTH, SERVICE, PUBLIC, SIGHTS, LOCAL /* v1.3 지역 */ }
 data class SignText(val reading: String, val meaning: String, val description: String, val tip: String)
 data class Sign(val id: SignId, val hangul: String, val romanization: String, val pronunciation: String,
                 val category: Category, val difficulty: Int, val image: String, val targetBox: Box,
@@ -132,7 +148,9 @@ data class Session(val queue: List<QueueItem>, val index: Int, val flipped: Bool
 data class Settings(val lang: Lang, val sessionSize: Int = 10, val highlight: Boolean = true, val showReading: Boolean = true,
                     val topics: Set<Category> = emptySet() /* empty = all */, val sound: Boolean = true, val autoPlay: Boolean = true,
                     val voice: Voice = Voice.TYPECAST, val rate: Float = 0.75f, val reminder: Boolean = false,
-                    val reminderTime: LocalTime = LocalTime.of(20, 0))
+                    val reminderTime: LocalTime = LocalTime.of(20, 0), val ageGroup: AgeGroup = AgeGroup.UNSET /* v1.9 */)
+data class Course(val id: String, val region: String, val signIds: List<SignId>, val l10n: Map<Lang, CourseText>, val rank: Int,
+                  val visitShare: Double?, val kind: CourseKind /* REGION, SPOT */, val icon: String, val pin: GeoPoint?)  // v1.3, v1.7, v1.11
 data class Stats(val streak: Int = 0, val lastDoneDay: LocalDate? = null, val sessions: Int = 0,
                  val days: Map<LocalDate, Int> = emptyMap(), val doneDays: Set<LocalDate> = emptySet())
 ```
@@ -147,14 +165,18 @@ data class Stats(val streak: Int = 0, val lastDoneDay: LocalDate? = null, val se
 | `SessionEngine` | 판정 적용, AGAIN 재삽입(i+6, 최대 2회), 결과·오답·마스터·콤보, Undo 레코드 | `commitSwipe`, `undo` |
 | `StreakPolicy` | 세션 완료 시 연속일 계산, 완료일 기록 | `finishSession` |
 | `HomeSummaryCalculator` | 복습/새 카드 수, 시작 버튼 장수, 예상 분, 인사말 상태, 미리보기 3장 | `counts`, `VIEWS.home` |
-| `ProgressCalculator` | 마스터/학습 중/새 카드, 최근 7일 막대, 주제별 비율 | `overall`, `VIEWS.progress` |
+| `ProgressCalculator` | 마스터/학습 중/새 카드, (기록용) 최근 7일·주제별 비율, v1.11 학습 캘린더·TOP 3를 묶어 `ProgressStats`로 | `overall`, `VIEWS.progress` |
+| `StudyCalendar` (v1.11) | 월요일 시작 달력(앞 빈칸, 공부한 날·끝낸 날·오늘·미래, 다음 달 막기), TOP 3 단상(known↓, unknown↑, 콘텐츠 순) | (앱 전용) |
+| `CourseMap` (v1.11) | 코스 핀 위경도 → 전국/서울/부산 상자 안 0..1 좌표, 각 목록 1~3위 표시 | (앱 전용) |
+| `SignMatcher` (v1.5) | OCR 글자에서 한글만 → 포함·○○집·자모 거리(8자모당 1개)로 간판 찾기 | (HTML은 표본) |
+| `AiQuota` (v1.10) | 하루 5회, 캐시 50, 한글만 남긴 캐시 키 | (앱 전용) |
 | `ResultCalculator` | 정답률, 좋음(≥70%) 판정 | `VIEWS.result` |
 | `SavedQuery` | 필터·정렬(recent/az/hard) | `VIEWS.wordbook` |
 | `HangulDecomposer` | 음절 → 초·중·종성 | `decompose` |
 | `SwipeDecider` | (dx, dy, vx, 시간, 폭) → Tap / Settle / Fly(Left/Right) | `bindDeck.up` |
 | `DeckStack` | 단계(0~3)와 진행률(0~1) → (translateY dp, scale, rotation°, 흰막 %) | `STACK`, `stackT` |
 | `DragVisuals` | dx → 회전(±15°), 도장 불투명도, 버튼 배율 | `paint` |
-| `LocaleResolver` | 기기 언어·저장값 → 지원 언어 (ja면 ja, 나머지 en) | `settings.lang` 초기값 |
+| `LocaleResolver` | 기기 언어·저장값 → 지원 언어 (ja면 ja, zh면 zh, 나머지 en) | `settings.lang` 초기값 |
 | `ReminderPolicy` | 다음 알림 시각, 오늘 완료 시 건너뜀 | (앱 전용) |
 
 ---
@@ -164,7 +186,7 @@ data class Stats(val streak: Int = 0, val lastDoneDay: LocalDate? = null, val se
 ### 3.1 결정: 수동 생성자 주입 + 컴포지션 루트
 - **모든 클래스는 의존성을 생성자로 받는다.** 클래스 안에서 `new`하거나 싱글턴(`object`)·서비스 로케이터로 꺼내 쓰지 않는다(순수 함수 `object`는 예외).
 - 조립은 한 곳: `AppContainer`(Application이 1개 생성). ViewModel은 `ViewModelProvider.Factory`(`viewModelFactory { initializer { … } }`)로 컨테이너에서 유스케이스를 받는다.
-- Hilt/Koin을 쓰지 않는 이유: 그래프가 작고(포트 14개), 어노테이션 처리 없이 빌드가 빠르며, 테스트에서 컨테이너 일부만 가짜로 바꾸기 쉽다. 생성자 주입만 지키면 나중에 Hilt로 옮기는 비용이 작다.
+- Hilt/Koin을 쓰지 않는 이유: 그래프가 작고(포트 17개), 어노테이션 처리 없이 빌드가 빠르며, 테스트에서 컨테이너 일부만 가짜로 바꾸기 쉽다. 생성자 주입만 지키면 나중에 Hilt로 옮기는 비용이 작다.
 
 ```kotlin
 class AppContainer(private val context: Context, overrides: Overrides = Overrides()) {
@@ -192,10 +214,11 @@ class AppContainer(private val context: Context, overrides: Overrides = Override
 ### 4.1 디자인 시스템 (`ui/theme`, `ui/components`)
 | HTML | Compose |
 |---|---|
-| `:root` 토큰 | `SignSwipeColors`, `SignSwipeTypography`, `Dimens` (PRD §12.1 값 그대로) |
-| 점 무늬 배경 `.grid-bg-pattern` | `Modifier.dottedBackground()` (DrawScope에서 16dp 간격 점) |
-| `.btn3d` | `PopButton(style = Mint/Cyan/CoralOutline/Ghost/Disabled)` — 외곽선 2dp(`Palette.outline` 남색), 아래 그림자 4dp, 누르면 offset 4dp. Cyan 스타일은 v1.1부터 파스텔 하늘색(`Palette.brand`) |
-| `.iconbtn`, `.pill`, `.chip`, `.card`, `.switch`, `.seg` | `PopIconButton`, `StreakPill`, `PopChip`, `PopCard`, `PopSwitch`, `SegmentedTabs` |
+| `:root` 토큰 | `Palette`(언어별 `LangTheme` SKY·SAKURA·LANTERN + 공통 색), `SignSwipeTypography`, `Dimens` — v1.8부터 `docs/REDESIGN_V2.md` §2 값 |
+| 배경 | v1.8: 흰 바탕 + 8dp 회색 띠(`Dimens.band`), 1dp 헤어라인. 점 무늬·딱딱한 그림자(`popShadow`)는 `HARD_SHADOWS = false`로 끔 |
+| `.btn3d` | `PopButton(style = Mint/Cyan/CoralOutline/Ghost/Danger/Disabled)` — v1.8: 평평한 면(높이 52, 모서리 14), 포인트 색 + 흰 글자 또는 회색 면, 누르면 투명도 |
+| `.iconbtn`, `.pill`, `.chip`, `.card`, `.switch`, `.seg` | `PopIconButton`, `StreakPill`, `PopChip`(검정/회색 알약), `PopCard`, `PopSwitch`, `SegmentedTabs`(밑줄 탭) |
+| 설정 행 | `SettingRow(icon = RowIcon)` + `RowIconBadge`(30dp 색 사각형) + `RowChevron`(스위치와 끝선 맞춤), `SettingsHeader(emoji, title)` — v1.11 |
 | `.toast` | `ToastHost` (CompositionLocal, 1.8초) |
 | `.dialog`, choiceDialog | `PopDialog`, `ChoiceDialog` |
 | `.tabs` | `BottomTabs` |
@@ -224,16 +247,19 @@ SessionRoute (ViewModel: SessionViewModel)
 ### 4.3 화면별 ViewModel 상태 (요약)
 | 화면 | UiState 핵심 필드 |
 |---|---|
-| Home | greeting(First/Back/Done), week(7×{label, done, today}), hero(previews[3], mode(Start n / Continue n left / Practice), reviews, news, minutes, doneToday), overall(m,l,n), topicTiles[4], streak |
+| Home | greeting(First/Back/Done), hero(previews, mode(Start n / Continue n left / Practice), minutes, doneToday), overall(m,l,n) — 인사말 바로 아래 표시, topicTiles[8], streak, forYou(연령대 추천), courses(지역·명소). `week`는 core에 남아 있으나 v1.11부터 화면에서 쓰지 않음 |
 | Session | cards(top + behind[≤3]), flipped, highlightOn, showReading, kind, progressFraction, combo, hintVisible, undoEnabled, sheet(open, sign, playing), soundOn |
 | Result | good, read, notYet, accuracy, streakCard(from,to)?, missed[] |
 | Saved | filter, sort, items[], anySaved |
 | Detail | sign, saved, level, seen, next(Mastered/Today/Date/NotStudied), accuracy |
-| Progress | streak, studied, mastered, week[7], topics[], empty |
+| Progress | month(CalendarMonth: 월, 앞 빈칸, days[], hasPrev/hasNext, studiedDays), streak, podium[≤3], empty — ViewModel은 보고 있는 달을 기억(`showMonth`) |
+| Map (v1.11) | 필터(All/Regions/Spots), 선택한 코스 id — 핀은 `CourseMap.layout(courses)` |
+| Scan (v1.5·v1.10) | ScanUi(Idle/Reading/Done/NoPermission…), AiUi(Hidden/Ready/Asking/Answered) |
+| Categories (v1.11) | step(0 나이 / 1 주제), age(null = 아직 안 고름), selected topics |
 | Settings | settings, availableVoices, versionName |
 
 ### 4.4 내비게이션
-- `NavHost` 라우트: `splash`, `onboarding?fromSettings={bool}`, `categories`, `home`, `session`, `result`, `saved`, `detail/{id}?from={saved|result}`, `progress`, `settings`, `chart`, `topics`, `credits` (PRD §12.2).
+- `NavHost` 라우트: `splash`, `onboarding?fromSettings={bool}`, `categories`(안에서 나이 → 주제 2단계, 뒤로가기는 `BackHandler`), `home`, `map`(v1.11), `scan`(v1.5), `session`, `result`, `saved`, `detail/{id}?from={saved|result|scan|progress}`, `progress`, `settings`, `chart`, `topics`, `credits` (PRD §12.2).
 - 탭 이동은 `launchSingleTop + restoreState`, 탭 간 이동 시 홈을 스택 바닥으로 유지(FR-122).
 - 대화상자는 라우트가 아니라 화면 상태(`dialog: DialogState?`)로 관리한다(회전·프로세스 종료 시 사라져도 무방).
 
@@ -245,13 +271,13 @@ SessionRoute (ViewModel: SessionViewModel)
 `app/build.gradle.kts`의 `copyContent` 작업이 빌드 때 저장소 루트의 원본을 `app/build/generated/assets/content`로 복사하고 `sourceSets.main.assets`에 추가한다.
 | 원본 | assets 경로 |
 |---|---|
-| content/signs.json, hangul_chart.json, locales.json | content/ |
+| content/signs.json, hangul_chart.json, locales.json, courses.json, age_profiles.json, strings.json | content/ |
 | assets/signs/*.webp | signs/ |
 | voice_cache/gemini/* (저장소에 포함) | voice/gemini/ |
 | voice_cache/typecast/* (있을 때만, git 제외) | voice/typecast/ |
 
 ### 5.2 사용자 상태 파일
-- 위치: `filesDir/state/{settings,progress,stats,session,app}.json`, 각 파일 `{"schemaVersion":1, …}`.
+- 위치: `filesDir/state/{settings,progress,stats,session,app,ai}.json`, 각 파일 `{"schemaVersion":1, …}`. `ai.json`(v1.10 AI 사용 기록)과 Keystore 키는 백업 제외.
 - `JsonFileStore`: `AtomicFile`로 쓰기(임시 파일 → fsync → rename), 읽기 실패·역직렬화 실패 시 `<name>.corrupt-<time>`으로 옮기고 기본값 반환(FR-121).
 - DTO(`@Serializable`)는 adapter 패키지에만 있다. 도메인 ↔ DTO 매퍼는 왕복 테스트로 검증.
 - 저장 시점: 판정·Undo·설정 변경·저장 토글 직후(ViewModel이 유스케이스 호출 → 유스케이스가 저장소 저장). 쓰기는 IO 디스패처의 단일 직렬 큐(`Mutex`)로 순서를 보장.
@@ -262,8 +288,8 @@ SessionRoute (ViewModel: SessionViewModel)
 ## 6. 다국어 설계
 
 ### 6.1 문자열 (UI)
-- **단일 원본**: `content/strings.json` (en, ja). HTML 프로토타입과 앱이 같은 파일을 쓴다.
-- `tools/gen_android_strings.py`가 `app/src/main/res/values/strings.xml`, `values-ja/strings.xml`을 생성해 커밋한다.
+- **단일 원본**: `content/strings.json` (en, ja, zh — 각 273키). HTML 프로토타입과 앱이 같은 파일을 쓴다. 기존 서식을 지키려고 키는 줄 단위로 넣는다(json.dump로 다시 쓰지 않음).
+- `tools/gen_android_strings.py`가 `app/src/main/res/values/strings.xml`, `values-ja`, `values-zh`, `xml/locales_config.xml`을 생성해 커밋한다. 문구 안 줄바꿈은 `\n`으로 옮긴다(v1.11).
   - 키 변환: `home.hero.cardsLeft` → `home_hero_cardsLeft`
   - 자리표시자: `{n}`→`%1$d`(숫자), `{t}`,`{d}`,`{voice}`,`{model}`→`%1$s`… (키마다 순서 고정), `{one,other}` → `<plurals>`
   - 이스케이프: `'` → `\'`, `&`, `<`, `@`, `?` 처리
@@ -273,25 +299,25 @@ SessionRoute (ViewModel: SessionViewModel)
 
 ### 6.2 콘텐츠 (간판·자모표)
 - `Sign.text(lang)`: `l10n[lang] ?: l10n[EN] ?: SignText.EMPTY`. 화면은 빈 필드를 숨긴다.
-- 읽기 보조(`showReading`): `SignText.reading` — en은 로마자, ja는 가타카나. 실제 발음 `[ ]`은 공통.
+- 읽기 보조(`showReading`): `SignText.reading` — en·zh는 로마자, ja는 가타카나. 실제 발음 `[ ]`은 공통.
 - 자모표: `ChartRow.reading[lang] ?: reading[EN]`.
 
 ### 6.3 언어 선택과 적용
-- 지원 언어 목록: `content/locales.json` (`["en","ja"]`). 코드에 언어 분기(`if (lang == ja)`)를 두지 않는다. 언어별로 달라지는 것은 데이터와 리소스뿐.
+- 지원 언어 목록: `content/locales.json` (`["en","ja","zh"]`). 코드에 언어 분기(`if (lang == ja)`)를 두지 않는다. 언어별로 달라지는 것은 데이터와 리소스뿐.
 - `LocaleResolver.resolve(saved: Lang?, device: List<Locale>, supported)`: 저장값 우선 → 기기 언어 목록 중 첫 지원 언어 → en.
 - 적용: `AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))` (Android 13+는 시스템 앱 언어와 연동, `locales_config.xml` 제공). 설정 화면의 언어 변경도 같은 경로 → Activity 재생성 후 상태 복원.
 - 날짜: `DateTimeFormatter.ofLocalizedPattern`/`DateFormat.getBestDateTimePattern(locale, "MMMd")`.
 
 ### 6.4 문화 맞춤 작성 규칙 (직역 금지)
-| 규칙 | en | ja |
-|---|---|---|
-| 말투 | 짧고 친근한 2인칭, 축약 허용 | です/ます 기본, 칭찬·응원은 친근체(いいね!, その調子!) |
-| 비유 | 영어권 생활 비유(food truck, sauna) | 일본 생활 비유(スーパー銭湯, 着物レンタル, 屋台, コンビニ) |
-| 학습 팁 | 영어 발음·외래어 비교 | **한자어 연결**(化粧室, 市場, 免税店), パッチム 용어 |
-| 읽기 보조 | Revised Romanization | 가타카나 근사 |
-| 정렬 이름 | A–Z (Hangul) | 가나다順 |
-| 금지 | 번역 투, 한국어 어순 그대로 | 機械翻訳調, 不自然な敬語の混在 |
-- 새 문구는 en을 먼저 쓰고 ja를 "같은 의도"로 새로 쓴다. 리뷰 시 PRD §9.4 체크리스트 통과가 필수.
+| 규칙 | en | ja | zh(간체, v1.4) |
+|---|---|---|---|
+| 말투 | 짧고 친근한 2인칭, 축약 허용 | です/ます 기본, 칭찬·응원은 친근체(いいね!, その調子!) | 친근한 "你", 짧은 구어체(读得出、还不会) |
+| 비유 | 영어권 생활 비유(food truck, sauna) | 일본 생활 비유(スーパー銭湯, 着物レンタル, 屋台, コンビニ) | 중국어로 익숙한 말로 풀어 씀(찜질방 → 汗蒸房·“汗蒸幕”, 포장마차 → 路边帐篷酒摊) |
+| 학습 팁 | 영어 발음·외래어 비교 | **한자어 연결**(化粧室, 市場, 免税店), パッチム 용어 | **한자어 연결**(药局, 市场), 收音 용어 |
+| 읽기 보조 | Revised Romanization | 가타카나 근사 | Revised Romanization |
+| 정렬 이름 | A–Z (Hangul) | 가나다順 | 韩文字母顺序 |
+| 금지 | 번역 투, 한국어 어순 그대로 | 機械翻訳調, 不自然な敬語の混在 | 翻译腔, 일본어 가나·`・` 섞임(L10nTest LR-12) |
+- 새 문구는 en을 먼저 쓰고 ja·zh를 "같은 의도"로 새로 쓴다. 리뷰 시 PRD §9.4 체크리스트 통과가 필수.
 
 ### 6.5 확장
 새 언어 = `locales.json` + `strings.json` 블록 + 간판 `l10n` 블록 + 자모 `reading` → 생성 스크립트 실행 → 테스트 통과. 코드 수정 없음(`LanguageExtensionTest`가 가짜 언어 "xx"를 넣어 코드 경로가 일반화돼 있는지 검사).
@@ -436,7 +462,7 @@ SessionRoute (ViewModel: SessionViewModel)
 | TC-A03 | 깨진 JSON | load | 기본값 + `.corrupt-*` 백업 파일 |
 | TC-A04 | 쓰기 중 예외(가짜 파일시스템) | save | 이전 파일 보존 |
 | TC-A05 | schemaVersion 1 파일 | load(현재 2) | 마이그레이션 적용 |
-| TC-A06 | 실제 assets signs.json | parse | 140장, 주제별 20장, 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
+| TC-A06 | 실제 assets signs.json | parse | 181장(기본 7개 주제 20장씩 + 지역 41장), 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
 | TC-A07 | 모든 간판 | l10n | en·ja 모두 meaning/reading 비어 있지 않음 |
 | TC-A08 | category 문자열 오류 | parse | 명확한 예외(ContentFormatException) |
 | TC-A09 | Gemini manifest | has("약국") | true, 파일 존재 |
@@ -455,8 +481,8 @@ SessionRoute (ViewModel: SessionViewModel)
 #### H. 다국어
 | ID | Given | When | Then |
 |---|---|---|---|
-| TC-I01 | strings.json | 키 비교 | ja 키 집합 = en 키 집합 |
-| TC-I02 | 같은 키 | 자리표시자 | en·ja 자리표시자 집합 일치 |
+| TC-I01 | strings.json | 키 비교 | ja·zh 키 집합 = en 키 집합 |
+| TC-I02 | 같은 키 | 자리표시자 | en·ja·zh 자리표시자 집합 일치 |
 | TC-I03 | strings.json | 생성 결과 | 커밋된 strings.xml과 동일(동기화) |
 | TC-I04 | 기기 [ja-JP] | resolve | ja |
 | TC-I05 | 기기 [ko-KR, ja-JP] | resolve | ja(목록 중 첫 지원 언어) |
@@ -473,8 +499,8 @@ SessionRoute (ViewModel: SessionViewModel)
 |---|---|---|
 | TC-UI01 | Splash | 1초 후 첫 실행이면 온보딩, 아니면 홈 |
 | TC-UI02 | Onboarding | 1~2장 Skip 노출, 3장 Get started, 스와이프로 장 이동 |
-| TC-UI03 | Categories | 선택 0 → Start 비활성, 1개 선택 → 활성 |
-| TC-UI04 | Home | 상태 3종 문구·버튼, 주간 7칸, 진도 3칸 |
+| TC-UI03 | Categories | (v1.11) 1단계: 나이 고르기 전 Continue 비활성·안내, 고르면 2단계. 2단계: 선택 0 → Start 비활성, 1개 선택 → 활성, ← → 1단계(선택 유지) |
+| TC-UI04 | Home | 상태 3종 문구·버튼, 진도 3칸이 인사말 바로 아래(v1.11, 주간 7칸 없음), 코스 카드 사진+장소, 🗺️ Map |
 | TC-UI05 | Session | 카드 더미 수, 강조 박스 표시/숨김, 힌트 3장 뒤 사라짐 |
 | TC-UI06 | Session | 버튼 Can read → 다음 카드, Not yet → 정답 패널 |
 | TC-UI07 | Session | 드래그 30% → 판정, 29% → 복귀 |
@@ -483,17 +509,19 @@ SessionRoute (ViewModel: SessionViewModel)
 | TC-UI10 | Sheet | 음절 탭 → 자모 분해 문구, ☆ 토스트, Got it/뒤로 → 다음 |
 | TC-UI11 | Result | 70%/69% 문구, 연속일 카드 유무, 오답 썸네일 |
 | TC-UI12 | Saved | 빈 상태 2종, 정렬 대화상자, Practice 버튼 |
-| TC-UI13 | Progress | 빈 상태, 막대 탭 말풍선 |
+| TC-UI13 | Progress | 빈 상태, (v1.11) 캘린더 월·요일 단어·공부한 날·오늘·미래, 이전 달만 이동, TOP 3 단상 순서·탭 → 상세 |
+| TC-UI19 | Map (v1.11) | 핀 전부, TOP 3 배지, 서울·부산 확대 상자, 필터, 핀 → 카드 → 코스 시작 |
+| TC-UI20 | Scan (v1.5·v1.10) | 개인정보 문구 2줄, 결과 3종, AI 카드 상태 |
 | TC-UI14 | Settings | 모든 행 표시, 토글 저장, 알림 꺼짐 시 시각 비활성 |
 | TC-UI15 | Back | FR-122 규칙 전부 |
 | TC-UI16 | A11y | 모든 아이콘 버튼 contentDescription, 터치 영역 48dp |
-| TC-UI17 | Locale | ja로 바꾸면 탭 이름 学ぶ/保存/記録/設定 |
+| TC-UI17 | Locale | ja로 바꾸면 탭 이름 学ぶ/保存/記録/設定, zh도 같은 방식 |
 | TC-UI18 | Font scale 1.3 | 버튼·제목 잘림 없음(텍스트 overflow 없음) |
 
 #### J. 시나리오(E2E, Robolectric)
 | ID | 시나리오 |
 |---|---|
-| TC-E01 | 첫 실행 → 온보딩 Skip → 주제 1개 → 10장 중 3장 Not yet → 결과 70% → 홈 Done 배지 |
+| TC-E01 | 첫 실행 → 온보딩 Skip → 나이(답하지 않음) → 주제 1개 → 10장 중 3장 Not yet → 결과 70% → 홈 Done 배지 |
 | TC-E02 | 세션 중 Quit → 앱 재생성(프로세스 종료 흉내) → 홈 Continue → 남은 장수 일치 |
 | TC-E03 | 다음 날(FakeClock) → 복습 카드가 홈 숫자에 반영 → 연속일 2 |
 | TC-E04 | 저장 2장 → 저장 탭 → Practice → 2장 세션 |
@@ -592,7 +620,7 @@ SessionRoute (ViewModel: SessionViewModel)
 - core/domain/model `AgeGroup`(키: none·10s·20s·30s40s·50plus), `AgeProfile`(focus 간판·추천 코스·기본 세션 크기·속도, 허용값 검증). `Settings.ageGroup`.
 - 포트 `ContentRepository.ageProfiles()`(기본 빈 값) → 어댑터 `ContentMapper.parseAgeProfiles`가 없는 간판·코스 id를 오류로 거부.
 - `QueueBuilder.build(..., focus)`: 새 카드만 focus 순서 우선, 복습은 그대로. `SettingsChange.Age`가 프로필 기본값 적용. `GetAgeRecommendation` → `HomeViewModel.forYou`.
-- UI: 온보딩 주제 화면 `AgePicker`(칩, 선택 안 해도 됨), 설정 "Age range" 선택 대화상자, 홈 `CourseRow(ranked = false, tag = "forYou")`.
+- UI: 온보딩 주제 화면 `AgePicker`(칩, 선택 안 해도 됨 — v1.11에서 1단계 화면 `AgeStep`으로 대체), 설정 "Age range" 선택 대화상자, 홈 `CourseRow(ranked = false, tag = "forYou")`.
 - 개인정보: 연령대 키만 `settings.json`에 저장(생년월일 없음, 전송 없음).
 
 ## 부록: v1.10 설계 변경 (AI로 사진 읽기 · 하루 5회)

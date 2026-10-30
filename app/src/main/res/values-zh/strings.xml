@@ -101,18 +101,11 @@
     <plurals name="home_hero_cardsLeft">
         <item quantity="other">还剩 %1$d 张</item>
     </plurals>
-    <plurals name="home_reviews">
-        <item quantity="other">复习 %1$d 张</item>
-    </plurals>
-    <plurals name="home_newSigns">
-        <item quantity="other">新招牌 %1$d 张</item>
-    </plurals>
     <string name="home_minutes">约%1$d分钟</string>
     <string name="home_start">开始 · %1$d 张</string>
     <string name="home_continue">继续</string>
     <string name="home_practice">还是练一练</string>
     <string name="home_doneBadge">✓ 今日完成</string>
-    <string name="home_progress">我的进度</string>
     <string name="home_byTopic">按主题学习</string>
     <string name="home_courses">外国游客最爱去的地区 TOP10</string>
     <string name="home_courseShare">到访率 %1$s%%</string>
@@ -124,7 +117,6 @@
     <plurals name="home_courseSigns">
         <item quantity="other">常见招牌 %1$d 张</item>
     </plurals>
-    <string name="home_seeAll">全部</string>
     <string name="home_streakTip">每天学一点，保持连续打卡 🔥</string>
     <string name="scan_open">拍招牌来读</string>
     <string name="scan_title">拍招牌来读</string>
@@ -145,7 +137,6 @@
     <string name="stat_learning">学习中</string>
     <string name="stat_new">未学</string>
     <string name="stat_streak">连续天数</string>
-    <string name="stat_studied">已学</string>
     <string name="session_badge_new">新</string>
     <string name="session_badge_review">复习</string>
     <string name="session_badge_again">再来</string>
@@ -224,8 +215,6 @@
     <string name="detail_accuracy">读对率 %1$d%%</string>
     <string name="detail_source">来源</string>
     <string name="progress_title">进度</string>
-    <string name="progress_week">本周</string>
-    <string name="progress_byTopic">按主题</string>
     <string name="progress_empty_title">还没有数据</string>
     <string name="progress_empty_body">完成第一轮学习后，这里会显示你的进度。</string>
     <string name="progress_start">开始</string>
@@ -292,7 +281,6 @@
     <string name="dlg_tts_body">你的手机还没有韩语语音。请在系统设置中安装韩语文字转语音，就能听发音了。</string>
     <string name="dlg_tts_open">打开设置</string>
     <string name="dlg_tts_notNow">以后再说</string>
-    <string name="week_initials">一二三四五六日</string>
     <string name="notif_channel">每日提醒</string>
     <string name="notif_title">今天的招牌在等你 🔥</string>
     <string name="notif_body">花五分钟，连续打卡不中断。</string>

@@ -106,6 +106,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val homeSummary by lazy { GetHomeSummary(content, progressRepo, statsRepo, settings, activeSession, clock, random) }
     val progressStats by lazy { GetProgressStats(content, progressRepo, statsRepo, clock) }
     val savedSigns by lazy { GetSavedSigns(content, progressRepo) }
+    val ageRecommendation by lazy { com.signswipe.core.application.GetAgeRecommendation(content, settings) }
     val signDetail by lazy { GetSignDetail(content, progressRepo, clock) }
     val toggleSaved by lazy { ToggleSaved(progressRepo, clock, lock) }
     val resetProgress by lazy { ResetProgress(progressRepo, statsRepo, sessionRepo, lock) }

@@ -275,7 +275,7 @@ private fun StudyCard(d: SignDetail) {
             .semantics(mergeDescendants = true) {}
             .popShadow(Dimens.popMd, 20.dp)
             .background(Palette.surface, shape)
-            .border(2.dp, Palette.outline, shape)
+            .border(1.dp, Palette.outline, shape)
             .padding(16.dp),
     ) {
         val levelSeen = "${stringResource(R.string.detail_level, p.box)} · ${stringResource(R.string.detail_seen, p.seen)} · "
@@ -296,7 +296,7 @@ private fun StudyCard(d: SignDetail) {
                 .fillMaxWidth()
                 .height(10.dp)
                 .background(Palette.bg2, RoundedCornerShape(5.dp))
-                .border(1.5.dp, Palette.outline, RoundedCornerShape(5.dp))
+                .border(1.dp, Palette.outline, RoundedCornerShape(5.dp))
                 .semantics { progressBarRangeInfo = ProgressBarRangeInfo(pct / 100f, 0f..1f) },
         ) {
             Box(Modifier.fillMaxHeight().fillMaxWidth(pct / 100f).background(Palette.known, RoundedCornerShape(5.dp)))

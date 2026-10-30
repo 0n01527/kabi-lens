@@ -245,6 +245,7 @@ private fun themeLabel(t: com.signswipe.app.ui.theme.LangTheme) = stringResource
     when (t) {
         com.signswipe.app.ui.theme.LangTheme.SAKURA -> R.string.theme_sakura
         com.signswipe.app.ui.theme.LangTheme.LANTERN -> R.string.theme_lantern
+        com.signswipe.app.ui.theme.LangTheme.JADE -> R.string.theme_jade
         else -> R.string.theme_sky
     },
 )
@@ -253,6 +254,7 @@ private fun themeLabel(t: com.signswipe.app.ui.theme.LangTheme) = stringResource
 private fun langLabel(l: Lang) = when (l) {
     Lang.JA -> stringResource(R.string.lang_ja)
     Lang.ZH -> stringResource(R.string.lang_zh)
+    Lang.ZH_TW -> stringResource(R.string.lang_zhTW)
     else -> stringResource(R.string.lang_en)
 }
 

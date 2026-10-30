@@ -81,7 +81,7 @@ class GeminiSignExplainer(
     }.getOrElse { ExplainResult.Failed(ExplainResult.Reason.BAD_ANSWER) }
 
     private fun prompt(lang: Lang): String {
-        val language = when (lang) { Lang.JA -> "Japanese"; Lang.ZH -> "Simplified Chinese"; else -> "English" }
+        val language = when (lang) { Lang.JA -> "Japanese"; Lang.ZH -> "Simplified Chinese"; Lang.ZH_TW -> "Traditional Chinese as written in Taiwan"; else -> "English" }
         return """You help a foreign traveller read Korean street signs. Look at the photo and find the main Korean sign text.
 Reply only with JSON: {"found": true, "hangul": "<the Korean text>", "romanization": "<Revised Romanization>", "meaning": "<short meaning in $language>", "explanation": "<one or two short sentences in $language: what the place is and what to do there>"}.
 If there is no Korean text, reply {"found": false}. Never add anything else."""

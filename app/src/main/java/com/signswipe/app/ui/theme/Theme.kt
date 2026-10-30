@@ -45,9 +45,13 @@ data class LangTheme(
         /** Chinese — lantern: a warm lucky red, softened towards terracotta (never alarm red). */
         val LANTERN = LangTheme("lantern", Color(0xFFC24A3A), Color(0xFFA33A2C), Color(0xFFFDF1EC), Color.White, BAND, Color.Transparent, HAIRLINE, Color(0xFFFDF1EC))
 
+        /** v1.12 Traditional Chinese (Taiwan) — jade: a deep jade green (white text 5.4:1), distinct from the red lantern. */
+        val JADE = LangTheme("jade", Color(0xFF0F766E), Color(0xFF0B5F59), Color(0xFFE8F5F3), Color.White, BAND, Color.Transparent, HAIRLINE, Color(0xFFE8F5F3))
+
         fun forLang(lang: Lang): LangTheme = when (lang) {
             Lang.JA -> SAKURA
             Lang.ZH -> LANTERN
+            Lang.ZH_TW -> JADE
             else -> SKY
         }
     }

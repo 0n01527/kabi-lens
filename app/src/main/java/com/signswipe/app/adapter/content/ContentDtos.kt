@@ -60,6 +60,9 @@ internal data class CourseDto(
     val rank: Int = 0,
     @SerialName("visit_share") val visitShare: Double? = null,
     val kind: String? = null,
+    /** v1.11 FR-192: map emoji and [lat, lon]. */
+    val icon: String? = null,
+    val pin: List<Double>? = null,
 )
 
 /** v1.9 content/age_profiles.json (FR-170). */

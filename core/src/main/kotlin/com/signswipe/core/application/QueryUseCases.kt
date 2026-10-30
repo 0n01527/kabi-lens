@@ -107,3 +107,16 @@ class MatchScannedText(private val content: ContentRepository) {
         return com.signswipe.core.domain.scan.ScanOutcome(clean, com.signswipe.core.domain.scan.SignMatcher.match(clean, content.signs()))
     }
 }
+
+/** v1.9 (FR-172): the learner's age range and the courses recommended for it, in the profile's order. */
+data class AgeRecommendation(val group: com.signswipe.core.domain.model.AgeGroup, val courses: List<com.signswipe.core.domain.model.Course>)
+
+class GetAgeRecommendation(private val content: ContentRepository, private val settings: SettingsSource) {
+    /** Null when no range is set (or it has no profile): the home screen then looks exactly as before. */
+    suspend operator fun invoke(): AgeRecommendation? {
+        val group = settings.current().ageGroup
+        val profile = content.ageProfiles()[group] ?: return null
+        val byId = content.courses().associateBy { it.id }
+        return AgeRecommendation(group, profile.courseIds.mapNotNull { byId[it] }).takeIf { it.courses.isNotEmpty() }
+    }
+}

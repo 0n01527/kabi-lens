@@ -1,6 +1,7 @@
 package com.signswipe.core.application
 
 import com.signswipe.core.domain.l10n.LocaleResolver
+import com.signswipe.core.domain.model.AgeGroup
 import com.signswipe.core.domain.model.Category
 import com.signswipe.core.domain.model.Lang
 import com.signswipe.core.domain.model.Settings
@@ -26,6 +27,9 @@ sealed interface SettingsChange {
     data class Rate(val rate: Float) : SettingsChange
     data class Reminder(val on: Boolean) : SettingsChange
     data class ReminderTime(val time: LocalTime) : SettingsChange
+
+    /** v1.9 FR-170: picking an age range also applies its suggested session size and speech speed (changeable later). */
+    data class Age(val group: AgeGroup) : SettingsChange
 }
 
 sealed interface SettingsUpdate {
@@ -69,6 +73,10 @@ class UpdateSettings(
             is SettingsChange.Rate -> if (Settings.RATES.any { kotlin.math.abs(it - change.rate) < 0.001f }) s.copy(rate = change.rate) else return@write SettingsUpdate.Invalid
             is SettingsChange.Reminder -> s.copy(reminder = change.on)
             is SettingsChange.ReminderTime -> if (change.time in Settings.REMINDER_TIMES) s.copy(reminderTime = change.time) else return@write SettingsUpdate.Invalid
+            is SettingsChange.Age -> {
+                val profile = content.ageProfiles()[change.group]
+                s.copy(ageGroup = change.group, sessionSize = profile?.sessionSize ?: s.sessionSize, rate = profile?.rate ?: s.rate)
+            }
         }
         settings.save(updated)
         when (change) {

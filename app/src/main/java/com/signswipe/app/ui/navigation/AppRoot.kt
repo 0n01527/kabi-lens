@@ -109,7 +109,7 @@ private fun AppNavHost(nav: NavHostController) {
         }
         composable(Routes.HOME) {
             TabScreen(nav, Routes.HOME) {
-                HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }, onScan = { nav.navigate(Routes.SCAN) })
+                HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }, onScan = { nav.navigate(Routes.SCAN) }, onMap = { nav.navigate(Routes.MAP) })
             }
         }
         composable(Routes.SESSION) {
@@ -137,7 +137,11 @@ private fun AppNavHost(nav: NavHostController) {
             // FR-63: back goes to where the detail was opened from (saved list or result), which is the previous entry.
             DetailRoute(entry.arguments?.getString("id").orEmpty(), onBack = { if (!nav.popBackStack()) nav.leaveTo(Routes.HOME) })
         }
-        composable(Routes.PROGRESS) { TabScreen(nav, Routes.PROGRESS) { ProgressRoute(onOpenSession = { nav.navigate(Routes.SESSION) }) } }
+        composable(Routes.PROGRESS) {
+            TabScreen(nav, Routes.PROGRESS) {
+                ProgressRoute(onOpenSign = { nav.navigate(Routes.detail(it.value, Routes.PROGRESS)) }, onOpenSession = { nav.navigate(Routes.SESSION) })
+            }
+        }
         composable(Routes.SETTINGS) {
             TabScreen(nav, Routes.SETTINGS) {
                 SettingsRoute(
@@ -154,6 +158,9 @@ private fun AppNavHost(nav: NavHostController) {
         composable(Routes.CHART) { ChartRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.TOPICS) { TopicsRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.CREDITS) { CreditsRoute(onBack = { nav.popBackStack() }) }
+        composable(Routes.MAP) {
+            com.signswipe.app.ui.map.MapRoute(onBack = { nav.popBackStack() }, onOpenSession = { nav.navigate(Routes.SESSION) })
+        }
         composable(Routes.SCAN) {
             com.signswipe.app.ui.scan.ScanRoute(onBack = { nav.popBackStack() }, onOpenSign = { nav.navigate(Routes.detail(it.value, Routes.SCAN)) })
         }

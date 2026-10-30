@@ -40,6 +40,8 @@ class ScenariosE2ETest {
         waitTag("screen:onboarding")
         compose.onNodeWithText("Skip").performClick()
         waitTag("screen:categories")
+        compose.onNodeWithTag("age:none").performScrollTo().performClick()
+        compose.onNodeWithTag("age:next").performClick()
         compose.onNodeWithTag("tile:${Category.FOOD.key}").performClick()
         compose.onNodeWithText("Start learning").performClick()
         waitTag("screen:session")
@@ -66,7 +68,7 @@ class ScenariosE2ETest {
         compose.onNodeWithText(if (r.good) "Session complete!" else "Nice effort!").assertExists()
         compose.onNodeWithText("Continue").performClick()
         waitTag("screen:home")
-        compose.onNodeWithTag("day:2:done").assertExists() // 2026-10-21 is a Wednesday
+        compose.onNodeWithText("✓ DONE TODAY").assertExists() // v1.11: the week row moved to the Progress calendar
         assertEquals(setOf(Category.FOOD), t.settings.value?.topics)
     }
 

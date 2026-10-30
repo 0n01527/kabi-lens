@@ -80,6 +80,22 @@ class AssetContentRepositoryTest {
         }
     }
 
+    @Test fun `FR-192 every TOP 10 course has a map pin and icon, city spots land in their zoom box`() {
+        val pins = com.signswipe.core.domain.stats.CourseMap.layout(repo.courses())
+        assertEquals(repo.courses().size, pins.size)
+        assertTrue(repo.courses().all { it.icon != "📍" && it.icon.isNotBlank() })
+        val area = pins.associate { it.course.id to it.area }
+        val seoulSpots = listOf("myeongdong", "gyeongbokgung", "hongdae", "seongsu", "gangnam", "dongdaemun", "nseoultower")
+        seoulSpots.forEach { assertEquals(com.signswipe.core.domain.stats.MapArea.SEOUL, area[it], it) }
+        listOf("haeundae", "busancity").forEach { assertEquals(com.signswipe.core.domain.stats.MapArea.BUSAN, area[it], it) }
+        assertEquals(6, pins.count { it.hot }) // top 3 regions + top 3 spots
+    }
+
+    @Test fun `FR-192 a pin must be lat-lon inside Korea`() {
+        val bad = """[{"id":"x","region":"x","signs":["s01"],"pin":[51.5,-0.1],"l10n":{"en":{"title":"t","description":"d"}}}]"""
+        assertFailsWith<ContentFormatException> { ContentMapper.parseCourses(bad, repo.signs()) }
+    }
+
     @Test fun `parseCourses rejects a course that names an unknown sign`() {
         val signs = repo.signs()
         val bad = """[{"id":"x","region":"x","signs":["s999"],"l10n":{"en":{"title":"t","description":"d"}}}]"""

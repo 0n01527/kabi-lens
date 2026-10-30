@@ -6,15 +6,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.10.2 (versionCode 16) |
+| 버전 | 1.11.0 (versionCode 17) |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 학습은 오프라인(카메라는 간판 읽기용, 인터넷은 선택 기능 "Ask AI"만 HTTPS로) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어, 중국어(간체, v1.4). 언어마다 테마 색(v1.6: 서울 하늘·사쿠라·등롱 빨강). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 533개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test, 563개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 문서
 
-- [PRD + SRS v1.10](docs/PRD_SRS.md)
+- [PRD + SRS v1.11](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
 - [v2 디자인 명세 (Instagram·KakaoTalk·Woori 참고, v1.8부터 앱에 적용)](docs/REDESIGN_V2.md)
@@ -22,7 +22,7 @@
 - [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
 - [HTML 대조 체크리스트](docs/HTML_PARITY.md)
-- 디자인 기준: [인터랙티브 프로토타입](design/prototype.html)(v1.10 기능·v1.8 디자인 반영, 카메라·AI는 표본으로 흉내). 시각 디자인 기준은 [REDESIGN_V2](docs/REDESIGN_V2.md)예요.
+- 디자인 기준: [인터랙티브 프로토타입](design/prototype.html)(v1.10 기능·v1.8 디자인 반영, 카메라·AI는 표본으로 흉내. v1.11 전문가 검토 반영은 안드로이드 앱 먼저 — [차이 목록](docs/HTML_PARITY.md)). 시각 디자인 기준은 [REDESIGN_V2](docs/REDESIGN_V2.md)예요.
 
 ## 아이폰·브라우저용 웹앱 (v1.10.2)
 

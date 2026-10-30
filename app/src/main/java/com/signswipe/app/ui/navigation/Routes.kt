@@ -16,6 +16,7 @@ object Routes {
     const val TOPICS = "topics"
     const val CREDITS = "credits"
     const val SCAN = "scan"
+    const val MAP = "map"
 
     val TABS = listOf(HOME, SAVED, PROGRESS, SETTINGS)
 

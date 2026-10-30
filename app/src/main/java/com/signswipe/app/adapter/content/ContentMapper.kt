@@ -54,7 +54,14 @@ internal object ContentMapper {
             val missing = ids.filterNot { it in known }
             if (missing.isNotEmpty()) throw ContentFormatException("course '${dto.id}': unknown signs ${missing.map { it.value }}")
             runCatching {
-                Course(dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description, v.place) }, dto.rank, dto.visitShare, CourseKind.fromKey(dto.kind))
+                val pin = dto.pin?.let {
+                    require(it.size == 2) { "pin must be [lat, lon]" }
+                    com.signswipe.core.domain.model.GeoPoint(it[0], it[1])
+                }
+                Course(
+                    dto.id, dto.region, ids, dto.l10n.entries.associate { (k, v) -> Lang.of(k) to CourseText(v.title, v.description, v.place) },
+                    dto.rank, dto.visitShare, CourseKind.fromKey(dto.kind), dto.icon ?: "📍", pin,
+                )
             }.getOrElse { throw ContentFormatException("course '${dto.id}': ${it.message}", it) }
         }
     }

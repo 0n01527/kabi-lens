@@ -106,7 +106,7 @@ object HomeSummaryCalculator {
             doneToday = stats.lastDoneDay == today,
             previews = previews,
             overall = overall(signs, progress),
-            topicTiles = Category.entries.take(4),
+            topicTiles = Category.entries.toList(), // v1.11: all topics (the Progress topic list was removed)
         )
     }
 }

@@ -601,3 +601,10 @@ SessionRoute (ViewModel: SessionViewModel)
 - 어댑터 `GeminiSignExplainer`(HttpPost 주입 → 테스트에서 가짜 HTTP, 키는 x-goog-api-key 헤더, JSON 응답 강제), `UrlConnectionPost`(https만), `KeystoreAiKeyStore`(AndroidKeyStore AES-256-GCM), `JsonAiUsageRepository`(state/ai.json, 백업 제외).
 - UI: `ScanViewModel`이 매칭 실패 때만 사진을 메모리에 보관하고 `AiUi`(Hidden·Ready·Asking·Answered) 노출, `AiCard`, 설정 `AiSettingsSection`.
 - 매니페스트: INTERNET 추가, datatransport 서비스·리시버 제거, `networkSecurityConfig`(평문 금지·시스템 CA만).
+
+## 부록: v1.11 설계 변경 (디자인 전문가 검토 반영)
+- core/domain/stats `StudyCalendar`(`month`: 월요일 시작 칸·앞 빈칸·공부한 날·오늘·미래, 이번 달 뒤로는 hasNext=false / `podium`: known 내림차순 → unknown 오름차순 → 콘텐츠 순서, 3개), `CalendarMonth`, `CalendarDay`, `PodiumEntry`. `ProgressStats`에 `month`·`podium` 추가, `GetProgressStats(month)`.
+- core/domain/stats `CourseMap`·`MapArea`(KOREA·SEOUL·BUSAN, 위경도 → 0..1, 위도 cos 보정 비율), `MapPin`(hot = 각 목록 1~3위). core/model `GeoPoint`(한국 범위 검사), `Course.icon`·`Course.pin`. 어댑터 `CourseDto.icon`·`pin`([lat, lon]).
+- `HomeSummary.topicTiles` = 8개 주제 전부.
+- UI: `ui/map/MapScreen`(Canvas로 바다 물결·땅 그림자·굵은 외곽선, 서울은 한강 띠, 핀은 Compose 버튼), `ui/map/KoreaShapes`(단순화 외곽선). `ProgressScreen`(CalendarCard·DayCell·Podium), `CategoriesScreen`(AgeStep·TopicStep·StepBar, 뒤로 가기는 BackHandler), `SettingRow(icon)`·`RowIcon`·`RowIconBadge`·`RowChevron`(꺾쇠 글리프 오른쪽 여백만큼 밀어 스위치와 끝선 맞춤)·`SettingsHeader`.
+- 라우트 `Routes.MAP`, 진도 → 상세(from=progress).

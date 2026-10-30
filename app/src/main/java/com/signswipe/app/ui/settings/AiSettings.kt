@@ -49,18 +49,13 @@ fun AiSettingsSection() {
     val done = stringResource(R.string.ai_keyDone)
     LaunchedEffect(Unit) { status = c.aiStatus() }
     val st = status ?: return
-    Text(
-        stringResource(R.string.ai_section),
-        style = MaterialTheme.typography.labelMedium,
-        color = Palette.textSub,
-        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp),
-    )
+    SettingsHeader("✨", stringResource(R.string.ai_section))
     Column(Modifier.fillMaxWidth()) {
-        SettingRow(stringResource(R.string.ai_key), modifier = Modifier.testTag("settings:aiKey"), onClick = { editing = true }) {
-            Text(stringResource(if (st.hasKey) R.string.ai_keySaved else R.string.ai_keyNone), style = MaterialTheme.typography.bodyMedium, color = Palette.textSub)
+        SettingRow(stringResource(R.string.ai_key), modifier = Modifier.testTag("settings:aiKey"), icon = SettingIcons.aiKey, onClick = { editing = true }) {
+            com.signswipe.app.ui.components.RowChevron(stringResource(if (st.hasKey) R.string.ai_keySaved else R.string.ai_keyNone))
         }
         Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(Palette.line))
-        SettingRow(stringResource(R.string.ai_today), onClick = {}) {
+        SettingRow(stringResource(R.string.ai_today), icon = SettingIcons.aiToday, onClick = {}) {
             Text(stringResource(R.string.ai_left, st.remaining), style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, modifier = Modifier.testTag("settings:aiLeft"))
         }
         Box(Modifier.padding(top = 8.dp).fillMaxWidth().height(Dimens.band).background(Palette.bg2))

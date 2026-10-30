@@ -64,9 +64,20 @@ open class CoreScreensShots : Shots() {
         com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}, ai) { }
     }
 
-    /** v1.9 FR-170: onboarding topic screen with the age picker (50+ picked). */
+    /** v1.11: onboarding step 1 — the age question on its own page (50+ picked). */
     @Test fun categoriesAge() = render("02-categories-age") {
         com.signswipe.app.ui.onboarding.CategoriesScreen(signs, {}, {}, com.signswipe.core.domain.model.AgeGroup.SENIOR, {})
+    }
+
+    /** v1.11: onboarding step 2 — topics only. */
+    @Test fun categoriesTopics() = render("02-categories-topics") {
+        com.signswipe.app.ui.onboarding.CategoriesScreen(signs, {}, {}, com.signswipe.core.domain.model.AgeGroup.SENIOR, {}, startOnTopics = true)
+    }
+
+    /** v1.11 FR-192: the casual TOP 10 map. */
+    @Test fun map() = render("12-map") {
+        val courses = t.container.content.courses()
+        com.signswipe.app.ui.map.MapScreen(courses, signs.associateBy { it.id }, {}, {})
     }
 
     /** v1.9 FR-172: home with the courses picked for the 20s. */
@@ -147,11 +158,12 @@ open class CoreScreensShots : Shots() {
 
     @Test fun progress() = render("40-progress") {
         val today = LocalDate.of(2026, 10, 21)
-        val prog = signs.take(6).associate { it.id to com.signswipe.core.domain.model.CardProgress(box = 2, seen = 2, known = 1, mastered = it == signs[0]) }
+        val prog = signs.take(6).withIndex().associate { (i, it) -> it.id to com.signswipe.core.domain.model.CardProgress(box = 2, seen = 8 - i, known = 7 - i, unknown = 1, mastered = i == 0) }
+        val days = mapOf(today to 9, today.minusDays(1) to 4, today.minusDays(3) to 12, today.minusDays(4) to 6, today.minusDays(9) to 10, today.minusDays(10) to 3)
         val st = com.signswipe.core.domain.stats.ProgressCalculator.compute(
-            signs, prog, com.signswipe.core.domain.model.Stats(streak = 3, lastDoneDay = today, days = mapOf(today to 9, today.minusDays(1) to 4, today.minusDays(3) to 12)), today,
+            signs, prog, com.signswipe.core.domain.model.Stats(streak = 2, lastDoneDay = today, days = days, doneDays = days.keys - today.minusDays(4)), today,
         )
-        com.signswipe.app.ui.progress.ProgressScreen(st, signs.groupBy { it.category }.mapValues { it.value.first() }) {}
+        com.signswipe.app.ui.progress.ProgressScreen(st, signs.associateBy { it.id }, {})
     }
 
     @Test fun settings() = render("50-settings") {

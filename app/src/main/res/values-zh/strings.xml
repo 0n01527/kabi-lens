@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GENERATED from content/strings.json by tools/gen_android_strings.py. Do not edit. -->
 <resources>
+    <string name="age_step">第 1 步，共 2 步</string>
+    <string name="cat_step">第 2 步，共 2 步</string>
+    <string name="age_hint">选一个就能继续</string>
+    <string name="cat_back">返回</string>
+    <string name="progress_calendar">学习日历</string>
+    <plurals name="progress_days">
+        <item quantity="other">学习了 %1$d 天</item>
+    </plurals>
+    <string name="progress_prevMonth">上个月</string>
+    <string name="progress_nextMonth">下个月</string>
+    <string name="progress_podium">读得最好的招牌 TOP3</string>
+    <string name="progress_podiumSub">答对次数最多的招牌</string>
+    <string name="progress_podiumEmpty">读对一块招牌，它就会出现在这里。</string>
+    <string name="progress_timesRight">答对 %1$d 次</string>
+    <string name="progress_streakLine">🔥 连续 %1$d 天</string>
+    <string name="map_title">韩国地图</string>
+    <string name="map_open">地图</string>
+    <string name="map_all">全部</string>
+    <string name="map_regions">地区</string>
+    <string name="map_spots">景点</string>
+    <string name="map_legendRegion">地区路线</string>
+    <string name="map_legendSpot">热门景点</string>
+    <string name="map_legendHot">人气 TOP3</string>
+    <string name="map_seoul">放大看首尔</string>
+    <string name="map_busan">放大看釜山</string>
+    <string name="map_hint">点一下图钉，看看在那里会遇到哪些招牌。</string>
+    <string name="map_start">学这些招牌</string>
     <string name="app_name">Sign Swipe</string>
     <string name="app_tagline">一块招牌一块招牌，读懂韩国</string>
     <string name="tab_learn">学习</string>
@@ -14,11 +41,11 @@
     <string name="ob_continue">继续</string>
     <string name="ob_start">开始吧</string>
     <string name="ob_1_title">读懂韩国街头</string>
-    <string name="ob_1_body">全是韩国街头的真实招牌。每天五分钟，滑一滑就能学。</string>
+    <string name="ob_1_body">全是韩国街头的真实招牌。\n每天五分钟。\n滑一滑就能学。</string>
     <string name="ob_2_title">看得懂？往右滑</string>
-    <string name="ob_2_body">读得出高亮的招牌就往右滑，还不会就往左滑——我们来教你。</string>
+    <string name="ob_2_body">读得出高亮的招牌，就往右滑。\n还不会，就往左滑。\n我们来教你。</string>
     <string name="ob_3_title">点一下看答案、听发音、收藏</string>
-    <string name="ob_3_body">没把握？点一下卡片就能看答案、听母语发音。没读出来的招牌过几天会再出现。</string>
+    <string name="ob_3_body">没把握？点一下卡片。\n看答案，听母语发音。\n没读出来的招牌，过几天会再出现。</string>
     <string name="cat_title">你想先读哪类招牌？</string>
     <string name="cat_sub">随便选，之后也能改。</string>
     <string name="ai_title">应用里没有这个招牌？让 AI 来读</string>
@@ -111,7 +138,7 @@
     <string name="scan_nothing">没有识别到韩文。请靠近一点、正对招牌、在光线充足的地方再拍一次。</string>
     <string name="scan_failed">这张照片识别失败，换一张试试。</string>
     <string name="scan_again">再拍一次</string>
-    <string name="scan_privacy">照片在手机里识别，不会保存。除非你点“问 AI”，否则不会上传。</string>
+    <string name="scan_privacy">照片在手机里识别，不会保存。\n除非你点“问 AI”，否则不会上传。</string>
     <string name="scan_permission">允许使用相机，就能读身边的招牌。也可以从相册选照片。</string>
     <string name="scan_allow">允许使用相机</string>
     <string name="stat_mastered">已掌握</string>

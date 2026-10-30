@@ -21,6 +21,7 @@ class QueueBuilder(private val shuffle: Shuffler) {
         activeTopics: Set<Category>,
         size: Int,
         now: Long,
+        focus: List<SignId> = emptyList(),
     ): List<QueueItem> {
         if (size <= 0) return emptyList()
         val p = { s: Sign -> progress[s.id] ?: CardProgress() }
@@ -45,7 +46,11 @@ class QueueBuilder(private val shuffle: Shuffler) {
         }
 
         val due = pool.filter { p(it).isDue(now) }.sortedBy { p(it).next }
-        val fresh = pool.filter { !p(it).isSeen }.sortedWith(compareBy<Sign> { it.difficulty }.thenBy { it.id.value })
+        // v1.9 FR-171: signs picked for the learner's age range come first (in the profile's order), then the usual
+        // easiest-first order. Reviews are never reordered: the forgetting curve wins over recommendations.
+        val rank = focus.withIndex().associate { (i, id) -> id to i }
+        val fresh = pool.filter { !p(it).isSeen }
+            .sortedWith(compareBy<Sign> { rank[it.id] ?: Int.MAX_VALUE }.thenBy { it.difficulty }.thenBy { it.id.value })
         val queue = due.take(size).map { QueueItem(it.id, CardKind.REVIEW) }.toMutableList()
         val room = (size - queue.size).coerceIn(0, MAX_NEW_PER_SESSION)
         fresh.take(room).forEach { queue += QueueItem(it.id, CardKind.NEW) }

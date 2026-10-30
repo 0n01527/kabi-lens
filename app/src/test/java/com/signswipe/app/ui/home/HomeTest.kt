@@ -2,6 +2,7 @@ package com.signswipe.app.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -70,12 +71,14 @@ class HomeTest {
         compose.onNodeWithText("✓ DONE TODAY").assertExists()
     }
 
-    @Test fun `week row marks done days and today, progress tiles show counts`() {
+    @Test fun `v1_11 progress tiles sit right under the greeting and the week row is gone`() {
         show(summary(HeroMode.Start(10, 0, 10, 3), Greeting.FIRST))
-        compose.onNodeWithText("Let’s read your first Korean signs!").assertExists()
-        compose.onNodeWithTag("day:1:done").assertExists()
-        compose.onNodeWithTag("day:2:today").assertExists()
+        val greeting = compose.onNodeWithText("Let’s read your first Korean signs!").assertExists().fetchSemanticsNode().boundsInRoot
+        val tiles = compose.onNodeWithTag("home:progressTiles").assertExists().fetchSemanticsNode().boundsInRoot
+        assertTrue(tiles.top - greeting.bottom < 40f, "tiles ${tiles.top} vs greeting ${greeting.bottom}")
         compose.onNodeWithText("17").assertExists()
+        compose.onNodeWithTag("day:1:done").assertDoesNotExist()
+        compose.onNodeWithText("Your progress").assertDoesNotExist()
     }
 
     @Test fun `topic tile starts a topic session`() {
@@ -107,13 +110,16 @@ class HomeTest {
         compose.onNodeWithTag("home:coursesSource").performScrollTo()
         compose.onNodeWithTag("course:busan").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         assertEquals(HomeAction.Course(busan), action)
-        compose.onNodeWithText("${busan.signIds.size} signs you will see").assertExists()
-        compose.onNodeWithText("Busan · 17.2% of visitors").assertExists()
+        compose.onNodeWithText("${busan.signIds.size} signs you will see").assertDoesNotExist() // v1.11: the count moved to the map card
+        compose.onNodeWithText("Busan").assertExists()
+        compose.onNodeWithText("17.2% of visitors").assertExists()
+        compose.onNodeWithText(busan.text(Lang.EN).title).assertDoesNotExist() // v1.11: photo + place only
         compose.onNodeWithTag("course:seoul:rank", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("home:coursesSource").performScrollTo().assertExists()
         compose.onNodeWithText("Top 10 spots visitors loved").performScrollTo().assertExists()
-        compose.onNodeWithText("Myeongdong · 17.7% loved it most").assertExists()
-        compose.onNodeWithText("Busan ·", substring = true).assertExists() // place names in English, Hangul only on the signs
+        compose.onNodeWithText("Myeongdong").assertExists()
+        compose.onNodeWithText("17.7% loved it most").assertExists()
+        compose.onNodeWithText("부산").assertDoesNotExist() // place names in English, Hangul only on the signs
     }
 
     @Test fun `FR-131 view model starts a course session in the course's own order`() = runTest {
@@ -124,5 +130,16 @@ class HomeTest {
         vm.onAction(HomeAction.Course(course))
         assertEquals(HomeEffect.OpenSession, vm.effect.first())
         assertEquals(ids, app.sessionRepo.value!!.queue.map { it.id })
+    }
+
+    @Test fun `v1_11 the TOP 10 headers open the map`() {
+        var maps = 0
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme { HomeScreen(summary(HeroMode.Start(10, 0, 10, 3)), signs.associateBy { it.id }, {}, {}, t.container.content.courses(), onMap = { maps++ }) }
+            }
+        }
+        compose.onAllNodesWithText("🗺️ Map")[0].performScrollTo().performClick()
+        assertEquals(1, maps)
     }
 }

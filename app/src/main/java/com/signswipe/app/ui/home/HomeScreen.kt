@@ -74,7 +74,7 @@ import com.signswipe.core.domain.stats.HomeSummary
 import com.signswipe.core.domain.stats.WeekDay
 
 @Composable
-fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Unit = {}) {
+fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Unit = {}, onMap: () -> Unit = {}) {
     val c = LocalAppContainer.current
     val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession, c.ageRecommendation) } })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -93,7 +93,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Uni
         }
     }
     val courses = androidx.compose.runtime.remember(c) { c.content.courses() }
-    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan, forYou) }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan, forYou, onMap) }
 }
 
 @Composable
@@ -105,6 +105,7 @@ fun HomeScreen(
     courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
     onScan: () -> Unit = {},
     forYou: com.signswipe.core.application.AgeRecommendation? = null,
+    onMap: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().testTag("home:content")) {
         TopBar(stringResource(R.string.app_name)) {
@@ -127,7 +128,13 @@ fun HomeScreen(
                     ),
                     style = MaterialTheme.typography.headlineMedium,
                 )
-                WeekRow(s.week, Modifier.padding(top = 14.dp))
+            }
+            // v1.11 (expert review): the progress tiles sit right under the greeting, as one block.
+            // The M T W T F S S week row is gone from home; study days now live in the Progress calendar.
+            Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("home:progressTiles"), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatTile(Icons.Rounded.Verified, Palette.known, s.overall.mastered, stringResource(R.string.stat_mastered), Modifier.weight(1f))
+                StatTile(Icons.Rounded.School, Palette.brand, s.overall.learning, stringResource(R.string.stat_learning), Modifier.weight(1f))
+                StatTile(Icons.Rounded.AutoAwesome, Palette.amber, s.overall.fresh, stringResource(R.string.stat_new), Modifier.weight(1f))
             }
             Hero(s, signs, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
             Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
@@ -150,23 +157,18 @@ fun HomeScreen(
             val regions = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.REGION }
             val spots = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
             if (regions.isNotEmpty()) {
-                SectionHeader(stringResource(R.string.home_courses))
+                // v1.11: the same TOP 10 on a casual map of Korea
+                SectionHeader(stringResource(R.string.home_courses), action = "🗺️ " + stringResource(R.string.map_open), onAction = onMap)
                 CourseRow(regions, signs, Modifier.testTag("home:courses"), { stringResource(R.string.home_courseShare, it) }) { onAction(HomeAction.Course(it)) }
                 SourceNote(stringResource(R.string.home_coursesSource), "home:coursesSource")
             }
             // v1.7 FR-160: the TOP 10 spots visitors liked most, each a walk of the signs met there.
             if (spots.isNotEmpty()) {
-                SectionHeader(stringResource(R.string.home_spots))
+                SectionHeader(stringResource(R.string.home_spots), action = "🗺️ " + stringResource(R.string.map_open), onAction = onMap)
                 CourseRow(spots, signs, Modifier.testTag("home:spots"), { stringResource(R.string.home_spotShare, it) }) { onAction(HomeAction.Course(it)) }
                 SourceNote(stringResource(R.string.home_spotsSource), "home:spotsSource")
             }
-            SectionHeader(stringResource(R.string.home_progress))
-            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile(Icons.Rounded.Verified, Palette.known, s.overall.mastered, stringResource(R.string.stat_mastered), Modifier.weight(1f))
-                StatTile(Icons.Rounded.School, Palette.brand, s.overall.learning, stringResource(R.string.stat_learning), Modifier.weight(1f))
-                StatTile(Icons.Rounded.AutoAwesome, Palette.amber, s.overall.fresh, stringResource(R.string.stat_new), Modifier.weight(1f))
-            }
-            SectionHeader(stringResource(R.string.home_byTopic), action = stringResource(R.string.home_seeAll), onAction = onSeeAll)
+            SectionHeader(stringResource(R.string.home_byTopic)) // v1.11: all topics shown here, so no "See all"
             Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 s.topicTiles.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -177,35 +179,6 @@ fun HomeScreen(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-/** FR-12: Monday-first week, 🔥 on done days, dashed ring on today. */
-@Composable
-fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
-    val initials = stringResource(R.string.week_initials).codePoints().toArray().map { String(Character.toChars(it)) }
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        week.forEachIndexed { i, d ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(initials.getOrElse(i) { "" }, style = MaterialTheme.typography.labelMedium, color = Palette.textSub)
-                Box(
-                    Modifier
-                        .size(34.dp)
-                        .background(if (d.done) Palette.amberSoft else Palette.surface, CircleShape)
-                        .then(
-                            if (d.isToday && !d.done) {
-                                Modifier.drawBehind {
-                                    drawCircle(Palette.outline, style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
-                                }
-                            } else {
-                                Modifier.border(1.dp, Palette.outline, CircleShape)
-                            },
-                        )
-                        .testTag("day:$i:${if (d.done) "done" else if (d.isToday) "today" else "none"}"),
-                    contentAlignment = Alignment.Center,
-                ) { if (d.done) Text("🔥", style = MaterialTheme.typography.titleSmall) }
             }
         }
     }
@@ -267,7 +240,7 @@ fun CourseRow(
     onOpen: (com.signswipe.core.domain.model.Course) -> Unit,
 ) {
     val lang = com.signswipe.app.ui.common.currentLang()
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(16.dp)
     androidx.compose.foundation.lazy.LazyRow(
         modifier,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
@@ -275,20 +248,17 @@ fun CourseRow(
     ) {
         items(courses.size, key = { courses[it].id }) { i ->
             val course = courses[i]
-            val text = course.text(lang)
             val cover = course.signIds.firstNotNullOfOrNull { signs[it] }
-            // v1.10.2: a calm card — the photo alone on top (no text over it), the words on white below.
+            // v1.11 (expert review): one photo and the place name — no long title or description to overlap.
             Column(
                 Modifier
-                    .width(216.dp)
-                    .height(236.dp)
+                    .width(148.dp)
                     .testTag("$tag:${course.id}")
                     .clip(shape)
-                    .border(1.dp, Palette.outline, shape)
-                    .background(Palette.surface)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpen(course) },
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Box(Modifier.fillMaxWidth().height(112.dp).background(Palette.bg2)) {
+                Box(Modifier.fillMaxWidth().height(148.dp).clip(shape).background(Palette.bg2)) {
                     cover?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
                     if (ranked && course.rank > 0) {
                         val rankLabel = stringResource(R.string.home_courseRank, course.rank)
@@ -299,17 +269,13 @@ fun CourseRow(
                         ) { Text("${course.rank}", style = MaterialTheme.typography.labelMedium, color = Color.White) }
                     }
                 }
-                Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    val share = course.visitShare?.takeIf { ranked }?.let { shareLabel(java.text.DecimalFormat("0.#").format(it)) }
-                    Text(
-                        listOfNotNull(course.place(lang), share).joinToString(" · "),
-                        style = MaterialTheme.typography.labelMedium, color = Palette.brandDark, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(text.title, style = MaterialTheme.typography.titleSmall, color = Palette.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        pluralStringResource(R.plurals.home_courseSigns, course.signIds.size, course.signIds.size),
-                        style = MaterialTheme.typography.bodySmall, color = Palette.textSub,
-                    )
+                Text(
+                    course.place(lang), style = MaterialTheme.typography.titleMedium, color = Palette.ink,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 2.dp, top = 6.dp),
+                )
+                val share = course.visitShare?.takeIf { ranked }?.let { shareLabel(java.text.DecimalFormat("0.#").format(it)) }
+                if (share != null) {
+                    Text(share, style = MaterialTheme.typography.bodySmall, color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 2.dp))
                 }
             }
         }

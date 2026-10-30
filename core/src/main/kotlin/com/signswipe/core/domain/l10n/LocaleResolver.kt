@@ -9,6 +9,8 @@ import com.signswipe.core.domain.model.Lang
 object LocaleResolver {
     fun resolve(saved: Lang?, deviceTags: List<String>, supported: List<Lang>): Lang {
         if (saved != null && saved in supported) return saved
-        return deviceTags.map(Lang::of).firstOrNull { it in supported } ?: Lang.EN
+        // v1.12: a Traditional-Chinese device falls back to Simplified (not English) if Traditional is missing
+        return deviceTags.map(Lang::of).map { if (it == Lang.ZH_TW && it !in supported) Lang.ZH else it }
+            .firstOrNull { it in supported } ?: Lang.EN
     }
 }

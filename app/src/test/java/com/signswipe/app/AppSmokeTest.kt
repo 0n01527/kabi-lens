@@ -26,9 +26,8 @@ class AppSmokeTest {
         kotlin.test.assertTrue(assets.list("voice/gemini").orEmpty().contains("manifest.json"))
     }
 
-    @Test fun `app requests no internet permission`() {
+    @Test fun `app never allows cleartext traffic (v1_10 - internet only for the opt-in AI reading, see SEC-05)`() {
         val ctx = compose.activity
-        val info = ctx.packageManager.getPackageInfo(ctx.packageName, android.content.pm.PackageManager.GET_PERMISSIONS)
-        kotlin.test.assertFalse(info.requestedPermissions.orEmpty().contains(android.Manifest.permission.INTERNET))
+        kotlin.test.assertEquals(0, ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC)
     }
 }

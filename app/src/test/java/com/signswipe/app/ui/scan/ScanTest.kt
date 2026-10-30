@@ -54,7 +54,7 @@ class ScanTest {
     }
 
     @Test fun `FR-141 view model reads a photo and finds the sign, a failure can be retried`() = runTest {
-        val vm = ScanViewModel(t.textReader, t.container.matchScan) { null }
+        val vm = ScanViewModel(t.textReader, t.container.matchScan, { null })
         t.ocrLines = listOf("GS25", "편의점")
         vm.read(photo, 90)
         val done = assertIs<ScanUi.Done>(vm.state.first { it is ScanUi.Done })
@@ -124,5 +124,80 @@ class ScanTest {
         compose.onNodeWithTag("screen:scan").assertExists()
         compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithTag("screen:home").assertExists()
+    }
+
+    // ---- v1.10 FR-180~182: Ask AI ----
+
+    private fun scanVm() = ScanViewModel(t.textReader, t.container.matchScan, { null }, t.container.explainWithAi, t.container.aiStatus, { com.signswipe.core.domain.model.Lang.EN }, { byteArrayOf(9) })
+
+    @Test fun `FR-180 AI is offered only when nothing matched, and a matched sign never costs a request`() = runTest {
+        t.aiKeys.key = "test-key-0123456789abcdefghij"
+        val vm = scanVm()
+        t.ocrLines = listOf("GS25", "편의점")
+        vm.read(photo, 0)
+        vm.state.first { it is ScanUi.Done }
+        assertEquals(AiUi.Hidden, vm.ai.value)
+        vm.askAi()
+        assertEquals(0, t.aiCalls)
+        vm.again()
+        t.ocrLines = listOf("하늘 라면")
+        vm.read(photo, 0)
+        val ready = assertIs<AiUi.Ready>(vm.ai.first { it is AiUi.Ready })
+        assertEquals(5, ready.status.remaining)
+    }
+
+    @Test fun `FR-180 FR-181 asking reads the photo once and counts it, the same sign again is free`() = runTest {
+        t.aiKeys.key = "test-key-0123456789abcdefghij"
+        t.aiResult = com.signswipe.core.domain.scan.ExplainResult.Read(com.signswipe.core.domain.scan.AiReading("하늘라면", "haneul ramyeon", "Sky Ramen", "A ramen shop."))
+        val vm = scanVm()
+        t.ocrLines = listOf("하늘 라면")
+        vm.read(photo, 0)
+        vm.ai.first { it is AiUi.Ready }
+        vm.askAi()
+        val first = assertIs<com.signswipe.core.application.AiAnswer.Read>(assertIs<AiUi.Answered>(vm.ai.first { it is AiUi.Answered }).answer)
+        assertEquals(4, first.remaining)
+        vm.again()
+        vm.read(photo, 0)
+        vm.ai.first { it is AiUi.Ready }
+        vm.askAi()
+        val second = assertIs<com.signswipe.core.application.AiAnswer.Read>(assertIs<AiUi.Answered>(vm.ai.first { it is AiUi.Answered }).answer)
+        assertTrue(second.cached)
+        assertEquals(1, t.aiCalls)
+    }
+
+    private fun showAi(ai: AiUi, onAsk: () -> Unit = {}) = compose.setContent {
+        CompositionLocalProvider(LocalAppContainer provides t.container) {
+            SignSwipeTheme {
+                ScanScreen(ScanUi.Done(t.container.matchScan(listOf("하늘 라면"))), true, {}, {}, {}, {}, {}, {}, {}, ai, onAsk) { m -> Box(m.background(Palette.ink)) }
+            }
+        }
+    }
+
+    @Test fun `FR-181 the button shows today's count and what is sent`() {
+        var asked = false
+        showAi(AiUi.Ready(com.signswipe.core.application.AiStatus(hasKey = true, remaining = 3))) { asked = true }
+        compose.onNodeWithText("Sends this one photo to Google Gemini to read it. Nothing is saved.").assertExists()
+        compose.onNodeWithText("Ask AI · 3 left today").performClick()
+        assertTrue(asked)
+    }
+
+    @Test fun `FR-182 without a key or at the limit there is no button`() {
+        showAi(AiUi.Ready(com.signswipe.core.application.AiStatus(hasKey = false, remaining = 5)))
+        compose.onNodeWithTag("ai:noKey").assertExists()
+        compose.onNodeWithTag("ai:ask").assertDoesNotExist()
+    }
+
+    @Test fun `FR-181 limit reached explains when it resets`() {
+        showAi(AiUi.Ready(com.signswipe.core.application.AiStatus(hasKey = true, remaining = 0)))
+        compose.onNodeWithTag("ai:limit").assertExists()
+        compose.onNodeWithTag("ai:ask").assertDoesNotExist()
+    }
+
+    @Test fun `FR-180 the AI reading shows Hangul, meaning and a listen button`() {
+        showAi(AiUi.Answered(com.signswipe.core.application.AiAnswer.Read(com.signswipe.core.domain.scan.AiReading("하늘라면", "haneul ramyeon", "Sky Ramen", "A ramen shop."), 4, false)))
+        compose.onNodeWithTag("ai:reading").assertExists()
+        compose.onNodeWithText("Sky Ramen").assertExists()
+        compose.onNodeWithText("4 of 5 left today").assertExists()
+        compose.onNodeWithTag("ai:listen").assertExists()
     }
 }

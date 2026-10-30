@@ -81,7 +81,7 @@ fun SplashScreen() {
                 .size(104.dp)
                 .popShadow(Dimens.popMd, 30.dp)
                 .background(Palette.known, RoundedCornerShape(30.dp))
-                .border(2.dp, Palette.outline, RoundedCornerShape(30.dp)),
+                .border(1.dp, Palette.outline, RoundedCornerShape(30.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Text("간", fontSize = 54.sp, style = MaterialTheme.typography.displayLarge, color = Palette.ink)

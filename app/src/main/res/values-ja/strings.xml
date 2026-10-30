@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GENERATED from content/strings.json by tools/gen_android_strings.py. Do not edit. -->
 <resources>
+    <string name="age_step">ステップ 1/2</string>
+    <string name="cat_step">ステップ 2/2</string>
+    <string name="age_hint">どれか1つ選ぶと次へ進めます</string>
+    <string name="cat_back">戻る</string>
+    <string name="progress_calendar">学習カレンダー</string>
+    <plurals name="progress_days">
+        <item quantity="other">%1$d日 学習</item>
+    </plurals>
+    <string name="progress_prevMonth">前の月</string>
+    <string name="progress_nextMonth">次の月</string>
+    <string name="progress_podium">よく読めた看板 TOP3</string>
+    <string name="progress_podiumSub">正解した回数が多い看板です</string>
+    <string name="progress_podiumEmpty">看板が読めると、ここに並びます。</string>
+    <string name="progress_timesRight">%1$d回正解</string>
+    <string name="progress_streakLine">🔥 %1$d日連続</string>
+    <string name="map_title">韓国マップ</string>
+    <string name="map_open">マップ</string>
+    <string name="map_all">すべて</string>
+    <string name="map_regions">地域</string>
+    <string name="map_spots">スポット</string>
+    <string name="map_legendRegion">地域コース</string>
+    <string name="map_legendSpot">人気スポット</string>
+    <string name="map_legendHot">TOP3</string>
+    <string name="map_seoul">ソウルを拡大</string>
+    <string name="map_busan">釜山を拡大</string>
+    <string name="map_hint">ピンをタップすると、そこで出会う看板が見られます。</string>
+    <string name="map_start">この看板を覚える</string>
     <string name="app_name">Sign Swipe</string>
     <string name="app_tagline">看板が読めると、韓国旅はもっと楽しい</string>
     <string name="tab_learn">学ぶ</string>
@@ -14,11 +41,11 @@
     <string name="ob_continue">次へ</string>
     <string name="ob_start">はじめる</string>
     <string name="ob_1_title">韓国の街の看板を読もう</string>
-    <string name="ob_1_body">実際の街角にあるような看板で練習。1日5分、スワイプするだけ。</string>
+    <string name="ob_1_body">実際の街角にあるような看板で練習。\n1日5分。\nスワイプするだけ。</string>
     <string name="ob_2_title">読めたら右へスワイプ</string>
-    <string name="ob_2_body">枠で囲まれた看板が読めたら右へ。まだなら左へ。読み方と意味をすぐに教えます。</string>
+    <string name="ob_2_body">枠の看板が読めたら右へ。\nまだなら左へ。\n読み方と意味をすぐに教えます。</string>
     <string name="ob_3_title">タップで答え、音声でチェック</string>
-    <string name="ob_3_body">迷ったらタップして答えと発音を確認。間違えた看板は、忘れたころにまた出てきます。</string>
+    <string name="ob_3_body">迷ったらカードをタップ。\n答えとネイティブの発音をチェック。\n間違えた看板は、忘れたころにまた出てきます。</string>
     <string name="cat_title">どんな看板から読んでみる?</string>
     <string name="cat_sub">いくつ選んでもOK。あとで変更できます。</string>
     <string name="ai_title">アプリにない看板？ AIに読んでもらう</string>
@@ -112,7 +139,7 @@
     <string name="scan_nothing">韓国語が見つかりませんでした。近づいて、正面から、明るい場所で撮ってみてください。</string>
     <string name="scan_failed">この写真は読み取れませんでした。別の写真で試してください。</string>
     <string name="scan_again">もう一度撮る</string>
-    <string name="scan_privacy">写真はスマホの中で読み取り、保存しません。「AIに聞く」を押さない限り、どこにも送りません。</string>
+    <string name="scan_privacy">写真はスマホの中で読み取り、保存しません。\n「AIに聞く」を押さない限り、どこにも送りません。</string>
     <string name="scan_permission">カメラを許可すると、まわりの看板を読めます。写真から選ぶこともできます。</string>
     <string name="scan_allow">カメラを許可</string>
     <string name="stat_mastered">マスター</string>

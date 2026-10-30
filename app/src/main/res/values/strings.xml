@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GENERATED from content/strings.json by tools/gen_android_strings.py. Do not edit. -->
 <resources>
+    <string name="age_step">Step 1 of 2</string>
+    <string name="cat_step">Step 2 of 2</string>
+    <string name="age_hint">Pick one to continue</string>
+    <string name="cat_back">Back</string>
+    <string name="progress_calendar">Study calendar</string>
+    <plurals name="progress_days">
+        <item quantity="one">%1$d day studied</item>
+        <item quantity="other">%1$d days studied</item>
+    </plurals>
+    <string name="progress_prevMonth">Previous month</string>
+    <string name="progress_nextMonth">Next month</string>
+    <string name="progress_podium">Your best reads</string>
+    <string name="progress_podiumSub">The signs you’ve read right most often</string>
+    <string name="progress_podiumEmpty">Read a sign right and it lands here.</string>
+    <string name="progress_timesRight">%1$d× right</string>
+    <string name="progress_streakLine">🔥 %1$d-day streak</string>
+    <string name="map_title">Korea map</string>
+    <string name="map_open">Map</string>
+    <string name="map_all">All</string>
+    <string name="map_regions">Regions</string>
+    <string name="map_spots">Spots</string>
+    <string name="map_legendRegion">Region course</string>
+    <string name="map_legendSpot">Must-see spot</string>
+    <string name="map_legendHot">Top 3</string>
+    <string name="map_seoul">Seoul up close</string>
+    <string name="map_busan">Busan up close</string>
+    <string name="map_hint">Tap a pin to see the signs you’ll meet there.</string>
+    <string name="map_start">Learn these signs</string>
     <string name="app_name">Sign Swipe</string>
     <string name="app_tagline">Read Korea, one sign at a time</string>
     <string name="tab_learn">Learn</string>
@@ -14,11 +42,11 @@
     <string name="ob_continue">Continue</string>
     <string name="ob_start">Get started</string>
     <string name="ob_1_title">Read the streets of Korea</string>
-    <string name="ob_1_body">Real signs from Korean streets. Five minutes a day, one swipe at a time.</string>
+    <string name="ob_1_body">Real signs from Korean streets.\nFive minutes a day.\nOne swipe at a time.</string>
     <string name="ob_2_title">Can you read it? Swipe right</string>
-    <string name="ob_2_body">Swipe right if you can read the highlighted sign. Swipe left if not yet — we’ll teach it to you.</string>
+    <string name="ob_2_body">Can you read the highlighted sign? Swipe right.\nNot yet? Swipe left.\nWe’ll teach it to you.</string>
     <string name="ob_3_title">Tap to peek, hear it, keep it</string>
-    <string name="ob_3_body">Not sure? Tap to see the answer and hear a native voice. Signs you miss come back later.</string>
+    <string name="ob_3_body">Not sure? Tap the card.\nSee the answer and hear a native voice.\nSigns you miss come back later.</string>
     <string name="cat_title">What do you want to read first?</string>
     <string name="cat_sub">Pick any. You can change this later.</string>
     <string name="ai_title">Not in Sign Swipe? Ask AI to read it</string>
@@ -115,7 +143,7 @@
     <string name="scan_nothing">No Korean text found. Move closer, face the sign and use good light.</string>
     <string name="scan_failed">Couldn’t read this photo. Try another one.</string>
     <string name="scan_again">Scan again</string>
-    <string name="scan_privacy">Photos are read on your phone and never saved. Nothing is sent unless you tap Ask AI.</string>
+    <string name="scan_privacy">Photos are read on your phone and never saved.\nNothing is sent unless you tap Ask AI.</string>
     <string name="scan_permission">Allow the camera to read signs around you. You can also pick a photo.</string>
     <string name="scan_allow">Allow camera</string>
     <string name="stat_mastered">Mastered</string>

@@ -115,7 +115,7 @@
     <string name="scan_nothing">No Korean text found. Move closer, face the sign and use good light.</string>
     <string name="scan_failed">Couldn’t read this photo. Try another one.</string>
     <string name="scan_again">Scan again</string>
-    <string name="scan_privacy">Photos are read on your phone — never saved or sent.</string>
+    <string name="scan_privacy">Photos are read on your phone and never saved. Nothing is sent unless you tap Ask AI.</string>
     <string name="scan_permission">Allow the camera to read signs around you. You can also pick a photo.</string>
     <string name="scan_allow">Allow camera</string>
     <string name="stat_mastered">Mastered</string>

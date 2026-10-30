@@ -112,7 +112,7 @@
     <string name="scan_nothing">韓国語が見つかりませんでした。近づいて、正面から、明るい場所で撮ってみてください。</string>
     <string name="scan_failed">この写真は読み取れませんでした。別の写真で試してください。</string>
     <string name="scan_again">もう一度撮る</string>
-    <string name="scan_privacy">写真はスマホの中だけで読み取り、保存も送信もしません。</string>
+    <string name="scan_privacy">写真はスマホの中で読み取り、保存しません。「AIに聞く」を押さない限り、どこにも送りません。</string>
     <string name="scan_permission">カメラを許可すると、まわりの看板を読めます。写真から選ぶこともできます。</string>
     <string name="scan_allow">カメラを許可</string>
     <string name="stat_mastered">マスター</string>

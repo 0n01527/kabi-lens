@@ -111,7 +111,7 @@
     <string name="scan_nothing">没有识别到韩文。请靠近一点、正对招牌、在光线充足的地方再拍一次。</string>
     <string name="scan_failed">这张照片识别失败，换一张试试。</string>
     <string name="scan_again">再拍一次</string>
-    <string name="scan_privacy">照片只在手机里识别，不会保存，也不会上传。</string>
+    <string name="scan_privacy">照片在手机里识别，不会保存。除非你点“问 AI”，否则不会上传。</string>
     <string name="scan_permission">允许使用相机，就能读身边的招牌。也可以从相册选照片。</string>
     <string name="scan_allow">允许使用相机</string>
     <string name="stat_mastered">已掌握</string>

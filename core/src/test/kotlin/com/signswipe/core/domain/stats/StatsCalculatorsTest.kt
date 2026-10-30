@@ -90,8 +90,8 @@ class StatsCalculatorsTest {
         assertEquals(Overall(1, 1, 18), home(progress).overall)
     }
 
-    @Test fun `topic tiles are the first four topics`() {
-        assertEquals(listOf(Category.FOOD, Category.TRANSPORT, Category.SHOPPING, Category.HEALTH), home().topicTiles)
+    @Test fun `topic tiles are every topic`() {
+        assertEquals(Category.entries, home().topicTiles) // v1.11: every topic on home — Progress no longer lists them
     }
 
     @Test fun `TC-T14 week bars scale by max of five and the busiest day`() {

@@ -445,7 +445,7 @@ flowchart LR
 - 현재 앱의 시각 디자인 기준: `docs/REDESIGN_V2.md`(v1.8 적용)
 - 간판 사진과 출처: `assets/signs/`, `content/signs.json`
 
-## 10. v1.3~v1.10 추가 기능 (화면별 요약)
+## 10. v1.3~v1.11 추가 기능 (화면별 요약)
 
 앞 장(1~9)은 v1.2 기준이에요. 그 뒤에 들어간 기능을 화면 단위로 정리했어요. 자세한 규칙은 PRD §8.13~8.18을 따라요.
 
@@ -460,7 +460,7 @@ flowchart LR
 
 ### 10.2 SCR-60 진짜 간판 읽기(v1.5, v1.10)
 - **촬영 화면:** 카메라 미리보기, 점선 안내 틀, 셔터, 갤러리 버튼, 개인정보 문구로 구성돼요.
-  - 문구: "Photos are read on your phone and never saved. Nothing is sent unless you tap Ask AI."
+  - 문구(v1.11부터 두 줄): "Photos are read on your phone and never saved." / "Nothing is sent unless you tap Ask AI."
 - **결과 ① 앱에 있는 간판:** 읽은 글자와 맞는 간판 최대 3개가 보여요. 누르면 상세 화면으로 가요.
 - **결과 ② 앱에 없는 간판:** 음절 블록과 듣기 버튼이 보이고, 그 아래 **AI 카드**가 나와요.
   - 버튼: "Ask AI · N left today"
@@ -502,3 +502,18 @@ flowchart LR
   - 선 아이콘 하단 탭
 - **그림자:** 스와이프 카드에만 부드러운 그림자를 써요.
 
+### 10.6 디자인 전문가 검토 반영(v1.11)
+- **온보딩:** 튜토리얼 본문은 짧은 줄 3개로 나눠요. 주제 화면은 두 단계예요.
+  - 1단계 "Step 1 of 2": 🎂 "How old are you?"와 큰 선택지 5개(10대·20대·30~40대·50대 이상·답하지 않음). 고르기 전에는 Continue가 꺼져 있고 "Pick one to continue"가 보여요.
+  - 2단계 "Step 2 of 2": 주제 타일만. 왼쪽 위 ←로 1단계로 돌아가요.
+- **홈:** 인사말 바로 아래 진도 칸 3개(Mastered·Learning·New). 요일 줄은 없어요.
+  - 코스 카드는 사진 1장, 장소 이름, 비율 한 줄만. TOP 10 줄 머리 오른쪽 "🗺️ Map"으로 지도를 열어요.
+  - 주제별 학습은 8개 주제를 모두 보여 줘요.
+- **지도(SCR-11, 새 화면):** 바다 위 크림색 한국 지도에 핀. 지역은 동그라미, 명소는 네모, 1~3위는 크고 순위 배지가 붙어요.
+  - 위쪽 칩: All · Regions · Spots. 아래에 "Seoul up close"·"Busan up close" 확대 상자.
+  - 핀을 누르면 아래 카드에 사진·장소·"No. 2 · 17.2% of visitors"·간판 수·"Learn these signs".
+- **진도(SCR-40):** 학습 캘린더 + "Your best reads" 단상.
+  - 캘린더: 월 제목, ‹ ›, 🔥 연속일·공부한 날 수, Mon~Sun, 공부한 날 주황 원(끝낸 날 진하게), 오늘 테두리.
+  - 단상: 가운데 1위(👑, 금색), 왼쪽 2위(은색), 오른쪽 3위(동색). 사진·한글·"N× right". 누르면 상세.
+- **설정:** 행마다 색 아이콘, 묶음 제목은 이모지 + 굵은 글씨. 값·꺾쇠·스위치는 같은 오른쪽 끝.
+- **카메라:** 개인정보 문구 두 줄 — "…never saved." / "Nothing is sent unless you tap Ask AI."

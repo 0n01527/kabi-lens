@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.10의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.11의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -134,3 +134,9 @@ PRD_SRS v1.10의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-182 | 사용자 AI 키 | AiKeyStore, KeystoreAiKeyStore, UpdateAiKey, AiSettingsSection | AiTest(FR-182), AiSettingsTest |
 | SEC-05/06 | HTTPS 전용·텔레메트리 제거·키 암호화 | network_security_config, 매니페스트 datatransport 제거, UrlConnectionPost | SecurityAuditTest(SEC-01, SEC-05), GeminiSignExplainerTest(SEC-05) |
 
+| FR-190 | 학습 캘린더(홈 요일 줄 제거) | StudyCalendar.month, CalendarMonth, GetProgressStats(month), ProgressScreen.CalendarCard, HomeScreen(진도 칸) | StudyCalendarTest(FR-190), ProgressTest(FR-190), HomeTest(v1_11) |
+| FR-191 | 많이 맞힌 간판 TOP 3 단상 | StudyCalendar.podium, PodiumEntry, ProgressScreen.Podium | StudyCalendarTest(FR-191), ProgressTest(FR-191), A11yAuditTest(progress) |
+| FR-192 | TOP 10 캐주얼 지도 | GeoPoint, Course.icon·pin, CourseMap, MapArea, ContentMapper(pin), MapScreen, KoreaShapes, Routes.MAP | CourseMapTest, AssetContentRepositoryTest(FR-192), MapTest, A11yAuditTest(map) |
+| FR-193 | 온보딩 줄바꿈·나이/주제 2단계·카메라 문구 | strings.json(ob.*.body, scan.privacy), CategoriesScreen(AgeStep·TopicStep) | OnboardingTest(v1_11), AgeFeatureTest, ScenariosE2ETest |
+| FR-194 | 코스 카드 사진 + 장소 | HomeScreen.CourseRow | HomeTest(FR-131) |
+| FR-195 | 설정 아이콘·이모지 묶음·오른쪽 정렬 | SettingRow(icon), RowIcon, RowChevron, SettingsHeader, SettingIcons | SettingsTest, A11yAuditTest(settings) |

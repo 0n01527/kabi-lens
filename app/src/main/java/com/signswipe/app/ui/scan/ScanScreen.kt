@@ -228,7 +228,7 @@ fun ScanScreen(
 @Composable
 private fun Viewfinder(cameraAllowed: Boolean, reading: Boolean, onAllow: () -> Unit, preview: @Composable (Modifier) -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(24.dp)
-    Box(modifier.fillMaxWidth().clip(shape).background(Palette.ink).border(Dimens.border, Palette.outline, shape), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().clip(shape).background(Palette.ink).border(1.dp, Palette.outline, shape), contentAlignment = Alignment.Center) {
         if (cameraAllowed) {
             preview(Modifier.fillMaxSize().testTag("scan:preview"))
             // the guide frame: signs read best straight on and filling most of it
@@ -287,7 +287,7 @@ private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
         Box(
             Modifier.size(72.dp).popShadow(Dimens.popMd, 36.dp)
                 .background(if (enabled) Palette.known else Palette.line, CircleShape)
-                .border(Dimens.border, Palette.outline, CircleShape),
+                .border(1.dp, Palette.outline, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.PhotoCamera, null, tint = Palette.ink, modifier = Modifier.size(32.dp)) }
     }
@@ -336,7 +336,7 @@ private fun MatchRow(m: ScanMatch, onClick: () -> Unit) {
             .popShadow(Dimens.popSm, 18.dp)
             .clip(shape)
             .background(Palette.surface, shape)
-            .border(Dimens.border, Palette.outline, shape)
+            .border(1.dp, Palette.outline, shape)
             .semantics(mergeDescendants = true) { contentDescription = "${m.sign.hangul}, ${text.meaning}" }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(8.dp)

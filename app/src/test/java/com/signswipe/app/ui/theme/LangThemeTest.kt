@@ -31,12 +31,13 @@ class LangThemeTest {
         assertEquals(LangTheme.SKY, LangTheme.forLang(Lang.EN))
         assertEquals(LangTheme.SAKURA, LangTheme.forLang(Lang.JA))
         assertEquals(LangTheme.LANTERN, LangTheme.forLang(Lang.ZH))
+        assertEquals(LangTheme.JADE, LangTheme.forLang(Lang.ZH_TW)) // v1.12
         assertEquals(LangTheme.SKY, LangTheme.forLang(Lang("ko")))
-        assertEquals(3, setOf(LangTheme.SKY.brand, LangTheme.SAKURA.brand, LangTheme.LANTERN.brand).size)
+        assertEquals(4, setOf(LangTheme.SKY.brand, LangTheme.SAKURA.brand, LangTheme.LANTERN.brand, LangTheme.JADE.brand).size)
     }
 
     @Test fun `FR-150 every theme keeps text readable (WCAG AA) and answer colours never change`() {
-        listOf(LangTheme.SKY, LangTheme.SAKURA, LangTheme.LANTERN).forEach { t ->
+        listOf(LangTheme.SKY, LangTheme.SAKURA, LangTheme.LANTERN, LangTheme.JADE).forEach { t ->
             assertTrue(contrast(t.brandDark, Palette.surface) >= 4.5, "${t.key} brandDark on white")
             assertTrue(contrast(t.brand, Palette.surface) >= 4.5, "${t.key} accent text/icons on white")
             // v1.8: buttons are filled with the accent and carry white text

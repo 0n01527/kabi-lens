@@ -47,7 +47,8 @@ class StringsResourcesTest {
 
     @Test fun `TC-I03 generated strings xml is in sync with strings json`() {
         langs.forEach { l ->
-            val folder = if (l == "en") "values" else "values-$l"
+            // v1.12: "zh-TW" lives in values-zh-rTW (and the same file in -rHK / -rMO)
+            val folder = when { l == "en" -> "values"; "-" in l -> "values-" + l.substringBefore('-') + "-r" + l.substringAfter('-'); else -> "values-$l" }
             val file = File(root, "app/src/main/res/$folder/strings.xml")
             assertTrue(file.exists(), "missing $file — run tools/gen_android_strings.py")
             val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)

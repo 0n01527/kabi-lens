@@ -1,4 +1,4 @@
-# Sign Swipe v2 디자인 명세서 (시안, 앱 코드 미반영)
+# Sign Swipe v2 디자인 명세서 (v1.8에서 앱에 적용)
 
 - **작성일:** 2026-10-29
 - **시안:** Claude Design 캔버스 "Sign Swipe 리디자인"
@@ -97,7 +97,7 @@
 | 저장함 | 3열 사진 격자 2px 간격 + 밑줄 탭 (Instagram) |
 | 설정 | 그룹 목록, 아이콘 + 제목 + 값 + 꺾쇠 (KakaoTalk 더보기) |
 
-## 4. 적용 계획 (승인 시 v1.8-redesign)
+## 4. 적용 (v1.8-redesign, 2026-10-30 완료)
 
 1. `ui/theme`:
    - Dimens에 v2 간격·모서리 값을 넣습니다.

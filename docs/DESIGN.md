@@ -579,3 +579,11 @@ SessionRoute (ViewModel: SessionViewModel)
 - `SignSwipeTheme(lang)`이 현재 로캘로 테마 선택. `PopStyle`은 색을 람다로 보관해 사용 시점에 읽음.
 - 정답 색·경고 색·글자색은 고정. HTML 시안은 `html:lang(ja|zh)` CSS 변수 재정의.
 
+
+## 부록: v1.8 설계 변경 (v2 플랫 디자인)
+- 기준: `docs/REDESIGN_V2.md`. 컴포넌트 이름·API는 그대로 두고 모양만 바꿔 화면 코드 변경을 최소화.
+- `LangTheme`: 진한 포인트(`brand`, 흰 글자 `Palette.onBrand`) + 옅은 색(`brandSoft`), 배경 흰색, `bg2` = 8dp 띠 #F5F6F8, `outline` = 1dp 헤어라인 #EBEDF0, 점 무늬 투명.
+- `Dimens`: border 1dp, popSm/popMd 0(딱딱한 그림자 없음), 버튼 52dp·모서리 14dp, 좌우 여백 20dp. `popShadow`는 비활성(상수), 스와이프 카드만 `Modifier.shadow` 부드러운 그림자.
+- `PopStyle`: Mint/Cyan = 포인트 면 + 흰 글자, CoralOutline = 회색 면 + 주황(아직) 글자, Ghost = 회색 면, Danger = 옅은 빨강. 버튼·텍스트 버튼 문구 대문자 변환 제거.
+- `PopChip` 검정/회색 알약, `SegmentedTabs` 밑줄 탭, `BottomTabs` 헤어라인 + 선택 시 굵은 라벨, 설정 그룹은 카드 대신 8dp 띠로 구분, 답 버튼(아직/되돌리기/읽음)은 회색·흰색·포인트 원.
+- 테스트: LangThemeTest가 흰 글자 대비·회색 면 위 캡션 대비·헤어라인 규칙을 검사. 대문자 문구를 찾던 테스트는 원문으로 변경.

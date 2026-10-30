@@ -121,7 +121,7 @@ fun ChartScreen(chart: HangulChart, onBack: () -> Unit, onSay: (String) -> Unit)
                             .testTag("jamo:${cell.jamo}")
                             .popShadow(Dimens.popSm, 16.dp)
                             .background(Palette.surface, RoundedCornerShape(16.dp))
-                            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
+                            .border(1.dp, Palette.outline, RoundedCornerShape(16.dp))
                             .semantics(mergeDescendants = true) { contentDescription = "${cell.jamo}, ${cell.say}, $reading" }
                             .clickable(role = Role.Button) { onSay(cell.say) },
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -148,7 +148,7 @@ fun ChartScreen(chart: HangulChart, onBack: () -> Unit, onSay: (String) -> Unit)
                             .testTag("final:${row.jamo}")
                             .popShadow(Dimens.popSm, 16.dp)
                             .background(Palette.surface, RoundedCornerShape(16.dp))
-                            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
+                            .border(1.dp, Palette.outline, RoundedCornerShape(16.dp))
                             .semantics(mergeDescendants = true) { contentDescription = "${row.jamo} ← ${row.members}. ${row.example}" }
                             .clickable(role = Role.Button) { onSay(row.say) }
                             .heightIn(min = 64.dp)

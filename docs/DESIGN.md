@@ -412,9 +412,13 @@ SessionRoute (ViewModel: SessionViewModel)
 | TC-T10 | 복습 3, 새 15, 세션 10 | 홈 | reviews 3, news 10, start 10장, 약 3분 |
 | TC-T11 | 복습 0, 새 0 | 홈 | Done 상태, Practice 버튼 |
 | TC-T12 | 진행 중 세션 | 홈 | Continue, 남은 장수 = 큐 길이 - index |
-| TC-T13 | 오늘 월요일이 아닌 날 | 주간 행 | 월요일 시작 7칸, 오늘 표시 |
+| TC-T13 | 오늘 월요일이 아닌 날 | 주간 행 | 월요일 시작 7칸, 오늘 표시 (core `HomeSummary.week`, v1.11부터 화면 미사용 — 화면은 TC-T20 캘린더) |
 | TC-T14 | 최근 7일 기록 [0,3,0,8,0,0,2] | 막대 | 높이 = n / max(5, 8) |
 | TC-T15 | FOOD 8장 중 마스터 2, 학습 중 3 | 주제별 | 5/8, 비율 0.25/0.375 |
+| TC-T20 | 2026-10, 5일 4장·끝냄, 오늘(21일) 2장 | 학습 캘린더 | 앞 빈칸 3(1일 목요일), 31칸, 5일 done, 21일 studied·today, 22일 future, 공부한 날 2 (StudyCalendarTest) |
+| TC-T21 | 이번 달 / 지난달 | 캘린더 이동 | 이번 달은 hasNext=false, 지난달은 true, 2026-06은 앞 빈칸 0 |
+| TC-T22 | known 6·3·3·1, unknown 3·0·1·0 | TOP 3 단상 | 6 → 3(덜 틀린 쪽) → 3 순, known 0인 간판 제외 |
+| TC-T23 | 서울 지역·명동·해운대·우도 핀 | CourseMap | 지역은 전국, 명동 → 서울 상자, 해운대 → 부산 상자, 우도 → 전국, 각 목록 1~3위 hot, 핀 없는 코스 제외, 한국 밖 좌표 거부 (CourseMapTest) |
 
 #### E. 저장·상세·설정
 | ID | Given | When | Then |

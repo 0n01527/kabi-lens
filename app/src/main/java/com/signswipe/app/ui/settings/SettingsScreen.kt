@@ -262,19 +262,20 @@ private fun timeText(s: Settings) = "%02d:%02d".format(s.reminderTime.hour, s.re
 
 @Composable
 private fun Header(text: String) = Text(
-    text.uppercase(),
-    style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, letterSpacing = 1.sp),
+    text,
+    style = MaterialTheme.typography.labelMedium,
     color = Palette.textSub,
-    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 22.dp, bottom = 8.dp).semantics { heading() },
+    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
 )
 
 @Composable
 private fun Group(content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(Dimens.border, Palette.outline, shape),
-    ) { content() }
+    // v1.8 (KakaoTalk "More"): plain rows on the white page, each group closed by an 8dp grey band.
+    Column(Modifier.fillMaxWidth()) {
+        content()
+        Box(Modifier.padding(top = 8.dp).fillMaxWidth().height(Dimens.band).background(Palette.bg2))
+    }
 }
 
 @Composable
-private fun Divider() = Box(Modifier.fillMaxWidth().height(2.dp).background(Palette.line))
+private fun Divider() = Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(Palette.line))

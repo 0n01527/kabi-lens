@@ -145,7 +145,7 @@ class SettingsTest {
         show()
         row("Reset progress").performClick()
         compose.onNodeWithText("Reset all progress?").assertExists()
-        compose.onNodeWithText("RESET").performClick()
+        compose.onNodeWithText("Reset").performClick()
         compose.waitUntil(2_000) { toast.message == "Progress reset" }
         assertEquals(CardProgress(saved = true, savedAt = 5), t.progress.value[id])
         assertEquals(0, t.stats.value.streak)
@@ -155,7 +155,7 @@ class SettingsTest {
         t.stats.value = Stats(streak = 4)
         show()
         row("Reset progress").performClick()
-        compose.onNodeWithText("CANCEL").performClick()
+        compose.onNodeWithText("Cancel").performClick()
         assertEquals(4, t.stats.value.streak)
     }
 

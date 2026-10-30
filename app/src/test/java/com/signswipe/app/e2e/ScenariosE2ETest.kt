@@ -38,10 +38,10 @@ class ScenariosE2ETest {
         val t = TestContainer(onboardingDone = false)
         compose.setContent { AppRoot(t.container) }
         waitTag("screen:onboarding")
-        compose.onNodeWithText("SKIP").performClick()
+        compose.onNodeWithText("Skip").performClick()
         waitTag("screen:categories")
         compose.onNodeWithTag("tile:${Category.FOOD.key}").performClick()
-        compose.onNodeWithText("START LEARNING").performClick()
+        compose.onNodeWithText("Start learning").performClick()
         waitTag("screen:session")
         val firstRound = t.session.value!!.queue.size
         assertTrue(firstRound > 3)
@@ -64,7 +64,7 @@ class ScenariosE2ETest {
         assertEquals(3, r.missed.size) // they come back and are read on the retry, so they end as read
         compose.onNodeWithText("${r.accuracy}%").assertExists()
         compose.onNodeWithText(if (r.good) "Session complete!" else "Nice effort!").assertExists()
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Continue").performClick()
         waitTag("screen:home")
         compose.onNodeWithTag("day:2:done").assertExists() // 2026-10-21 is a Wednesday
         assertEquals(setOf(Category.FOOD), t.settings.value?.topics)
@@ -83,7 +83,7 @@ class ScenariosE2ETest {
         compose.waitUntil(3_000) { t.locale.applied.lastOrNull() == Lang.JA }
         // Robolectric does not recreate the Activity for AppCompat locales; the stored setting and the platform call are what matter.
         compose.onNodeWithText("Reset progress").performScrollTo().performClick()
-        compose.onNodeWithText("RESET").performClick()
+        compose.onNodeWithText("Reset").performClick()
         compose.waitForIdle()
         compose.waitUntil(3_000) { t.progress.value[id]?.seen == 0 }
         assertEquals(CardProgress(saved = true, savedAt = 3), t.progress.value[id])
@@ -112,13 +112,13 @@ class ScenariosE2ETest {
         }
         // session → back → quit dialog; dialog → back → closes
         back(); waitTag("screen:home")
-        compose.onNodeWithText("START · 5 CARDS").performClick(); waitTag("screen:session")
+        compose.onNodeWithText("Start · 5 cards").performClick(); waitTag("screen:session")
         back()
         compose.waitUntil(3_000) { shows("Quit this session?") }
-        compose.onNodeWithText("KEEP LEARNING").performClick()
+        compose.onNodeWithText("Keep learning").performClick()
         compose.waitUntil(3_000) { !shows("Quit this session?") }
         compose.onNodeWithContentDescription("Close").performClick()
-        compose.onNodeWithText("QUIT").performClick(); waitTag("screen:home")
+        compose.onNodeWithText("Quit").performClick(); waitTag("screen:home")
         // home → back → leaves the app
         back()
         compose.waitUntil(3_000) { compose.activity.isFinishing }

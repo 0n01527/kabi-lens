@@ -54,7 +54,7 @@ class ProgressTest {
     @Test fun `TC-UI13 FR-73 no history - empty state whose Start opens a session`() {
         show()
         compose.onNodeWithText("No stats yet").assertExists()
-        compose.onNodeWithText("START").performClick()
+        compose.onNodeWithText("Start").performClick()
         compose.waitUntil(3_000) { sessions == 1 }
     }
 

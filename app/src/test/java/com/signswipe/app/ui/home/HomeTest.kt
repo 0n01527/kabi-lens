@@ -52,7 +52,7 @@ class HomeTest {
         compose.onNodeWithText("Ready for today’s signs?").assertExists()
         compose.onNodeWithText("Today’s street").assertExists()
         compose.onNodeWithText("~3 min").assertExists()
-        compose.onNodeWithText("START · 10 CARDS").assertExists()
+        compose.onNodeWithText("Start · 10 cards").assertExists()
         compose.onNodeWithText("🔥 3").assertExists()
     }
 
@@ -60,13 +60,13 @@ class HomeTest {
         show(summary(HeroMode.Continue(1)))
         compose.onNodeWithText("Continue your session").assertExists()
         compose.onNodeWithText("1 card left").assertExists()
-        compose.onNodeWithText("CONTINUE").assertExists()
+        compose.onNodeWithText("Continue").assertExists()
     }
 
     @Test fun `TC-UI04 all caught up state with done badge`() {
         show(summary(HeroMode.Practice, Greeting.DONE, done = true))
         compose.onNodeWithText("All caught up! 🎉").assertExists()
-        compose.onNodeWithText("PRACTICE ANYWAY").assertExists()
+        compose.onNodeWithText("Practice anyway").assertExists()
         compose.onNodeWithText("✓ DONE TODAY").assertExists()
     }
 

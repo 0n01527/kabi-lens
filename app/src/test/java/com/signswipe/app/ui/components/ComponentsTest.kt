@@ -35,17 +35,17 @@ import kotlin.test.assertEquals
 class ComponentsTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun `PopButton shows uppercase text and clicks`() {
+    @Test fun `PopButton shows its text as written (v1_8 sentence case) and clicks`() {
         var clicks by mutableIntStateOf(0)
         compose.setContent { SignSwipeTheme { PopButton("Start · 10 cards", { clicks++ }) } }
-        compose.onNodeWithText("START · 10 CARDS").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Start · 10 cards").assertIsDisplayed().performClick()
         assertEquals(1, clicks)
     }
 
     @Test fun `disabled PopButton does not click`() {
         var clicks = 0
         compose.setContent { SignSwipeTheme { PopButton("Start learning", { clicks++ }, enabled = false) } }
-        compose.onNodeWithText("START LEARNING").performClick()
+        compose.onNodeWithText("Start learning").performClick()
         assertEquals(0, clicks)
     }
 

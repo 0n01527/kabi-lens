@@ -126,7 +126,7 @@ private fun Syllable(ch: String, on: Boolean, onClick: () -> Unit) {
             .semantics { selected = on }
             .clickable(role = Role.Button, onClick = onClick)
             .background(if (on) Palette.brandSoft else Palette.surface, shape)
-            .border(2.dp, Palette.outline, shape)
+            .border(1.dp, Palette.outline, shape)
             .defaultMinSize(minWidth = 48.dp, minHeight = 52.dp)
             .padding(horizontal = 6.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,
@@ -156,7 +156,7 @@ private fun JamoLine(syllable: String?) {
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
                     .background(Palette.jamoFill, RoundedCornerShape(10.dp))
-                    .border(2.dp, Palette.outline, RoundedCornerShape(10.dp))
+                    .border(1.dp, Palette.outline, RoundedCornerShape(10.dp))
                     .padding(horizontal = 8.dp),
             )
         }

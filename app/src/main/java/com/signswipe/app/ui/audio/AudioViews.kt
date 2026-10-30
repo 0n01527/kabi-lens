@@ -91,11 +91,10 @@ fun SpeakButton(playing: Boolean, onClick: () -> Unit, modifier: Modifier = Modi
                 .size(size)
                 .offset(y = sink)
                 .popShadow(Dimens.popSm - sink, radius)
-                .background(Palette.brand, RoundedCornerShape(radius))
-                .border(Dimens.border, Palette.outline, RoundedCornerShape(radius)),
+                .background(Palette.brandSoft, RoundedCornerShape(radius)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, tint = Palette.ink, modifier = Modifier.size(if (small) 26.dp else 32.dp).scale(pulse))
+            Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, tint = Palette.brandDark, modifier = Modifier.size(if (small) 26.dp else 32.dp).scale(pulse))
         }
     }
 }
@@ -131,10 +130,10 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                     .weight(1f)
                     .testTag("voice:${o.voice.key}")
                     .then(if (o.available) Modifier.popShadow(Dimens.popSm, 12.dp) else Modifier.alpha(0.45f))
-                    .background(if (on) Palette.brand else Palette.surface, shape)
+                    .background(if (on) Palette.brand else Palette.fill, shape)
                     .then(
                         if (o.available) {
-                            Modifier.border(2.dp, Palette.outline, shape)
+                            Modifier
                         } else {
                             Modifier.dashedBorder(shape)
                         },
@@ -145,8 +144,8 @@ fun VoiceSwitch(options: List<VoiceOption>, selected: Voice, onPick: (Voice) -> 
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                com.signswipe.app.ui.common.AutoSizeText(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = Palette.ink)
-                com.signswipe.app.ui.common.AutoSizeText(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.brandDark else Palette.textSub, minFontSize = 6.sp)
+                com.signswipe.app.ui.common.AutoSizeText(name, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp), color = if (on) Palette.onBrand else Palette.ink)
+                com.signswipe.app.ui.common.AutoSizeText(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.sp, lineHeight = 12.sp), color = if (on) Palette.onBrand else Palette.textSub, minFontSize = 6.sp)
             }
         }
     }
@@ -157,7 +156,7 @@ private fun Modifier.dashedBorder(shape: RoundedCornerShape): Modifier = drawWit
     val stroke = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
     onDrawWithContent {
         drawContent()
-        drawOutline(outline, Palette.outline, style = stroke)
+        drawOutline(outline, Palette.lineStrong, style = stroke)
     }
 }
 

@@ -127,7 +127,7 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             .height(96.dp)
             .popShadow(Dimens.popMd, 18.dp)
             .clip(shape)
-            .border(2.dp, Palette.outline, shape)
+            .border(1.dp, Palette.outline, shape)
             .testTag("tile:${category.key}")
             .then(
                 if (selectable) Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() })
@@ -152,7 +152,7 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
                 .background(if (selected) Palette.brand else Color.White.copy(alpha = 0.85f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            if (selected) Icon(Icons.Rounded.Check, null, tint = Palette.ink, modifier = Modifier.size(20.dp))
+            if (selected) Icon(Icons.Rounded.Check, null, tint = Palette.onBrand, modifier = Modifier.size(20.dp))
         }
     }
 }

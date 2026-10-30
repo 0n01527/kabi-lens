@@ -193,7 +193,7 @@ fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
                                     drawCircle(Palette.outline, style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
                                 }
                             } else {
-                                Modifier.border(2.dp, Palette.outline, CircleShape)
+                                Modifier.border(1.dp, Palette.outline, CircleShape)
                             },
                         )
                         .testTag("day:$i:${if (d.done) "done" else if (d.isToday) "today" else "none"}"),
@@ -208,7 +208,7 @@ fun WeekRow(week: List<WeekDay>, modifier: Modifier = Modifier) {
 private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
     val shape = RoundedCornerShape(Dimens.cardRadius)
     val imgs = s.previews.mapNotNull { signs[it] }
-    Box(modifier.fillMaxWidth().height(220.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(2.dp, Palette.outline, shape).background(Palette.ink)) {
+    Box(modifier.fillMaxWidth().height(220.dp).popShadow(Dimens.popMd, Dimens.cardRadius).clip(shape).border(1.dp, Palette.outline, shape).background(Palette.ink)) {
         // v1.2: one clear photo instead of a three-photo collage, so the card reads at a glance.
         imgs.firstOrNull()?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color(0x00000000), 1f to Color(0xD1020617))))
@@ -218,7 +218,7 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
                 style = MaterialTheme.typography.labelMedium,
                 color = Palette.ink,
                 modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).popShadow(Dimens.popSm, 10.dp)
-                    .background(Palette.known, RoundedCornerShape(10.dp)).border(2.dp, Palette.outline, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
+                    .background(Palette.known, RoundedCornerShape(10.dp)).border(1.dp, Palette.outline, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
             )
         }
         Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
@@ -273,7 +273,7 @@ fun CourseRow(
                     .testTag("course:${course.id}")
                     .popShadow(Dimens.popSm, 18.dp)
                     .clip(shape)
-                    .border(2.dp, Palette.outline, shape)
+                    .border(1.dp, Palette.outline, shape)
                     .background(Palette.ink)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpen(course) },
             ) {
@@ -281,7 +281,7 @@ fun CourseRow(
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.25f to Color.Transparent, 1f to Color(0xD1020617))))
                 Column(Modifier.align(Alignment.TopStart).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(
-                        Modifier.background(Palette.brand, RoundedCornerShape(50)).border(1.5.dp, Palette.outline, RoundedCornerShape(50))
+                        Modifier.background(Palette.surface, RoundedCornerShape(50))
                             .padding(start = 4.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),

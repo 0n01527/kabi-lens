@@ -57,8 +57,8 @@ class RecoveryE2ETest {
             first.startSession()
         }
         compose.setContent { AppRoot(first) }
-        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("CONTINUE")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Continue")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Continue").performClick()
         compose.waitUntil(3_000) { has("screen:session") }
         repeat(2) { i ->
             compose.onNodeWithTag("btn:yes").performClick()
@@ -66,7 +66,7 @@ class RecoveryE2ETest {
             compose.waitUntil(3_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(cardLabel(i + 2), substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
         compose.onNodeWithContentDescription("Close").performClick()
-        compose.onNodeWithText("QUIT").performClick()
+        compose.onNodeWithText("Quit").performClick()
         compose.waitUntil(3_000) { has("screen:home") }
 
         val restarted = process()

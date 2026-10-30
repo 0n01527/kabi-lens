@@ -75,7 +75,7 @@ fun BoxScope.PraiseFlash(shot: PraiseShot?) {
             .semantics { liveRegion = LiveRegionMode.Polite }
             .popShadow(Dimens.popMd, 16.dp)
             .background(Palette.known, RoundedCornerShape(16.dp))
-            .border(2.dp, Palette.outline, RoundedCornerShape(16.dp))
+            .border(1.dp, Palette.outline, RoundedCornerShape(16.dp))
             .padding(horizontal = 18.dp, vertical = 10.dp),
     )
 }

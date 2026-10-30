@@ -93,7 +93,7 @@ class ResultTest {
 
     @Test fun `FR-54 continue and back both go home`() {
         route(result(5, 0))
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Continue").performClick()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         assertEquals(2, continued)
     }
@@ -101,7 +101,7 @@ class ResultTest {
     @Test fun `FR-54 study again starts a new session`() {
         t.settings.value = Settings(lang = Lang.EN, sessionSize = 5)
         route(result(5, 0))
-        compose.onNodeWithText("STUDY AGAIN").performClick()
+        compose.onNodeWithText("Study again").performClick()
         compose.waitUntil(3_000) { again == 1 }
         assertEquals(5, t.session.value!!.queue.size)
     }

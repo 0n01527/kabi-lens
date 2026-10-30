@@ -52,7 +52,7 @@ class SavedTest {
     @Test fun `TC-UI12 nothing saved shows the star empty state and no practice button`() {
         show()
         compose.onNodeWithText("No saved signs yet").assertExists()
-        compose.onNodeWithText("PRACTICE THESE · 0").assertDoesNotExist()
+        compose.onNodeWithText("Practice these · 0").assertDoesNotExist()
     }
 
     @Test fun `TC-UI12 a topic without saved signs has its own message`() {
@@ -84,7 +84,7 @@ class SavedTest {
 
     @Test fun `TC-E04 practice these starts a session with exactly the listed signs`() {
         show(saved(0 to CardProgress(savedAt = 1), 3 to CardProgress(savedAt = 2)))
-        compose.onNodeWithText("PRACTICE THESE · 2").performClick()
+        compose.onNodeWithText("Practice these · 2").performClick()
         compose.waitUntil(3_000) { sessions == 1 }
         assertEquals(setOf(signs[0].id, signs[3].id), t.session.value!!.queue.map { it.id }.toSet())
     }

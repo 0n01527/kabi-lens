@@ -58,7 +58,7 @@ class SessionRouteTest {
         show()
         compose.onNodeWithContentDescription("Close").performClick()
         compose.onNodeWithText("Quit this session?").assertExists()
-        compose.onNodeWithText("KEEP LEARNING").performClick()
+        compose.onNodeWithText("Keep learning").performClick()
         compose.onNodeWithText("Quit this session?").assertDoesNotExist()
         assertEquals(0, closed)
     }
@@ -66,7 +66,7 @@ class SessionRouteTest {
     @Test fun `TC-UI09 DLG-01 quit leaves and keeps the session`() {
         show()
         compose.onNodeWithContentDescription("Close").performClick()
-        compose.onNodeWithText("QUIT").performClick()
+        compose.onNodeWithText("Quit").performClick()
         assertEquals(1, closed)
         assertEquals(0, index()) // FR-38: progress is kept for later
     }
@@ -170,7 +170,7 @@ class SessionRouteTest {
         compose.waitUntil(3_000) { compose.onAllTag("btn:speak") }
         compose.onNodeWithTag("btn:speak").performClick()
         compose.waitUntil(3_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Audio not available")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("NOT NOW").performClick()
+        compose.onNodeWithText("Not now").performClick()
         compose.onNodeWithTag("btn:speak").performClick()
         compose.waitUntil(3_000) { toast.message == "Korean voice not available" }
     }

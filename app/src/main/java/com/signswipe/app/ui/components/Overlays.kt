@@ -110,7 +110,7 @@ fun PopDialog(
                 .fillMaxWidth()
                 .popShadow(Dimens.popMd, 22.dp)
                 .background(Palette.surface, RoundedCornerShape(22.dp))
-                .border(2.dp, Palette.outline, RoundedCornerShape(22.dp))
+                .border(1.dp, Palette.outline, RoundedCornerShape(22.dp))
                 .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -141,7 +141,7 @@ fun <T> ChoiceDialog(title: String, options: List<Choice<T>>, selected: T, cance
                     .padding(top = 8.dp)
                     .popShadow(Dimens.popSm, 14.dp)
                     .background(if (on) Palette.brandSoft else Palette.surface, RoundedCornerShape(14.dp))
-                    .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(14.dp))
+                    .border(1.dp, Palette.outline, RoundedCornerShape(14.dp))
                     .selectable(selected = on, role = Role.RadioButton, onClick = { onPick(o.value) })
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,

@@ -38,12 +38,20 @@ class LangThemeTest {
     @Test fun `FR-150 every theme keeps text readable (WCAG AA) and answer colours never change`() {
         listOf(LangTheme.SKY, LangTheme.SAKURA, LangTheme.LANTERN).forEach { t ->
             assertTrue(contrast(t.brandDark, Palette.surface) >= 4.5, "${t.key} brandDark on white")
-            assertTrue(contrast(Palette.ink, t.brand) >= 4.5, "${t.key} ink on brand")
+            assertTrue(contrast(t.brand, Palette.surface) >= 4.5, "${t.key} accent text/icons on white")
+            // v1.8: buttons are filled with the accent and carry white text
+            assertTrue(contrast(Palette.onBrand, t.brand) >= 4.5, "${t.key} white on brand")
+            assertTrue(contrast(t.brandDark, t.brandSoft) >= 4.5, "${t.key} accent on its pale tint")
             assertTrue(contrast(Palette.text, t.bg) >= 4.5, "${t.key} text on page")
-            assertTrue(contrast(t.outline, t.bg) >= 3.0, "${t.key} outline visible")
+            assertTrue(contrast(Palette.textSub, t.bg2) >= 4.5, "${t.key} captions on the grey band")
+            assertTrue(contrast(Palette.textSub, Palette.fill) >= 4.5, "${t.key} captions on grey chips")
+            // v1.8 hairline: visible against the page but never a heavy outline
+            assertTrue(t.outline.luminance() < t.bg.luminance() && contrast(t.outline, t.bg) < 1.5, "${t.key} hairline")
         }
-        // the Chinese theme is a soft lucky red, not an alarm red: clearly lighter than the "not yet" colour
-        assertTrue(LangTheme.LANTERN.brand.luminance() > Palette.unknown.luminance() + 0.2)
+        // the Chinese red is never the "not yet" colour, and the "not yet" button is grey, not filled with red
+        assertTrue(LangTheme.LANTERN.brand != Palette.unknownDark)
+        assertTrue(PopStyle.CoralOutline.fill != LangTheme.LANTERN.brand)
+        assertTrue(contrast(Palette.unknownDark, Palette.fill) >= 4.5, "not-yet text on its grey button")
     }
 
     @Test fun `FR-150 switching language recolours the screen`() {

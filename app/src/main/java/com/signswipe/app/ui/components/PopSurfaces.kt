@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -43,11 +44,11 @@ import com.signswipe.app.ui.theme.Dimens
 import com.signswipe.app.ui.theme.Palette
 import com.signswipe.app.ui.theme.popShadow
 
-/** `.card`: white surface, ink outline, small hard shadow. */
+/** Card. v1.8: white surface with a 1dp hairline, no shadow (or a pale tint via [fill]). */
 @Composable
 fun PopCard(
     modifier: Modifier = Modifier,
-    radius: Dp = 18.dp,
+    radius: Dp = 20.dp,
     fill: Color = Palette.surface,
     border: Color = Palette.outline,
     shadow: Dp = Dimens.popSm,
@@ -71,15 +72,13 @@ fun StreakPill(streak: Int, onClick: () -> Unit, contentDescription: String, mod
             style = MaterialTheme.typography.titleSmall,
             color = if (zero) Palette.textSub else Palette.amberText,
             modifier = Modifier
-                .popShadow(Dimens.popSm, 16.dp)
-                .background(if (zero) Palette.surface else Palette.amberSoft, RoundedCornerShape(50))
-                .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
-                .padding(horizontal = 12.dp, vertical = 5.dp),
+                .background(if (zero) Palette.fill else Palette.amberSoft, RoundedCornerShape(50))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
         )
     }
 }
 
-/** `.chip`: rounded pill, mint when selected. */
+/** Chip. v1.8 (KakaoTalk style): black pill with white text when selected, grey pill otherwise, no outline. */
 @Composable
 fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
@@ -91,15 +90,12 @@ fun PopChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
     ) {
         Text(
             text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Palette.ink,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold else androidx.compose.ui.text.font.FontWeight.Medium),
+            color = if (selected) Palette.onBrand else Palette.textBody,
             maxLines = 1,
             modifier = Modifier
-                .popShadow(Dimens.popSm, 19.dp)
-                .background(if (selected) Palette.brand else Palette.surface, RoundedCornerShape(50))
-                // v1.2: every chip has the outline stroke; the selected one is a little stronger.
-                .border(if (selected) Dimens.border else Dimens.borderThin, Palette.outline, RoundedCornerShape(50))
-                .padding(horizontal = 14.dp, vertical = 8.dp),
+                .background(if (selected) Palette.ink else Palette.fill, RoundedCornerShape(50))
+                .padding(horizontal = 16.dp, vertical = 8.dp),
         )
     }
 }
@@ -117,16 +113,14 @@ fun PopSwitch(checked: Boolean, modifier: Modifier = Modifier) {
     Box(
         modifier
             .size(width = trackW, height = 28.dp)
-            .background(if (checked) Palette.brand else Palette.line, RoundedCornerShape(14.dp))
-            .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(14.dp)),
+            .background(if (checked) Palette.brand else Palette.lineStrong, RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
             Modifier
                 .offset(x = x)
                 .size(knob)
-                .background(Palette.surface, CircleShape)
-                .border(Dimens.borderThin, Palette.outline, CircleShape),
+                .background(Palette.surface, CircleShape),
         )
     }
 }
@@ -149,7 +143,7 @@ fun SettingRow(
         base.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
     }
     Row(
-        interactive.padding(horizontal = 16.dp),
+        interactive.padding(horizontal = Dimens.gutter),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -158,20 +152,18 @@ fun SettingRow(
             danger -> Palette.unknown
             else -> Palette.ink
         }
-        Text(label, style = MaterialTheme.typography.titleSmall, color = c, modifier = Modifier.weight(1f))
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = c, modifier = Modifier.weight(1f))
         if (toggle != null) PopSwitch(toggle) else trailing()
     }
 }
 
-/** `.seg`: segmented tabs (Hangul chart). */
+/** Segmented tabs (Hangul chart). v1.8: underline tabs over a hairline (Instagram profile). */
 @Composable
 fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
-            .background(Palette.surface, RoundedCornerShape(14.dp))
-            .border(Dimens.borderThin, Palette.outline, RoundedCornerShape(14.dp))
-            .padding(3.dp),
+            .drawBehind { drawLine(Palette.outline, androidx.compose.ui.geometry.Offset(0f, size.height - 0.5f), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5f), 1.dp.toPx()) },
     ) {
         labels.forEachIndexed { i, l ->
             val on = i == selected
@@ -179,11 +171,11 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
                 Modifier
                     .weight(1f)
                     .heightIn(min = Dimens.minTouch)
-                    .background(if (on) Palette.brand else Color.Transparent, RoundedCornerShape(10.dp))
+                    .then(if (on) Modifier.drawBehind { drawRect(Palette.ink, androidx.compose.ui.geometry.Offset(0f, size.height - 2.dp.toPx()), androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx())) } else Modifier)
                     .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) }),
                 contentAlignment = Alignment.Center,
             ) {
-                com.signswipe.app.ui.common.AutoSizeText(l, style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp), color = if (on) Palette.ink else Palette.textSub, modifier = Modifier.padding(horizontal = 4.dp))
+                com.signswipe.app.ui.common.AutoSizeText(l, style = MaterialTheme.typography.labelMedium, color = if (on) Palette.ink else Palette.textSub, modifier = Modifier.padding(horizontal = 4.dp))
             }
         }
     }
@@ -202,15 +194,16 @@ fun EmptyState(emoji: String, title: String?, body: String, modifier: Modifier =
 
 data class TabItem(val route: String, val icon: ImageVector, val label: String)
 
-/** `.tabs`: 4 bottom tabs, the current one mint with outline. */
+/** Bottom tabs. v1.8: plain icons under a hairline; the current tab is ink with a bold label, the rest grey. */
 @Composable
 fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
             .background(Palette.surface)
+            .drawBehind { drawLine(Palette.outline, androidx.compose.ui.geometry.Offset(0f, 0.5f), androidx.compose.ui.geometry.Offset(size.width, 0.5f), 1.dp.toPx()) }
             .height(Dimens.tabBarHeight)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items.forEach { item ->
@@ -219,12 +212,17 @@ fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .then(if (on) Modifier.popShadow(Dimens.popSm, 12.dp).background(Palette.brandSoft, RoundedCornerShape(12.dp)).border(Dimens.borderThin, Palette.outline, RoundedCornerShape(12.dp)) else Modifier)
                         .padding(vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Icon(item.icon, contentDescription = null, tint = if (on) Palette.ink else Palette.textSub, modifier = Modifier.size(26.dp))
-                    Text(item.label, style = MaterialTheme.typography.labelSmall, color = if (on) Palette.ink else Palette.textSub, maxLines = 1)
+                    Icon(item.icon, contentDescription = null, tint = if (on) Palette.ink else Palette.textSub, modifier = Modifier.size(24.dp))
+                    Text(
+                        item.label,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (on) androidx.compose.ui.text.font.FontWeight.ExtraBold else androidx.compose.ui.text.font.FontWeight.Medium),
+                        color = if (on) Palette.ink else Palette.textSub,
+                        maxLines = 1,
+                    )
                 }
             }
         }
@@ -234,11 +232,11 @@ fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit
 /** Section header row: title left, optional small action right (`.sec`). */
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
-    Row(modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 24.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+    Row(modifier.fillMaxWidth().padding(start = Dimens.gutter, end = 4.dp, top = 24.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         if (action != null) {
-            Box(Modifier.heightIn(min = Dimens.minTouch).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-                Text(action.uppercase(), style = MaterialTheme.typography.labelMedium, color = Palette.brandDark)
+            Box(Modifier.heightIn(min = Dimens.minTouch).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+                Text(action, style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
             }
         }
     }
@@ -253,14 +251,12 @@ fun HSpacer(width: Dp) = androidx.compose.foundation.layout.Spacer(Modifier.widt
 @Composable
 fun BadgeIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier) = Icon(icon, null, tint = tint, modifier = modifier.size(22.dp))
 
-/** `.stat`: icon, number and an uppercase label in a small card (Home / Progress). */
+/** Stat tile: icon, number and a short label on a soft grey card (v1.8, Woori-style summary). */
 @Composable
 fun StatTile(icon: ImageVector, tint: Color, value: Int, label: String, modifier: Modifier = Modifier) {
     Row(
         modifier
-            .popShadow(Dimens.popSm, 16.dp)
-            .background(Palette.surface, RoundedCornerShape(16.dp))
-            .border(Dimens.border, Palette.outline, RoundedCornerShape(16.dp))
+            .background(Palette.bg2, RoundedCornerShape(16.dp))
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = 8.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -268,8 +264,8 @@ fun StatTile(icon: ImageVector, tint: Color, value: Int, label: String, modifier
     ) {
         Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
-            Text("$value", style = MaterialTheme.typography.titleMedium)
-            com.signswipe.app.ui.common.AutoSizeText(label.uppercase(), MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp), color = Palette.textSub, minFontSize = 7.sp)
+            Text("$value", style = MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold))
+            com.signswipe.app.ui.common.AutoSizeText(label, MaterialTheme.typography.labelSmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = Palette.textSub, minFontSize = 7.sp)
         }
     }
 }

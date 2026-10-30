@@ -14,10 +14,10 @@
 
 ## 문서
 
-- [PRD + SRS v1.7](docs/PRD_SRS.md)
+- [PRD + SRS v1.8](docs/PRD_SRS.md)
 - [기능 명세서(디자이너용)](docs/FUNCTIONAL_SPEC.md)
 - [구현 설계서](docs/DESIGN.md)
-- [v2 디자인 시안 명세 (Instagram·KakaoTalk·Woori 참고, 앱 미반영)](docs/REDESIGN_V2.md)
+- [v2 디자인 명세 (Instagram·KakaoTalk·Woori 참고, v1.8부터 앱에 적용)](docs/REDESIGN_V2.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
 - [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)

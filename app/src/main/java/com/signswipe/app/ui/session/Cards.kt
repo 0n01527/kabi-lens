@@ -150,7 +150,7 @@ fun KindBadge(kind: CardKind, modifier: Modifier = Modifier) {
     Row(
         modifier
             .background(Color.White, RoundedCornerShape(50))
-            .border(2.dp, Palette.outline, RoundedCornerShape(50))
+            .border(1.dp, Palette.outline, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -170,7 +170,7 @@ fun CardBack(sign: Sign, showReading: Boolean, modifier: Modifier = Modifier, au
             stringResource(R.string.session_peeked),
             style = MaterialTheme.typography.labelSmall,
             color = Palette.amberText,
-            modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Palette.amberSoft, RoundedCornerShape(9.dp)).border(2.dp, Palette.outline, RoundedCornerShape(9.dp)).padding(horizontal = 9.dp, vertical = 5.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(14.dp).background(Palette.amberSoft, RoundedCornerShape(9.dp)).border(1.dp, Palette.outline, RoundedCornerShape(9.dp)).padding(horizontal = 9.dp, vertical = 5.dp),
         )
         // Shrinks to fit on small phones / large fonts instead of pushing the voice switch out of the card.
         com.signswipe.app.ui.common.FitToHeight(Modifier.fillMaxSize().padding(start = 24.dp, end = 24.dp, top = 48.dp, bottom = 40.dp).testTag("card:backContent")) {

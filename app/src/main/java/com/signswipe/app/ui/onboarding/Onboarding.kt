@@ -111,7 +111,7 @@ fun OnboardingScreen(signs: List<Sign>, onFinish: () -> Unit) {
                         .height(10.dp)
                         .width(if (i == page) 26.dp else 10.dp)
                         .background(if (i == page) Palette.brand else Palette.surface, RoundedCornerShape(5.dp))
-                        .border(1.5.dp, Palette.outline, RoundedCornerShape(5.dp)),
+                        .border(1.dp, Palette.outline, RoundedCornerShape(5.dp)),
                 )
             }
         }
@@ -126,7 +126,7 @@ fun OnboardingScreen(signs: List<Sign>, onFinish: () -> Unit) {
 
 @Composable
 private fun Photo(sign: Sign?, modifier: Modifier) {
-    Box(modifier.popShadow(Dimens.popMd, 20.dp).clip(RoundedCornerShape(20.dp)).border(2.dp, Palette.outline, RoundedCornerShape(20.dp))) {
+    Box(modifier.popShadow(Dimens.popMd, 20.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, Palette.outline, RoundedCornerShape(20.dp))) {
         if (sign != null) AssetImage(sign.image, null, Modifier.fillMaxSize())
     }
 }
@@ -197,7 +197,7 @@ private fun FlipDemo(sign: Sign?) {
             Photo(sign, Modifier.fillMaxSize())
         } else {
             Column(
-                Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }.popShadow(Dimens.popMd, 20.dp).background(Palette.surface, RoundedCornerShape(20.dp)).border(2.dp, Palette.outline, RoundedCornerShape(20.dp)),
+                Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }.popShadow(Dimens.popMd, 20.dp).background(Palette.surface, RoundedCornerShape(20.dp)).border(1.dp, Palette.outline, RoundedCornerShape(20.dp)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {

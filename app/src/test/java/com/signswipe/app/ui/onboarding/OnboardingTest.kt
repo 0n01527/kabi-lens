@@ -38,13 +38,13 @@ class OnboardingTest {
         var finished = 0
         onboarding { finished++ }
         compose.onNodeWithText("Read the streets of Korea").assertExists()
-        compose.onNodeWithText("SKIP").assertExists()
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Skip").assertExists()
+        compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithText("Can you read it? Swipe right").assertExists()
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithText("Tap to peek, hear it, keep it").assertExists()
-        compose.onNodeWithText("SKIP").assertDoesNotExist()
-        compose.onNodeWithText("GET STARTED").performClick()
+        compose.onNodeWithText("Skip").assertDoesNotExist()
+        compose.onNodeWithText("Get started").performClick()
         assertEquals(1, finished)
     }
 
@@ -61,7 +61,7 @@ class OnboardingTest {
     @Test fun `Skip finishes immediately`() {
         var finished = false
         onboarding { finished = true }
-        compose.onNodeWithText("SKIP").performClick()
+        compose.onNodeWithText("Skip").performClick()
         assertTrue(finished)
     }
 
@@ -70,9 +70,9 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } }
         }
-        compose.onNodeWithText("START LEARNING").assertIsNotEnabled()
+        compose.onNodeWithText("Start learning").assertIsNotEnabled()
         compose.onNodeWithText("🍜 Food").performClick()
-        compose.onNodeWithText("START LEARNING").assertIsEnabled().performClick()
+        compose.onNodeWithText("Start learning").assertIsEnabled().performClick()
         compose.waitUntil(3_000) { started != null }
         assertEquals(true, started)
         assertTrue(t.flags.value.onboardingDone)
@@ -87,7 +87,7 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } }
         }
-        compose.onNodeWithText("SKIP FOR NOW").performClick()
+        compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { started != null }
         assertEquals(emptySet(), runBlocking { t.settings.load() }!!.topics)
         assertEquals(10, t.session.value!!.queue.size)
@@ -98,8 +98,8 @@ class OnboardingTest {
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { calls++ }) } }
         }
-        compose.onNodeWithText("SKIP FOR NOW").performClick()
-        compose.onNodeWithText("SKIP FOR NOW").performClick()
+        compose.onNodeWithText("Skip for now").performClick()
+        compose.onNodeWithText("Skip for now").performClick()
         compose.waitUntil(3_000) { calls > 0 }
         compose.waitForIdle()
         assertEquals(1, calls)

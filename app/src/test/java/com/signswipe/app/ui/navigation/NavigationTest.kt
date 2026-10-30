@@ -72,7 +72,7 @@ class NavigationTest {
         compose.setContent { AppRoot(t.container) }
         fun has(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
         compose.waitUntil(5_000) { has("screen:home") }
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Continue").performClick()
         compose.waitUntil(3_000) { has("screen:session") }
         repeat(5) { i ->
             compose.onNodeWithTag("btn:yes").performClick()
@@ -80,7 +80,7 @@ class NavigationTest {
         }
         compose.waitUntil(3_000) { has("screen:result") }
         compose.onNodeWithText("Session complete!").assertExists()
-        compose.onNodeWithText("CONTINUE").performClick()
+        compose.onNodeWithText("Continue").performClick()
         compose.waitUntil(3_000) { has("screen:home") }
     }
 }

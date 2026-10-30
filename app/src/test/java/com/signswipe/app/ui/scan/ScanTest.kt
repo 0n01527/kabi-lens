@@ -106,7 +106,7 @@ class ScanTest {
         compose.onNodeWithTag("scan:noPermission").assertExists()
         compose.onNodeWithTag("scan:shutter").assertIsNotEnabled()
         compose.onNodeWithTag("scan:gallery").assertExists()
-        compose.onNodeWithText("ALLOW CAMERA").performClick()
+        compose.onNodeWithText("Allow camera").performClick()
         assertTrue(asked)
     }
 

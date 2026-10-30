@@ -60,14 +60,14 @@ class DevToolsTest {
     @Test fun `FR-124 next day moves the clock forward one day`() {
         open()
         val before = container.clock.nowMillis()
-        compose.onNodeWithText("NEXT DAY ⏭").performClick()
+        compose.onNodeWithText("Next day ⏭").performClick()
         assertEquals(1, container.devClock.offsetDays)
         assertTrue(container.clock.nowMillis() - before >= 86_400_000L - 5_000)
     }
 
     @Test fun `FR-124 sample progress loads the prototype data and goes home`() {
         open()
-        compose.onNodeWithText("SAMPLE PROGRESS").performClick()
+        compose.onNodeWithText("Sample progress").performClick()
         compose.waitUntil(3_000) { home == 1 }
         assertEquals(9, progress.value.size)
         assertEquals(4, stats.value.streak)

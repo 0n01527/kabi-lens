@@ -27,5 +27,10 @@ if "%TYPECAST_API_KEY%"=="" (
 python tools\typecast_tts.py
 set TYPECAST_API_KEY=
 echo.
+rem v1.7.1: 받은 음성을 zip 하나로 묶어 Claude 채팅에 첨부하면 앱(APK)에 넣어 다시 빌드해 줍니다.
+if exist voice_cache\typecast\manifest.json (
+  powershell -NoProfile -Command "Compress-Archive -Force -Path 'voice_cache\typecast\*' -DestinationPath 'typecast_voices.zip'"
+  echo typecast_voices.zip 을 만들었습니다. 이 파일을 Claude 채팅에 첨부하세요.
+)
 echo 완료되면 design\prototype.html 을 브라우저로 열어 소리 버튼을 눌러보세요.
 pause

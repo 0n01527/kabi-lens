@@ -76,8 +76,9 @@ import com.signswipe.core.domain.stats.WeekDay
 @Composable
 fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Unit = {}) {
     val c = LocalAppContainer.current
-    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession) } })
+    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession, c.ageRecommendation) } })
     val state by vm.state.collectAsStateWithLifecycle()
+    val forYou by vm.forYou.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val signs = androidx.compose.runtime.remember(c) { c.content.signs().associateBy { it.id } }
     val res = androidx.compose.ui.platform.LocalContext.current.resources
@@ -92,7 +93,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Uni
         }
     }
     val courses = androidx.compose.runtime.remember(c) { c.content.courses() }
-    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan) }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan, forYou) }
 }
 
 @Composable
@@ -103,6 +104,7 @@ fun HomeScreen(
     onSeeAll: () -> Unit,
     courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
     onScan: () -> Unit = {},
+    forYou: com.signswipe.core.application.AgeRecommendation? = null,
 ) {
     Column(Modifier.fillMaxSize().testTag("home:content")) {
         TopBar(stringResource(R.string.app_name)) {
@@ -139,6 +141,11 @@ fun HomeScreen(
                 "📷 " + stringResource(R.string.scan_open), onScan,
                 Modifier.padding(horizontal = 16.dp).testTag("home:scanText"), color = Palette.brandDark,
             )
+            // v1.9 FR-172: courses recommended for the learner's age range (only when one is set)
+            if (forYou != null) {
+                SectionHeader(stringResource(R.string.home_forYou) + " · " + com.signswipe.app.ui.common.ageLabel(forYou.group))
+                CourseRow(forYou.courses, signs, Modifier.testTag("home:forYou"), ranked = false, tag = "forYou") { onAction(HomeAction.Course(it)) }
+            }
             // v1.3: the TOP 10 regions sit right under today's session — the new feature should be seen first.
             val regions = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.REGION }
             val spots = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
@@ -254,6 +261,9 @@ fun CourseRow(
     signs: Map<SignId, Sign>,
     modifier: Modifier = Modifier,
     shareLabel: @Composable (String) -> String = { stringResource(R.string.home_courseShare, it) },
+    /** v1.9: the age row mixes regions and spots, so it shows neither rank nor share (they belong to the TOP 10 lists). */
+    ranked: Boolean = true,
+    tag: String = "course",
     onOpen: (com.signswipe.core.domain.model.Course) -> Unit,
 ) {
     val lang = com.signswipe.app.ui.common.currentLang()
@@ -270,7 +280,7 @@ fun CourseRow(
             Box(
                 Modifier
                     .size(width = 216.dp, height = 156.dp)
-                    .testTag("course:${course.id}")
+                    .testTag("$tag:${course.id}")
                     .popShadow(Dimens.popSm, 18.dp)
                     .clip(shape)
                     .border(1.dp, Palette.outline, shape)
@@ -286,7 +296,7 @@ fun CourseRow(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        if (course.rank > 0) {
+                        if (ranked && course.rank > 0) {
                             val rankLabel = stringResource(R.string.home_courseRank, course.rank)
                             Box(
                                 Modifier.size(20.dp).background(Palette.ink, CircleShape)
@@ -296,7 +306,7 @@ fun CourseRow(
                         }
                         Text(course.place(lang), style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Palette.ink)
                     }
-                    course.visitShare?.let { share ->
+                    course.visitShare?.takeIf { ranked }?.let { share ->
                         Text(
                             shareLabel(java.text.DecimalFormat("0.#").format(share)),
                             style = MaterialTheme.typography.labelSmall,

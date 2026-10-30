@@ -62,23 +62,30 @@ fun CategoriesRoute(onStarted: (sessionStarted: Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     val nothing = stringResource(R.string.toast_nothing)
     var busy by rememberSaveable { mutableStateOf(false) }
+    var age by rememberSaveable { mutableStateOf(com.signswipe.core.domain.model.AgeGroup.UNSET.key) }
     fun begin(topics: Set<Category>) {
         if (busy) return // a double tap must not start two sessions or navigate twice
         busy = true
-        scope.launch { start(c, topics, toast, nothing, onStarted) }
+        scope.launch { start(c, topics, com.signswipe.core.domain.model.AgeGroup.fromKey(age), toast, nothing, onStarted) }
     }
-    CategoriesScreen(c.content.signs(), onStart = { begin(it) }, onSkip = { begin(emptySet()) })
+    CategoriesScreen(
+        c.content.signs(), onStart = { begin(it) }, onSkip = { begin(emptySet()) },
+        age = com.signswipe.core.domain.model.AgeGroup.fromKey(age), onAge = { age = it.key },
+    )
 }
 
 private suspend fun start(
     c: com.signswipe.app.di.AppContainer,
     topics: Set<Category>,
+    age: com.signswipe.core.domain.model.AgeGroup,
     toast: com.signswipe.app.ui.components.ToastState,
     nothing: String,
     onStarted: (Boolean) -> Unit,
 ) {
     run {
         c.completeOnboarding(topics)
+        // v1.9 FR-170: optional age range (before the first session, so its signs come first)
+        if (age != com.signswipe.core.domain.model.AgeGroup.UNSET) c.updateSettings(com.signswipe.core.application.SettingsChange.Age(age))
         val started = c.startSession() != null
         if (!started) toast.show(nothing)
         onStarted(started)
@@ -86,7 +93,13 @@ private suspend fun start(
 }
 
 @Composable
-fun CategoriesScreen(signs: List<Sign>, onStart: (Set<Category>) -> Unit, onSkip: () -> Unit) {
+fun CategoriesScreen(
+    signs: List<Sign>,
+    onStart: (Set<Category>) -> Unit,
+    onSkip: () -> Unit,
+    age: com.signswipe.core.domain.model.AgeGroup = com.signswipe.core.domain.model.AgeGroup.UNSET,
+    onAge: (com.signswipe.core.domain.model.AgeGroup) -> Unit = {},
+) {
     var selected by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val chosen = selected.map(Category::fromKey).toSet()
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:categories")) {
@@ -102,6 +115,10 @@ fun CategoriesScreen(signs: List<Sign>, onStart: (Set<Category>) -> Unit, onSkip
                     Text(stringResource(R.string.cat_title), style = MaterialTheme.typography.headlineMedium)
                     Text(stringResource(R.string.cat_sub), style = MaterialTheme.typography.bodyLarge, color = Palette.textSub, modifier = Modifier.padding(top = 8.dp))
                 }
+            }
+            // v1.9 FR-170: optional age range — a range only, kept on the phone
+            item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) {
+                AgePicker(age, onAge, Modifier.padding(bottom = 6.dp))
             }
             items(Category.entries) { cat ->
                 val on = cat in chosen
@@ -153,6 +170,25 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
             contentAlignment = Alignment.Center,
         ) {
             if (selected) Icon(Icons.Rounded.Check, null, tint = Palette.onBrand, modifier = Modifier.size(20.dp))
+        }
+    }
+}
+
+/** v1.9 FR-170: "How old are you?" with one chip per age range; optional, defaults to not set. */
+@Composable
+fun AgePicker(age: com.signswipe.core.domain.model.AgeGroup, onAge: (com.signswipe.core.domain.model.AgeGroup) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().testTag("age:picker"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.age_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.age_sub), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val order = com.signswipe.core.domain.model.AgeGroup.entries.filter { it != com.signswipe.core.domain.model.AgeGroup.UNSET } + com.signswipe.core.domain.model.AgeGroup.UNSET
+            order.forEach { g ->
+                com.signswipe.app.ui.components.PopChip(
+                    com.signswipe.app.ui.common.ageLabel(g), selected = g == age, onClick = { onAge(g) },
+                    modifier = Modifier.testTag("age:${g.key}"),
+                )
+            }
         }
     }
 }

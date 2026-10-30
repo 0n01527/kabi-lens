@@ -161,9 +161,9 @@ class SettingsTest {
 
     @Test fun `TC-V08 TC-V09 topics - the last one stays, all on means All`() {
         show(Settings(lang = Lang.EN, topics = setOf(Category.FOOD, Category.HEALTH)), topics = true)
-        compose.onNodeWithText("${Category.FOOD.emoji} Food", substring = true).performClick()
+        compose.onNodeWithTag("tile:food").performClick()
         compose.waitUntil(2_000) { t.settings.value?.topics == setOf(Category.HEALTH) }
-        compose.onNodeWithText("${Category.HEALTH.emoji} Health", substring = true).performClick()
+        compose.onNodeWithTag("tile:health").performClick()
         compose.waitUntil(2_000) { toast.message == "Choose at least one topic" }
         assertEquals(setOf(Category.HEALTH), t.settings.value?.topics)
         Category.entries.filter { it != Category.HEALTH }.forEach { c ->

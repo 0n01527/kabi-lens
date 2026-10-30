@@ -71,7 +71,7 @@ class OnboardingTest {
             CompositionLocalProvider(LocalAppContainer provides t.container) { SignSwipeTheme { CategoriesRoute(onStarted = { started = it }) } }
         }
         compose.onNodeWithText("Start learning").assertIsNotEnabled()
-        compose.onNodeWithText("🍜 Food").performClick()
+        compose.onNodeWithTag("tile:food").performClick()
         compose.onNodeWithText("Start learning").assertIsEnabled().performClick()
         compose.waitUntil(3_000) { started != null }
         assertEquals(true, started)

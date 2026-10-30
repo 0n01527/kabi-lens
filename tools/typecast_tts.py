@@ -92,6 +92,9 @@ def synthesize(text: str, key: str) -> bytes:
 
 
 def write_manifest(manifest):
+    # v1.7.1: same integrity list as the Gemini voice, so the app's SHA-256 check (NFR-10) covers Typecast too.
+    manifest["sha256"] = {f: hashlib.sha256((OUT_DIR / f).read_bytes()).hexdigest()
+                          for f in manifest.get("files", {}).values() if (OUT_DIR / f).exists()}
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # manifest.js lets the HTML prototype find the cached files even when opened from file://
     (OUT_DIR / "manifest.js").write_text(
@@ -132,20 +135,25 @@ def main():
     if not key:
         sys.exit("Set TYPECAST_API_KEY first (never commit it).")
 
-    for t, fname in todo:
-        audio = synthesize(t, key)
-        (OUT_DIR / fname).write_bytes(audio)
-        print(f"  {fname}  {t}  ({len(audio)//1024} KB)")
-        time.sleep(0.5)
-
-    manifest.update({
-        "voice": VOICE_NAME, "voice_id": VOICE_ID, "model": MODEL, "emotion_preset": EMOTION_PRESET,
+    meta = {
+        "voice": "필재", "voice_name": VOICE_NAME, "voice_id": VOICE_ID, "model": MODEL, "emotion_preset": EMOTION_PRESET,
         "generated_with": "Typecast API (https://typecast.ai)", "attribution": TYPECAST_ATTRIBUTION,
         "licence_note": "Personal, non-commercial learning use (Typecast free plan). Credit: Voice by Typecast (필재).",
-        "files": files,
-    })
-    write_manifest(manifest)
-    print("manifest updated")
+    }
+    done = {t: f for t, f in files.items() if (OUT_DIR / f).exists()}
+    try:
+        for t, fname in todo:
+            audio = synthesize(t, key)
+            (OUT_DIR / fname).write_bytes(audio)
+            done[t] = fname
+            print(f"  {fname}  {t}  ({len(audio)//1024} KB)")
+            time.sleep(0.5)
+    finally:
+        # v1.7.1: keep what was downloaded even if the API stops half-way (e.g. 403), so a re-run costs only the rest.
+        # Only files that really exist go into the manifest; the app never sees a name without a clip.
+        manifest.update({**meta, "files": done})
+        write_manifest(manifest)
+        print(f"manifest updated: {len(done)} clips")
 
 
 if __name__ == "__main__":

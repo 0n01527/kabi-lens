@@ -24,6 +24,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -133,6 +134,8 @@ fun SettingRow(
     enabled: Boolean = true,
     danger: Boolean = false,
     toggle: Boolean? = null,
+    /** v1.11 (expert review): a coloured rounded-square icon in front of every row, like iOS Settings. */
+    icon: RowIcon? = null,
     onClick: () -> Unit,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
@@ -145,16 +148,44 @@ fun SettingRow(
     Row(
         interactive.padding(horizontal = Dimens.gutter),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val c = when {
             !enabled -> Palette.textSub.copy(alpha = 0.6f)
             danger -> Palette.unknown
             else -> Palette.ink
         }
+        if (icon != null) RowIconBadge(icon, enabled)
         Text(label, style = MaterialTheme.typography.bodyLarge, color = c, modifier = Modifier.weight(1f))
-        if (toggle != null) PopSwitch(toggle) else trailing()
+        // Every trailing item ends on the same right edge: switches, values and chevrons share one end-aligned slot.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End)) {
+            if (toggle != null) PopSwitch(toggle) else trailing()
+        }
     }
+}
+
+/** v1.11: icon + colour for a settings row. */
+data class RowIcon(val icon: ImageVector, val color: Color)
+
+@Composable
+fun RowIconBadge(icon: RowIcon, enabled: Boolean = true) {
+    Box(
+        Modifier.size(30.dp).background(if (enabled) icon.color else icon.color.copy(alpha = 0.4f), RoundedCornerShape(8.dp)),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon.icon, null, tint = Color.White, modifier = Modifier.size(18.dp)) }
+}
+
+/**
+ * v1.11: a right chevron whose drawn arrow ends on the same edge as a switch (the glyph has ~7dp of air on its
+ * right inside its 24dp box, which made chevron rows and switch rows look misaligned).
+ */
+@Composable
+fun RowChevron(value: String? = null) {
+    if (value != null) Text(value, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, maxLines = 1)
+    Icon(
+        androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Palette.textSub,
+        modifier = Modifier.size(24.dp).offset(x = 7.dp),
+    )
 }
 
 /** Segmented tabs (Hangul chart). v1.8: underline tabs over a hairline (Instagram profile). */

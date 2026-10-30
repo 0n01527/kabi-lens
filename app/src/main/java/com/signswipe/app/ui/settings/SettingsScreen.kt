@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -119,22 +120,17 @@ fun SettingsScreen(
     var picker by rememberSaveable { mutableStateOf<Picker?>(null) }
     var resetOpen by rememberSaveable { mutableStateOf(false) }
     var devOpen by rememberSaveable { mutableStateOf(false) }
-    val chevron: @Composable (String?) -> Unit = { v ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (v != null) Text(v, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = Palette.textSub, maxLines = 1)
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Palette.textSub, modifier = Modifier.size(22.dp))
-        }
-    }
+    val chevron: @Composable (String?) -> Unit = { v -> com.signswipe.app.ui.components.RowChevron(v) }
     Column(Modifier.fillMaxSize().testTag("settings:content")) {
         TopBar(stringResource(R.string.settings_title))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Header(stringResource(R.string.settings_learning))
+            Header("📚", stringResource(R.string.settings_learning))
             Group {
-                SettingRow(stringResource(R.string.settings_language), onClick = { picker = Picker.LANG }) { chevron(langLabel(st.lang)) }
+                SettingRow(stringResource(R.string.settings_language), icon = SettingIcons.language, onClick = { picker = Picker.LANG }) { chevron(langLabel(st.lang)) }
                 Divider()
                 // v1.6 FR-150: the colour theme follows the language; the row shows which one and opens the language choice.
                 val theme = com.signswipe.app.ui.theme.Palette.theme // the theme actually on screen
-                SettingRow(stringResource(R.string.settings_theme), modifier = Modifier.testTag("settings:theme"), onClick = { picker = Picker.LANG }) {
+                SettingRow(stringResource(R.string.settings_theme), icon = SettingIcons.theme, modifier = Modifier.testTag("settings:theme"), onClick = { picker = Picker.LANG }) {
                     androidx.compose.foundation.layout.Box(
                         Modifier.size(18.dp).background(theme.brand, androidx.compose.foundation.shape.CircleShape)
                             .border(1.5.dp, theme.outline, androidx.compose.foundation.shape.CircleShape),
@@ -143,50 +139,50 @@ fun SettingsScreen(
                 }
                 Divider()
                 // v1.9 FR-170: age range for recommendations
-                SettingRow(stringResource(R.string.settings_age), modifier = Modifier.testTag("settings:age"), onClick = { picker = Picker.AGE }) { chevron(com.signswipe.app.ui.common.ageLabel(st.ageGroup)) }
+                SettingRow(stringResource(R.string.settings_age), icon = SettingIcons.age, modifier = Modifier.testTag("settings:age"), onClick = { picker = Picker.AGE }) { chevron(com.signswipe.app.ui.common.ageLabel(st.ageGroup)) }
                 Divider()
-                SettingRow(stringResource(R.string.settings_size), onClick = { picker = Picker.SIZE }) { chevron("${st.sessionSize}") }
+                SettingRow(stringResource(R.string.settings_size), icon = SettingIcons.size, onClick = { picker = Picker.SIZE }) { chevron("${st.sessionSize}") }
                 Divider()
-                SettingRow(stringResource(R.string.settings_target), toggle = st.highlight, onClick = { onChange(SettingsChange.Highlight(!st.highlight)) })
+                SettingRow(stringResource(R.string.settings_target), icon = SettingIcons.target, toggle = st.highlight, onClick = { onChange(SettingsChange.Highlight(!st.highlight)) })
                 Divider()
-                SettingRow(stringResource(R.string.settings_reading), toggle = st.showReading, onClick = { onChange(SettingsChange.ShowReading(!st.showReading)) })
+                SettingRow(stringResource(R.string.settings_reading), icon = SettingIcons.reading, toggle = st.showReading, onClick = { onChange(SettingsChange.ShowReading(!st.showReading)) })
                 Divider()
-                SettingRow(stringResource(R.string.settings_topics), onClick = nav.topics) {
+                SettingRow(stringResource(R.string.settings_topics), icon = SettingIcons.topics, onClick = nav.topics) {
                     chevron(if (st.topics.isEmpty()) stringResource(R.string.settings_topicsAll) else stringResource(R.string.settings_topicsN, st.topics.size))
                 }
             }
-            Header(stringResource(R.string.settings_sound))
+            Header("🔊", stringResource(R.string.settings_sound))
             Group {
-                SettingRow(stringResource(R.string.settings_soundFx), toggle = st.sound, onClick = { onChange(SettingsChange.Sound(!st.sound)) })
+                SettingRow(stringResource(R.string.settings_soundFx), icon = SettingIcons.soundFx, toggle = st.sound, onClick = { onChange(SettingsChange.Sound(!st.sound)) })
                 Divider()
-                SettingRow(stringResource(R.string.settings_auto), toggle = st.autoPlay, onClick = { onChange(SettingsChange.AutoPlay(!st.autoPlay)) })
+                SettingRow(stringResource(R.string.settings_auto), icon = SettingIcons.auto, toggle = st.autoPlay, onClick = { onChange(SettingsChange.AutoPlay(!st.autoPlay)) })
                 Divider()
-                SettingRow(stringResource(R.string.settings_voice), onClick = { picker = Picker.VOICE }) { chevron(voiceLabel(s.voice)) }
+                SettingRow(stringResource(R.string.settings_voice), icon = SettingIcons.voice, onClick = { picker = Picker.VOICE }) { chevron(voiceLabel(s.voice)) }
                 Divider()
-                SettingRow(stringResource(R.string.settings_rate), onClick = { picker = Picker.RATE }) { chevron("${rateText(st.rate)}x") }
+                SettingRow(stringResource(R.string.settings_rate), icon = SettingIcons.rate, onClick = { picker = Picker.RATE }) { chevron("${rateText(st.rate)}x") }
             }
             ai() // v1.10 FR-182: AI sign reading (key + today's count)
-            Header(stringResource(R.string.settings_reminder))
+            Header("⏰", stringResource(R.string.settings_reminder))
             Group {
-                SettingRow(stringResource(R.string.settings_dailyReminder), toggle = st.reminder, onClick = {
+                SettingRow(stringResource(R.string.settings_dailyReminder), icon = SettingIcons.reminder, toggle = st.reminder, onClick = {
                     if (st.reminder) onChange(SettingsChange.Reminder(false)) else onReminderOn()
                 })
                 Divider()
-                SettingRow(stringResource(R.string.settings_reminderTime), enabled = st.reminder, onClick = { picker = Picker.TIME }, modifier = Modifier.testTag("row:time")) {
+                SettingRow(stringResource(R.string.settings_reminderTime), icon = SettingIcons.time, enabled = st.reminder, onClick = { picker = Picker.TIME }, modifier = Modifier.testTag("row:time")) {
                     chevron(timeText(st))
                 }
             }
-            Header(stringResource(R.string.settings_help))
+            Header("💡", stringResource(R.string.settings_help))
             Group {
-                SettingRow(stringResource(R.string.settings_chart), onClick = nav.chart) { chevron(null) }
+                SettingRow(stringResource(R.string.settings_chart), icon = SettingIcons.chart, onClick = nav.chart) { chevron(null) }
                 Divider()
-                SettingRow(stringResource(R.string.settings_tutorial), onClick = nav.tutorial) { chevron(null) }
+                SettingRow(stringResource(R.string.settings_tutorial), icon = SettingIcons.tutorial, onClick = nav.tutorial) { chevron(null) }
             }
-            Header(stringResource(R.string.settings_about))
+            Header("ℹ️", stringResource(R.string.settings_about))
             Group {
-                SettingRow(stringResource(R.string.settings_credits), onClick = nav.credits) { chevron(null) }
+                SettingRow(stringResource(R.string.settings_credits), icon = SettingIcons.credits, onClick = nav.credits) { chevron(null) }
                 Divider()
-                SettingRow(stringResource(R.string.settings_reset), danger = true, onClick = { resetOpen = true }) { chevron(null) }
+                SettingRow(stringResource(R.string.settings_reset), icon = SettingIcons.reset, danger = true, onClick = { resetOpen = true }) { chevron(null) }
                 Divider()
                 // Long-press opens the developer menu in debug builds (FR-124).
                 val versionRow = if (com.signswipe.app.dev.DevTools.ENABLED) {
@@ -194,8 +190,14 @@ fun SettingsScreen(
                 } else {
                     Modifier
                 }
-                Row(Modifier.fillMaxWidth().then(versionRow).height(56.dp).padding(horizontal = 16.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.settings_version), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                // v1.11: same gutter, icon and text style as the other rows, so the version lines up with them
+                Row(
+                    Modifier.fillMaxWidth().then(versionRow).height(56.dp).padding(horizontal = Dimens.gutter).semantics(mergeDescendants = true) {},
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    com.signswipe.app.ui.components.RowIconBadge(SettingIcons.version)
+                    Text(stringResource(R.string.settings_version), style = MaterialTheme.typography.bodyLarge, color = Palette.ink, modifier = Modifier.weight(1f))
                     Text(version, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub)
                 }
             }
@@ -270,13 +272,44 @@ private fun rateText(r: Float) = if (r == 1f) "1.0" else r.toString().trimEnd('0
 
 private fun timeText(s: Settings) = "%02d:%02d".format(s.reminderTime.hour, s.reminderTime.minute)
 
+/** v1.11 (expert review): each chapter opens with an emoji and a bold title, so the groups read apart at a glance. */
 @Composable
-private fun Header(text: String) = Text(
-    text,
-    style = MaterialTheme.typography.labelMedium,
-    color = Palette.textSub,
-    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
-)
+fun SettingsHeader(emoji: String, text: String) = Row(
+    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 6.dp).semantics(mergeDescendants = true) { heading() },
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+) {
+    Text(emoji, fontSize = 18.sp)
+    Text(text, style = MaterialTheme.typography.titleMedium, color = Palette.ink)
+}
+
+@Composable
+private fun Header(emoji: String, text: String) = SettingsHeader(emoji, text)
+
+/** v1.11: one colour per row, iOS-Settings style; white glyphs on the colour keep 4.5:1+ at 18dp. */
+object SettingIcons {
+    private fun c(hex: Long) = androidx.compose.ui.graphics.Color(hex)
+    val language = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Language, c(0xFF1B64DA))
+    val theme = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Palette, c(0xFFC2416B))
+    val age = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Cake, c(0xFFC2410C))
+    val size = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Style, c(0xFF5B4FCF))
+    val target = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.CropFree, c(0xFF0E7490))
+    val reading = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Translate, c(0xFF0B7A55))
+    val topics = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Category, c(0xFF15803D))
+    val soundFx = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.MusicNote, c(0xFFDC2626))
+    val auto = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.PlayCircle, c(0xFF7C3AED))
+    val voice = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.RecordVoiceOver, c(0xFFB45309))
+    val rate = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Speed, c(0xFF475569))
+    val aiKey = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Key, c(0xFF6D28D9))
+    val aiToday = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.AutoAwesome, c(0xFF9333EA))
+    val reminder = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Notifications, c(0xFFDC2626))
+    val time = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Schedule, c(0xFFC2410C))
+    val chart = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.GridView, c(0xFF1B64DA))
+    val tutorial = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.School, c(0xFF15803D))
+    val credits = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.PhotoLibrary, c(0xFF475569))
+    val reset = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.RestartAlt, c(0xFFB91C1C))
+    val version = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Info, c(0xFF64748B))
+}
 
 @Composable
 private fun Group(content: @Composable () -> Unit) {

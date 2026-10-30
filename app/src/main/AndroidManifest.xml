@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- No INTERNET permission: the app is fully offline (NFR-02, SEC-01).
-         ML Kit's usage logger (datatransport) asks for it; removing it keeps OCR on-device and sends nothing. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- v1.10 (FR-180, SEC-05): INTERNET is used for ONE thing only — "Ask AI" sends the photo the learner chose to
+         Google Gemini over HTTPS (cleartext is blocked in network_security_config). Lessons, voices and the on-device
+         OCR stay offline. ML Kit's usage logger (datatransport) is removed below, so it can never upload anything. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- v1.5 FR-140: camera for reading a real sign. Photos stay in memory and are never saved. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
@@ -18,6 +19,8 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
         android:supportsRtl="true"
         android:theme="@style/Theme.SignSwipe">
         <activity
@@ -30,6 +33,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- SEC-05: no telemetry. ML Kit's datatransport uploader is removed, so no backend can send usage logs. -->
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
 
         <receiver
             android:name=".adapter.reminder.TimeChangeReceiver"

@@ -24,3 +24,6 @@ Thumbs.db
 # Typecast voice cache (downloaded once, not bundled into the app)
 voice_cache/*
 !voice_cache/gemini/
+
+# Typecast voices zipped for sending to the build (contains generated audio only)
+typecast_voices.zip

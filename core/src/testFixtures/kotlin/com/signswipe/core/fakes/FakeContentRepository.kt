@@ -9,8 +9,12 @@ class FakeContentRepository(
     private val signs: List<Sign> = TestSigns.many(20),
     private val chart: HangulChart = HangulChart(emptyList(), emptyList(), emptyList()),
     private val languages: List<Lang> = listOf(Lang.EN, Lang.JA),
+    private val courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
+    var ages: Map<com.signswipe.core.domain.model.AgeGroup, com.signswipe.core.domain.model.AgeProfile> = emptyMap(),
 ) : ContentRepository {
     override fun signs() = signs
     override fun chart() = chart
     override fun languages() = languages
+    override fun courses() = courses
+    override fun ageProfiles() = ages
 }

@@ -114,7 +114,7 @@ class ScanTest {
         show(ScanUi.Reading)
         compose.onNodeWithTag("scan:reading").assertExists()
         compose.onNodeWithTag("scan:frame").assertExists()
-        compose.onNodeWithText("Photos are read on your phone and never saved. Nothing is sent unless you tap Ask AI.").assertExists()
+        compose.onNodeWithText("Photos are read on your phone and never saved.\nNothing is sent unless you tap Ask AI.").assertExists() // v1.11 FR-193: line break after "saved."
     }
 
     @Test fun `FR-140 home camera button opens the scan screen and back returns home`() {

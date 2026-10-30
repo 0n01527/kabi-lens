@@ -227,7 +227,8 @@
     "언양불고기": "e39920f7bb98e61e.mp3",
     "대왕암공원": "3394bfe65129a075.mp3",
     "태화강": "91b82a150828bc59.mp3",
-    "우도": "956cd2718c951a95.mp3"
+    "우도": "956cd2718c951a95.mp3",
+    "나도먹고 너도먹고": "614022eaefff370a.mp3"
   },
   "voice": "Kore",
   "model": "gemini-3.1-flash-tts-preview",
@@ -310,6 +311,7 @@
     "5c3f44d7f449c75b.mp3": "928eda14cfee71c46ea78198535f092be65fb09667034691f96c9e7c9f526bc9",
     "5db750c80ee09345.mp3": "5449c07d718197869ea49d1c6edffda4a9519d30042bfd2b721614629dffc541",
     "5e8e5259e8541a0d.mp3": "ef19261ce73b00c42acc0f1809ad18cb15faf224c35a7f448ba9696e34b462e5",
+    "614022eaefff370a.mp3": "cd2c90f2550049c4f28044214781506bbaa8cb6ca146f41dfba03ecbbb4b1a0b",
     "61c6078210f5e3c4.mp3": "7ec5d6f33065ae4d0cb369480cc2909f55a0c75c0bbec2b91061a9986a37fd5a",
     "6243bc519520f117.mp3": "d2339940bd8681f0c0ec5dbc7bb37735d427ab9bd238bd71be9844b351874bb1",
     "639fbb18dca5d95a.mp3": "5b83760dc5808ff86ac6ab1f9fbae289ff446621b6ac5226c098ab69f13746fe",

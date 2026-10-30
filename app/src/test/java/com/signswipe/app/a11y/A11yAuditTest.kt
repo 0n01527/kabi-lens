@@ -82,6 +82,8 @@ class A11yAuditTest {
 
     @Test fun progress() = audit("progress") { com.signswipe.app.ui.progress.ProgressRoute {} }
 
+    @Test fun map() = audit("map") { com.signswipe.app.ui.map.MapRoute({}, {}) }
+
     @Test fun settings() = audit("settings") { com.signswipe.app.ui.settings.SettingsRoute(com.signswipe.app.ui.settings.SettingsNav({}, {}, {}, {})) }
 
     @Test fun topics() = audit("topics") { com.signswipe.app.ui.settings.TopicsRoute({}) }

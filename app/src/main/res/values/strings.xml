@@ -21,6 +21,16 @@
     <string name="ob_3_body">Not sure? Tap to see the answer and hear a native voice. Signs you miss come back later.</string>
     <string name="cat_title">What do you want to read first?</string>
     <string name="cat_sub">Pick any. You can change this later.</string>
+    <string name="age_title">How old are you?</string>
+    <string name="age_sub">Optional. Only an age range is kept, on this phone, to suggest signs and places.</string>
+    <string name="age_none">Prefer not to say</string>
+    <string name="age_10s">Teens</string>
+    <string name="age_20s">20s</string>
+    <string name="age_30s40s">30s–40s</string>
+    <string name="age_50plus">50+</string>
+    <string name="settings_age">Age range</string>
+    <string name="home_forYou">Picked for your age</string>
+    <string name="age_applied">Suggestions updated for your age range</string>
     <string name="cat_start">Start learning</string>
     <string name="cat_skip">Skip for now</string>
     <string name="category_food">Food</string>

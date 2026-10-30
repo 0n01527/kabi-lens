@@ -21,6 +21,16 @@
     <string name="ob_3_body">迷ったらタップして答えと発音を確認。間違えた看板は、忘れたころにまた出てきます。</string>
     <string name="cat_title">どんな看板から読んでみる?</string>
     <string name="cat_sub">いくつ選んでもOK。あとで変更できます。</string>
+    <string name="age_title">年代を教えてください</string>
+    <string name="age_sub">任意です。年代だけをこの端末に保存し、おすすめの看板と行き先に使います。</string>
+    <string name="age_none">答えない</string>
+    <string name="age_10s">10代</string>
+    <string name="age_20s">20代</string>
+    <string name="age_30s40s">30〜40代</string>
+    <string name="age_50plus">50代以上</string>
+    <string name="settings_age">年代</string>
+    <string name="home_forYou">あなたの年代におすすめ</string>
+    <string name="age_applied">年代に合わせておすすめを更新しました</string>
     <string name="cat_start">学習をはじめる</string>
     <string name="cat_skip">あとで選ぶ</string>
     <string name="category_food">グルメ</string>

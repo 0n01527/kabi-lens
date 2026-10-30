@@ -21,13 +21,23 @@ data class ProgressStats(
     val mastered: Int,
     val week: List<DayBar>,
     val topics: List<TopicProgress>,
+    /** v1.11 FR-190: the study calendar (this month unless another is asked for). */
+    val month: CalendarMonth,
+    /** v1.11 FR-191: the three signs answered right most often. */
+    val podium: List<PodiumEntry> = emptyList(),
 ) {
     val isEmpty: Boolean get() = studied == 0
 }
 
 /** Port of the prototype's progress view (FR-70~73). */
 object ProgressCalculator {
-    fun compute(signs: List<Sign>, progress: Map<SignId, CardProgress>, stats: Stats, today: LocalDate): ProgressStats {
+    fun compute(
+        signs: List<Sign>,
+        progress: Map<SignId, CardProgress>,
+        stats: Stats,
+        today: LocalDate,
+        month: java.time.YearMonth = java.time.YearMonth.from(today),
+    ): ProgressStats {
         val o = HomeSummaryCalculator.overall(signs, progress)
         val days = (6 downTo 0).map { k -> today.minusDays(k.toLong()) }
         val counts = days.map { stats.answersOn(it) }
@@ -40,6 +50,9 @@ object ProgressCalculator {
             val l = all.count { val p = progress[it.id]; p != null && p.isSeen && !p.mastered }
             TopicProgress(c, all.size, m, l)
         }
-        return ProgressStats(StreakPolicy.displayStreak(stats, today), o.studied, o.mastered, week, topics)
+        return ProgressStats(
+            StreakPolicy.displayStreak(stats, today), o.studied, o.mastered, week, topics,
+            StudyCalendar.month(month, stats, today), StudyCalendar.podium(signs, progress),
+        )
     }
 }

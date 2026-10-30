@@ -235,10 +235,10 @@ private fun WeekBars(week: List<DayBar>) {
 
 const val TIP_MS = 1_500L
 
-/** FR-72: cover photo, "emoji name", studied/total, two-colour bar (mastered mint + learning cyan). Tap → topic session. */
+/** FR-72: topic icon, name, studied/total, two-colour bar (mastered mint + learning cyan). Tap → topic session. */
 @Composable
 private fun TopicRow(t: TopicProgress, cover: Sign?, onClick: () -> Unit) {
-    val name = "${t.category.emoji} ${categoryLabel(t.category)}"
+    val name = categoryLabel(t.category)
     Row(
         Modifier
             .fillMaxWidth()
@@ -249,8 +249,10 @@ private fun TopicRow(t: TopicProgress, cover: Sign?, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        val img = RoundedCornerShape(14.dp)
-        Box(Modifier.size(52.dp).clip(img).border(1.dp, Palette.outline, img)) { if (cover != null) AssetImage(cover.image, null, Modifier.fillMaxSize()) }
+        // v1.10.2: the topic icon on a soft circle instead of a busy street photo
+        Box(Modifier.size(44.dp).background(Palette.bg2, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+            Text(t.category.emoji, style = MaterialTheme.typography.titleMedium)
+        }
         Column(Modifier.weight(1f)) {
             Row {
                 Text(name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1)

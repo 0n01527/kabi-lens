@@ -171,7 +171,7 @@ fun HomeScreen(
                 s.topicTiles.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { cat ->
-                            CategoryTile(cat, signs.values.firstOrNull { it.category == cat }, selected = false, modifier = Modifier.weight(1f), selectable = false) {
+                            CategoryTile(cat, signs.values.firstOrNull { it.category == cat }, selected = false, modifier = Modifier.weight(1f), selectable = false, count = signs.values.count { it.category == cat }) {
                                 onAction(HomeAction.Topic(cat))
                             }
                         }
@@ -277,50 +277,38 @@ fun CourseRow(
             val course = courses[i]
             val text = course.text(lang)
             val cover = course.signIds.firstNotNullOfOrNull { signs[it] }
-            Box(
+            // v1.10.2: a calm card — the photo alone on top (no text over it), the words on white below.
+            Column(
                 Modifier
-                    .size(width = 216.dp, height = 156.dp)
+                    .width(216.dp)
+                    .height(236.dp)
                     .testTag("$tag:${course.id}")
-                    .popShadow(Dimens.popSm, 18.dp)
                     .clip(shape)
                     .border(1.dp, Palette.outline, shape)
-                    .background(Palette.ink)
+                    .background(Palette.surface)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpen(course) },
             ) {
-                cover?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.25f to Color.Transparent, 1f to Color(0xD1020617))))
-                Column(Modifier.align(Alignment.TopStart).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(
-                        Modifier.background(Palette.surface, RoundedCornerShape(50))
-                            .padding(start = 4.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        if (ranked && course.rank > 0) {
-                            val rankLabel = stringResource(R.string.home_courseRank, course.rank)
-                            Box(
-                                Modifier.size(20.dp).background(Palette.ink, CircleShape)
-                                    .semantics { contentDescription = rankLabel }.testTag("course:${course.id}:rank"),
-                                contentAlignment = Alignment.Center,
-                            ) { Text("${course.rank}", style = MaterialTheme.typography.labelSmall, color = Color.White) }
-                        }
-                        Text(course.place(lang), style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Palette.ink)
-                    }
-                    course.visitShare?.takeIf { ranked }?.let { share ->
-                        Text(
-                            shareLabel(java.text.DecimalFormat("0.#").format(share)),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Palette.ink,
-                            maxLines = 1,
-                            modifier = Modifier.background(Color.White.copy(alpha = 0.92f), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-                        )
+                Box(Modifier.fillMaxWidth().height(112.dp).background(Palette.bg2)) {
+                    cover?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) }
+                    if (ranked && course.rank > 0) {
+                        val rankLabel = stringResource(R.string.home_courseRank, course.rank)
+                        Box(
+                            Modifier.padding(8.dp).size(26.dp).background(Palette.ink, CircleShape)
+                                .semantics { contentDescription = rankLabel }.testTag("course:${course.id}:rank"),
+                            contentAlignment = Alignment.Center,
+                        ) { Text("${course.rank}", style = MaterialTheme.typography.labelMedium, color = Color.White) }
                     }
                 }
-                Column(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
-                    Text(text.title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    val share = course.visitShare?.takeIf { ranked }?.let { shareLabel(java.text.DecimalFormat("0.#").format(it)) }
+                    Text(
+                        listOfNotNull(course.place(lang), share).joinToString(" · "),
+                        style = MaterialTheme.typography.labelMedium, color = Palette.brandDark, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(text.title, style = MaterialTheme.typography.titleSmall, color = Palette.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
                         pluralStringResource(R.plurals.home_courseSigns, course.signIds.size, course.signIds.size),
-                        style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.9f),
+                        style = MaterialTheme.typography.bodySmall, color = Palette.textSub,
                     )
                 }
             }

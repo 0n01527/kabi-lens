@@ -62,6 +62,9 @@ data class Overrides(
     val clips: com.signswipe.core.port.ClipPlayer? = null,
     val tts: com.signswipe.core.port.DeviceTts? = null,
     val textReader: com.signswipe.app.adapter.ocr.TextReader? = null,
+    val explainer: com.signswipe.core.port.SignExplainer? = null,
+    val aiKeys: com.signswipe.core.port.AiKeyStore? = null,
+    val aiUsage: com.signswipe.core.port.AiUsageRepository? = null,
 )
 
 /**
@@ -106,6 +109,13 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val homeSummary by lazy { GetHomeSummary(content, progressRepo, statsRepo, settings, activeSession, clock, random) }
     val progressStats by lazy { GetProgressStats(content, progressRepo, statsRepo, clock) }
     val savedSigns by lazy { GetSavedSigns(content, progressRepo) }
+    // v1.10 FR-180~182: "Ask AI" for signs the on-device reader could not match
+    val explainer: com.signswipe.core.port.SignExplainer by lazy { o.explainer ?: com.signswipe.app.adapter.ai.GeminiSignExplainer() }
+    val aiKeys: com.signswipe.core.port.AiKeyStore by lazy { o.aiKeys ?: com.signswipe.app.adapter.ai.KeystoreAiKeyStore(app) }
+    val aiUsage: com.signswipe.core.port.AiUsageRepository by lazy { o.aiUsage ?: com.signswipe.app.adapter.store.JsonAiUsageRepository(store) }
+    val explainWithAi by lazy { com.signswipe.core.application.ExplainWithAi(explainer, aiKeys, aiUsage, clock, lock) }
+    val aiStatus by lazy { com.signswipe.core.application.GetAiStatus(aiKeys, aiUsage, clock) }
+    val updateAiKey by lazy { com.signswipe.core.application.UpdateAiKey(aiKeys) }
     val ageRecommendation by lazy { com.signswipe.core.application.GetAgeRecommendation(content, settings) }
     val signDetail by lazy { GetSignDetail(content, progressRepo, clock) }
     val toggleSaved by lazy { ToggleSaved(progressRepo, clock, lock) }

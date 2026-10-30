@@ -192,7 +192,7 @@ private fun Hero(good: Boolean) {
 private fun Tile(label: String, value: String, color: Color, dark: Color, modifier: Modifier) {
     val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier.popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(2.dp, Palette.outline, shape).semantics(mergeDescendants = true) {},
+        modifier.popShadow(Dimens.popSm, 16.dp).background(Palette.surface, shape).border(1.dp, Palette.outline, shape).semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         com.signswipe.app.ui.common.AutoSizeText(

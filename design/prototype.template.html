@@ -682,6 +682,29 @@ html:lang(zh){--brand:#C24A3A;--brandDk:#A33A2C;--brandSoft:#FDF1EC;--bg:#FFFFFF
 .ai-read b{font-size:28px;font-weight:800}.ai-read .muted,.ai-read strong,.ai-read p{grid-column:1/3}
 .speak.sm{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .fake-sign{position:absolute;inset:30% 12% auto;height:30%;display:flex;align-items:center;justify-content:center;background:#C8102E;color:#fff;font-size:56px;font-weight:900;border-radius:10px;letter-spacing:4px}
+
+/* v1.10.2: calm topic tiles, course cards and topic rows (no text over busy photos) */
+.ctile.v2{height:72px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--bg2)!important;border:0!important;outline:0!important}
+.ctile.v2::after{display:none}
+.ctile.v2 .ic{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;flex-shrink:0}
+.ctile.v2>span{position:static;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.ctile.v2>span b{font-size:15px;font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctile.v2>span small{font-size:12px;color:var(--textSub);font-weight:600}
+.ctile.v2 .chk{position:static;width:24px;height:24px;background:#fff!important;border:1px solid #D1D6DB}
+.ctile.v2.on{background:var(--brandSoft)!important;box-shadow:inset 0 0 0 2px var(--brand)!important}
+.ctile.v2.on .ic{background:var(--brand);color:#fff}.ctile.v2 .ic .ms{font-size:22px;opacity:1}
+.course.v2{height:236px;background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;display:flex;flex-direction:column}
+.course.v2 .cimg{position:relative;display:block;height:112px;flex-shrink:0;background:var(--bg2)}
+.course.v2 .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course.v2 .rk{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.course.v2 .ctxt{display:flex;flex-direction:column;gap:2px;padding:10px 12px;color:var(--ink)}
+.course.v2 .ctxt em{font-style:normal;font-size:12px;font-weight:700;color:var(--brandDk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course.v2 .ctxt strong{font-size:15px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.course.v2 .ctxt small{font-size:12px;color:var(--textSub);font-weight:600}
+.catrow .cic{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-size:20px;flex-shrink:0}
+
+/* v1.10.2: the deck scales with the screen height (short iPhones / browser bars) so the hint and the answer buttons never overlap the card */
+.deck{height:min(432px,calc(100% - 290px))!important;aspect-ratio:3/4.15;width:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
+.hint{top:calc(116px + min(432px,100% - 290px))!important}
 </style>
 </head>
 <body>
@@ -793,13 +816,12 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 /* v1.3 FR-130 regions / v1.7 FR-160 spots: a horizontal row of ranked course cards. Place names in the reader's language. */
 function forYouSection(){const ap=ageProfile();if(!ap)return '';const list=ap.courses.map(id=>COURSES.find(c=>c.id===id)).filter(Boolean);if(!list.length)return '';
   return `<div class="sec">${t('home.forYou')} · ${ageLabel(S.settings.age)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
-   return `<button class="course" data-course="${c.id}" aria-label="${place} ${tx.title}"><img src="${cv?cv.img:''}" alt=""><span class="shade"></span><span class="ctop"><span class="rpill">${place}</span></span>
-   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div>`}
+   return `<button class="course v2" data-course="${c.id}" aria-label="${place} ${tx.title}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""></span>
+   <span class="ctxt"><em>${place}</em><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div>`}
 function courseSection(kind,title,shareKey,srcKey){const list=COURSES.filter(c=>(c.kind||'region')===kind);if(!list.length)return '';
   return `<div class="sec">${t(title)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
-   return `<button class="course" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place} ${tx.title}"><img src="${cv?cv.img:''}" alt=""><span class="shade"></span>
-   <span class="ctop"><span class="rpill"><b>${c.rank}</b>${place}</span><span class="share">${t(shareKey,{p:c.visit_share})}</span></span>
-   <span class="cbot"><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div><p class="csrc">${t(srcKey)}</p>`}
+   return `<button class="course v2" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place} ${tx.title}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""><b class="rk">${c.rank}</b></span>
+   <span class="ctxt"><em>${place} · ${t(shareKey,{p:c.visit_share})}</em><strong>${tx.title}</strong><small>${t('home.courseSigns',{n:c.signs.length})}</small></span></button>`}).join('')}</div><p class="csrc">${t(srcKey)}</p>`}
 /* Session builder (FR-30~34) */
 function setAge(k){S.settings.age=k;const ap=ageProfile();if(ap){if(ap.session_size)S.settings.size=ap.session_size;if(ap.rate)S.settings.rate=ap.rate}}
 function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t=now();
@@ -844,7 +866,8 @@ function render(fade){app.innerHTML=VIEWS[S.screen]();const el=app.firstElementC
 const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bookmark','tab.saved'],['progress','monitoring','tab.progress'],['settings','person','tab.profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${t(l)}</button>`).join('')}</nav>`;
 const backbar=(title,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="${t('common.back')}"><span class="ms">arrow_back</span></button><h1>${title}</h1>${extra}</div>`;
 const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b>${s.text}</b><span>${esc(s.en)}</span></div></button>`;
-const ctile=(c,on,attr)=>`<button class="ctile ${on?'on':''}" ${attr}><img src="${catImg(c.k)}" alt=""><span>${c.e} ${c.l}</span><i class="chk"><span class="ms">check</span></i></button>`;
+/* v1.10.2: calm topic tiles — icon, name, sign count (no busy street photo) */
+const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pressed="${on}"><i class="ic">${on&&!attr.includes('catstudy')?'<span class="ms">check</span>':c.e}</i><span><b>${c.l}</b><small>${t('progress.cards',{n:SIGNS.filter(s=>s.cat===c.k).length})}</small></span></button>`;
 function weekRow(){const out=[];const td=new Date(now());const dow=(td.getDay()+6)%7;
   for(let k=0;k<7;k++){const d=now()-(dow-k)*DAY,key=dkey(d),done=S.stats.done[key],isT=k===dow;out.push(`<div>${[...t('week.initials')][k]}<i class="${done?'done':''} ${isT&&!done?'today':''}">${done?'🔥':''}</i></div>`)}return `<div class="week">${out.join('')}</div>`}
 
@@ -962,7 +985,7 @@ progress:()=>{const o=overall(),studied=o.m+o.l,days=[];for(let k=6;k>=0;k--){co
   ${studied?`<div class="sec">${t('progress.week')}</div><div class="card"><div class="bars7">${days.map(x=>`<button class="b ${x.today?'today':''}" data-bar="${x.n}"><i style="height:${x.n/max*100}%"></i>${x.d}</button>`).join('')}</div></div>
   <div class="sec">${t('progress.byTopic')}</div>
   ${CATS.map(c=>{const all=SIGNS.filter(s=>s.cat===c.k);if(!all.length)return'';const m=all.filter(s=>P(s.id).mastered).length,l=all.filter(s=>P(s.id).seen&&!P(s.id).mastered).length;
-    return `<button class="catrow" data-catstudy="${c.k}"><img src="${catImg(c.k)}" alt=""><div class="r"><div class="l"><span>${c.e} ${c.l}</span><small>${m+l}/${all.length}</small></div><div class="bar"><i style="width:${m/all.length*100}%;background:var(--known)"></i><i style="width:${l/all.length*100}%;background:var(--brand)"></i></div></div></button>`}).join('')}`:
+    return `<button class="catrow" data-catstudy="${c.k}"><i class="cic">${c.e}</i><div class="r"><div class="l"><span>${c.l}</span><small>${m+l}/${all.length}</small></div><div class="bar"><i style="width:${m/all.length*100}%;background:var(--known)"></i><i style="width:${l/all.length*100}%;background:var(--brand)"></i></div></div></button>`}).join('')}`:
   `<div class="empty"><div class="ill">📈</div><h3>${t('progress.empty.title')}</h3><p>${t('progress.empty.body')}</p><div style="width:100%;margin-top:12px"><button class="btn3d" data-act="start">${t('progress.start')}</button></div></div>`}
   <div style="height:16px"></div></div>${tabs('progress')}</div>`},
 
@@ -1118,7 +1141,9 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
   if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}blip(dir==='right');
   setTimeout(()=>{busy=false;const s=S.session,id=s.q[s.i].id,wasPeek=s.flipped;commitSwipe(dir);
     if(dir==='right'){if(s.i>=s.q.length){finishSession();return}s.enter=null;render();if(!wasPeek&&s.combo>=3&&s.combo%3===0)flash(t('session.combo',{n:s.combo}));else if(!wasPeek)flash(t('session.flash.'+(s.combo%3)))}
-    else{if(s.i<s.q.length){s.enter=null;render()}openSheet(id,()=>{if(s.i>=s.q.length)finishSession()})}},reduce()?150:260)}
+    else{/* v1.10.2 fix: the missed card stays on the deck under its answer sheet; the next card appears only after the sheet closes */
+      card.style.transition='none';card.style.transform='';card.style.opacity=1;if(st)st.style.opacity=0;stackEls().forEach(([el,l])=>{el.style.transition='none';el.style.transform=stackT(l,0)});
+      openSheet(id,()=>{if(s.i>=s.q.length)finishSession();else{s.enter=null;render()}})}},reduce()?150:260)}
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{

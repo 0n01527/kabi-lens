@@ -587,3 +587,10 @@ SessionRoute (ViewModel: SessionViewModel)
 - `PopStyle`: Mint/Cyan = 포인트 면 + 흰 글자, CoralOutline = 회색 면 + 주황(아직) 글자, Ghost = 회색 면, Danger = 옅은 빨강. 버튼·텍스트 버튼 문구 대문자 변환 제거.
 - `PopChip` 검정/회색 알약, `SegmentedTabs` 밑줄 탭, `BottomTabs` 헤어라인 + 선택 시 굵은 라벨, 설정 그룹은 카드 대신 8dp 띠로 구분, 답 버튼(아직/되돌리기/읽음)은 회색·흰색·포인트 원.
 - 테스트: LangThemeTest가 흰 글자 대비·회색 면 위 캡션 대비·헤어라인 규칙을 검사. 대문자 문구를 찾던 테스트는 원문으로 변경.
+
+## 부록: v1.9 설계 변경 (연령대별 맞춤 추천)
+- core/domain/model `AgeGroup`(키: none·10s·20s·30s40s·50plus), `AgeProfile`(focus 간판·추천 코스·기본 세션 크기·속도, 허용값 검증). `Settings.ageGroup`.
+- 포트 `ContentRepository.ageProfiles()`(기본 빈 값) → 어댑터 `ContentMapper.parseAgeProfiles`가 없는 간판·코스 id를 오류로 거부.
+- `QueueBuilder.build(..., focus)`: 새 카드만 focus 순서 우선, 복습은 그대로. `SettingsChange.Age`가 프로필 기본값 적용. `GetAgeRecommendation` → `HomeViewModel.forYou`.
+- UI: 온보딩 주제 화면 `AgePicker`(칩, 선택 안 해도 됨), 설정 "Age range" 선택 대화상자, 홈 `CourseRow(ranked = false, tag = "forYou")`.
+- 개인정보: 연령대 키만 `settings.json`에 저장(생년월일 없음, 전송 없음).

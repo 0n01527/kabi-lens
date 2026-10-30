@@ -126,4 +126,7 @@ PRD_SRS v1.7의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-150 | 언어별 테마 | LangTheme, Palette(활성 테마 상태), SignSwipeTheme(lang), PopStyle(사용 시점 색), SettingsScreen(settings:theme), prototype `html:lang()` | LangThemeTest(×3), Ja/Zh 화면 캡처 |
 | FR-160 | 명소 TOP 10 | CourseKind.SPOT, courses.json(kind=spot), HomeScreen(home:spots), prototype courseSection | AssetContentRepositoryTest(FR-160), HomeTest |
 | FR-161 | 영어 우선 화면 | CourseText.place, Course.place(), speakerLabel, credits 문구 | AssetContentRepositoryTest(v1_7 English-first), CourseTest, SettingsTest |
+| FR-170 | 연령대 선택·기본값 | AgeGroup, AgeProfile, SettingsChange.Age, age_profiles.json, AgePicker(온보딩), 설정 Age range | AgeTest, SettingsUseCasesTest(FR-170), AgeFeatureTest, StateRepositoriesContract |
+| FR-171 | 연령대 추천 간판 우선 | QueueBuilder(focus), StartSession | QueueBuilderAgeTest, LearningUseCasesTest(FR-171), AgeFeatureTest |
+| FR-172 | 홈 연령대 추천 코스 | GetAgeRecommendation, HomeViewModel.forYou, HomeScreen(home:forYou) | AgeRecommendationTest, AgeFeatureTest |
 

@@ -41,7 +41,11 @@ class GetProgressStats(
     private val stats: StatsRepository,
     private val clock: Clock,
 ) {
-    suspend operator fun invoke(): ProgressStats = ProgressCalculator.compute(content.signs(), progress.loadAll(), stats.load(), clock.today())
+    /** v1.11: month = the calendar page to show (null = this month). */
+    suspend operator fun invoke(month: java.time.YearMonth? = null): ProgressStats {
+        val today = clock.today()
+        return ProgressCalculator.compute(content.signs(), progress.loadAll(), stats.load(), today, month ?: java.time.YearMonth.from(today))
+    }
 }
 
 class GetSavedSigns(private val content: ContentRepository, private val progress: ProgressRepository) {

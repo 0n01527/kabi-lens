@@ -191,7 +191,9 @@ class SessionViewModel(
             // FR-29/40: the answer sheet opens; the next card (or the result) follows when it closes.
             awaitingSheet = true
             finishAfterSheet = out.finished
-            if (!out.finished) publish(out.session)
+            // v1.10.2 fix: keep the missed card on the deck under its sheet. Publishing the next card here showed the
+            // next sign's photo (with its READ THIS box) above the answer, as if the sheet were explaining that photo.
+            // The next card is published when the sheet closes (SheetClosed).
             _sheet.value = SheetState(missed, signDetail?.invoke(missed.id)?.progress?.saved ?: false)
             speaker?.speak(missed.hangul, manual = false, delayMs = 280) // FR-43
             effects.send(SessionEffect.OpenSheet(out.answeredId))

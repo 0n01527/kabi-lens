@@ -68,4 +68,30 @@ class MapTest {
         val q = t.session.value!!.queue.map { it.id }
         assertTrue(q.isNotEmpty() && q.all { it in busan.signIds })
     }
+
+    @Test fun `Q-07 switching the filter drops a selected pin that is no longer shown`() {
+        show()
+        compose.onNodeWithTag("pin:busan").performClick()
+        compose.onNodeWithText("🌊 Busan").assertExists()
+        compose.onNodeWithTag("map:filter:spots").performClick()
+        compose.onNodeWithText("🌊 Busan").assertDoesNotExist()
+        compose.onNodeWithTag("map:hint").assertExists()
+    }
+
+    @Test fun `Q-04 Seoul up close - badges and names do not overlap and stay inside the box`() {
+        show()
+        compose.onNodeWithTag("map:seoul").performScrollTo()
+        val box = compose.onNodeWithTag("map:seoul").fetchSemanticsNode().boundsInRoot
+        val ids = listOf("myeongdong", "gyeongbokgung", "hongdae", "seongsu", "gangnam", "dongdaemun", "nseoultower")
+        val rects = ids.flatMap { id ->
+            listOf("icon", "label").map { part -> "$id:$part" to compose.onNodeWithTag("pin:$id:$part", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
+        }
+        rects.forEach { (n, r) -> assertTrue(r.left >= box.left - 1 && r.right <= box.right + 1 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1, "$n outside the box") }
+        for (i in rects.indices) for (j in i + 1 until rects.size) {
+            val (a, ra) = rects[i]
+            val (b, rb) = rects[j]
+            val inter = ra.intersect(rb)
+            assertTrue(inter.width <= 0.5f || inter.height <= 0.5f, "$a overlaps $b")
+        }
+    }
 }

@@ -2,6 +2,7 @@ package com.signswipe.app.ui.onboarding
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -42,7 +43,7 @@ class OnboardingTest {
         compose.onNodeWithText("Read the streets of Korea").assertExists()
         compose.onNodeWithText("Skip").assertExists()
         compose.onNodeWithText("Continue").performClick()
-        compose.onNodeWithText("Can you read it? Swipe right").assertExists()
+        compose.onNodeWithText("Read it? Swipe right").assertExists()
         compose.onNodeWithText("Continue").performClick()
         compose.onNodeWithText("Tap to peek, hear it, keep it").assertExists()
         compose.onNodeWithText("Skip").assertDoesNotExist()
@@ -53,7 +54,7 @@ class OnboardingTest {
     @Test fun `TC-UI02 pages follow horizontal swipes`() {
         onboarding {}
         compose.onNodeWithTag("screen:onboarding").performTouchInput { swipeLeft() }
-        compose.onNodeWithText("Can you read it? Swipe right").assertExists()
+        compose.onNodeWithText("Read it? Swipe right").assertExists()
         compose.onNodeWithTag("screen:onboarding").performTouchInput { swipeRight() }
         compose.onNodeWithText("Read the streets of Korea").assertExists()
         compose.onNodeWithTag("screen:onboarding").performTouchInput { swipeRight() } // already first page
@@ -141,5 +142,22 @@ class OnboardingTest {
             assertTrue(lines.size >= 3, ctx.getString(it))
             assertTrue(lines.all { l -> l.length <= 48 }, ctx.getString(it))
         }
+    }
+
+    @Test fun `v1_14_1 expert - the second tutorial page does not say "swipe right" twice`() {
+        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val title = ctx.getString(com.signswipe.app.R.string.ob_2_title)
+        val body = ctx.getString(com.signswipe.app.R.string.ob_2_body)
+        kotlin.test.assertTrue("Swipe right" in title && "Swipe right" !in body && "swipe right" !in body)
+    }
+
+    @Test fun `v1_14_1 expert - a chosen topic keeps its icon, only the outline turns blue`() {
+        compose.setContent {
+            com.signswipe.app.ui.theme.SignSwipeTheme {
+                com.signswipe.app.ui.onboarding.CategoryTile(com.signswipe.core.domain.model.Category.FOOD, null, selected = true, count = 20) {}
+            }
+        }
+        compose.onNodeWithTag("tile:food").assertIsOn()
+        compose.onNodeWithText(com.signswipe.core.domain.model.Category.FOOD.emoji, useUnmergedTree = true).assertExists()
     }
 }

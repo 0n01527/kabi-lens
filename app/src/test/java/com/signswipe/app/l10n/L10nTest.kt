@@ -62,6 +62,11 @@ class L10nTest {
     }
 
     @Test fun `LR-13 Taiwanese and Hong Kong devices get Traditional Chinese`() {
+        // review fix: the UI language used to be read from Locale.language only, so a zh-TW phone got Simplified content
+        assertEquals(Lang.ZH_TW, com.signswipe.app.ui.common.langOf(Locale.forLanguageTag("zh-TW")))
+        assertEquals(Lang.ZH_TW, com.signswipe.app.ui.common.langOf(Locale.forLanguageTag("zh-Hant-HK")))
+        assertEquals(Lang.ZH, com.signswipe.app.ui.common.langOf(Locale.SIMPLIFIED_CHINESE))
+        assertEquals(Lang.JA, com.signswipe.app.ui.common.langOf(Locale.JAPAN))
         assertEquals(Lang.ZH_TW, Lang.of("zh-Hant-TW"))
         assertEquals(Lang.ZH_TW, Lang.of("zh_HK"))
         assertEquals(Lang.ZH, Lang.of("zh-Hans-CN"))
@@ -81,12 +86,23 @@ class L10nTest {
         val bad = signs.filter { s -> val t = s.text(Lang.ZH_TW); t.meaning.isBlank() || simplifiedOnly.containsMatchIn(t.meaning + t.description + t.tip) }.map { it.hangul }
         assertEquals(emptyList(), bad)
         assertTrue(signs.all { it.text(Lang.ZH_TW).reading == it.text(Lang.EN).reading }) // romanization, like Simplified
+        // 「」『』 replace quotation marks only — an apostrophe in a Latin name (Paik’s) stays
+        assertTrue(signs.none { Regex("[A-Za-z]』[A-Za-z]").containsMatchIn(it.text(Lang.ZH_TW).meaning + it.text(Lang.ZH_TW).description) })
         val byText = signs.associateBy { it.hangul }
         assertEquals("便利商店", byText.getValue("편의점").text(Lang.ZH_TW).meaning)
-        assertEquals("公車站", byText.getValue("버스정류장").text(Lang.ZH_TW).meaning)
+        assertEquals("機場巴士", byText.getValue("공항버스").text(Lang.ZH_TW).meaning)
         assertEquals("計程車", byText.getValue("택시").text(Lang.ZH_TW).meaning)
         assertTrue(repo.courses().all { c -> c.l10n.containsKey(Lang.ZH_TW) && !simplifiedOnly.containsMatchIn(c.text(Lang.ZH_TW).title + c.text(Lang.ZH_TW).place) })
         assertTrue(repo.chart().consonants.all { it.reading[Lang.ZH_TW] != null })
         assertTrue(Lang.ZH_TW in repo.languages())
+    }
+
+    @Test fun `v1_14_1 developer Korean - UI in Korean, labelled as the developer version, signs fall back to English`() {
+        val ko = res("ko")
+        assertEquals("한국어 (개발자 버전)", ko.getString(R.string.lang_ko))
+        assertEquals("한국어 (개발자 버전)", res("en").getString(R.string.lang_ko))
+        assertEquals("주제별 학습", ko.getString(R.string.home_byTopic))
+        val s = AssetContentRepository(ctx.assets).signs().first { it.hangul == "약국" }
+        assertEquals(s.text(Lang.EN).meaning, s.text(Lang.KO).meaning)
     }
 }

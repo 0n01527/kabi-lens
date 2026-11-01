@@ -23,10 +23,11 @@ object StreakPolicy {
     /** Builds the result screen data and the updated stats. */
     fun finish(session: Session, stats: Stats, today: LocalDate): Pair<SessionResult, Stats> {
         val c = complete(stats, today)
-        val values = session.results.values
+        // QA Q-19: a card missed even once is "not yet" (it is in the review list too), whatever its last answer
+        val missed = session.missed.toSet()
         val result = SessionResult(
-            read = values.count { it == Answer.KNOWN },
-            notYet = values.count { it == Answer.UNKNOWN },
+            read = session.results.count { (id, a) -> a == Answer.KNOWN && id !in missed },
+            notYet = session.results.keys.count { it in missed },
             mastered = session.mastered.size,
             best = session.best,
             missed = session.missed,

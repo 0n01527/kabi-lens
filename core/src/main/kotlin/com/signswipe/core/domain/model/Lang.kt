@@ -12,6 +12,9 @@ value class Lang(val code: String) {
         /** v1.12: Traditional Chinese, written for Taiwan; Hong Kong and Macau devices use it too. */
         val ZH_TW = Lang("zh-TW")
 
+        /** v1.14.1: Korean UI for the developer's own checks, labelled "한국어 (개발자 버전)". Sign texts fall back to English. */
+        val KO = Lang("ko")
+
         private val TRADITIONAL = setOf("tw", "hk", "mo", "hant")
 
         /**

@@ -30,6 +30,9 @@ sealed interface SettingsChange {
 
     /** v1.9 FR-170: picking an age range also applies its suggested session size and speech speed (changeable later). */
     data class Age(val group: AgeGroup) : SettingsChange
+
+    /** v1.15 FR-201: seasonal touches on or off. */
+    data class Seasonal(val on: Boolean) : SettingsChange
 }
 
 sealed interface SettingsUpdate {
@@ -73,6 +76,7 @@ class UpdateSettings(
             is SettingsChange.Rate -> if (Settings.RATES.any { kotlin.math.abs(it - change.rate) < 0.001f }) s.copy(rate = change.rate) else return@write SettingsUpdate.Invalid
             is SettingsChange.Reminder -> s.copy(reminder = change.on)
             is SettingsChange.ReminderTime -> if (change.time in Settings.REMINDER_TIMES) s.copy(reminderTime = change.time) else return@write SettingsUpdate.Invalid
+            is SettingsChange.Seasonal -> s.copy(seasonal = change.on)
             is SettingsChange.Age -> {
                 val profile = content.ageProfiles()[change.group]
                 s.copy(ageGroup = change.group, sessionSize = profile?.sessionSize ?: s.sessionSize, rate = profile?.rate ?: s.rate)

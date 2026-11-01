@@ -124,3 +124,22 @@ class GetAgeRecommendation(private val content: ContentRepository, private val s
         return AgeRecommendation(group, profile.courseIds.mapNotNull { byId[it] }).takeIf { it.courses.isNotEmpty() }
     }
 }
+
+/** v1.15 FR-201: this season's signs for the home row. */
+data class SeasonalPicks(val season: com.signswipe.core.domain.model.Season, val signIds: List<SignId>)
+
+/** v1.15 FR-201: the current season when seasonal touches are on (null when off), and its signs. */
+class GetSeasonalPicks(private val content: ContentRepository, private val settings: SettingsSource, private val clock: Clock) {
+    /** The season to decorate with, or null when the learner turned seasonal touches off. */
+    suspend fun decor(): com.signswipe.core.domain.model.Season? =
+        if (settings.current().seasonal) com.signswipe.core.domain.model.Season.of(clock.today()) else null
+
+    /** Null when off or when the season has no bundled signs: the home screen then looks as before. */
+    suspend operator fun invoke(): SeasonalPicks? {
+        val season = decor() ?: return null
+        val known = content.signs().map { it.id }.toSet()
+        val ids = content.seasonalPicks()[season].orEmpty().filter { it in known }
+        return SeasonalPicks(season, ids).takeIf { ids.isNotEmpty() }
+    }
+}
+

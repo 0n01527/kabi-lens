@@ -29,6 +29,8 @@ data class Settings(
     val reminderTime: LocalTime = DEFAULT_REMINDER,
     /** v1.9 FR-170: age range for recommendations (UNSET = the app behaves exactly as before). */
     val ageGroup: AgeGroup = AgeGroup.UNSET,
+    /** v1.15 FR-201: seasonal touches (Kabi's outfit, the "this season" row, seasonal celebrations). On by default. */
+    val seasonal: Boolean = true,
 ) {
     companion object {
         val SIZES = listOf(5, 10, 15)

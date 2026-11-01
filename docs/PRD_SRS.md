@@ -425,7 +425,7 @@ consonants[19], vowels[21]: `{jamo, say, reading:{en, ja, zh}}`, finals[7]: `{ja
 `{ "<lang>": { "<key>": "문구" | {"one","other"} } }`. 자리표시자 `{n}`, `{t}`, `{d}`, `{i}`, `{voice}`, `{model}` → Android `%1$d` 등으로 변환.
 
 #### 11.4 음성 `assets/voice/{typecast|gemini}/manifest.json` + mp3
-`{voice, model, files: {"약국": "8487e664d8b1a17b.mp3", …}, sha256: {…}}`(SEC-02). Gemini는 235개(v1.14 기준 간판 187 + 자모 이름 40 + 받침 예시 7 등), Typecast는 아직 0개.
+`{voice, model, files: {"약국": "8487e664d8b1a17b.mp3", …}, sha256: {…}}`(SEC-02). Gemini는 235개(v1.14 기준 간판 187 + 자모 이름 40 + 받침 예시 7 등), Typecast 필재는 152개(v1.16, 간판 105 + 자모표, 저장소 제외·APK에만 포함).
 
 #### 11.4a 코스·연령대 `content/courses.json`, `content/age_profiles.json`
 - courses: `{id, region, kind(region|spot), rank, visit_share, signs[], l10n.{lang}{title, description, place}, icon, pin[lat, lon]}` — icon·pin은 v1.11 지도(FR-192). 핀은 한국 범위(위도 33~38.9, 경도 124.5~131) 밖이면 콘텐츠 오류.

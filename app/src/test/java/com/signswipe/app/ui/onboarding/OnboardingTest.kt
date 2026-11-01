@@ -160,4 +160,13 @@ class OnboardingTest {
         compose.onNodeWithTag("tile:food").assertIsOn()
         compose.onNodeWithText(com.signswipe.core.domain.model.Category.FOOD.emoji, useUnmergedTree = true).assertExists()
     }
+
+    /** QA Q-10: on the Japanese tutorial the example card showed the English romanization (yakguk), not katakana. */
+    @Test fun `Q-10 the tutorial example card reads in the learner's language`() {
+        val sign = t.container.content.signs().first()
+        val ja = sign.text(com.signswipe.core.domain.model.Lang.JA).reading
+        assertTrue(ja.isNotBlank() && ja != sign.romanization, "the sample sign has a katakana reading")
+        assertEquals(ja, demoReading(sign, com.signswipe.core.domain.model.Lang.JA))
+        assertEquals(sign.text(com.signswipe.core.domain.model.Lang.EN).reading, demoReading(sign, com.signswipe.core.domain.model.Lang.EN))
+    }
 }

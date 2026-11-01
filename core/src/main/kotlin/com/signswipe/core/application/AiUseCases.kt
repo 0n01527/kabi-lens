@@ -13,7 +13,13 @@ import com.signswipe.core.port.today
 /** Outcome of an "Ask AI" tap (FR-180~182). */
 sealed interface AiAnswer {
     /** [cached] = answered from today's cache, no request was made. */
-    data class Read(val reading: AiReading, val remaining: Int, val cached: Boolean) : AiAnswer
+    data class Read(
+        val reading: AiReading,
+        val remaining: Int,
+        val cached: Boolean,
+        /** v1.16 FR-203: bundled signs whose letters the AI read on the photo (a second, independent reading). */
+        val matches: List<com.signswipe.core.domain.scan.ScanMatch> = emptyList(),
+    ) : AiAnswer
     data class NoKorean(val remaining: Int) : AiAnswer
     data object NoKey : AiAnswer
     data object LimitReached : AiAnswer
@@ -31,13 +37,19 @@ class ExplainWithAi(
     private val usage: AiUsageRepository,
     private val clock: Clock,
     private val lock: StateLock,
+    /** v1.16 FR-203: when given, the AI's reading is matched against the bundled signs (verbatim hits only). */
+    private val content: com.signswipe.core.port.ContentRepository? = null,
 ) {
+    private fun signsIn(r: AiReading) = content?.let { c ->
+        com.signswipe.core.domain.scan.SignMatcher.match(listOf(r.hangul) + r.lines, c.signs()).filter { it.exact }
+    }.orEmpty()
+
     suspend operator fun invoke(jpeg: ByteArray, ocrLines: List<String>, lang: Lang): AiAnswer {
         val key = keys.get()?.takeIf { it.isNotBlank() } ?: return AiAnswer.NoKey
         val today = clock.today()
         val cacheKey = AiQuota.cacheKey(ocrLines, lang.code)
         val before = lock.write { AiQuota.today(usage.load(), today).also { usage.save(it) } }
-        if (cacheKey.isNotEmpty()) before.cache[cacheKey]?.let { return AiAnswer.Read(it, AiQuota.remaining(before, today), cached = true) }
+        if (cacheKey.isNotEmpty()) before.cache[cacheKey]?.let { return AiAnswer.Read(it, AiQuota.remaining(before, today), cached = true, matches = signsIn(it)) }
         if (AiQuota.remaining(before, today) == 0) return AiAnswer.LimitReached
 
         val result = explainer.explain(jpeg, lang, key)
@@ -50,7 +62,7 @@ class ExplainWithAi(
         }
         val left = AiQuota.remaining(after, today)
         return when (result) {
-            is ExplainResult.Read -> AiAnswer.Read(result.reading, left, cached = false)
+            is ExplainResult.Read -> AiAnswer.Read(result.reading, left, cached = false, matches = signsIn(result.reading))
             ExplainResult.NoKorean -> AiAnswer.NoKorean(left)
             is ExplainResult.Failed -> AiAnswer.Failed(result.reason, left)
         }

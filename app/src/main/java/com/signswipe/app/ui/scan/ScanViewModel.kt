@@ -56,8 +56,9 @@ class ScanViewModel(
         job = viewModelScope.launch {
             _state.value = try {
                 ScanUi.Done(match(reader.read(bitmap, rotationDegrees))).also { done ->
-                    // AI is offered only when the free on-device match found nothing (FR-180: credits are spent last).
-                    if (done.outcome.matches.isEmpty() && explain != null && aiStatus != null) {
+                    // AI is offered only when the free on-device match found nothing for sure (FR-180: credits are spent last;
+                    // v1.16 FR-202: a close guess is not an answer, so the AI can check it).
+                    if (done.outcome.found.isEmpty() && explain != null && aiStatus != null) {
                         photo = if (rotationDegrees == 0) bitmap else rotate(bitmap, rotationDegrees)
                         _ai.value = AiUi.Ready(aiStatus.invoke())
                     }

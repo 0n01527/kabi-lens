@@ -90,3 +90,10 @@ v1.11 디자인 전문가 검토는 안드로이드 앱(1.11.0)에 먼저 넣고
 | SCR-40 캘린더 | 오늘 동그라미 계절 색 + 작은 표시 | `.d.td.sea` | `DayCell` accent + `cal:season` | 일치 |
 | SCR-50 설정 | Learning › Seasonal touches(기본 켜짐) | `data-toggle="seasonal"` | `settings:seasonal` | 일치 |
 | 계절 바꿔 보기 | 프로토타입 도구 Season ⟳ | 있음 | 없음(날짜를 따름) | HTML 전용 도구 |
+
+## v1.16 대조 (2026-11-02)
+| 항목 | 내용 | HTML | 앱 | 결과 |
+|---|---|---|---|---|
+| SCR-60 추측 | "Not sure. Is it one of these?" + "약국?" 카드 + AI 카드 | 표본 7번째(약곡, 흐린 약국) `scanMaybe()` | `ScanOutcome.maybe`, `MatchRow(guess)` | 일치 |
+| SCR-60 AI 확인 | "AI checked it: this sign is in Kabi Lens" + 간판 카드 | 표본(Ask AI 누르면) | `AiAnswer.Read.matches` | 일치(HTML은 흉내) |
+| 확답 규칙 | 단어 규칙·오답률 측정 | 없음(표본만) | `SignMatcher`, `ScanAccuracyTest` | HTML 생략 |

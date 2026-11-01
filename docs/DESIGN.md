@@ -1,4 +1,4 @@
-# Kabi Lens (KL) — Android 구현 설계서 v1.15
+# Kabi Lens (KL) — Android 구현 설계서 v1.16
 
 | 항목 | 내용 |
 |---|---|
@@ -670,3 +670,10 @@ SessionRoute (ViewModel: SessionViewModel)
 - UI: `Kabi()`가 `Box` 안에 표정 + `kkabi_season_<key>` 덧그림(같은 384×392 캔버스, 태그 `kabi:season:<key>`). `HomeScreen`에 `SeasonRow`(나이 추천 다음, TOP 10 위, `HomeAction.Season` → `SessionMode.Course("season-<key>", ids)`). `Result.Confetti`는 `Season.confetti()` 색과 꽃잎(타원)·물방울·나뭇잎(둥근 사각)·눈(원 + 테두리) 모양, 태그 `confetti:<key>`, 동작 줄이기면 생략(그대로). `Progress.DayCell` 오늘 테두리 = `Season.accent()` + 작은 계절 이모지(`cal:season:<key>`, 읽기 도우미에서는 숨김). 설정 Learning에 `settings:seasonal` 토글(LocalFlorist 아이콘).
 - 이미지: `design/kabi/season/kkabi_season_<key>.svg`(원본) → `drawable-mdpi/xhdpi/xxhdpi/kkabi_season_<key>.png`(200/400/600px). 프로토타입은 `tools/build_prototype.py`가 SVG와 seasons.json을 넣는다.
 - 테스트: core `SeasonalTest`(달 → 계절, 기본 켜짐, 계절 바뀜·없는 id 제외·끄면 null, 토글 저장), app `SeasonalTouchesTest`(계절마다 6장·모두 존재, 잘못된 seasons.json, 옛 설정 파일, 까비 옷 켜기/끄기, 홈 줄과 시작, 뷰모델 순서, 설정 토글 → 바로 꺼짐).
+
+## 부록: v1.16 설계 변경 (간판 인식 정확도)
+- `SignMatcher`(core/domain/scan): OCR 줄을 한글 단어로 나눠(`words`, 한 글자씩 띄어 쓴 "편 의 점"은 한 단어) 그대로 일치(verbatim)만 `exact = true`. 규칙: 단어 전체, 3음절 이상 간판은 단어 안 어디든, 2음절 간판은 5음절 이하 단어의 끝(`endsAsWord`, 예외표 `NOT_THE_SIGN`: 주주의·스마트), 3음절 이상·띄어쓰기 있는 간판은 이어지는 온전한 단어들. 5단어 이상·20음절 이상 줄(안내판 본문)은 제외. 세로 간판은 1~2음절 줄이 이어질 때만 합침. "○○집"의 음식 이름만 보이면 0.86 추측, 자모 근접은 추측(2음절은 2음절 창만).
+- `ScanOutcome.found`(확답) / `maybe`(확답이 없을 때만 추측). `ScanViewModel`은 `found`가 비면 AI 카드를 띄운다. `ScanScreen`: 추측은 "Not sure. Is it one of these?" + `MatchRow(guess = true)`("약국?", 태그 `scan:maybe:<id>`).
+- AI: `AiReading.lines`(사진 속 모든 한글 줄, 최대 12), 프롬프트에 `lines`와 "글자 그대로, 없는 단어를 추측하지 말 것", `maxOutputTokens` 700, 응답의 `thought` 부분은 건너뜀(gemini-3.5-flash-lite). `ExplainWithAi(content = …)`가 AI 답(주 글자 + lines)을 `SignMatcher`로 맞춰 `AiAnswer.Read.matches`(확답만), 캐시된 답도 같은 방식. 저장 DTO `AiReadingDto.lines`(기본값 빈 목록이라 옛 파일 호환).
+- 측정: `app/src/test/resources/scan_eval.json`(2,369장: 앱 사진 105장 × 7가지 촬영 조건 + 한글이 있는 실제 거리 사진 1,634장의 RapidOCR 결과, 사진별 `visible`/`absent` 판정). `ScanAccuracyTest`가 확답 오답률 < 1%(현재 734건 중 1건)와 앱 사진 확답률 ≥ 55%(현재 58%)를 지킨다. 도구는 개발 PC 쪽(`/tmp` 작업 폴더)이고 앱에는 들어가지 않는다.
+- 테스트: `SignMatcherTest`(확답/추측, 단어 규칙 13가지 실제 OCR 줄), `AiTest`(AI 답 → 앱 간판, 캐시), `GeminiSignExplainerTest`(lines, thought 건너뜀), `ScanTest`(추측 화면·AI 확인 카드·뷰모델 연결), `ScanAccuracyTest`.

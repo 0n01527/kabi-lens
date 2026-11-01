@@ -1,8 +1,8 @@
-# Kabi Lens (KL, 옛 이름 Sign Swipe) — PRD + SRS 통합 문서 v1.15
+# Kabi Lens (KL, 옛 이름 Sign Swipe) — PRD + SRS 통합 문서 v1.16
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | **v1.15** (2026-11-01) — v1.0(2026-10-21, 개발 착수 확정본) 이후 v1.2 검토 반영, v1.3~v1.15 기능 추가(변경 이력은 부록 B) |
+| 문서 버전 | **v1.16** (2026-11-02) — v1.0(2026-10-21, 개발 착수 확정본) 이후 v1.2 검토 반영, v1.3~v1.16 기능 추가(변경 이력은 부록 B) |
 | 기준 화면 | **`design/prototype.html`** — 화면·동작의 기준(v1.13까지 반영, 카메라·AI는 표본으로 흉내). 시각 디자인은 v1.8부터 `docs/REDESIGN_V2.md`가 기준이다. v1.15 계절 장식까지 반영 |
 | 콘텐츠 원본 | `content/signs.json`, `content/hangul_chart.json`, `content/strings.json`, `content/courses.json`, `content/age_profiles.json`, `content/seasons.json`(v1.15), `assets/signs/*.webp`, `voice_cache/*` |
 | 플랫폼 | Android 네이티브 앱, Kotlin, Jetpack Compose. 아이폰·브라우저는 v1.10.2부터 프로토타입을 묶은 **웹앱**(같은 학습 기능, 카메라·AI는 표본 체험)으로만 제공하며 네이티브 iOS 앱은 범위 밖 |
@@ -325,6 +325,8 @@
 | FR-140 | 홈 상단 카메라 버튼과 시작 버튼 아래 "📷 Read a real sign"으로 SCR-60을 연다. 뒷면 카메라 미리보기 위에 안내 문구와 점선 안내 틀, 셔터(72dp), 갤러리 버튼, 개인정보 문구(v1.10부터 "Photos are read on your phone and never saved." / "Nothing is sent unless you tap Ask AI." 두 줄, v1.11 FR-193). 사진은 기기 내 한국어 OCR(ML Kit, 모델 내장)로 읽고, 한글만 남겨 181장과 비교한다: 그대로 들어 있으면 우선(긴 간판 먼저), ○○집 간판은 음식 이름만으로도, 그 밖에는 자모 단위로 8자모당 1개까지 틀려도 허용(OCR 오인식), 세로 간판은 줄을 이어서도 비교. | 필수 |
 | FR-141 | 결과: 읽은 문자, "This sign is in Kabi Lens"(앱에서 배울 수 있는 간판) 목록(최대 3, 사진·한글·뜻), 누르면 상세(SCR-31)로, 뒤로 가면 결과로 돌아온다. | 필수 |
 | FR-142 | 앱 간판에 없으면 읽은 한글을 음절 블록으로 보여 주고(탭하면 자모 분해) 발음을 들려준다(기기 TTS). 한글이 없으면 "가까이, 정면에서, 밝은 곳에서" 다시 찍도록 안내. 실패 시 다시 찍기. | 필수 |
+| FR-202 | **(v1.16) 인식 오답률 1% 미만**: 카메라가 "앱에 있는 간판"이라고 **확답**하는 것은 간판 글자가 사진 속에 **한 단어로 그대로** 있을 때뿐이다. (1) 띄어 쓴 두 단어를 이어 붙여 만든 글자(사도세자의 원침 → 의원)는 인정하지 않는다 (2) 두 글자 간판은 짧은 단어(5음절 이하)의 끝에 있을 때만(동쪽출구·이마트 ○, 스마트폰·조선민주주의 ×) (3) 다섯 단어 이상 또는 20음절 이상의 줄(안내판 본문·전단)은 간판으로 보지 않는다 (4) 자모 한두 개가 다른 비슷한 글자, 음식 이름만 보이는 "○○집"은 **추측**으로만 "이 중 하나인가요? 약국?"처럼 묻고 AI 확인을 권한다. 측정: 앱 사진 105장 × 7가지 촬영 조건(원본·기울임·흐림·어두움·반사·근접·원거리) 735장 + 실제 거리 사진 1,634장의 OCR 결과에서 확답 734건 중 오답 1건(0.14%, 같은 사진에서 v1.15 규칙은 약 5.6%). 회귀 테스트 `ScanAccuracyTest`가 1% 미만을 지킨다 | 필수 |
+| FR-203 | **(v1.16) AI 2차 확인**: 폰이 확답하지 못한 사진(추측·앱에 없음·글자 없음)에서 "Ask AI"를 누르면, AI가 읽은 주 글자와 사진 속 **모든 한글 줄**을 같은 규칙(FR-202)으로 앱 간판과 맞춰 본다. 맞으면 "AI가 확인했어요: Kabi Lens에 있는 간판이에요"와 그 간판 카드(누르면 상세)를 보여 준다. 횟수·캐시 규칙(FR-181)은 그대로. 표본 측정: 폰이 확답 못 한 앱 사진 54장 중 34장(63%)을 AI가 맞는 간판으로 찾고 틀린 간판은 0건 | 선택 |
 | FR-143 | 카메라 권한이 없으면 안내와 "카메라 허용" 버튼, 셔터 비활성, 갤러리(시스템 사진 선택기, 저장소 권한 불필요)는 그대로 사용. 사진은 메모리에서만 다루고 파일로 저장하지 않는다. | 필수 |
 
 #### 8.13 외국인 방문 TOP 10 지역 코스 (v1.3 신규)
@@ -532,6 +534,7 @@ consonants[19], vowels[21]: `{jamo, say, reading:{en, ja, zh}}`, finals[7]: `{ja
 | NFR-10 SEC-01~06 | 전체 | SecurityAuditTest, AppSmokeTest, AssetVoiceCatalogTest(SEC-02), GeminiSignExplainerTest(SEC-05) |
 | FR-130~131 | SCR-10 | HomeTest(FR-131), AssetContentRepositoryTest, LearningUseCasesTest |
 | FR-140~143 | SCR-60 | ScanTest, SignMatcherTest |
+| FR-202~203 | SCR-60 | ScanAccuracyTest, SignMatcherTest, ScanTest, AiTest, GeminiSignExplainerTest |
 | FR-150 | 전체 | LangThemeTest, SettingsTest |
 | FR-160~161 | SCR-10 | HomeTest, AssetContentRepositoryTest(FR-160·161) |
 | FR-170~172 | SCR-02/10/50 | AgeTest, QueueBuilderAgeTest, AgeRecommendationTest, AgeFeatureTest |
@@ -580,3 +583,4 @@ consonants[19], vowels[21]: `{jamo, say, reading:{en, ja, zh}}`, finals[7]: `{ja
 | **v1.14** | 2026-10-31 | **실제 가게 간판 사진·브랜드 주제**(FR-198·199): 합성 사진 59장을 실제 간판 사진으로 교체(합성 140 → 81장), 브랜드 주제 6장 추가(187장), 새 간판 Gemini 음성 |
 | **v1.14.1** | 2026-11-01 | **디자인 전문가 2차 검토**(FR-200), **한국어 (개발자 버전)**(LR-14): 튜토리얼 2쪽 같은 말 반복 제거, 고른 주제는 아이콘을 칠하지 않고 파란 테두리·글자만, 홈 조사 출처를 화면 맨 아래로, 홈·설정 묶음 제목을 크게·그 안 항목을 작게, 단상 긴 이름 한 줄 축소. **합성 패널 사진 81장 삭제**(105장 모두 실제 간판) |
 | **v1.15** | 2026-11-01 | **계절 장식**(FR-201): 까비 계절 옷 4종, 홈 "이번 계절 간판" 줄(계절마다 실제 간판 6장, `content/seasons.json`), 계절 모양 축하 효과, 캘린더 오늘 동그라미 계절 색, 설정 "계절 장식" 켜기/끄기(기본 켜짐). `Season`·`GetSeasonalPicks`·`Settings.seasonal` 추가. 앱 1.15.0(versionCode 21) |
+| **v1.16** | 2026-11-02 | **간판 인식 정확도**(FR-202·203): 확답은 글자가 한 단어로 그대로 있을 때만, 비슷한 글자·음식 이름만 보이는 ○○집은 "이 중 하나인가요?"로 묻기, AI 답의 모든 한글 줄로 앱 간판 2차 확인, Gemini 응답의 thought 부분 건너뛰기. 측정 세트(2,369장 OCR 결과)로 확답 오답 0.14%. 앱 1.16.0(versionCode 22) |

@@ -56,12 +56,12 @@ class JsonAiUsageRepository(private val store: JsonFileStore) : com.signswipe.co
         com.signswipe.core.domain.scan.AiUsage(
             day = d.day?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() },
             used = d.used.coerceIn(0, com.signswipe.core.domain.scan.AiQuota.LIMIT),
-            cache = d.cache.mapValues { (_, r) -> com.signswipe.core.domain.scan.AiReading(r.hangul, r.romanization, r.meaning, r.explanation) },
+            cache = d.cache.mapValues { (_, r) -> com.signswipe.core.domain.scan.AiReading(r.hangul, r.romanization, r.meaning, r.explanation, r.lines.take(12)) },
         )
     }
 
     override suspend fun save(usage: com.signswipe.core.domain.scan.AiUsage) = store.write(
         "ai", AiUsageDto.serializer(),
-        AiUsageDto(usage.day?.toString(), usage.used, usage.cache.mapValues { (_, r) -> AiReadingDto(r.hangul, r.romanization, r.meaning, r.explanation) }),
+        AiUsageDto(usage.day?.toString(), usage.used, usage.cache.mapValues { (_, r) -> AiReadingDto(r.hangul, r.romanization, r.meaning, r.explanation, r.lines) }),
     )
 }

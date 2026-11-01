@@ -299,4 +299,6 @@
     <string name="home_season">いまの季節の看板</string>
     <string name="home_seasonGo">まとめて覚える</string>
     <string name="settings_seasonal">季節の飾り</string>
+    <string name="scan_maybe">はっきり読めませんでした。このどれかですか?</string>
+    <string name="ai_matched">AIが確認しました。Kabi Lensにある看板です</string>
 </resources>

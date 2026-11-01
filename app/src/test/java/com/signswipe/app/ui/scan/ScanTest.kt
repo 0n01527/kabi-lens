@@ -201,4 +201,60 @@ class ScanTest {
         compose.onNodeWithText("4 of 5 left today").assertExists()
         compose.onNodeWithTag("ai:listen").assertExists()
     }
+
+    @Test fun `FR-202 a close guess is asked, not told, and the AI check is offered`() = runTest {
+        var opened: SignId? = null
+        val guess = t.container.matchScan(listOf("약곡")) // one jamo off 약국
+        assertEquals(emptyList(), guess.found)
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme {
+                    ScanScreen(ScanUi.Done(guess), true, {}, {}, {}, {}, {}, { opened = it }, {}, AiUi.Ready(com.signswipe.core.application.AiStatus(true, 5))) { m -> Box(m.background(Palette.ink)) }
+                }
+            }
+        }
+        compose.onNodeWithText("Not sure. Is it one of these?").assertExists()
+        compose.onNodeWithText("This sign is in Kabi Lens").assertDoesNotExist()
+        compose.onNodeWithText("약국?").assertExists()
+        compose.onNodeWithTag("ai:ask").performScrollTo().assertExists()
+        compose.onNodeWithTag("scan:maybe:${id("약국").value}").performClick()
+        assertEquals(id("약국"), opened)
+        // the view model offers the AI for a guess too
+        t.aiKeys.key = "test-key-0123456789abcdefghij"
+        val vm = scanVm()
+        t.ocrLines = listOf("약곡")
+        vm.read(photo, 0)
+        assertIs<AiUi.Ready>(vm.ai.first { it is AiUi.Ready })
+    }
+
+    @Test fun `FR-203 when the AI reads a bundled sign, its card opens from the answer`() {
+        var opened: SignId? = null
+        val sign = signs.first { it.hangul == "약국" }
+        val answer = com.signswipe.core.application.AiAnswer.Read(
+            com.signswipe.core.domain.scan.AiReading("온누리약국", "onnuri yakguk", "Onnuri Pharmacy", "A pharmacy.", listOf("온누리약국")), 4, false,
+            listOf(com.signswipe.core.domain.scan.ScanMatch(sign, 0.95, true)),
+        )
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme {
+                    ScanScreen(ScanUi.Done(t.container.matchScan(listOf("온느리 약굴"))), true, {}, {}, {}, {}, {}, { opened = it }, {}, AiUi.Answered(answer)) { m -> Box(m.background(Palette.ink)) }
+                }
+            }
+        }
+        compose.onNodeWithTag("ai:matched").performScrollTo().assertExists()
+        compose.onNodeWithTag("scan:match:${sign.id.value}").performScrollTo().performClick()
+        assertEquals(sign.id, opened)
+    }
+
+    @Test fun `FR-203 the app wires the AI answer to the bundled signs`() = runTest {
+        t.aiKeys.key = "test-key-0123456789abcdefghij"
+        t.aiResult = com.signswipe.core.domain.scan.ExplainResult.Read(com.signswipe.core.domain.scan.AiReading("김밥천국", "gimbap cheonguk", "Kimbap Heaven", "A snack bar.", listOf("김밥천국", "분식")))
+        val vm = scanVm()
+        t.ocrLines = listOf("지상가치", "326-1286") // what the phone made of a blurry 김밥천국 photo
+        vm.read(photo, 0)
+        vm.ai.first { it is AiUi.Ready }
+        vm.askAi()
+        val read = assertIs<com.signswipe.core.application.AiAnswer.Read>(assertIs<AiUi.Answered>(vm.ai.first { it is AiUi.Answered }).answer)
+        assertEquals(listOf("김밥천국"), read.matches.map { it.sign.hangul })
+    }
 }

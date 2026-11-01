@@ -298,4 +298,6 @@
     <string name="home_season">應季招牌</string>
     <string name="home_seasonGo">一起學</string>
     <string name="settings_seasonal">季節裝飾</string>
+    <string name="scan_maybe">不太確定。是下面這些嗎?</string>
+    <string name="ai_matched">AI 已確認:這塊招牌在 Kabi Lens 裡</string>
 </resources>

@@ -118,6 +118,7 @@ class ProgressTest {
 
     @Test fun `FR-190 Japanese and Chinese headers are words, not letters`() {
         assertEquals("2026年10月", monthTitle(YearMonth.of(2026, 10), Lang.JA))
+        assertEquals("2026년 10월", monthTitle(YearMonth.of(2026, 10), Lang.KO)) // v1.16.2: found on a real phone set to Korean
         assertEquals(listOf("月", "火", "水", "木", "金", "土", "日"), weekdayHeaders(Lang.JA))
         assertEquals("周一", weekdayHeaders(Lang.ZH).first())
         assertEquals("Mon", weekdayHeaders(Lang.EN).first())

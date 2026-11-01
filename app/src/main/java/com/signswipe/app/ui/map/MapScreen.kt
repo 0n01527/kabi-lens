@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -117,7 +118,8 @@ fun MapScreen(courses: List<Course>, signs: Map<SignId, Sign>, onBack: () -> Uni
         }
     }
     val selected = all.firstOrNull { it.course.id == selectedId }?.course
-    Column(Modifier.fillMaxSize().navigationBarsPadding().testTag("screen:map")) {
+    // v1.16.2: the title sat under the status bar on a real phone (edge-to-edge), like the other full screens now
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:map")) {
         BackBar(stringResource(R.string.map_title), stringResource(R.string.common_back), onBack)
         Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(Filter.ALL to R.string.map_all, Filter.REGIONS to R.string.map_regions, Filter.SPOTS to R.string.map_spots).forEach { (f, label) ->

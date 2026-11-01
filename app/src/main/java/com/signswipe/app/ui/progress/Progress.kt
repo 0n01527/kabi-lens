@@ -203,9 +203,12 @@ private fun Lang.locale(): Locale = when (this) {
     else -> Locale.ENGLISH
 }
 
-/** Month title in the reader's language: "October 2026", "2026年10月". */
-fun monthTitle(m: YearMonth, lang: Lang): String =
-    if (lang == Lang.EN) m.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)) else "${m.year}年${m.monthValue}月"
+/** Month title in the reader's language: "October 2026", "2026年10月", (v1.16.2, developer Korean) "2026년 10월". */
+fun monthTitle(m: YearMonth, lang: Lang): String = when (lang) {
+    Lang.EN -> m.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH))
+    Lang.KO -> "${m.year}년 ${m.monthValue}월"
+    else -> "${m.year}年${m.monthValue}月"
+}
 
 /** Weekday headers, Monday first, as short words ("Mon", "月", "周一") — single letters read as a puzzle. */
 fun weekdayHeaders(lang: Lang): List<String> =

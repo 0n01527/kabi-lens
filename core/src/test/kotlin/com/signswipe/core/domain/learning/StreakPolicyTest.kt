@@ -57,6 +57,25 @@ class StreakPolicyTest {
         assertEquals(1, stats.sessions)
     }
 
+    /**
+     * QA Q-19: a card missed once and read on its second showing counted as "Can read", so the result said
+     * "Not yet 0" while the same screen listed that card under "Review these".
+     */
+    @Test fun `Q-19 a card missed once counts as not yet even if read the second time`() {
+        val a = SignId("a")
+        val b = SignId("b")
+        val session = Session(
+            queue = listOf(QueueItem(a, CardKind.NEW), QueueItem(b, CardKind.NEW), QueueItem(b, CardKind.AGAIN)),
+            index = 3,
+            results = mapOf(a to Answer.KNOWN, b to Answer.KNOWN), // last answer per card
+            missed = listOf(b),
+        )
+        val (r, _) = StreakPolicy.finish(session, Stats(), today)
+        assertEquals(1, r.read)
+        assertEquals(1, r.notYet)
+        assertEquals(r.missed.size, r.notYet, "the tile matches the review list")
+    }
+
     @Test fun `TC-T07 TC-T08 seventy percent is good, sixty-seven is not`() {
         val good = SessionResult(7, 3, 0, 0, emptyList(), false, 0)
         assertEquals(70, good.accuracy)

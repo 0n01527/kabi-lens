@@ -290,6 +290,9 @@
     <string name="dlg_reset_title">Reset all progress?</string>
     <string name="dlg_reset_body">This deletes your streak, stats and review schedule. Saved signs stay. This can’t be undone.</string>
     <string name="dlg_reset_reset">Reset</string>
+    <string name="dlg_notif_title">Notifications are off</string>
+    <string name="dlg_notif_body">Kabi Lens can’t remind you until notifications are allowed. Turn them on in your phone’s settings.</string>
+    <string name="dlg_notif_open">Open settings</string>
     <string name="dlg_tts_title">Audio not available</string>
     <string name="dlg_tts_body">Your phone has no Korean voice yet. Install a Korean text-to-speech voice in system settings to hear pronunciations.</string>
     <string name="dlg_tts_open">Open settings</string>

@@ -286,6 +286,9 @@
     <string name="dlg_reset_title">学習記録をすべてリセットしますか?</string>
     <string name="dlg_reset_body">連続日数・統計・復習スケジュールが消えます。保存した看板は残ります。元には戻せません。</string>
     <string name="dlg_reset_reset">リセット</string>
+    <string name="dlg_notif_title">通知がオフになっています</string>
+    <string name="dlg_notif_body">通知を許可しないとお知らせできません。スマホの設定でオンにしてください。</string>
+    <string name="dlg_notif_open">設定を開く</string>
     <string name="dlg_tts_title">音声を再生できません</string>
     <string name="dlg_tts_body">この端末には韓国語の読み上げ音声が入っていません。端末の設定から韓国語の音声データを追加すると、発音を聞けるようになります。</string>
     <string name="dlg_tts_open">設定を開く</string>

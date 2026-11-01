@@ -86,6 +86,20 @@ internal object ContentMapper {
         }
     }
 
+    /** v1.15 FR-201: {"spring": ["s124", …], …}; keys starting with "_" are comments. Unknown seasons or signs are rejected. */
+    fun parseSeasons(text: String, signs: List<Sign>): Map<com.signswipe.core.domain.model.Season, List<SignId>> {
+        val known = signs.map { it.id }.toSet()
+        val obj = runCatching { json.parseToJsonElement(text) as kotlinx.serialization.json.JsonObject }
+            .getOrElse { throw ContentFormatException("seasons.json is not valid", it) }
+        return obj.filterKeys { !it.startsWith("_") }.map { (k, v) ->
+            val season = com.signswipe.core.domain.model.Season.fromKey(k) ?: throw ContentFormatException("seasons.json: unknown season '$k'")
+            val ids = (v as kotlinx.serialization.json.JsonArray).map { SignId((it as kotlinx.serialization.json.JsonPrimitive).content) }
+            val bad = ids.filterNot { it in known }
+            if (bad.isNotEmpty()) throw ContentFormatException("seasons.json '$k': unknown signs ${bad.map { it.value }}")
+            season to ids
+        }.toMap()
+    }
+
     private fun SignDto.toDomain(): Sign {
         require(targetBox.size == 4) { "target_box needs 4 numbers" }
         return Sign(

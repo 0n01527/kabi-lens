@@ -18,6 +18,8 @@ internal data class SettingsDto(
     val reminderTime: String = "20:00",
     /** v1.9: an age range key ("20s"), never a birth date. */
     val ageGroup: String = "none",
+    /** v1.15: seasonal touches on/off (older files without it read as on). */
+    val seasonal: Boolean = true,
 )
 
 @Serializable

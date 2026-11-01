@@ -116,6 +116,10 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val explainWithAi by lazy { com.signswipe.core.application.ExplainWithAi(explainer, aiKeys, aiUsage, clock, lock) }
     val aiStatus by lazy { com.signswipe.core.application.GetAiStatus(aiKeys, aiUsage, clock) }
     val updateAiKey by lazy { com.signswipe.core.application.UpdateAiKey(aiKeys) }
+    /** v1.15 FR-201: seasonal touches. [seasonDecor] is what the UI decorates with (null = off), refreshed after settings change. */
+    val seasonalPicks by lazy { com.signswipe.core.application.GetSeasonalPicks(content, settings, clock) }
+    val seasonDecor = kotlinx.coroutines.flow.MutableStateFlow<com.signswipe.core.domain.model.Season?>(null)
+    suspend fun refreshSeason() { seasonDecor.value = seasonalPicks.decor() }
     val ageRecommendation by lazy { com.signswipe.core.application.GetAgeRecommendation(content, settings) }
     val signDetail by lazy { GetSignDetail(content, progressRepo, clock) }
     val toggleSaved by lazy { ToggleSaved(progressRepo, clock, lock) }

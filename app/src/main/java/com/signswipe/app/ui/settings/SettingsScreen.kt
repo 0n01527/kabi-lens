@@ -88,6 +88,8 @@ fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel())
     val toast = LocalToast.current
     val context = LocalContext.current
     LaunchedEffect(Unit) { vm.load() }
+    // v1.15 FR-201: Kabi's outfit and the other seasonal touches follow the toggle right away
+    LaunchedEffect(state?.settings?.seasonal) { c.refreshSeason() }
     LaunchedEffect(vm) { vm.effect.collect { if (it is SettingsEffect.Toast) toast.show(it.text.asString(context.resources)) } }
     // FR-89: Android 13+ asks for notification permission; if refused the toggle stays off.
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -147,6 +149,9 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(stringResource(R.string.settings_reading), icon = SettingIcons.reading, toggle = st.showReading, onClick = { onChange(SettingsChange.ShowReading(!st.showReading)) })
                 Divider()
+                // v1.15 FR-201: seasonal touches (Kabi's outfit, confetti, calendar, home row) — on by default, separate from the language theme
+                SettingRow(stringResource(R.string.settings_seasonal), icon = SettingIcons.seasonal, modifier = Modifier.testTag("settings:seasonal"), toggle = st.seasonal, onClick = { onChange(SettingsChange.Seasonal(!st.seasonal)) })
+                Divider()
                 SettingRow(stringResource(R.string.settings_topics), icon = SettingIcons.topics, onClick = nav.topics) {
                     chevron(if (st.topics.isEmpty()) stringResource(R.string.settings_topicsAll) else stringResource(R.string.settings_topicsN, st.topics.size))
                 }
@@ -179,6 +184,7 @@ fun SettingsScreen(
                 SettingRow(stringResource(R.string.settings_tutorial), icon = SettingIcons.tutorial, onClick = nav.tutorial) { chevron(null) }
             }
             Header("ℹ️", stringResource(R.string.settings_about))
+            AboutKabi() // v1.13: who the app is — Kabi, the full name and the tagline
             Group {
                 SettingRow(stringResource(R.string.settings_credits), icon = SettingIcons.credits, onClick = nav.credits) { chevron(null) }
                 Divider()
@@ -197,7 +203,7 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     com.signswipe.app.ui.components.RowIconBadge(SettingIcons.version)
-                    Text(stringResource(R.string.settings_version), style = MaterialTheme.typography.bodyLarge, color = Palette.ink, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.settings_version), style = MaterialTheme.typography.bodyMedium, color = Palette.ink, modifier = Modifier.weight(1f))
                     Text(version, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub)
                 }
             }
@@ -255,6 +261,7 @@ private fun langLabel(l: Lang) = when (l) {
     Lang.JA -> stringResource(R.string.lang_ja)
     Lang.ZH -> stringResource(R.string.lang_zh)
     Lang.ZH_TW -> stringResource(R.string.lang_zhTW)
+    Lang.KO -> stringResource(R.string.lang_ko)
     else -> stringResource(R.string.lang_en)
 }
 
@@ -281,8 +288,9 @@ fun SettingsHeader(emoji: String, text: String) = Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
 ) {
-    Text(emoji, fontSize = 18.sp)
-    Text(text, style = MaterialTheme.typography.titleMedium, color = Palette.ink)
+    // v1.14.1 (expert): the chapter title (Learning, Sound …) is clearly the biggest; the rows inside are smaller
+    Text(emoji, fontSize = 22.sp)
+    Text(text, style = MaterialTheme.typography.headlineSmall, color = Palette.ink)
 }
 
 @Composable
@@ -298,6 +306,7 @@ object SettingIcons {
     val target = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.CropFree, c(0xFF0E7490))
     val reading = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Translate, c(0xFF0B7A55))
     val topics = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.Category, c(0xFF15803D))
+    val seasonal = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.LocalFlorist, c(0xFFE8487A))
     val soundFx = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.MusicNote, c(0xFFDC2626))
     val auto = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.PlayCircle, c(0xFF7C3AED))
     val voice = com.signswipe.app.ui.components.RowIcon(Icons.Rounded.RecordVoiceOver, c(0xFFB45309))
@@ -324,3 +333,20 @@ private fun Group(content: @Composable () -> Unit) {
 
 @Composable
 private fun Divider() = Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(Palette.line))
+
+/** v1.13: the About block opens with Kabi (default face), "Kabi Lens" and the tagline. */
+@Composable
+private fun AboutKabi() {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = Dimens.gutter, vertical = 8.dp).semantics(mergeDescendants = true) {}.testTag("settings:kabi"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.DEFAULT, size = 64.dp)
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.app_fullName), style = MaterialTheme.typography.titleMedium, color = Palette.ink)
+            Text(stringResource(R.string.kabi_name), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+            Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+        }
+    }
+}

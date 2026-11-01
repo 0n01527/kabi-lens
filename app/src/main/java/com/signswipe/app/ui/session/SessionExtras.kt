@@ -62,22 +62,29 @@ fun BoxScope.PraiseFlash(shot: PraiseShot?) {
     val still = rememberReducedMotion()
     val scale = if (still) 1f else if (p < 0.2f) 0.8f + 0.25f * (p / 0.2f) else 1.05f - 0.05f * ((p - 0.2f) / 0.8f)
     val dy = if (still) 0f else if (p < 0.2f) 20f * (1 - p / 0.2f) else if (p < 0.7f) 0f else -30f * ((p - 0.7f) / 0.3f)
-    Text(
-        shot.text,
-        style = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp),
-        color = Palette.ink,
-        maxLines = 1,
-        modifier = Modifier
+    // v1.13: Kabi cheers with its happy face next to the praise pill
+    androidx.compose.foundation.layout.Row(
+        Modifier
             .align(Alignment.TopCenter)
-            .padding(top = 280.dp)
-            .graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale; translationY = dy * density }
-            .testTag("praise")
-            .semantics { liveRegion = LiveRegionMode.Polite }
-            .popShadow(Dimens.popMd, 16.dp)
-            .background(Palette.known, RoundedCornerShape(16.dp))
-            .border(1.dp, Palette.outline, RoundedCornerShape(16.dp))
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-    )
+            .padding(top = 268.dp)
+            .graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale; translationY = dy * density },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 52.dp)
+        Text(
+            shot.text,
+            style = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp),
+            color = Palette.ink,
+            maxLines = 1,
+            modifier = Modifier
+                .testTag("praise")
+                .semantics { liveRegion = LiveRegionMode.Polite }
+                .popShadow(Dimens.popMd, 16.dp)
+                .background(Palette.known, RoundedCornerShape(16.dp))
+                .border(1.dp, Palette.outline, RoundedCornerShape(16.dp))
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+        )
+    }
 }
 
 const val FLASH_MS = 700

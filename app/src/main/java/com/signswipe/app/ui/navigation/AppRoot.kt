@@ -15,6 +15,8 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -31,6 +33,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.signswipe.app.R
 import com.signswipe.app.di.AppContainer
+import com.signswipe.app.ui.common.LocalSeason
 import com.signswipe.app.ui.components.BottomTabs
 import com.signswipe.app.ui.components.TabItem
 import com.signswipe.app.ui.components.ToastHost
@@ -61,8 +64,11 @@ fun AppRoot(container: AppContainer, nav: NavHostController = rememberNavControl
     val toast = remember { ToastState() }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route?.substringBefore('?')?.substringBefore('/')
+    // v1.15 FR-201: the seasonal touches follow the date and the setting; re-checked on every screen change.
+    val season by container.seasonDecor.collectAsState()
+    LaunchedEffect(container, route) { container.refreshSeason() }
     SignSwipeTheme {
-        CompositionLocalProvider(LocalAppContainer provides container, LocalToast provides toast) {
+        CompositionLocalProvider(LocalAppContainer provides container, LocalToast provides toast, LocalSeason provides season) {
             Box(Modifier.fillMaxSize().dottedBackground()) {
                 AppNavHost(nav)
                 // FR-123: above the tab bar on tab screens, above the buttons in a session.

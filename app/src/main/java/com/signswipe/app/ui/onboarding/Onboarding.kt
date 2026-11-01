@@ -91,6 +91,8 @@ fun OnboardingScreen(signs: List<Sign>, onFinish: () -> Unit) {
             },
     ) {
         Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.CenterEnd) {
+            // v1.13: Kabi (default face) guides the tutorial
+            com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.DEFAULT, Modifier.align(Alignment.CenterStart).padding(start = 12.dp), size = 52.dp)
             if (page < ONBOARDING_PAGES - 1) TextAction(stringResource(R.string.ob_skip), onFinish, Modifier.width(120.dp), color = Palette.brandDark)
         }
         Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {

@@ -275,6 +275,8 @@ private fun Viewfinder(cameraAllowed: Boolean, reading: Boolean, onAllow: () -> 
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
             ) {
+                // v1.13: Kabi's reading face while the photo is read
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.READING, size = 120.dp)
                 CircularProgressIndicator(color = Palette.brand)
                 Text(stringResource(R.string.scan_reading), style = MaterialTheme.typography.titleMedium, color = Color.White)
             }
@@ -326,11 +328,13 @@ private fun ResultPanel(
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).testTag("scan:lines"),
             )
             if (outcome.matches.isNotEmpty()) {
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 72.dp) // v1.13: found it
                 Text(stringResource(R.string.scan_found), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.knownText)
                 Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     outcome.matches.forEach { MatchRow(it) { onOpenSign(it.sign.id) } }
                 }
             } else {
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 72.dp) // v1.13: not one of our signs
                 Text(stringResource(R.string.scan_notInApp), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.brandDark)
                 SyllableBreakdown(outcome.hangul, Modifier.padding(top = 12.dp).testTag("scan:syllables")) {
                     PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(outcome.hangul) }, modifier = Modifier.testTag("scan:listen"))
@@ -373,7 +377,7 @@ private fun MatchRow(m: ScanMatch, onClick: () -> Unit) {
 @Composable
 private fun Message(text: String, onAgain: () -> Unit, modifier: Modifier) {
     Column(modifier.fillMaxWidth().padding(24.dp).testTag("scan:message"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
-        Icon(Icons.Rounded.NoPhotography, null, tint = Palette.textSub, modifier = Modifier.size(48.dp))
+        com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 110.dp) // v1.13: could not read the photo
         Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again"))
     }
@@ -395,6 +399,7 @@ fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modif
         when (ai) {
             is AiUi.Ready -> AiAskOrWhy(ai.status, onAsk)
             AiUi.Asking -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("ai:asking")) {
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.READING, size = 44.dp) // v1.13
                 androidx.compose.material3.CircularProgressIndicator(color = Palette.brand, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 Text(stringResource(R.string.ai_asking), style = MaterialTheme.typography.bodyMedium, color = Palette.textBody)
             }
@@ -421,6 +426,7 @@ private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk:
     when (answer) {
         is com.signswipe.core.application.AiAnswer.Read -> {
             val r = answer.reading
+            com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 56.dp) // v1.13: AI read it
             Column(Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(16.dp)).padding(14.dp).testTag("ai:reading"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(r.hangul, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
@@ -435,10 +441,14 @@ private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk:
                 style = MaterialTheme.typography.bodySmall, color = Palette.textSub, modifier = Modifier.testTag("ai:left"),
             )
         }
-        is com.signswipe.core.application.AiAnswer.NoKorean -> AiNote(stringResource(R.string.ai_noKorean) + " " + stringResource(R.string.ai_left, answer.remaining), "ai:noKorean")
+        is com.signswipe.core.application.AiAnswer.NoKorean -> Column {
+            com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 56.dp)
+            AiNote(stringResource(R.string.ai_noKorean) + " " + stringResource(R.string.ai_left, answer.remaining), "ai:noKorean")
+        }
         com.signswipe.core.application.AiAnswer.NoKey -> AiNote(stringResource(R.string.ai_noKey), "ai:noKey")
         com.signswipe.core.application.AiAnswer.LimitReached -> AiNote(stringResource(R.string.ai_limit), "ai:limit")
         is com.signswipe.core.application.AiAnswer.Failed -> {
+            com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 56.dp) // v1.13: something went wrong
             AiNote(
                 stringResource(
                     when (answer.reason) {

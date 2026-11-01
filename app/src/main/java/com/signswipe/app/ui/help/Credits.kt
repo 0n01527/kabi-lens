@@ -84,6 +84,13 @@ fun CreditsScreen(signs: List<Sign>, voices: VoiceCatalog, onBack: () -> Unit) {
                     Text("· " + stringResource(R.string.credits_device), style = body, color = Palette.textSub)
                 }
             }
+            // v1.13: Kabi and the app icon are credited too
+            item {
+                Row(Modifier.fillMaxWidth().padding(top = 16.dp).testTag("credits:kabi").semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 48.dp)
+                    Text(stringResource(R.string.credits_kabi), style = body, color = Palette.textSub, modifier = Modifier.weight(1f))
+                }
+            }
             item { Text(stringResource(R.string.credits_fonts), style = body.copy(fontStyle = FontStyle.Normal), color = Palette.textSub, modifier = Modifier.padding(top = 16.dp)) }
         }
     }

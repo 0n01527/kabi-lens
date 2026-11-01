@@ -3,6 +3,7 @@ package com.signswipe.core.domain.scan
 import com.signswipe.core.fakes.TestSigns
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class SignMatcherTest {
@@ -43,7 +44,8 @@ class SignMatcherTest {
     @Test fun `FR-140 a look-alike food word is not mistaken, a shop sign is found by its food word`() {
         // 칼국수 differs from 막국수 by two jamo: not the same sign
         assertEquals(listOf("kalshop"), ids(SignMatcher.match(listOf("할매 손칼국수"), signs)))
-        assertTrue(SignMatcher.match(listOf("할매 손칼국수"), signs).first().exact)
+        // v1.16 FR-202: the food word alone is only a guess for the shop sign (돼지국밥 is not 국밥집)
+        assertFalse(SignMatcher.match(listOf("할매 손칼국수"), signs).first().exact)
     }
 
     @Test fun `FR-140 lines read separately (vertical signs) are also tried joined`() {
@@ -55,6 +57,48 @@ class SignMatcherTest {
         assertEquals(3, r.size)
         assertTrue(r.all { it.score in 0.0..1.0 })
         assertEquals(r.sortedByDescending { it.score }, r)
+    }
+
+    @Test fun `FR-202 only verbatim hits are found, a close guess is only a maybe`() {
+        val guess = ScanOutcome(listOf("약곡"), SignMatcher.match(listOf("약곡"), signs))
+        assertEquals(emptyList(), guess.found)
+        assertEquals(listOf("pharm"), ids(guess.maybe))
+        val sure = ScanOutcome(listOf("온누리약국", "3번 춘구"), SignMatcher.match(listOf("온누리약국", "3번 춘구"), signs))
+        assertEquals(listOf("pharm"), ids(sure.found))
+        assertEquals(emptyList(), sure.maybe) // a found sign hides the guesses
+    }
+
+    @Test fun `FR-202 a two-syllable sign is guessed only from two-syllable windows, and never told`() {
+        val s = listOf(TestSigns.sign("dent", hangul = "치과"))
+        // real OCR noise from a blurry 김밥천국 photo: 가치 / 치인 are not 치과
+        assertEquals(emptyList(), SignMatcher.match(listOf("지상가치"), s)) // 상가 / 가치 / 지상 are not 치과
+        val noisy = listOf("지상가치", "가치인", "326-1286")
+        assertEquals(emptyList(), ScanOutcome(noisy, SignMatcher.match(noisy, s)).found) // lines joined can still look close: a guess at most
+        assertEquals(listOf("dent"), ids(SignMatcher.match(listOf("치가"), s))) // one misread jamo in the same two syllables is still a guess
+    }
+
+    @Test fun `FR-202 a sign must stand as a word, not be stitched from neighbours or hidden in another word`() {
+        val s = listOf(
+            TestSigns.sign("clinic", hangul = "의원"), TestSigns.sign("books", hangul = "서점"), TestSigns.sign("mart", hangul = "마트"),
+            TestSigns.sign("care", hangul = "주의"), TestSigns.sign("exit", hangul = "출구"), TestSigns.sign("market", hangul = "남대문시장"),
+            TestSigns.sign("transfer", hangul = "갈아타는 곳"), TestSigns.sign("stairs", hangul = "계단"),
+        )
+        fun found(vararg lines: String) = ScanOutcome(lines.toList(), SignMatcher.match(lines.toList(), s)).found.map { it.sign.id.value }
+        // real OCR lines from street photos that used to give wrong answers
+        assertEquals(emptyList(), found("사도세자의 원침"))          // 의 + 원 across two words
+        assertEquals(emptyList(), found("소개서면서 점점"))          // 서 + 점 across two words
+        assertEquals(emptyList(), found("대한민국 대표 스마트폰"))     // 마트 inside 스마트폰
+        assertEquals(emptyList(), found("조선민주주의"), "주의 at the end of a long word")
+        assertEquals(emptyList(), found("병공 직원 주주의"))
+        assertEquals(emptyList(), found("내부는 전두에 편리한 구조를 갖추었으며 계단을 통해 오르내렸다")) // prose on an information board
+        // and the right ones still are
+        assertEquals(listOf("exit"), found("East Exit 동쪽출구"))
+        assertEquals(listOf("mart"), found("이마트"))
+        assertEquals(listOf("care"), found("미끄럼 주의"))
+        assertEquals(listOf("market"), found("남대문 시장"))
+        assertEquals(listOf("transfer"), found("2호선 갈아타는 곳"))
+        assertEquals(listOf("clinic"), found("연세의원"))
+        assertEquals(listOf("stairs"), found("돌계단"))
     }
 
     @Test fun `hangul text helper keeps only syllables`() {

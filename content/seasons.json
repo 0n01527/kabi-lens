@@ -1,0 +1,7 @@
+{
+  "_comment": "v1.15 FR-201: signs shown first in the home row 'This season's signs'. Real signs only; ids must exist in signs.json.",
+  "spring": ["s124", "s125", "s138", "s137", "s129", "s128"],
+  "summer": ["s144", "s159", "s139", "s198", "s188", "s163"],
+  "autumn": ["s189", "s183", "s140", "s194", "s193", "s059"],
+  "winter": ["s161", "s10", "s145", "s158", "s152", "s08"]
+}

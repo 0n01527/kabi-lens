@@ -28,7 +28,9 @@
     <string name="map_busan">放大看釜山</string>
     <string name="map_hint">點一下圖釘，看看在那裡會遇到哪些招牌。</string>
     <string name="map_start">學這些招牌</string>
-    <string name="app_name">Sign Swipe</string>
+    <string name="app_name">KL</string>
+    <string name="app_fullName">Kabi Lens</string>
+    <string name="kabi_name">喜鵲夥伴 Kabi</string>
     <string name="app_tagline">一塊招牌一塊招牌，讀懂韓國</string>
     <string name="tab_learn">學習</string>
     <string name="tab_saved">收藏</string>
@@ -43,7 +45,7 @@
     <string name="ob_1_title">讀懂韓國街頭</string>
     <string name="ob_1_body">全是韓國街頭的真實招牌。\n每天五分鐘。\n滑一滑就能學。</string>
     <string name="ob_2_title">看得懂？往右滑</string>
-    <string name="ob_2_body">讀得出高亮的招牌，就往右滑。\n還不會，就往左滑。\n我們來教你。</string>
+    <string name="ob_2_body">看框裡的招牌。\n還不會，就往左滑。\n我們馬上教你。</string>
     <string name="ob_3_title">點一下看答案、聽發音、收藏</string>
     <string name="ob_3_body">沒把握？點一下卡片。\n看答案，聽母語發音。\n沒讀出來的招牌，過幾天會再出現。</string>
     <string name="cat_title">你想先讀哪類招牌？</string>
@@ -90,6 +92,7 @@
     <string name="category_service">生活服務</string>
     <string name="category_public">公共設施</string>
     <string name="category_sights">景點</string>
+    <string name="category_brands">連鎖品牌</string>
     <string name="category_local">地區</string>
     <string name="home_hello_first">來讀你的第一塊韓國招牌吧！</string>
     <string name="home_hello_back">今天的招牌，準備好了嗎？</string>
@@ -125,8 +128,8 @@
     <string name="scan_gallery">從相簿選擇</string>
     <string name="scan_reading">正在識別招牌…</string>
     <string name="scan_read">識別到的文字</string>
-    <string name="scan_found">這塊招牌在 Sign Swipe 裡學得到</string>
-    <string name="scan_notInApp">Sign Swipe 裡還沒有這塊招牌——讀法如下</string>
+    <string name="scan_found">這塊招牌在 Kabi Lens 裡學得到</string>
+    <string name="scan_notInApp">Kabi Lens 裡還沒有這塊招牌——讀法如下</string>
     <string name="scan_nothing">沒有識別到韓文。請靠近一點、正對招牌、在光線充足的地方再拍一次。</string>
     <string name="scan_failed">這張照片識別失敗，換一張試試。</string>
     <string name="scan_again">再拍一次</string>
@@ -257,16 +260,18 @@
     <string name="lang_ja">日本語</string>
     <string name="lang_zh">簡體中文</string>
     <string name="lang_zhTW">繁體中文</string>
+    <string name="lang_ko">한국어 (개발자 버전)</string>
     <string name="setcats_title">主題</string>
     <string name="setcats_body">至少選一個。學習時只出現這些主題。</string>
     <string name="credits_title">致謝</string>
-    <string name="credits_photos">照片均為維基共享資源和 Flickr 上的真實街景（知識共享許可）。招牌看不清時，Sign Swipe 加上了韓文招牌面板。</string>
+    <string name="credits_photos">所有照片都是韓國街頭的真實招牌，來自維基共享資源和 Flickr（知識共享許可）。</string>
     <string name="credits_voices">語音（下載一次，離線播放）：</string>
     <string name="credits_typecast">Piljae · Typecast —— 僅限個人非商業學習使用。</string>
     <string name="credits_gemini">%1$s · Google Gemini TTS（%2$s）</string>
     <string name="credits_device">手機 —— 裝置自帶的韓語語音</string>
     <string name="credits_notDownloaded">（尚未下載）</string>
     <string name="credits_fonts">字型：Plus Jakarta Sans、Noto Sans KR、Noto Sans JP、Noto Sans SC（SIL OFL 1.1）。圖示：Material Symbols（Apache 2.0）。</string>
+    <string name="credits_kabi">吉祥物 Kabi（喜鵲）和 App 圖示都是為 Kabi Lens 原創繪製的。招牌字型：Jua（SIL OFL 1.1）。</string>
     <string name="chart_title">韓文字母表</string>
     <string name="chart_consonants">子音</string>
     <string name="chart_vowels">母音</string>
@@ -286,4 +291,11 @@
     <string name="notif_channel">每日提醒</string>
     <string name="notif_title">今天的招牌在等你 🔥</string>
     <string name="notif_body">花五分鐘，連續打卡不中斷。</string>
+    <string name="season_spring">春天</string>
+    <string name="season_summer">夏天</string>
+    <string name="season_autumn">秋天</string>
+    <string name="season_winter">冬天</string>
+    <string name="home_season">應季招牌</string>
+    <string name="home_seasonGo">一起學</string>
+    <string name="settings_seasonal">季節裝飾</string>
 </resources>

@@ -302,7 +302,9 @@
     "season.winter": "Winter",
     "home.season": "This season's signs",
     "home.seasonGo": "Learn these",
-    "settings.seasonal": "Seasonal touches"
+    "settings.seasonal": "Seasonal touches",
+    "scan.maybe": "Not sure. Is it one of these?",
+    "ai.matched": "AI checked it: this sign is in Kabi Lens"
   },
   "ja": {
     "age.step": "ステップ 1/2",
@@ -594,7 +596,9 @@
     "season.winter": "冬",
     "home.season": "いまの季節の看板",
     "home.seasonGo": "まとめて覚える",
-    "settings.seasonal": "季節の飾り"
+    "settings.seasonal": "季節の飾り",
+    "scan.maybe": "はっきり読めませんでした。このどれかですか?",
+    "ai.matched": "AIが確認しました。Kabi Lensにある看板です"
   },
   "zh": {
     "age.step": "第 1 步，共 2 步",
@@ -893,7 +897,9 @@
     "season.winter": "冬天",
     "home.season": "应季招牌",
     "home.seasonGo": "一起学",
-    "settings.seasonal": "季节装饰"
+    "settings.seasonal": "季节装饰",
+    "scan.maybe": "不太确定。是下面这些吗?",
+    "ai.matched": "AI 已确认:这块招牌在 Kabi Lens 里"
   },
   "zh-TW": {
     "age.step": "第 1 步，共 2 步",
@@ -1182,7 +1188,9 @@
     "season.winter": "冬天",
     "home.season": "應季招牌",
     "home.seasonGo": "一起學",
-    "settings.seasonal": "季節裝飾"
+    "settings.seasonal": "季節裝飾",
+    "scan.maybe": "不太確定。是下面這些嗎?",
+    "ai.matched": "AI 已確認:這塊招牌在 Kabi Lens 裡"
   },
   "ko": {
     "age.step": "1 / 2단계",
@@ -1486,6 +1494,8 @@
     "season.winter": "겨울",
     "home.season": "이번 계절 간판",
     "home.seasonGo": "모아 배우기",
-    "settings.seasonal": "계절 장식"
+    "settings.seasonal": "계절 장식",
+    "scan.maybe": "확실하지 않아요. 이 중 하나인가요?",
+    "ai.matched": "AI가 확인했어요: Kabi Lens에 있는 간판이에요"
   }
 }

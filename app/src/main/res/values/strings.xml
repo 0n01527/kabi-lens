@@ -303,4 +303,6 @@
     <string name="home_season">This season\'s signs</string>
     <string name="home_seasonGo">Learn these</string>
     <string name="settings_seasonal">Seasonal touches</string>
+    <string name="scan_maybe">Not sure. Is it one of these?</string>
+    <string name="ai_matched">AI checked it: this sign is in Kabi Lens</string>
 </resources>

@@ -313,7 +313,7 @@ private fun ResultPanel(
     if (outcome.nothingRead) {
         Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             Message(stringResource(R.string.scan_nothing), onAgain, Modifier)
-            AiCard(ai, onAskAi, onSay, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+            AiCard(ai, onAskAi, onSay, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), onOpenSign)
         }
         return
     }
@@ -327,19 +327,27 @@ private fun ResultPanel(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).testTag("scan:lines"),
             )
-            if (outcome.matches.isNotEmpty()) {
+            if (outcome.found.isNotEmpty()) {
                 com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 72.dp) // v1.13: found it
                 Text(stringResource(R.string.scan_found), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.knownText)
                 Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    outcome.matches.forEach { MatchRow(it) { onOpenSign(it.sign.id) } }
+                    outcome.found.forEach { MatchRow(it) { onOpenSign(it.sign.id) } }
                 }
+            } else if (outcome.maybe.isNotEmpty()) {
+                // v1.16 FR-202: a close guess is asked, not told — and the AI can check it from the same photo
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 72.dp)
+                Text(stringResource(R.string.scan_maybe), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.brandDark, modifier = Modifier.testTag("scan:maybe"))
+                Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    outcome.maybe.forEach { MatchRow(it, guess = true) { onOpenSign(it.sign.id) } }
+                }
+                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign)
             } else {
                 com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 72.dp) // v1.13: not one of our signs
                 Text(stringResource(R.string.scan_notInApp), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.brandDark)
                 SyllableBreakdown(outcome.hangul, Modifier.padding(top = 12.dp).testTag("scan:syllables")) {
                     PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(outcome.hangul) }, modifier = Modifier.testTag("scan:listen"))
                 }
-                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp))
+                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign)
             }
         }
         Box(Modifier.padding(16.dp)) { PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again")) }
@@ -347,7 +355,7 @@ private fun ResultPanel(
 }
 
 @Composable
-private fun MatchRow(m: ScanMatch, onClick: () -> Unit) {
+private fun MatchRow(m: ScanMatch, guess: Boolean = false, onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     val text = m.sign.text(currentLang())
     Row(
@@ -361,13 +369,13 @@ private fun MatchRow(m: ScanMatch, onClick: () -> Unit) {
             .semantics(mergeDescendants = true) { contentDescription = "${m.sign.hangul}, ${text.meaning}" }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(8.dp)
-            .testTag("scan:match:${m.sign.id.value}"),
+            .testTag(if (guess) "scan:maybe:${m.sign.id.value}" else "scan:match:${m.sign.id.value}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         AssetImage(m.sign.image, null, Modifier.size(60.dp).clip(RoundedCornerShape(12.dp)))
         Column(Modifier.weight(1f)) {
-            Text(m.sign.hangul, style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Text(if (guess) m.sign.hangul + "?" else m.sign.hangul, style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold), maxLines = 1)
             Text(text.meaning, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Icon(Icons.Rounded.ChevronRight, null, tint = Palette.textSub)
@@ -388,7 +396,7 @@ private fun Message(text: String, onAgain: () -> Unit, modifier: Modifier) {
  * The button says how many of today's 5 readings are left; the note says exactly what is sent where.
  */
 @Composable
-fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modifier = Modifier) {
+fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modifier = Modifier, onOpenSign: (SignId) -> Unit = {}) {
     if (ai == AiUi.Hidden) return
     val shape = RoundedCornerShape(20.dp)
     Column(
@@ -403,7 +411,7 @@ fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modif
                 androidx.compose.material3.CircularProgressIndicator(color = Palette.brand, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 Text(stringResource(R.string.ai_asking), style = MaterialTheme.typography.bodyMedium, color = Palette.textBody)
             }
-            is AiUi.Answered -> AiAnswerView(ai.answer, onAsk, onSay)
+            is AiUi.Answered -> AiAnswerView(ai.answer, onAsk, onSay, onOpenSign)
             AiUi.Hidden -> Unit
         }
     }
@@ -422,10 +430,15 @@ private fun AiAskOrWhy(status: com.signswipe.core.application.AiStatus, onAsk: (
 }
 
 @Composable
-private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk: () -> Unit, onSay: (String) -> Unit) {
+private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk: () -> Unit, onSay: (String) -> Unit, onOpenSign: (SignId) -> Unit = {}) {
     when (answer) {
         is com.signswipe.core.application.AiAnswer.Read -> {
             val r = answer.reading
+            // v1.16 FR-203: the AI read the letters of a bundled sign — open its card to learn it
+            if (answer.matches.isNotEmpty()) {
+                Text(stringResource(R.string.ai_matched), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Black), color = Palette.knownText, modifier = Modifier.testTag("ai:matched"))
+                answer.matches.forEach { MatchRow(it) { onOpenSign(it.sign.id) } }
+            }
             com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 56.dp) // v1.13: AI read it
             Column(Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(16.dp)).padding(14.dp).testTag("ai:reading"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -18,6 +18,9 @@ interface ContentRepository {
 
     /** v1.9 age-range recommendations (FR-170); adapters without the data return none. */
     fun ageProfiles(): Map<AgeGroup, AgeProfile> = emptyMap()
+
+    /** v1.15 FR-201: signs that fit each season (content/seasons.json); adapters without the data return none. */
+    fun seasonalPicks(): Map<com.signswipe.core.domain.model.Season, List<com.signswipe.core.domain.model.SignId>> = emptyMap()
 }
 
 /** Thrown by content adapters when bundled data is malformed. */

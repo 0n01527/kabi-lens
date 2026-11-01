@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.signswipe.app.testing.TestContainer
 import com.signswipe.app.ui.navigation.AppRoot
@@ -78,7 +79,7 @@ class ScanTest {
     @Test fun `FR-141 a found sign opens its detail`() {
         var opened: SignId? = null
         show(ScanUi.Done(t.container.matchScan(listOf("온누리 약국"))), onOpen = { opened = it })
-        compose.onNodeWithText("This sign is in Sign Swipe").assertExists()
+        compose.onNodeWithText("This sign is in Kabi Lens").assertExists()
         compose.onNodeWithTag("scan:lines").assertExists()
         compose.onNodeWithTag("scan:match:${id("약국").value}").performClick()
         assertEquals(id("약국"), opened)
@@ -177,7 +178,7 @@ class ScanTest {
         var asked = false
         showAi(AiUi.Ready(com.signswipe.core.application.AiStatus(hasKey = true, remaining = 3))) { asked = true }
         compose.onNodeWithText("Sends this one photo to Google Gemini to read it. Nothing is saved.").assertExists()
-        compose.onNodeWithText("Ask AI · 3 left today").performClick()
+        compose.onNodeWithText("Ask AI · 3 left today").performScrollTo().performClick() // v1.13: Kabi sits above it
         assertTrue(asked)
     }
 

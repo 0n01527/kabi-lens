@@ -25,7 +25,7 @@ object SampleProgress {
                 mastered = box >= 5 && days > 5, saved = saved, savedAt = if (saved) now - savedAgo else 0,
             )
         }
-        set("s04", 5, 30, 6, 6); set("s143", 5, 25, 5, 5); set("s02", 4, -1, 4, 4, true, 400_000); set("s09", 3, -1, 3, 3)
+        set("s04", 5, 30, 6, 6); set("s142", 5, 25, 5, 5); set("s02", 4, -1, 4, 4, true, 400_000); set("s09", 3, -1, 3, 3)
         set("s01", 1, 0, 4, 1, true, 100_000); set("s144", 2, -1, 3, 2, true, 700_000); set("s08", 1, 0, 3, 0, true, 300_000)
         set("s12", 2, 1, 2, 2); set("s157", 1, 0, 2, 0, true, 900_000)
         val today = DayKey.of(now, zone)

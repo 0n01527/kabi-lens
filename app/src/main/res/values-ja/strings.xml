@@ -28,7 +28,9 @@
     <string name="map_busan">釜山を拡大</string>
     <string name="map_hint">ピンをタップすると、そこで出会う看板が見られます。</string>
     <string name="map_start">この看板を覚える</string>
-    <string name="app_name">Sign Swipe</string>
+    <string name="app_name">KL</string>
+    <string name="app_fullName">Kabi Lens</string>
+    <string name="kabi_name">カササギのKabi</string>
     <string name="app_tagline">看板が読めると、韓国旅はもっと楽しい</string>
     <string name="tab_learn">学ぶ</string>
     <string name="tab_saved">保存</string>
@@ -43,7 +45,7 @@
     <string name="ob_1_title">韓国の街の看板を読もう</string>
     <string name="ob_1_body">実際の街角にあるような看板で練習。\n1日5分。\nスワイプするだけ。</string>
     <string name="ob_2_title">読めたら右へスワイプ</string>
-    <string name="ob_2_body">枠の看板が読めたら右へ。\nまだなら左へ。\n読み方と意味をすぐに教えます。</string>
+    <string name="ob_2_body">枠で囲んだ看板を見てね。\nまだなら左へ。\n読み方と意味をすぐに教えます。</string>
     <string name="ob_3_title">タップで答え、音声でチェック</string>
     <string name="ob_3_body">迷ったらカードをタップ。\n答えとネイティブの発音をチェック。\n間違えた看板は、忘れたころにまた出てきます。</string>
     <string name="cat_title">どんな看板から読んでみる?</string>
@@ -90,6 +92,7 @@
     <string name="category_service">サービス</string>
     <string name="category_public">公共</string>
     <string name="category_sights">観光スポット</string>
+    <string name="category_brands">チェーン店</string>
     <string name="category_local">地域</string>
     <string name="home_hello_first">最初の看板を読んでみよう!</string>
     <string name="home_hello_back">今日の看板、読んでみる?</string>
@@ -126,8 +129,8 @@
     <string name="scan_gallery">写真を選ぶ</string>
     <string name="scan_reading">看板を読んでいます…</string>
     <string name="scan_read">読み取った文字</string>
-    <string name="scan_found">Sign Swipeで学べる看板です</string>
-    <string name="scan_notInApp">まだSign Swipeにない看板です。読み方はこちら</string>
+    <string name="scan_found">Kabi Lensで学べる看板です</string>
+    <string name="scan_notInApp">まだKabi Lensにない看板です。読み方はこちら</string>
     <string name="scan_nothing">韓国語が見つかりませんでした。近づいて、正面から、明るい場所で撮ってみてください。</string>
     <string name="scan_failed">この写真は読み取れませんでした。別の写真で試してください。</string>
     <string name="scan_again">もう一度撮る</string>
@@ -258,16 +261,18 @@
     <string name="lang_ja">日本語</string>
     <string name="lang_zh">简体中文</string>
     <string name="lang_zhTW">繁體中文</string>
+    <string name="lang_ko">한국어 (개발자 버전)</string>
     <string name="setcats_title">テーマ</string>
     <string name="setcats_body">1つ以上選んでください。選んだテーマの看板だけが出題されます。</string>
     <string name="credits_title">クレジット</string>
-    <string name="credits_photos">写真はウィキメディア・コモンズとFlickrの実際の街の写真(クリエイティブ・コモンズ)です。看板が読みにくい写真には、Sign Swipeが韓国語の看板パネルを加えています。</string>
+    <string name="credits_photos">写真はすべて韓国の街にある本物の看板です(ウィキメディア・コモンズとFlickr、クリエイティブ・コモンズ)。</string>
     <string name="credits_voices">音声(一度だけダウンロードし、オフラインで再生):</string>
     <string name="credits_typecast">ピルジェ(Typecast) — 個人の学習目的(非商用)で使用しています。</string>
     <string name="credits_gemini">%1$s/Google Gemini TTS(%2$s)</string>
     <string name="credits_device">端末 — スマホに入っている韓国語の読み上げ機能</string>
     <string name="credits_notDownloaded">(未ダウンロード)</string>
     <string name="credits_fonts">フォント: Plus Jakarta Sans、Noto Sans KR、Noto Sans JP、Noto Sans SC(SIL OFL 1.1)。アイコン: Material Symbols(Apache 2.0)。</string>
+    <string name="credits_kabi">マスコットのKabi(カササギ)とアプリアイコンは、Kabi Lensのために描いたオリジナルです。看板の文字: Jua(SIL OFL 1.1)。</string>
     <string name="chart_title">ハングル表</string>
     <string name="chart_consonants">子音</string>
     <string name="chart_vowels">母音</string>
@@ -287,4 +292,11 @@
     <string name="notif_channel">毎日のお知らせ</string>
     <string name="notif_title">今日の看板タイム🔥</string>
     <string name="notif_body">5分だけでも、連続記録がつながります。</string>
+    <string name="season_spring">春</string>
+    <string name="season_summer">夏</string>
+    <string name="season_autumn">秋</string>
+    <string name="season_winter">冬</string>
+    <string name="home_season">いまの季節の看板</string>
+    <string name="home_seasonGo">まとめて覚える</string>
+    <string name="settings_seasonal">季節の飾り</string>
 </resources>

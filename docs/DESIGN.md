@@ -1,12 +1,12 @@
-# Sign Swipe — Android 구현 설계서 v1.11
+# Kabi Lens (KL) — Android 구현 설계서 v1.15
 
 | 항목 | 내용 |
 |---|---|
-| 입력 문서 | `docs/PRD_SRS.md` v1.11, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
+| 입력 문서 | `docs/PRD_SRS.md` v1.13, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
 | 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
 | 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
-| 다국어 | 영어(기본), 일본어, 중국어 간체(v1.4). 이후 언어는 데이터만 추가 (§6) |
-| 본문 기준 | §2~§6 본문은 v1.11 현재 코드에 맞춰 고쳤다. 버전별로 무엇이 왜 바뀌었는지는 문서 끝 부록에 남긴다. |
+| 다국어 | 영어(기본), 일본어, 중국어 간체(v1.4), 중국어 번체(대만식, v1.12). 이후 언어는 데이터만 추가 (§6) |
+| 본문 기준 | §2~§6 본문은 v1.13 현재 코드에 맞춰 고쳤다. 버전별로 무엇이 왜 바뀌었는지는 문서 끝 부록에 남긴다. |
 | 후속 문서 | `docs/IMPLEMENTATION_PLAN.md` (Phase 단위 계획) |
 
 ---
@@ -130,7 +130,7 @@ sign-swipe/
 ### 2.6 도메인 모델 (핵심 타입)
 ```kotlin
 @JvmInline value class SignId(val value: String)
-@JvmInline value class Lang(val code: String) { companion object { val EN = Lang("en"); val JA = Lang("ja"); val ZH = Lang("zh") } }
+@JvmInline value class Lang(val code: String) { companion object { val EN = Lang("en"); val JA = Lang("ja"); val ZH = Lang("zh"); val ZH_TW = Lang("zh-TW"); fun of(tag: String): Lang /* zh+TW·HK·MO·Hant → ZH_TW */ } }
 enum class Category(val key: String, val emoji: String) { FOOD, TRANSPORT, SHOPPING, HEALTH, SERVICE, PUBLIC, SIGHTS, LOCAL /* v1.3 지역 */ }
 data class SignText(val reading: String, val meaning: String, val description: String, val tip: String)
 data class Sign(val id: SignId, val hangul: String, val romanization: String, val pronunciation: String,
@@ -288,7 +288,7 @@ SessionRoute (ViewModel: SessionViewModel)
 ## 6. 다국어 설계
 
 ### 6.1 문자열 (UI)
-- **단일 원본**: `content/strings.json` (en, ja, zh — 각 273키). HTML 프로토타입과 앱이 같은 파일을 쓴다. 기존 서식을 지키려고 키는 줄 단위로 넣는다(json.dump로 다시 쓰지 않음).
+- **단일 원본**: `content/strings.json` (en, ja, zh, zh-TW — 각 279키, zh-TW는 `tools/gen_zh_tw.py`가 zh에서 생성). HTML 프로토타입과 앱이 같은 파일을 쓴다. 기존 서식을 지키려고 키는 줄 단위로 넣는다(json.dump로 다시 쓰지 않음).
 - `tools/gen_android_strings.py`가 `app/src/main/res/values/strings.xml`, `values-ja`, `values-zh`, `xml/locales_config.xml`을 생성해 커밋한다. 문구 안 줄바꿈은 `\n`으로 옮긴다(v1.11).
   - 키 변환: `home.hero.cardsLeft` → `home_hero_cardsLeft`
   - 자리표시자: `{n}`→`%1$d`(숫자), `{t}`,`{d}`,`{voice}`,`{model}`→`%1$s`… (키마다 순서 고정), `{one,other}` → `<plurals>`
@@ -466,7 +466,7 @@ SessionRoute (ViewModel: SessionViewModel)
 | TC-A03 | 깨진 JSON | load | 기본값 + `.corrupt-*` 백업 파일 |
 | TC-A04 | 쓰기 중 예외(가짜 파일시스템) | save | 이전 파일 보존 |
 | TC-A05 | schemaVersion 1 파일 | load(현재 2) | 마이그레이션 적용 |
-| TC-A06 | 실제 assets signs.json | parse | 181장(기본 7개 주제 20장씩 + 지역 41장), 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
+| TC-A06 | 실제 assets signs.json | parse | 105장(v1.14.1: 실제 간판만, 주제마다 6장 이상, 합성 패널 0장), 모든 id 고유, 이미지 파일 존재, target_box 0~1 |
 | TC-A07 | 모든 간판 | l10n | en·ja 모두 meaning/reading 비어 있지 않음 |
 | TC-A08 | category 문자열 오류 | parse | 명확한 예외(ContentFormatException) |
 | TC-A09 | Gemini manifest | has("약국") | true, 파일 존재 |
@@ -485,7 +485,7 @@ SessionRoute (ViewModel: SessionViewModel)
 #### H. 다국어
 | ID | Given | When | Then |
 |---|---|---|---|
-| TC-I01 | strings.json | 키 비교 | ja·zh 키 집합 = en 키 집합 |
+| TC-I01 | strings.json | 키 비교 | ja·zh·zh-TW 키 집합 = en 키 집합 |
 | TC-I02 | 같은 키 | 자리표시자 | en·ja·zh 자리표시자 집합 일치 |
 | TC-I03 | strings.json | 생성 결과 | 커밋된 strings.xml과 동일(동기화) |
 | TC-I04 | 기기 [ja-JP] | resolve | ja |
@@ -640,3 +640,33 @@ SessionRoute (ViewModel: SessionViewModel)
 - `HomeSummary.topicTiles` = 8개 주제 전부.
 - UI: `ui/map/MapScreen`(Canvas로 바다 물결·땅 그림자·굵은 외곽선, 서울은 한강 띠, 핀은 Compose 버튼), `ui/map/KoreaShapes`(단순화 외곽선). `ProgressScreen`(CalendarCard·DayCell·Podium), `CategoriesScreen`(AgeStep·TopicStep·StepBar, 뒤로 가기는 BackHandler), `SettingRow(icon)`·`RowIcon`·`RowIconBadge`·`RowChevron`(꺾쇠 글리프 오른쪽 여백만큼 밀어 스위치와 끝선 맞춤)·`SettingsHeader`.
 - 라우트 `Routes.MAP`, 진도 → 상세(from=progress).
+
+## 부록: v1.12 설계 변경 (중국어 번체)
+- `Lang.ZH_TW`와 `Lang.of(tag)`: 언어 태그를 `-`/`_`로 나눠 zh 뒤에 tw·hk·mo·hant가 있고 hans가 없으면 번체. `LocaleResolver`는 번체를 지원하지 않는 설정이면 간체로 내려간다.
+- 화면 언어 판별을 `Locale.language`(zh만 돌려줌)에서 `langOf(locale.toLanguageTag())`로 바꿨다. 대만 폰에서 간체·등롱 테마가 나오던 오류의 원인(`L10nTest`에 회귀 테스트).
+- 리소스: `values-zh-rTW`, `values-zh-rHK`, `values-zh-rMO`를 같은 zh-TW 내용으로 생성(`tools/gen_android_strings.py`). `locales_config.xml`에 zh-TW·zh-HK·zh-MO.
+- 콘텐츠: `tools/gen_zh_tw.py`가 zh 문구를 OpenCC s2twp로 바꾼 뒤 `TW_PHRASES`로 대만 표현을 고치고 strings·signs·courses·hangul_chart의 "zh-TW"를 쓴다. 간체가 단일 원본.
+- 테마 `JADE`(#0F766E / #0B5F59 / #E8F5F3), `forLang(ZH_TW) = JADE`. 테스트: `TraditionalChineseTest`, `L10nTest`(간체 전용 글자가 zh-TW에 없음), `LangThemeTest`, `StringsResourcesTest`, `ZhTwScreensShots`.
+
+## 부록: v1.13 설계 변경 (마스코트 까비 · KL / Kabi Lens)
+- `ui/common/Kabi.kt`: `enum KabiMood { DEFAULT, READING, HAPPY, CONFUSED }`, `KabiMood.drawable()`, `@Composable Kabi(mood, modifier, size, describe)`. 테스트 태그 `kabi:<mood>`로 화면마다 표정을 검사한다. 이미지는 `drawable-mdpi/xhdpi/xxhdpi/kkabi_*.png`(키트의 1x·2x·3x).
+- 배치: `EmptyState(kabi = DEFAULT)`(이모지 대신), `SplashScreen` READING, `HomeScreen` 인사말 옆 DEFAULT, 온보딩·나이 단계 DEFAULT, `Result`·`PraiseFlash` HAPPY, `ScanScreen` 판독 중 READING / 찾음 HAPPY / 실패·앱에 없음·AI 실패 CONFUSED, AI 묻는 중 READING, `AiSettingsSection` 잘못된 키 CONFUSED, `SettingsScreen` About 첫 줄 `AboutKabi`, `CreditsScreen` 까비 줄 HAPPY.
+- 아이콘: `mipmap-anydpi-v26/ic_launcher(.xml, _round.xml)` = `@color/ic_launcher_background`(#FFD66B) + `@mipmap/ic_launcher_foreground` + `@mipmap/ic_launcher_monochrome`(전경 알파로 만든 실루엣). `mipmap-*dpi`에 PNG. 알림 `drawable-*dpi/ic_notification.png`는 흰 실루엣(24dp 기준). 예전 "간" 벡터 아이콘 삭제.
+- 문구: `app.name` = "KL", `app.fullName` = "Kabi Lens", `kabi.name`, `credits.kabi`. 사용자에게 보이는 "Sign Swipe"는 모두 "Kabi Lens"(합성 사진 크레딧 포함). 패키지·클래스 이름(`com.signswipe.app`, `SignSwipeTheme`)은 업데이트 설치가 이어지도록 그대로.
+- 테스트: `KabiTest`(표정 4개, 4개 언어 이름, 옛 이름 없음, 적응형 아이콘, 알림 아이콘, 화면별 표정, 설정·크레딧), `AiSettingsTest`(잘못된 키 → 헷갈림), `AppSmokeTest`, `ScanTest`.
+
+## 부록: v1.14 설계 변경 (실제 가게 간판 사진 · 브랜드 주제)
+- `Category.BRANDS("brands", "🏷️")`를 SIGHTS 다음에 추가(타일 순서). `categoryLabel` → `category_brands`. 콘텐츠만 늘었고 포트·유스케이스는 그대로.
+- 사진 교체 파이프라인(개발 PC 도구, 앱에는 없음): 위키미디어 공용 분류(가게 간판·식당·시장 등) 크롤링 + Flickr CC 검색으로 후보 약 9,100장 → PaddleOCR(한국어 PP-OCRv5 인식)로 글자 읽기 → 카드 단어가 실제로 들어 있는 줄만 남김 → 접촉 시트로 눈으로 골라 확정 → 단어 상자 기준으로 3:4(750×1000) 자르기, `target_box` 자동 계산 → 크레딧(작가·라이선스·원본 링크) 기록.
+- 결과: 합성 140장 중 59장을 실제 간판으로 교체, 브랜드 6장 추가. **v1.14.1에서 남은 합성 81장은 모두 삭제**(사용자: "간판을 읽어 주는 앱이니 음식에 글씨 붙인 사진은 빼") → 105장 모두 실제 간판. 코스·연령대 추천에서도 지운 간판을 빼고 남은 실제 간판으로 채움. 새 간판 6개는 Gemini Kore 음성 추가.
+- 테스트: `AssetContentRepositoryTest`(105장, 브랜드 6장, 합성 패널 0장, 주제마다 6장 이상), `AppSmokeTest`(105장).
+
+
+## 부록: v1.15 설계 변경 (계절 장식)
+- core/model `Season { SPRING, SUMMER, AUTUMN, WINTER }`, `Season.of(date)`(3~5 봄, 6~8 여름, 9~11 가을, 12~2 겨울), `Season.fromKey`. `Settings.seasonal = true`(기본 켜짐), `SettingsChange.Seasonal(on)`.
+- 포트 `ContentRepository.seasonalPicks(): Map<Season, List<SignId>>`(기본 빈 맵이라 기존 가짜 저장소는 그대로 컴파일). 유스케이스 `GetSeasonalPicks(content, settings, clock)`: `decor()` = 켜져 있으면 오늘의 계절, 꺼지면 null. `invoke()` = 그 계절의 아는 간판 id(없으면 null) → `SeasonalPicks(season, signIds)`.
+- 콘텐츠 `content/seasons.json`(계절 → 실제 간판 6장, `_`로 시작하는 키는 주석). 어댑터 `ContentMapper.parseSeasons`: 모르는 계절·간판이면 `ContentFormatException`. `AssetContentRepository`는 파일이 없으면 빈 맵. 저장 DTO `SettingsDto.seasonal = true`라 옛 설정 파일도 켜진 채로 읽힌다.
+- DI `AppContainer.seasonalPicks`, `seasonDecor: MutableStateFlow<Season?>`, `refreshSeason()`. `AppRoot`가 화면이 바뀔 때마다 `refreshSeason()`을 부르고 `LocalSeason`(ui/common/SeasonDecor.kt)으로 내려 준다. 설정 화면은 토글 값이 바뀌면 바로 `refreshSeason()`.
+- UI: `Kabi()`가 `Box` 안에 표정 + `kkabi_season_<key>` 덧그림(같은 384×392 캔버스, 태그 `kabi:season:<key>`). `HomeScreen`에 `SeasonRow`(나이 추천 다음, TOP 10 위, `HomeAction.Season` → `SessionMode.Course("season-<key>", ids)`). `Result.Confetti`는 `Season.confetti()` 색과 꽃잎(타원)·물방울·나뭇잎(둥근 사각)·눈(원 + 테두리) 모양, 태그 `confetti:<key>`, 동작 줄이기면 생략(그대로). `Progress.DayCell` 오늘 테두리 = `Season.accent()` + 작은 계절 이모지(`cal:season:<key>`, 읽기 도우미에서는 숨김). 설정 Learning에 `settings:seasonal` 토글(LocalFlorist 아이콘).
+- 이미지: `design/kabi/season/kkabi_season_<key>.svg`(원본) → `drawable-mdpi/xhdpi/xxhdpi/kkabi_season_<key>.png`(200/400/600px). 프로토타입은 `tools/build_prototype.py`가 SVG와 seasons.json을 넣는다.
+- 테스트: core `SeasonalTest`(달 → 계절, 기본 켜짐, 계절 바뀜·없는 id 제외·끄면 null, 토글 저장), app `SeasonalTouchesTest`(계절마다 6장·모두 존재, 잘못된 seasons.json, 옛 설정 파일, 까비 옷 켜기/끄기, 홈 줄과 시작, 뷰모델 순서, 설정 토글 → 바로 꺼짐).

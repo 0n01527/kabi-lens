@@ -43,6 +43,7 @@ class AiSettingsTest {
         compose.onNodeWithTag("ai:keyField").performTextInput("hello")
         compose.onNodeWithText("Save").performClick()
         compose.onNodeWithText("That doesn’t look like an API key.").assertExists()
+        compose.onNodeWithTag("kabi:confused", useUnmergedTree = true).assertExists() // v1.13: a wrong key gets the confused face
         assertNull(t.aiKeys.key)
         compose.onNodeWithTag("ai:keyField").performTextInput("test-key-0123456789abcdefghij")
         compose.onNodeWithText("Save").performClick()

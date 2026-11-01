@@ -11,7 +11,9 @@ class FakeContentRepository(
     private val languages: List<Lang> = listOf(Lang.EN, Lang.JA),
     private val courses: List<com.signswipe.core.domain.model.Course> = emptyList(),
     var ages: Map<com.signswipe.core.domain.model.AgeGroup, com.signswipe.core.domain.model.AgeProfile> = emptyMap(),
+    var seasons: Map<com.signswipe.core.domain.model.Season, List<com.signswipe.core.domain.model.SignId>> = emptyMap(),
 ) : ContentRepository {
+    override fun seasonalPicks() = seasons
     override fun signs() = signs
     override fun chart() = chart
     override fun languages() = languages

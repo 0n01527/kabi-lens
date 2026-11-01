@@ -156,7 +156,7 @@ fun SettingRow(
             else -> Palette.ink
         }
         if (icon != null) RowIconBadge(icon, enabled)
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = c, modifier = Modifier.weight(1f))
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = c, modifier = Modifier.weight(1f))
         // Every trailing item ends on the same right edge: switches, values and chevrons share one end-aligned slot.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End)) {
             if (toggle != null) PopSwitch(toggle) else trailing()
@@ -214,9 +214,18 @@ fun SegmentedTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, 
 
 /** `.empty`: big emoji, title, body, optional action. */
 @Composable
-fun EmptyState(emoji: String, title: String?, body: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
+fun EmptyState(
+    emoji: String,
+    title: String?,
+    body: String,
+    modifier: Modifier = Modifier,
+    /** v1.13: empty screens show Kabi (default face) instead of the emoji; null keeps the emoji. */
+    kabi: com.signswipe.app.ui.common.KabiMood? = com.signswipe.app.ui.common.KabiMood.DEFAULT,
+    action: (@Composable () -> Unit)? = null,
+) {
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (emoji.isNotBlank()) Text(emoji, style = MaterialTheme.typography.displayLarge)
+        if (kabi != null) com.signswipe.app.ui.common.Kabi(kabi, size = 120.dp)
+        else if (emoji.isNotBlank()) Text(emoji, style = MaterialTheme.typography.displayLarge)
         if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Text(body, style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, textAlign = TextAlign.Center)
         if (action != null) Box(Modifier.padding(top = 12.dp)) { action() }
@@ -264,7 +273,8 @@ fun BottomTabs(items: List<TabItem>, current: String, onSelect: (String) -> Unit
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(start = Dimens.gutter, end = 4.dp, top = 24.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        // v1.14.1 (expert): the section title is the biggest text in its block; the cards under it are smaller
+        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
         if (action != null) {
             Box(Modifier.heightIn(min = Dimens.minTouch).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
                 Text(action, style = MaterialTheme.typography.bodySmall, color = Palette.textSub)

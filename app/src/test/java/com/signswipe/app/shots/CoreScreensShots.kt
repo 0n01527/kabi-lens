@@ -179,12 +179,12 @@ open class CoreScreensShots : Shots() {
 
     @Test fun icon() = render("99-icon") {
         androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.size(216.dp).iconBg()) {
-            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.signswipe.app.R.drawable.ic_launcher_foreground), null, androidx.compose.ui.Modifier.size(216.dp))
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.signswipe.app.R.mipmap.ic_launcher_foreground), null, androidx.compose.ui.Modifier.size(216.dp))
         }
     }
 }
 
-private fun androidx.compose.ui.Modifier.iconBg() = this.then(androidx.compose.ui.Modifier.background(com.signswipe.app.ui.theme.Palette.known, androidx.compose.foundation.shape.RoundedCornerShape(48.dp)))
+private fun androidx.compose.ui.Modifier.iconBg() = this.then(androidx.compose.ui.Modifier.background(androidx.compose.ui.graphics.Color(0xFFFFD66B), androidx.compose.foundation.shape.RoundedCornerShape(48.dp)))
 
 /** LR-09 / TC-I10: the same screens in Japanese. */
 @org.robolectric.annotation.Config(sdk = [34], qualifiers = "ja-w360dp-h800dp-xhdpi")

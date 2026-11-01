@@ -151,7 +151,7 @@ private fun AgeStep(age: AgeGroup?, onAge: (AgeGroup) -> Unit, onNext: () -> Uni
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).testTag("age:picker"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("🎂", fontSize = 44.sp, modifier = Modifier.padding(top = 28.dp))
+            com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.DEFAULT, Modifier.padding(top = 16.dp), size = 88.dp) // v1.13
             Text(stringResource(R.string.age_title), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp), color = Palette.ink)
             Text(stringResource(R.string.age_sub), style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, modifier = Modifier.padding(bottom = 8.dp))
             val order = AgeGroup.entries.filter { it != AgeGroup.UNSET } + AgeGroup.UNSET
@@ -257,14 +257,13 @@ fun CategoryTile(category: Category, sample: Sign?, selected: Boolean, modifier:
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        // The icon circle turns into the check when chosen, so the name keeps the full width on narrow phones.
+        // v1.14.1 (expert): a chosen tile is shown by the blue outline and tint only — the icon stays as it is, nothing is filled in
         val chosen = selectable && selected
-        Box(Modifier.size(40.dp).background(if (chosen) Palette.brand else Palette.surface, CircleShape), contentAlignment = Alignment.Center) {
-            if (chosen) Icon(Icons.Rounded.Check, null, tint = Palette.onBrand, modifier = Modifier.size(22.dp))
-            else Text(category.emoji, style = MaterialTheme.typography.titleMedium)
+        Box(Modifier.size(40.dp).background(Palette.surface, CircleShape), contentAlignment = Alignment.Center) {
+            Text(category.emoji, style = MaterialTheme.typography.titleMedium)
         }
         Column(Modifier.weight(1f)) {
-            Text(categoryLabel(category), style = MaterialTheme.typography.titleSmall, color = Palette.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(categoryLabel(category), style = MaterialTheme.typography.titleSmall, color = if (chosen) Palette.brand else Palette.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             if (count != null) {
                 Text(
                     androidx.compose.ui.res.pluralStringResource(R.plurals.progress_cards, count, count),

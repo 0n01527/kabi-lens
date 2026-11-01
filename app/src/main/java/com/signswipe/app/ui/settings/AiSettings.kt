@@ -1,11 +1,14 @@
 package com.signswipe.app.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -89,7 +92,11 @@ fun AiSettingsSection() {
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("ai:keyField"),
                 )
-                if (bad) Text(stringResource(R.string.ai_keyBad), style = MaterialTheme.typography.bodySmall, color = Palette.unknownDark, modifier = Modifier.padding(top = 4.dp))
+                // v1.13: a wrong key gets Kabi's confused face next to the message
+                if (bad) Row(Modifier.padding(top = 6.dp).testTag("ai:keyBad"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 36.dp)
+                    Text(stringResource(R.string.ai_keyBad), style = MaterialTheme.typography.bodySmall, color = Palette.unknownDark)
+                }
             }
         }
     }

@@ -10,6 +10,9 @@ enum class Category(val key: String, val emoji: String) {
     PUBLIC("public", "🚻"),
     SIGHTS("sights", "🏯"),
 
+    /** v1.14: real chain-store signs (Paik's Coffee, E-mart …) as tourists see them. */
+    BRANDS("brands", "🏷️"),
+
     /** v1.3: regional specialties met on a local food course (FR-130). */
     LOCAL("local", "🗺️"),
     ;

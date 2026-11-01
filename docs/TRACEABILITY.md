@@ -1,6 +1,6 @@
 # 요구사항 추적 매트릭스
 
-PRD_SRS v1.11의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
+PRD_SRS v1.14의 요구사항이 어느 구현 파일과 테스트에서 다뤄지는지 보여 주는 표예요.
 - **직접 참조:** 코드 주석이나 테스트 이름에 ID(`~` 범위 포함)가 적힌 파일이에요.
 - **영역 테스트:** PRD §14.2 요약 매트릭스에서 그 ID가 속한 범위에 걸린 테스트예요.
 
@@ -15,7 +15,7 @@ PRD_SRS v1.11의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-12 | 주간 행 v1.11에서 삭제: 한 글자 요일(M T W T F S S)이 헷갈린다는 전문가 지적으로 홈에서  | — (v1.11 삭제, HomeSummary.week는 core에만) | HomeTest(v1_11 week row gone) | HomeTest |
 | FR-13 | 오늘의 거리 카드: 사진 1장(진행 중 세션의 다음 카드 → 없으면 다음 세션 큐 첫 장 → 없으면 무작위) | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-14 | 카드 문구와 버튼은 상태별로: (a) 학습 대상 없음: "Come back tomorrow" / "Pract | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
-| FR-15 | 진도 요약 3칸: Mastered / Learning / New(전체 181장 기준). v1.11부터 인사말 | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
+| FR-15 | 진도 요약 3칸: Mastered / Learning / New(전체 105장 기준). v1.11부터 인사말 | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-16 | "Study by topic": 주제 타일 8개 모두(v1.11, 진도 화면 주제 목록 삭제에 맞춤), 탭하 | HomeSummary, HomeViewModel | — | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-17 | 하단 탭 4개: Learn(홈) · Saved · Progress · Profile. 현재 탭 강조. | AppRoot | NavigationTest | StatsCalculatorsTest, HomeTest, NavigationTest |
 | FR-20 | 상단 바: 닫기(X, 보이는 크기 34dp·터치 48dp) → DLG-01, 진행 막대(완료 장수/전체, 최 | Session, SessionScreen, SessionViewModel | — | SwipeTest, DeckGeometryTest, SessionScreenTest, GestureDeckTest, SessionViewModelTest, SessionRouteTest, SessionKeysTest |
@@ -120,6 +120,8 @@ PRD_SRS v1.11의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | SEC-03 | 외부 노출 구성요소는 런처 화면 하나 | AndroidManifest | SecurityAuditTest(SEC-03) |
 | SEC-04 | 키·비밀번호·개인키 미포함 | .gitignore, app/build.gradle.kts(key.properties) | SecurityAuditTest(SEC-04) |
 | LR-12 | 중국어(간체) 지원: UI 201문구, 간판 180장 설명, TOP 10 코스, 자모표. 중국 관광객이 방한 | Lang.ZH, content/strings.json·signs.json·courses.json·hangul_chart.json(zh), values-zh, SettingsScreen.langLabel | L10nTest(LR-12 ×2), AssetContentRepositoryTest(TC-A07·languages), ZhScreensShots |
+| LR-13 | 중국어 번체(대만식): zh-TW·HK·MO·Hant 기기는 번체, OpenCC + 대만 표현, 비취 테마 | Lang.ZH_TW·Lang.of, LocaleResolver, langOf(CurrentLang), tools/gen_zh_tw.py, values-zh-rTW/rHK/rMO, AppTheme.JADE | TraditionalChineseTest, L10nTest(LR-13), LangThemeTest, StringsResourcesTest, ZhTwScreensShots |
+| LR-14 | 한국어 (개발자 버전): UI 280키·코스 한국어, 간판 설명은 영어 대체 | Lang.KO, strings.json(ko, lang.ko), values-ko, courses.json(ko), langLabel, GeminiSignExplainer(Korean) | L10nTest(v1_14_1 developer Korean), AssetContentRepositoryTest(TC-A07) |
 | FR-140 | 카메라·OCR·180장 매칭 | SignMatcher, MatchScannedText, MlKitTextReader, ScanRoute/CameraPreview, Routes.SCAN, HomeScreen(home:scan) | SignMatcherTest(×7), ScanTest(FR-140 ×3) |
 | FR-141 | 결과 목록 → 상세 | ScanScreen.ResultPanel/MatchRow | ScanTest(FR-141 ×2) |
 | FR-142 | 없는 간판 음절 분해·발음, 한글 없음 안내 | SyllableBreakdown, ScanViewModel.say | MatchScannedTextTest, ScanTest(FR-142 ×2) |
@@ -141,3 +143,9 @@ PRD_SRS v1.11의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-193 | 온보딩 줄바꿈·나이/주제 2단계·카메라 문구 | strings.json(ob.*.body, scan.privacy), CategoriesScreen(AgeStep·TopicStep) | OnboardingTest(v1_11), AgeFeatureTest, ScenariosE2ETest |
 | FR-194 | 코스 카드 사진 + 장소 | HomeScreen.CourseRow | HomeTest(FR-131) |
 | FR-195 | 설정 아이콘·이모지 묶음·오른쪽 정렬 | SettingRow(icon), RowIcon, RowChevron, SettingsHeader, SettingIcons | SettingsTest, A11yAuditTest(settings) |
+| FR-196 | 마스코트 까비 4표정(기본·읽는 중·웃음·헷갈림)을 화면 상황마다 | Kabi.kt(KabiMood, Kabi), EmptyState, SplashScreen, HomeScreen, Onboarding, Categories, Result, PraiseFlash, ScanScreen, AiSettingsSection, AboutKabi, CreditsScreen | KabiTest, AiSettingsTest, ScanTest |
+| FR-197 | 앱 아이콘(#FFD66B 까비·원형·테마)·알림 아이콘, 이름 KL / Kabi Lens | mipmap-*/ic_launcher*, mipmap-anydpi-v26, drawable-*/ic_notification.png, colors.xml, strings.json(app.name·app.fullName·kabi.name·credits.kabi) | KabiTest, AppSmokeTest |
+| FR-198 | 카드 단어가 보이는 실제 간판 사진만(v1.14.1 합성 0장, 105장) | assets/signs/*.webp, content/signs.json(image_credit·target_box) | AssetContentRepositoryTest(R6 v1_14) |
+| FR-199 | 브랜드 주제 6장 | Category.BRANDS, Labels.categoryLabel, strings.json(category.brands), signs.json(brands) | AssetContentRepositoryTest(TC-A06), AppSmokeTest |
+| FR-201 | 계절 장식: 까비 계절 옷, 홈 이번 계절 간판 6장, 계절 축하 효과, 캘린더 계절 색, 설정 켜기/끄기 | Season, Settings.seasonal, GetSeasonalPicks, content/seasons.json, ContentMapper.parseSeasons, LocalSeason, Kabi, HomeScreen.SeasonRow, Result.Confetti, Progress.DayCell, SettingsScreen(settings:seasonal) | SeasonalTest, SeasonalTouchesTest |
+| FR-200 | 디자인 2차 검토: 튜토리얼 반복 제거, 주제 선택 테두리만, 출처 맨 아래, 제목 크게·항목 작게, 단상 이름 한 줄 | strings.json(ob.2), CategoryTile, HomeScreen(SourceNote), SectionHeader, SettingsHeader, SettingRow, Progress.Podium | OnboardingTest(v1_14_1 ×2), HomeTest(v1_14_1) |

@@ -57,6 +57,8 @@ import com.signswipe.app.ui.common.asString
 import com.signswipe.app.ui.components.PopButton
 import com.signswipe.app.ui.components.PopStyle
 import com.signswipe.app.ui.components.SectionHeader
+import com.signswipe.app.ui.common.emoji
+import com.signswipe.app.ui.common.label
 import com.signswipe.app.ui.components.StreakPill
 import com.signswipe.app.ui.components.TopBar
 import com.signswipe.app.ui.navigation.LocalAppContainer
@@ -76,9 +78,10 @@ import com.signswipe.core.domain.stats.WeekDay
 @Composable
 fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Unit = {}, onMap: () -> Unit = {}) {
     val c = LocalAppContainer.current
-    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession, c.ageRecommendation) } })
+    val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(c.homeSummary, c.startSession, c.finishSession, c.ageRecommendation, c.seasonalPicks) } })
     val state by vm.state.collectAsStateWithLifecycle()
     val forYou by vm.forYou.collectAsStateWithLifecycle()
+    val season by vm.season.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val signs = androidx.compose.runtime.remember(c) { c.content.signs().associateBy { it.id } }
     val res = androidx.compose.ui.platform.LocalContext.current.resources
@@ -93,7 +96,7 @@ fun HomeRoute(onOpenSession: () -> Unit, onSeeAll: () -> Unit, onScan: () -> Uni
         }
     }
     val courses = androidx.compose.runtime.remember(c) { c.content.courses() }
-    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan, forYou, onMap) }
+    state?.let { HomeScreen(it, signs, vm::onAction, onSeeAll, courses, onScan, forYou, onMap, season) }
 }
 
 @Composable
@@ -106,9 +109,10 @@ fun HomeScreen(
     onScan: () -> Unit = {},
     forYou: com.signswipe.core.application.AgeRecommendation? = null,
     onMap: () -> Unit = {},
+    season: com.signswipe.core.application.SeasonalPicks? = null,
 ) {
     Column(Modifier.fillMaxSize().testTag("home:content")) {
-        TopBar(stringResource(R.string.app_name)) {
+        TopBar(stringResource(R.string.app_fullName)) {
             // v1.5 FR-140: read a real sign with the camera
             com.signswipe.app.ui.components.PopIconButton(
                 Icons.Rounded.PhotoCamera, stringResource(R.string.scan_open), onScan,
@@ -117,7 +121,8 @@ fun HomeScreen(
             StreakPill(s.streak, onClick = { onAction(HomeAction.StreakTip) }, contentDescription = stringResource(R.string.stat_streak))
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
+            // v1.13: Kabi (default face) greets next to the hello line
+            Row(Modifier.padding(start = 16.dp, end = 12.dp, top = 4.dp), verticalAlignment = Alignment.Bottom) {
                 Text(
                     stringResource(
                         when (s.greeting) {
@@ -127,7 +132,9 @@ fun HomeScreen(
                         },
                     ),
                     style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.weight(1f),
                 )
+                com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.DEFAULT, size = 64.dp)
             }
             // v1.11 (expert review): the progress tiles sit right under the greeting, as one block.
             // The M T W T F S S week row is gone from home; study days now live in the Progress calendar.
@@ -153,6 +160,15 @@ fun HomeScreen(
                 SectionHeader(stringResource(R.string.home_forYou) + " · " + com.signswipe.app.ui.common.ageLabel(forYou.group))
                 CourseRow(forYou.courses, signs, Modifier.testTag("home:forYou"), ranked = false, tag = "forYou") { onAction(HomeAction.Course(it)) }
             }
+            // v1.15 FR-201: a short row of signs you meet this season (blossom festivals, beaches, maple trails, ski slopes)
+            if (season != null) {
+                val go = { onAction(HomeAction.Season(season)) }
+                SectionHeader(
+                    season.season.emoji() + " " + stringResource(R.string.home_season) + " · " + stringResource(season.season.label()),
+                    action = stringResource(R.string.home_seasonGo), onAction = go,
+                )
+                SeasonRow(season.signIds.mapNotNull { signs[it] }, Modifier.testTag("home:season:${season.season.key}"), go)
+            }
             // v1.3: the TOP 10 regions sit right under today's session — the new feature should be seen first.
             val regions = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.REGION }
             val spots = courses.filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
@@ -160,16 +176,14 @@ fun HomeScreen(
                 // v1.11: the same TOP 10 on a casual map of Korea
                 SectionHeader(stringResource(R.string.home_courses), action = "🗺️ " + stringResource(R.string.map_open), onAction = onMap)
                 CourseRow(regions, signs, Modifier.testTag("home:courses"), { stringResource(R.string.home_courseShare, it) }) { onAction(HomeAction.Course(it)) }
-                SourceNote(stringResource(R.string.home_coursesSource), "home:coursesSource")
             }
             // v1.7 FR-160: the TOP 10 spots visitors liked most, each a walk of the signs met there.
             if (spots.isNotEmpty()) {
                 SectionHeader(stringResource(R.string.home_spots), action = "🗺️ " + stringResource(R.string.map_open), onAction = onMap)
                 CourseRow(spots, signs, Modifier.testTag("home:spots"), { stringResource(R.string.home_spotShare, it) }) { onAction(HomeAction.Course(it)) }
-                SourceNote(stringResource(R.string.home_spotsSource), "home:spotsSource")
             }
             SectionHeader(stringResource(R.string.home_byTopic)) // v1.11: all topics shown here, so no "See all"
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 s.topicTiles.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { cat ->
@@ -180,6 +194,10 @@ fun HomeScreen(
                     }
                 }
             }
+            // v1.14.1 (expert): the survey sources moved to the very bottom so the TOP 10 rows stay clean
+            if (regions.isNotEmpty()) SourceNote(stringResource(R.string.home_coursesSource), "home:coursesSource")
+            if (spots.isNotEmpty()) SourceNote(stringResource(R.string.home_spotsSource), "home:spotsSource")
+            androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
         }
     }
 }
@@ -210,6 +228,20 @@ private fun Hero(s: HomeSummary, signs: Map<SignId, Sign>, modifier: Modifier) {
             }
             Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
             Text(sub, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** v1.15 FR-201: this season's signs as small photo cards; any card starts the seasonal mini course. */
+@Composable
+private fun SeasonRow(items: List<Sign>, modifier: Modifier, onStart: () -> Unit) {
+    androidx.compose.foundation.lazy.LazyRow(
+        modifier,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        items(items.size, key = { items[it].id.value }) { i ->
+            com.signswipe.app.ui.common.SignThumb(items[i], onStart, Modifier.width(112.dp).testTag("season:${items[i].id.value}"))
         }
     }
 }
@@ -270,7 +302,7 @@ fun CourseRow(
                     }
                 }
                 Text(
-                    course.place(lang), style = MaterialTheme.typography.titleMedium, color = Palette.ink,
+                    course.place(lang), style = MaterialTheme.typography.labelLarge, color = Palette.ink,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 2.dp, top = 6.dp),
                 )
                 val share = course.visitShare?.takeIf { ranked }?.let { shareLabel(java.text.DecimalFormat("0.#").format(it)) }

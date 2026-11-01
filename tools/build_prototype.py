@@ -23,7 +23,10 @@ def build(bundle: bool) -> str:
         "/*CHART_JSON*/{}", json.dumps(chart, ensure_ascii=False)).replace(
         "/*STRINGS_JSON*/{}", json.dumps(strings, ensure_ascii=False)).replace(
         "/*COURSES_JSON*/[]", json.dumps(json.loads((ROOT / "content" / "courses.json").read_text(encoding="utf-8")), ensure_ascii=False)).replace(
-        "/*AGES_JSON*/[]", json.dumps(json.loads((ROOT / "content" / "age_profiles.json").read_text(encoding="utf-8")), ensure_ascii=False))
+        "/*AGES_JSON*/[]", json.dumps(json.loads((ROOT / "content" / "age_profiles.json").read_text(encoding="utf-8")), ensure_ascii=False)).replace(
+        "/*KABI_JSON*/{}", json.dumps({m: (ROOT / "design" / "kabi" / f"kkabi_{m}.svg").read_text(encoding="utf-8") for m in ("default", "reading", "happy", "confused")}, ensure_ascii=False)).replace(
+        "/*KABI_SEASON_JSON*/{}", json.dumps({k: (ROOT / "design" / "kabi" / "season" / f"kkabi_season_{k}.svg").read_text(encoding="utf-8") for k in ("spring", "summer", "autumn", "winter")}, ensure_ascii=False)).replace(
+        "/*SEASONS_JSON*/{}", json.dumps({k: v for k, v in json.loads((ROOT / "content" / "seasons.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}, ensure_ascii=False))
     if bundle:
         def inline(m):
             p = ROOT / "assets" / m.group(1)
@@ -54,7 +57,7 @@ def build(bundle: bool) -> str:
 WEBAPP_HEAD = """<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Sign Swipe">
+<meta name="apple-mobile-web-app-title" content="KL">
 <meta name="theme-color" content="#FFFFFF">
 """
 
@@ -83,6 +86,7 @@ WEBAPP_JS = """
 
 def webapp(html: str, icon: str | None) -> str:
     head = WEBAPP_HEAD + (f'<link rel="apple-touch-icon" href="{icon}">\n<link rel="icon" href="{icon}">\n' if icon else "")
+    html = html.replace("<title>Kabi Lens Prototype</title>", "<title>Kabi Lens</title>", 1)  # v1.13: the app's own name
     html = html.replace("<title>", head + "<title>", 1)
     html = html.replace("</style>", WEBAPP_CSS + "</style>", 1)
     i = html.rindex("</script>")

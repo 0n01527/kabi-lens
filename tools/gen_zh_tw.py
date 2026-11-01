@@ -25,7 +25,7 @@ TW_PHRASES = [
     ("便利店", "便利商店"), ("公交車站", "公車站"), ("公交車", "公車"), ("公交", "公車"), ("充值", "儲值"), ("換乘", "轉乘"),
     ("電子屏", "電子看板"), ("網上時裝平臺", "網路服飾平台"), ("網上", "網路上"), ("收銀臺", "結帳櫃檯"), ("寄存", "寄放"),
     ("網紅", "網美"), ("外賣", "外送"), ("土豆", "馬鈴薯"), ("紫菜包飯", "韓式飯捲"), ("創可貼", "OK繃"), ("平臺", "平台"),
-    ("炒碼面", "炒碼麵"), ("藥店", "藥局"), ("“", "「"), ("”", "」"), ("‘", "『"), ("’", "』"),
+    ("炒碼面", "炒碼麵"), ("藥店", "藥局"), ("大巴", "巴士"), ("和應用圖示", "和 App 圖示"), ("應用圖示", "App 圖示"), ("“", "「"), ("”", "」"), ("‘", "『"), ("’", "』"),
 ]
 # strings written by hand for zh-TW (names of the languages and themes)
 OWN = {"lang.zhTW": "繁體中文", "theme.jade": "翡翠綠"}
@@ -35,7 +35,8 @@ def tw(text: str) -> str:
     out = CC.convert(text)
     for a, b in TW_PHRASES:
         out = out.replace(a, b)
-    return out
+    # an apostrophe inside a Latin name (Paik’s) is not a quotation mark
+    return re.sub(r"(?<=[A-Za-z])』(?=[A-Za-z])", "’", out)
 
 
 def conv(v):
@@ -51,10 +52,13 @@ def strings():
     block = '  "zh-TW": {\n' + ",\n".join(lines) + "\n  }"
     start = raw.find('\n  "zh-TW": {')
     if start >= 0:
-        raw = raw[:start].rstrip().rstrip(",") + "\n}\n"
-    raw = raw.rstrip()
-    assert raw.endswith("}")
-    raw = raw[:-1].rstrip() + ",\n" + block + "\n}\n"
+        # replace the block in place, so language blocks after it (e.g. the developer "ko") are kept
+        end = raw.index("\n  }", start) + len("\n  }")
+        raw = raw[:start + 1] + block + raw[end:]
+    else:
+        raw = raw.rstrip()
+        assert raw.endswith("}")
+        raw = raw[:-1].rstrip() + ",\n" + block + "\n}\n"
     json.loads(raw)
     p.write_text(raw, encoding="utf-8")
 

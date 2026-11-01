@@ -1,6 +1,7 @@
 package com.signswipe.app.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -120,6 +121,19 @@ class HomeTest {
         compose.onNodeWithText("Myeongdong").assertExists()
         compose.onNodeWithText("17.7% loved it most").assertExists()
         compose.onNodeWithText("부산").assertDoesNotExist() // place names in English, Hangul only on the signs
+    }
+
+    @Test fun `v1_14_1 expert - survey sources sit at the very bottom, under the topic tiles`() {
+        val courses = t.container.content.courses()
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides t.container) {
+                SignSwipeTheme { HomeScreen(summary(HeroMode.Start(10, 0, 10, 3)), signs.associateBy { it.id }, {}, {}, courses) }
+            }
+        }
+        compose.onNodeWithTag("home:spotsSource").performScrollTo()
+        val topics = compose.onNodeWithText("Health").getUnclippedBoundsInRoot() // the last tile in this summary
+        val src = compose.onNodeWithTag("home:coursesSource").getUnclippedBoundsInRoot()
+        assertTrue(src.top > topics.bottom, "sources must come after the topic tiles")
     }
 
     @Test fun `FR-131 view model starts a course session in the course's own order`() = runTest {

@@ -22,11 +22,11 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A06 bundled signs are complete and consistent`() {
         val signs = repo.signs()
-        assertEquals(181, signs.size)
+        assertEquals(105, signs.size) // v1.14.1: only real signs — the 81 pasted-panel photos were removed
         // v1.1: every topic has 20 signs; v1.3 adds 40 signs from the TOP 10 regions (FR-130).
         val perTopic = signs.groupingBy { it.category }.eachCount()
-        assertEquals(41, perTopic[Category.LOCAL]) // + 우도 for the TOP 10 spots (v1.7)
-        assertTrue(perTopic.filterKeys { it != Category.LOCAL }.values.all { it == 20 })
+        assertEquals(6, perTopic[Category.BRANDS]) // v1.14: real chain-store signs
+        assertTrue(Category.entries.all { (perTopic[it] ?: 0) >= 6 }, "every topic keeps enough cards: $perTopic")
         assertEquals(signs.size, signs.map { it.id }.toSet().size)
         val images = ctx.assets.list("signs").orEmpty().toSet()
         signs.forEach { s ->
@@ -34,6 +34,18 @@ class AssetContentRepositoryTest {
             with(s.targetBox) { assertTrue(x + w <= 1.0001f && y + h <= 1.0001f) }
         }
         assertTrue(Category.entries.all { c -> signs.any { it.category == c } }, "every topic has at least one sign")
+    }
+
+    @Test fun `R6 v1_14 real shop signs - brand signs and the food streets are real photos, fewer pasted panels`() {
+        val signs = repo.signs()
+        val pasted = signs.filter { "added by" in it.credit.modified.orEmpty() }
+        assertEquals(emptyList(), pasted.map { it.hangul }, "a photo with a pasted text panel is not a real sign")
+        assertTrue(signs.filter { it.category == Category.BRANDS }.none { it in pasted })
+        // the restaurant cards the user flagged show the shop's own sign now
+        listOf("치킨집", "냉면집", "국밥집", "돼지국밥", "칼국수집", "족발집", "곱창집", "떡볶이집", "밀면", "어묵", "닭갈비", "짜장면").forEach { t ->
+            assertTrue(signs.first { it.hangul == t } !in pasted, "$t still a pasted panel")
+        }
+        assertTrue(pasted.none { "Sign Swipe" in it.credit.modified.orEmpty() })
     }
 
     @Test fun `FR-131 TOP 10 region courses are ranked by visit share and mix specialties with everyday signs`() {
@@ -48,11 +60,11 @@ class AssetContentRepositoryTest {
         assertEquals(75.7, shares.first())
         val byId = repo.signs().associateBy { it.id }
         courses.forEach { c ->
-            assertTrue(c.signIds.size in 9..12, "${c.id} has ${c.signIds.size} stops")
-            val cats = c.signIds.map { byId.getValue(it).category }
-            assertTrue(Category.LOCAL in cats && cats.any { it != Category.LOCAL }, "${c.id} mixes topics")
+            // v1.14.1: only real signs are left, so some courses got shorter (Ulsan keeps its everyday signs only)
+            assertTrue(c.signIds.size in 3..12, "${c.id} has ${c.signIds.size} stops")
             listOf(Lang.EN, Lang.JA, Lang.ZH, Lang.ZH_TW).forEach { l -> assertTrue(c.text(l).title.isNotBlank() && c.text(l).description.isNotBlank()) }
         }
+        assertTrue(courses.count { c -> c.signIds.any { byId.getValue(it).category == Category.LOCAL } } >= 9, "regional courses lead with regional signs")
         assertEquals("돼지국밥", byId.getValue(courses.first { it.id == "busan" }.signIds.first()).hangul)
         assertTrue(repo.signs().filter { it.category == Category.LOCAL }.all { s -> repo.courses().any { s.id in it.signIds } }, "every regional sign is on a course")
     }
@@ -67,7 +79,7 @@ class AssetContentRepositoryTest {
         assertEquals(17.7, spots.first().visitShare)
         val shares = spots.map { assertNotNull(it.visitShare) }
         assertEquals(shares.sortedDescending(), shares)
-        spots.forEach { assertTrue(it.signIds.size in 8..12, "${it.id} has ${it.signIds.size} stops") }
+        spots.forEach { assertTrue(it.signIds.size in 3..12, "${it.id} has ${it.signIds.size} stops") }
     }
 
     @Test fun `v1_7 English-first - every course place name is in the reader's script, Hangul only in the signs`() {
@@ -104,9 +116,10 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A07 every sign is explained in every supported language`() {
         val langs = repo.languages()
-        assertEquals(listOf(Lang.EN, Lang.JA, Lang.ZH, Lang.ZH_TW), langs) // v1.12 Traditional Chinese
+        assertEquals(listOf(Lang.EN, Lang.JA, Lang.ZH, Lang.ZH_TW, Lang.KO), langs) // v1.12 Traditional Chinese, v1.14.1 developer Korean
         repo.signs().forEach { s ->
-            langs.forEach { l ->
+            // the developer's Korean UI shows the English explanations (LR-04 fallback), so only learner languages are checked
+            langs.filter { it != Lang.KO }.forEach { l ->
                 val t = s.l10n[l]
                 assertTrue(t != null && t.meaning.isNotBlank() && t.reading.isNotBlank() && t.description.isNotBlank() && t.tip.isNotBlank(), "${s.id.value} lacks $l")
             }

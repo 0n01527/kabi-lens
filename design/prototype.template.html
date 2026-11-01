@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sign Swipe Prototype</title>
+<title>Kabi Lens Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -706,6 +706,14 @@ html:lang(zh){--brand:#C24A3A;--brandDk:#A33A2C;--brandSoft:#FDF1EC;--bg:#FFFFFF
 .deck{height:min(432px,calc(100% - 290px))!important;aspect-ratio:3/4.15;width:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
 .hint{top:calc(116px + min(432px,100% - 290px))!important}
 
+.kabi{display:inline-block;flex-shrink:0;line-height:0;position:relative}.kabi svg{width:100%;height:100%}.kabi .kso{position:absolute;inset:0}
+/* v1.15 FR-201 seasonal touches: Kabi's outfit, petals/drops/leaves/snow confetti, today's ring, a home row */
+.confetti i.sp{border-radius:60% 0 60% 0;width:10px;height:8px}.confetti i.su{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;width:8px;height:12px}.confetti i.au{border-radius:0 80% 0 80%;width:12px;height:12px}.confetti i.wi{border-radius:50%;width:9px;height:9px;box-shadow:inset 0 0 0 1px #8FB8DE}
+.cal .d.td.sea{box-shadow:inset 0 0 0 2px var(--sea);position:relative}.cal .d.td.sea::after{content:attr(data-sea);position:absolute;top:-6px;right:-4px;font-size:9px;line-height:1}
+.seasonrow{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 4px;scrollbar-width:none}.seasonrow::-webkit-scrollbar{display:none}.sthumb{flex:0 0 112px;height:150px;border-radius:18px;overflow:hidden;position:relative;border:0;padding:0;background:var(--bg2);cursor:pointer}.sthumb img{width:100%;height:100%;object-fit:cover}.sthumb span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:left;line-height:1.15}.sthumb b{display:block;font-size:16px}.sthumb small{font-size:11px;opacity:.9}
+.about-kabi{display:flex;align-items:center;gap:14px;padding:8px 20px 12px}.about-kabi b{font-size:16px}.about-kabi .muted{font-size:12.5px;font-weight:700}.cred-kabi{display:flex;align-items:center;gap:12px;margin:16px 0 8px}.cred-kabi p{font-size:13px;font-weight:700;line-height:1.5;margin:0}
+.splash .kabi{margin-bottom:6px}.flash{display:flex;align-items:center;gap:6px}.flash .kabi{margin:-10px 0}
+.hello{display:flex;align-items:flex-end;gap:8px}.hello h2{flex:1}
 /* v1.12 Traditional Chinese (Taiwan): jade theme, Noto Sans TC. Must come after html:lang(zh), which also matches zh-TW. */
 html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plus Jakarta Sans","Noto Sans TC","Noto Sans KR",system-ui,sans-serif}
 /* v1.11 (expert review, FR-190~195): age step, calendar, podium, casual map, settings icons, short course cards */
@@ -763,15 +771,23 @@ html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plu
 .mapcard{border-top:1px solid var(--line);padding:16px;background:#fff}.mapcard .row{display:flex;gap:12px;align-items:center}
 .mapcard img{width:64px;height:64px;border-radius:14px;object-fit:cover}.mapcard b{font-size:17px;font-weight:800}.mapcard small{display:block;font-size:13px;color:var(--textSub)}
 .mapcard .btn3d{margin-top:12px}
+
+/* v1.14.1 expert review: titles clearly bigger than what is under them; chosen topic = blue outline only; sources at the bottom */
+.sec{font-size:22px!important;font-weight:900!important}
+.course.v3 strong{font-size:14.5px!important;font-weight:700!important}
+.set-h.v11{font-size:22px!important;font-weight:900!important}.set-h.v11 span{font-size:22px}
+.set-row{font-size:15px!important;font-weight:600!important}
+.ctile.v2.on .ic{background:#fff!important;color:inherit!important}.ctile.v2.on>span b{color:var(--brand)}
+.podium .ko{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
 <div class="layout">
   <aside class="panel" id="panel">
-    <h1>Sign Swipe · Prototype v1.2</h1>
+    <h1>Kabi Lens (KL) · Prototype v1.15.0</h1>
     <p class="sub">Interactive design for PRD_SRS v1.0 (Android, Kotlin). This HTML is the reference the app is built from. Swipe with mouse/finger.</p>
     <h2>App language</h2>
-    <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="zh">简体</button><button data-lang="zh-TW">繁體</button></div>
+    <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="zh">简体</button><button data-lang="zh-TW">繁體</button><button data-lang="ko">한국어(개발)</button></div>
     <h2>Screens</h2>
     <div class="jump" id="jump"></div>
     <h2>Prototype tools</h2>
@@ -780,6 +796,7 @@ html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plu
       <button data-tool="nextday">Next day ⏭</button>
       <button data-tool="sample">Sample progress</button>
       <button data-tool="motion">Reduce motion</button>
+      <button data-tool="season">Season ⟳</button>
       <button data-tool="reset">Reset</button>
     </div>
     <h2>Keyboard (session)</h2>
@@ -814,7 +831,16 @@ const ageLabel=k=>t('age.'+k);
 const ageProfile=()=>AGES.find(a=>a.group===S.settings.age);
 const CHART=/*CHART_JSON*/{};
 const STR=/*STRINGS_JSON*/{};
-const LANGS=['en','ja','zh','zh-TW']; /* v1.12: Traditional Chinese (Taiwan) */
+/* v1.13 FR-196: Kabi (까비, magpie buddy) — svg per mood, injected by tools/build_prototype.py from design/kabi/ */
+const KABI=/*KABI_JSON*/{};
+/* v1.15 FR-201: seasonal touches. Korea's seasons by month (Mar–May spring …), off with Settings › Seasonal touches */
+const KABI_SEASON=/*KABI_SEASON_JSON*/{};
+const SEASONS=/*SEASONS_JSON*/{};
+const SEASON_EMOJI={spring:'🌸',summer:'☀️',autumn:'🍁',winter:'❄️'},SEASON_ACCENT={spring:'#E8487A',summer:'#2A9D8F',autumn:'#E8743B',winter:'#2A6F97'};
+const seasonOf=t=>{const m=new Date(t).getMonth()+1;return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'};
+const season=()=>S.settings.seasonal?(S.seasonPreview||seasonOf(now())):null;
+const kabi=(mood,size=96,cls='')=>{const se=season();return `<span class="kabi ${cls}" data-kabi="${mood}" ${se?`data-season="${se}"`:''} style="width:${size}px;height:${size}px" aria-hidden="true">${KABI[mood]||''}${se&&KABI_SEASON[se]?`<span class="kso">${KABI_SEASON[se]}</span>`:''}</span>`};
+const LANGS=['en','ja','zh','zh-TW','ko']; /* v1.12: Traditional Chinese (Taiwan); v1.14.1: Korean for the developer */
 const langKey=l=>l==='zh-TW'?'lang.zhTW':'lang.'+l;
 const IMG_DIR='../assets/';
 /* i18n: UI strings from content/strings.json, sign text from signs.json l10n. Fallback: lang -> en -> key */
@@ -822,7 +848,7 @@ const lang=()=>S.settings.lang;
 function t(key,params={}){let v=(STR[lang()]||{})[key];if(v===undefined)v=STR.en[key];if(v===undefined)return key;
   if(typeof v==='object'){const n=params.n;v=(n===1&&v.one!==undefined)?v.one:(v.other??v.one)}
   return String(v).replace(/\{(\w+)\}/g,(m,k)=>params[k]!==undefined?params[k]:m)}
-const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍️'},{k:'health',e:'💊'},{k:'service',e:'✂️'},{k:'public',e:'🚻'},{k:'sights',e:'🏯'},{k:'local',e:'🗺️'}];
+const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍️'},{k:'health',e:'💊'},{k:'service',e:'✂️'},{k:'public',e:'🚻'},{k:'sights',e:'🏯'},{k:'brands',e:'🏷️'},{k:'local',e:'🗺️'}];
 CATS.forEach(c=>Object.defineProperty(c,'l',{get:()=>t('category.'+c.k)}));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const L10N=(s,f)=>((s.l10n[lang()]||{})[f]??s.l10n.en[f]??'');
@@ -854,12 +880,12 @@ function decompose(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return nu
 /* State */
 const DAY=864e5, INTERVAL={0:0,1:0,2:1,3:3,4:7,5:21};
 function freshState(){return{scan:{i:0,phase:'aim'},screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],catStep:0,agePicked:false,calOff:0,map:{f:'all',sel:null},
-  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?(/-(tw|hk|mo|hant)/.test(l)?'zh-TW':'zh'):'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none'},
+  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?(/-(tw|hk|mo|hant)/.test(l)?'zh-TW':'zh'):'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none',seasonal:true},
   progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null,ai:{day:null,used:0,cache:{},state:'ready',key:false}}}
 let S=freshState();
 const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장','하늘라면']; /* v1.10: the last one is not in the app -> Ask AI */
 const AI_LIMIT=5;
-const AI_DEMO={'zh-TW':['天空拉麵','一家小拉麵店，在櫃檯點餐，大多有辣和不辣兩種口味。'],en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
+const AI_DEMO={ko:['하늘라면','작은 라면집이에요. 카운터에서 주문하고, 대부분 매운맛과 순한 맛이 있어요.'],'zh-TW':['天空拉麵','一家小拉麵店，在櫃檯點餐，大多有辣和不辣兩種口味。'],en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
 function aiLeft(){if(S.ai.day!==today()){S.ai.day=today();S.ai.used=0}return AI_LIMIT-S.ai.used}
 const now=()=>Date.now()+S.dayOffset*DAY;
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -873,15 +899,18 @@ function overall(){let m=0,l=0,n=0;SIGNS.forEach(s=>{const p=S.progress[s.id];if
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* v1.3 FR-130 regions / v1.7 FR-160 spots: a horizontal row of ranked course cards. Place names in the reader's language. */
+function seasonSection(){const se=season();if(!se)return '';const list=(SEASONS[se]||[]).map(id=>BY[id]).filter(Boolean);if(!list.length)return '';
+  return `<div class="sec">${SEASON_EMOJI[se]} ${t('home.season')} · ${t('season.'+se)}<small class="maplink" data-season="${se}" role="button">${t('home.seasonGo')}</small></div><div class="seasonrow" data-seasonrow="${se}">${list.map(s=>`<button class="sthumb" data-season="${se}" aria-label="${s.text} · ${s.en}"><img src="${s.img}" alt=""><span><b>${s.text}</b><small>${s.en}</small></span></button>`).join('')}</div>`}
 function forYouSection(){const ap=ageProfile();if(!ap)return '';const list=ap.courses.map(id=>COURSES.find(c=>c.id===id)).filter(Boolean);if(!list.length)return '';
   return `<div class="sec">${t('home.forYou')} · ${ageLabel(S.settings.age)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
    return `<button class="course v3" data-course="${c.id}" aria-label="${place}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""></span><strong>${place}</strong></button>`}).join('')}</div>`}
 function courseSection(kind,title,shareKey,srcKey){const list=COURSES.filter(c=>(c.kind||'region')===kind);if(!list.length)return '';
   return `<div class="sec">${t(title)}<small class="maplink" data-go="map">🗺️ ${t('map.open')}</small></div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
-   return `<button class="course v3" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""><b class="rk">${c.rank}</b></span><strong>${place}</strong><small>${t(shareKey,{p:c.visit_share})}</small></button>`}).join('')}</div><p class="csrc">${t(srcKey)}</p>`}
+   return `<button class="course v3" data-course="${c.id}" aria-label="${t('home.courseRank',{i:c.rank})} ${place}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""><b class="rk">${c.rank}</b></span><strong>${place}</strong><small>${t(shareKey,{p:c.visit_share})}</small></button>`}).join('')}</div>`}
 /* Session builder (FR-30~34) */
 function setAge(k){S.settings.age=k;const ap=ageProfile();if(ap){if(ap.session_size)S.settings.size=ap.session_size;if(ap.rate)S.settings.rate=ap.rate}}
 function buildQueue(o={}){const cats=o.cats||activeCats(),size=S.settings.size,t=now();
+  if(o.season){return (SEASONS[o.season]||[]).filter(id=>BY[id]).map(id=>({id,kind:P(id).seen?'review':'new'}))} /* FR-201: the season's signs, in order */
   if(o.course){const c=COURSES.find(x=>x.id===o.course);return c?c.signs.filter(id=>BY[id]).map(id=>({id,kind:P(id).seen?'review':'new'})):[]} /* FR-131: every stop, in order, not capped */
   let pool=SIGNS.filter(s=>cats.includes(s.cat));if(o.ids)pool=pool.filter(s=>o.ids.includes(s.id));
   if(o.ids||o.practice){const src=o.practice?pool.filter(s=>P(s.id).seen):pool;return shuffle(src).slice(0,size).map(s=>({id:s.id,kind:P(s.id).seen?'review':'new'}))}
@@ -924,11 +953,11 @@ const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bo
 const backbar=(title,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="${t('common.back')}"><span class="ms">arrow_back</span></button><h1>${title}</h1>${extra}</div>`;
 const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b>${s.text}</b><span>${esc(s.en)}</span></div></button>`;
 /* v1.10.2: calm topic tiles — icon, name, sign count (no busy street photo) */
-const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pressed="${on}"><i class="ic">${on&&!attr.includes('catstudy')?'<span class="ms">check</span>':c.e}</i><span><b>${c.l}</b><small>${t('progress.cards',{n:SIGNS.filter(s=>s.cat===c.k).length})}</small></span></button>`;
+const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pressed="${on}"><i class="ic">${c.e}</i><span><b>${c.l}</b><small>${t('progress.cards',{n:SIGNS.filter(s=>s.cat===c.k).length})}</small></span></button>`;
 
 
 /* v1.11 FR-190/191: study calendar + top-3 podium; FR-192 casual map */
-const LOC={en:'en',ja:'ja',zh:'zh-CN','zh-TW':'zh-TW'};
+const LOC={en:'en',ja:'ja',zh:'zh-CN','zh-TW':'zh-TW',ko:'ko'};
 function monthTitle(y,m){return lang()==='en'?new Date(y,m,1).toLocaleDateString('en',{month:'long',year:'numeric'}):`${y}年${m+1}月`}
 function weekdays(){return [0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang()]||'en',{weekday:'short'}))}
 function podium(){const idx={};SIGNS.forEach((s,i)=>idx[s.id]=i);
@@ -936,7 +965,7 @@ function podium(){const idx={};SIGNS.forEach((s,i)=>idx[s.id]=i);
 function calendar(){const n=new Date(now()),base=new Date(n.getFullYear(),n.getMonth()+S.calOff,1),y=base.getFullYear(),m=base.getMonth(),len=new Date(y,m+1,0).getDate(),lead=(base.getDay()+6)%7,tk=today();let studied=0;
   const cells=[];for(let i=0;i<lead;i++)cells.push('<span></span>');
   for(let d=1;d<=len;d++){const t=new Date(y,m,d).getTime(),k=dkey(t),c=S.stats.days[k]||0,dn=!!S.stats.done[k],st=c>0||dn;if(st)studied++;
-    const fu=t>now()&&k!==tk;cells.push(`<span class="d ${st?(dn?'dn':'st'):''} ${k===tk?'td':''} ${fu?'fu':''}" aria-label="${new Date(t).toLocaleDateString(LOC[lang()]||'en',{month:'short',day:'numeric'})}${c?', '+t_('progress.cards',{n:c}):''}">${d}</span>`)}
+    const fu=t>now()&&k!==tk;const se=k===tk?season():null;cells.push(`<span class="d ${st?(dn?'dn':'st'):''} ${k===tk?'td':''} ${se?'sea':''} ${fu?'fu':''}" ${se?`data-sea="${SEASON_EMOJI[se]}" style="--sea:${SEASON_ACCENT[se]}"`:''} aria-label="${new Date(t).toLocaleDateString(LOC[lang()]||'en',{month:'short',day:'numeric'})}${c?', '+t_('progress.cards',{n:c}):''}">${d}</span>`)}
   return `<div class="cal"><div class="hd"><div><small>${t('progress.calendar')}</small><b>${monthTitle(y,m)}</b></div>
    <button class="arr" data-act="calPrev" aria-label="${t('progress.prevMonth')}"><span class="ms">chevron_left</span></button><button class="arr" data-act="calNext" aria-label="${t('progress.nextMonth')}" ${S.calOff<0?'':'disabled'}><span class="ms">chevron_right</span></button></div>
    <div class="pills"><span class="fire">${t('progress.streakLine',{n:S.stats.streak})}</span><span>${t('progress.days',{n:studied})}</span></div>
@@ -946,7 +975,7 @@ function podiumView(){const top=podium();if(!top.length)return `<p class="pad mu
   const col=['#F6C744','#C9D1DA','#E0A774'],h=[96,68,48];
   return `<div class="podium">${[1,0,2].map(i=>{const e=top[i];if(!e)return '<div class="pl"></div>';const s=BY[e.id];
    return `<div class="pl p${i+1}">${i===0?'<span class="crown">👑</span>':''}<button class="ph" style="border-color:${col[i]}" data-detail="${e.id}" data-from="progress" aria-label="${s.text}, ${t('progress.timesRight',{n:e.known})}"><img src="${s.img}" alt=""></button>
-   <span class="ko">${s.text}</span><small>${t('progress.timesRight',{n:e.known})}</small><div class="step" style="height:${h[i]}px;background:${col[i]}">${i+1}</div></div>`}).join('')}</div>`}
+   <span class="ko" style="font-size:${s.text.length>6?13:s.text.length>4?15:17}px">${s.text}</span><small>${t('progress.timesRight',{n:e.known})}</small><div class="step" style="height:${h[i]}px;background:${col[i]}">${i+1}</div></div>`}).join('')}</div>`}
 const MAP_AREAS={korea:[32.9,38.75,125.85,129.8],seoul:[37.485,37.605,126.89,127.08],busan:[35.04,35.23,128.94,129.24]};
 const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
 const SHAPES={
@@ -978,10 +1007,10 @@ function obIllus(i){const a=SIGNS.find(s=>s.id==='s01')||SIGNS[0],b=SIGNS[1],c=S
   return `<div class="collage" style="padding-top:40px;perspective:900px"><div class="demo" style="transform-style:preserve-3d;animation:obFlip 4s ease-in-out infinite"><div class="ph" style="backface-visibility:hidden"><img src="${a.img}" alt=""></div><div class="ph" style="backface-visibility:hidden;transform:rotateY(180deg);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text)"><b class="ko" style="font-size:40px;font-weight:900">${a.text}</b><span class="muted" style="font-weight:800">${a.rom}</span><span style="font-weight:900;margin-top:8px">${esc(a.en)}</span></div></div></div>`}
 
 const VIEWS={
-splash:()=>`<div class="screen splash"><div class="logo"><b>간</b></div><h1>${t('app.name')}</h1><p style="font-weight:800;opacity:.85">${t('app.tagline')}</p></div>`,
+splash:()=>`<div class="screen splash">${kabi('reading',150)}<h1>${t('app.fullName')}</h1><p style="font-weight:800;opacity:.85">${t('app.tagline')}</p></div>`,
 
 onboarding:()=>{const i=S.ob,o=OB[i];return `<div class="screen">
-  <div class="topbar" style="justify-content:flex-end">${i<2?`<button class="textbtn" style="width:auto;padding:0 12px" data-act="obSkip">${t('ob.skip')}</button>`:''}</div>
+  <div class="topbar" style="justify-content:space-between">${kabi('default',52)}${i<2?`<button class="textbtn" style="width:auto;padding:0 12px" data-act="obSkip">${t('ob.skip')}</button>`:''}</div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">${obIllus(i)}
   <h2 style="font-size:26px;font-weight:900;text-align:center;margin-top:18px;padding:0 24px;line-height:1.2">${o.t}</h2>
   <p class="muted ob-body" style="text-align:center;margin-top:10px;padding:0 32px;line-height:1.5;font-weight:700">${o.d}</p></div>
@@ -990,7 +1019,7 @@ onboarding:()=>{const i=S.ob,o=OB[i];return `<div class="screen">
 
 categories:()=>{const AE={'10s':'🎒','20s':'🎧','30s40s':'💼','50plus':'🌿','none':'🙂'},order=AGE_KEYS.filter(k=>k!=='none').concat(['none']);
   const bar=(i,back)=>`<div class="stepbar">${back?`<button class="iconbtn" data-act="catBack" aria-label="${t('cat.back')}"><span class="ms">arrow_back</span></button>`:'<span class="sp"></span>'}<b>${t(i?'cat.step':'age.step')}</b></div><div class="steplines"><i class="on"></i><i class="${i?'on':''}"></i></div>`;
-  if(!S.catStep)return `<div class="screen">${bar(0,false)}<div class="scroll"><div class="agebig"><div class="cake">🎂</div><h2>${t('age.title')}</h2><p>${t('age.sub')}</p>
+  if(!S.catStep)return `<div class="screen">${bar(0,false)}<div class="scroll"><div class="agebig"><div class="cake">${kabi('default',88)}</div><h2>${t('age.title')}</h2><p>${t('age.sub')}</p>
    ${order.map(k=>{const on=S.agePicked&&S.settings.age===k;return `<button class="ageopt ${on?'on':''}" data-age="${k}" role="radio" aria-checked="${on}"><span class="e">${AE[k]||'🙂'}</span><span class="t">${ageLabel(k)}</span><span class="r">${on?'<span class="ms">check</span>':''}</span></button>`}).join('')}</div><div style="height:16px"></div></div>
    <div class="pad" style="padding:10px 16px 16px">${S.agePicked?'':`<p class="agehint">${t('age.hint')}</p>`}<button class="btn3d" data-act="ageNext" ${S.agePicked?'':'disabled'}>${t('ob.continue')}</button></div></div>`;
   return `<div class="screen">${bar(1,true)}<div class="scroll" style="padding-top:16px">
@@ -1002,19 +1031,21 @@ categories:()=>{const AE={'10s':'🎒','20s':'🎧','30s40s':'💼','50plus':'�
 
 home:()=>{const c=counts(),o=overall(),done=S.stats.last===today(),total=Math.min(S.settings.size,c.due+Math.min(c.newc,Math.max(0,S.settings.size-c.due))),allDone=!c.due&&!c.newc;
   const preview=(S.session?S.session.q.slice(S.session.i):buildQueue()).slice(0,3).map(x=>BY[x.id]);const pv=preview.length===3?preview:shuffle(SIGNS).slice(0,3);
-  return `<div class="screen"><div class="topbar"><h1>${t('app.name')}</h1><button class="iconbtn" data-go="scan" aria-label="${t('scan.open')}"><span class="ms">photo_camera</span></button><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
+  return `<div class="screen"><div class="topbar"><h1>${t('app.fullName')}</h1><button class="iconbtn" data-go="scan" aria-label="${t('scan.open')}"><span class="ms">photo_camera</span></button><span class="pill streak ${S.stats.streak?'':'zero'}" data-act="streakTip">🔥 ${S.stats.streak}</span></div>
   <div class="scroll">
-  <div class="hello"><h2>${allDone?t('home.hello.done'):S.stats.sessions?t('home.hello.back'):t('home.hello.first')}</h2></div>
+  <div class="hello"><h2>${allDone?t('home.hello.done'):S.stats.sessions?t('home.hello.back'):t('home.hello.first')}</h2>${kabi('default',64)}</div>
   <div class="stats3 under"><div class="stat"><span class="ms" style="color:var(--known)">verified</span><div><b>${o.m}</b><span>${t('stat.mastered')}</span></div></div><div class="stat"><span class="ms" style="color:var(--brand)">school</span><div><b>${o.l}</b><span>${t('stat.learning')}</span></div></div><div class="stat"><span class="ms" style="color:var(--xp)">auto_awesome</span><div><b>${o.n}</b><span>${t('stat.new')}</span></div></div></div>
   <div class="hero">${done?`<span class="done-badge">${t('home.doneBadge')}</span>`:''}<div class="imgs">${pv.map(s=>`<img src="${s.img}" alt="">`).join('')}</div>
    <div class="txt"><h3>${allDone?t('home.hero.done'):S.session?t('home.hero.continue'):t('home.hero.today')}</h3><p>${allDone?t('home.hero.practiceSub'):S.session?t('home.hero.cardsLeft',{n:S.session.q.length-S.session.i}):t('home.minutes',{n:Math.max(1,Math.round(total*0.3))})}</p></div></div>
   <div class="pad" style="margin-top:14px">${allDone?`<button class="btn3d blue" data-act="practice">${t('home.practice')}</button>`:S.session?`<button class="btn3d" data-act="resume">${t('home.continue')}</button>`:`<button class="btn3d" data-act="start">${t('home.start',{n:total})}</button>`}</div>
   <div class="pad"><button class="textbtn" data-go="scan" style="color:var(--brandDk)">📷 ${t('scan.open')}</button></div>
   ${forYouSection()}
+  ${seasonSection()}
   ${courseSection('region','home.courses','home.courseShare','home.coursesSource')}
   ${courseSection('spot','home.spots','home.spotShare','home.spotsSource')}
   <div class="sec">${t('home.byTopic')}</div>
-  <div class="ctiles" style="padding-bottom:24px">${CATS.map(c=>ctile(c,false,`data-catstudy="${c.k}"`)).join('')}</div>
+  <div class="ctiles" style="padding-bottom:8px">${CATS.map(c=>ctile(c,false,`data-catstudy="${c.k}"`)).join('')}</div>
+  <p class="csrc">${t('home.coursesSource')}</p><p class="csrc" style="margin-bottom:24px">${t('home.spotsSource')}</p>
   </div>${tabs('home')}</div>`},
 
 session:()=>{const s=S.session;if(!s)return VIEWS.home();
@@ -1052,7 +1083,7 @@ session:()=>{const s=S.session;if(!s)return VIEWS.home();
 
 result:()=>{const r=S.lastResult||{read:0,no:0,mastered:0,best:0,missed:[],streakUp:false,streak:0},acc=Math.round(r.read/Math.max(1,r.read+r.no)*100),good=acc>=70;if(good)setTimeout(confetti,60);
   return `<div class="screen"><div class="scroll" style="padding-top:28px">
-   <div class="res-hero ${good?'':'meh'}"><div class="big">${good?'🎉':'💪'}</div><h2>${good?t('result.good.title'):t('result.meh.title')}</h2><p>${good?t('result.good.body'):t('result.meh.body')}</p></div>
+   <div class="res-hero ${good?'':'meh'}"><div class="big">${kabi('happy',120)}</div><h2>${good?t('result.good.title'):t('result.meh.title')}</h2><p>${good?t('result.good.body'):t('result.meh.body')}</p></div>
    <div class="rtiles"><div class="rtile g"><div class="h">${t('result.read')}</div><b>✓ ${r.read}</b></div><div class="rtile o"><div class="h">${t('result.notYet')}</div><b>${r.no}</b></div><div class="rtile b"><div class="h">${t('result.accuracy')}</div><b>${acc}%</b></div></div>
    ${r.streakUp?`<div class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px;border-color:var(--streak)"><span style="font-size:34px">🔥</span><div><b style="font-size:18px;font-weight:900;color:var(--streak)">${t('result.streak',{n:r.streak}).replace(String(r.streak),`<span id="cnt">${Math.max(0,r.streak-1)}</span>`)}</b><div class="muted" style="font-weight:700;font-size:14px">${t('result.streakSub')}</div></div></div>`:''}
    <div class="sec">${t('result.review')}</div>
@@ -1065,7 +1096,7 @@ wordbook:()=>{let list=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.ca
   const any=SIGNS.some(s=>P(s.id).saved);
   return `<div class="screen"><div class="topbar"><h1>${t('saved.title')}</h1><button class="iconbtn" data-act="sort" aria-label="${t('saved.sort')}"><span class="ms">sort</span></button></div>
   <div class="chips row" style="margin-bottom:12px"><button class="chip ${S.wb.filter==='all'?'on':''}" data-wbf="all">${t('saved.all')}</button>${CATS.map(c=>`<button class="chip ${S.wb.filter===c.k?'on':''}" data-wbf="${c.k}">${c.e} ${c.l}</button>`).join('')}</div>
-  <div class="scroll">${!any?`<div class="empty"><div class="ill">⭐</div><h3>${t('saved.empty.title')}</h3><p>${t('saved.empty.body')}</p></div>`:list.length?`<div class="grid2" style="padding-bottom:16px">${list.map(s=>thumb(s,`data-detail="${s.id}" data-from="wordbook"`)).join('')}</div>`:`<div class="empty"><p>${t('saved.emptyTopic')}</p></div>`}</div>
+  <div class="scroll">${!any?`<div class="empty"><div class="ill">${kabi('default',120)}</div><h3>${t('saved.empty.title')}</h3><p>${t('saved.empty.body')}</p></div>`:list.length?`<div class="grid2" style="padding-bottom:16px">${list.map(s=>thumb(s,`data-detail="${s.id}" data-from="wordbook"`)).join('')}</div>`:`<div class="empty"><p>${t('saved.emptyTopic')}</p></div>`}</div>
   ${list.length?`<div class="pad" style="padding:10px 16px 12px"><button class="btn3d blue" data-act="studySaved">${t('saved.practice',{n:list.length})}</button></div>`:''}${tabs('wordbook')}</div>`},
 
 detail:()=>{const s=BY[S.detail],p=P(s.id),next=p.seen?(p.mastered?t('detail.mastered'):(p.next<=now()?t('detail.today'):new Date(p.next).toLocaleDateString(lang(),{month:'short',day:'numeric'}))):t('detail.notStudied');
@@ -1081,7 +1112,7 @@ progress:()=>{const o=overall(),studied=o.m+o.l;
   return `<div class="screen"><div class="topbar"><h1>${t('progress.title')}</h1></div><div class="scroll">
   ${calendar()}
   ${studied?`<div class="sec">${t('progress.podium')}</div><p class="pad muted" style="margin:-4px 0 12px;font-size:14px">${t('progress.podiumSub')}</p>${podiumView()}`:
-  `<div class="empty"><div class="ill">📈</div><h3>${t('progress.empty.title')}</h3><p>${t('progress.empty.body')}</p><div style="width:100%;margin-top:12px"><button class="btn3d" data-act="start">${t('progress.start')}</button></div></div>`}
+  `<div class="empty"><div class="ill">${kabi('default',120)}</div><h3>${t('progress.empty.title')}</h3><p>${t('progress.empty.body')}</p><div style="width:100%;margin-top:12px"><button class="btn3d" data-act="start">${t('progress.start')}</button></div></div>`}
   <div style="height:16px"></div></div>${tabs('progress')}</div>`},
 
 map:()=>{const all=COURSES.filter(c=>c.pin),f=S.map.f,vis=all.filter(c=>f==='all'||(f==='regions'?(c.kind||'region')==='region':c.kind==='spot'));
@@ -1106,6 +1137,7 @@ settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></s
   <button class="set-row" data-act="pickSize"><span class="sic" style="background:#5B4FCF"><span class="ms">style</span></span><span>${t('settings.size')}</span><span class="v">${st.size}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-toggle="target"><span class="sic" style="background:#0E7490"><span class="ms">crop_free</span></span><span>${t('settings.target')}</span>${sw(st.target)}</button>
   <button class="set-row" data-toggle="rom"><span class="sic" style="background:#0B7A55"><span class="ms">translate</span></span><span>${t('settings.reading')}</span>${sw(st.rom)}</button>
+  <button class="set-row" data-toggle="seasonal"><span class="sic" style="background:#E8487A"><span class="ms">local_florist</span></span><span>${t('settings.seasonal')}</span>${sw(st.seasonal)}</button>
   <button class="set-row" data-go="setcats"><span class="sic" style="background:#15803D"><span class="ms">category</span></span><span>${t('settings.topics')}</span><span class="v">${st.cats.length?t('settings.topicsN',{n:st.cats.length}):t('settings.topicsAll')}<span class="ms">chevron_right</span></span></button></div>
   <div class="set-h v11"><span>🔊</span>${t('settings.sound')}</div><div class="set-group">
   <button class="set-row" data-toggle="sound"><span class="sic" style="background:#DC2626"><span class="ms">music_note</span></span><span>${t('settings.soundFx')}</span>${sw(st.sound)}</button>
@@ -1121,10 +1153,11 @@ settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></s
   <div class="set-h v11"><span>💡</span>${t('settings.help')}</div><div class="set-group">
   <button class="set-row" data-go="chart"><span class="sic" style="background:#1B64DA"><span class="ms">grid_view</span></span><span>${t('settings.chart')}</span><span class="ms">chevron_right</span></button>
   <button class="set-row" data-act="tutorial"><span class="sic" style="background:#15803D"><span class="ms">school</span></span><span>${t('settings.tutorial')}</span><span class="ms">chevron_right</span></button></div>
-  <div class="set-h v11"><span>ℹ️</span>${t('settings.about')}</div><div class="set-group">
+  <div class="set-h v11"><span>ℹ️</span>${t('settings.about')}</div>
+  <div class="about-kabi">${kabi('default',64)}<div><b>${t('app.fullName')}</b><div class="muted">${t('kabi.name')}</div><div class="muted">${t('app.tagline')}</div></div></div><div class="set-group">
   <button class="set-row" data-go="credits"><span class="sic" style="background:#475569"><span class="ms">photo_library</span></span><span>${t('settings.credits')}</span><span class="ms">chevron_right</span></button>
   <button class="set-row danger" data-act="resetDlg"><span class="sic" style="background:#B91C1C"><span class="ms">restart_alt</span></span><span>${t('settings.reset')}</span><span class="ms">chevron_right</span></button>
-  <div class="set-row"><span class="sic" style="background:#64748B"><span class="ms">info</span></span><span>${t('settings.version')}</span><span class="v">1.11.0</span></div></div><div style="height:20px"></div>
+  <div class="set-row"><span class="sic" style="background:#64748B"><span class="ms">info</span></span><span>${t('settings.version')}</span><span class="v">1.15.0</span></div></div><div style="height:20px"></div>
   </div>${tabs('settings')}</div>`},
 
 setcats:()=>`<div class="screen">${backbar(t('setcats.title'))}<div class="scroll"><p class="pad muted" style="margin-bottom:16px;font-weight:700">${t('setcats.body')}</p>
@@ -1137,16 +1170,17 @@ credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scrol
   · ${t('credits.typecast')} ${Object.keys(TC()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
   · ${t('credits.gemini',{voice:esc(VOICES[1].sub),model:esc((window.GEMINI_VOICE&&window.GEMINI_VOICE.model)||'gemini-3.1-flash-tts-preview')})} ${Object.keys(GM()).length?'':`<i>${t('credits.notDownloaded')}</i>`}<br>
   · ${t('credits.device')}</p>
+  <div class="cred-kabi">${kabi('happy',48)}<p class="muted">${t('credits.kabi')}</p></div>
   <p class="muted" style="font-size:13px;font-weight:700;margin-bottom:20px">${t('credits.fonts')}</p></div></div>`,
 
 /* v1.5 SCR-60: camera sign reader. The app reads with on-device OCR (ML Kit); this prototype simulates the read on sample photos. */
 scan:()=>{const sc=S.scan,s=SIGNS.find(x=>x.text===SCAN_SAMPLES[sc.i]);
   if(!s)return scanUnknown(sc); /* v1.10 FR-180: a sign that is not in the app */
   const body=sc.phase==='done'?`<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${s.text}</h3>
-    <p class="found">${t('scan.found')}</p>
+    ${kabi('happy',72)}<p class="found">${t('scan.found')}</p>
     <button class="scan-match" data-detail="${s.id}" data-from="scan"><img src="${s.img}" alt=""><span><b class="ko">${s.text}</b><em>${s.en}</em></span><span class="ms">chevron_right</span></button></div>
     <div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div>`
-  :`<div class="viewfinder"><img src="${s.img}" alt=""><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading"><span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
+  :`<div class="viewfinder"><img src="${s.img}" alt=""><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading">${kabi('reading',110)}<span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
     <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
     <p class="scan-note">${t('scan.privacy')}</p>`;
   return `<div class="screen">${backbar(t('scan.title'))}${body}</div>`},
@@ -1159,17 +1193,17 @@ chart:()=>{const ct=S.chartTab,list=ct===0?cons:vow;
 
 /* v1.10 FR-180~182 (prototype): the phone OCR finds no bundled sign -> "Ask AI", 5 a day, the same sign again is free. Simulated: no network here. */
 function scanUnknown(sc){const txt=SCAN_SAMPLES[sc.i];
-  if(sc.phase!=='done')return `<div class="screen">${backbar(t('scan.title'))}<div class="viewfinder"><div class="fake-sign ko">${txt}</div><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading"><span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
+  if(sc.phase!=='done')return `<div class="screen">${backbar(t('scan.title'))}<div class="viewfinder"><div class="fake-sign ko">${txt}</div><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading">${kabi('reading',110)}<span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
     <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
     <p class="scan-note">${t('scan.privacy')}</p></div>`;
   const left=aiLeft(),a=S.ai;let card;
   if(!a.key)card=`<p>${t('ai.noKey')}</p>`;
-  else if(a.state==='asking')card=`<div class="reading" style="position:static;background:none;color:var(--text)"><span class="spin"></span>${t('ai.asking')}</div>`;
-  else if(a.state==='done'||a.state==='cached')card=`<div class="ai-read"><b class="ko">하늘라면</b><button class="speak sm" data-say="하늘라면" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button><div class="muted">haneul ramyeon</div><strong>${AI_DEMO[lang()][0]}</strong><p>${AI_DEMO[lang()][1]}</p></div><small class="muted">${a.state==='cached'?t('ai.cached'):t('ai.left',{n:left})}</small>`;
+  else if(a.state==='asking')card=`<div class="reading" style="position:static;background:none;color:var(--text)">${kabi('reading',44)}<span class="spin"></span>${t('ai.asking')}</div>`;
+  else if(a.state==='done'||a.state==='cached')card=`${kabi('happy',56)}<div class="ai-read"><b class="ko">하늘라면</b><button class="speak sm" data-say="하늘라면" aria-label="${t('answer.listen')}"><span class="ms">volume_up</span></button><div class="muted">haneul ramyeon</div><strong>${AI_DEMO[lang()][0]}</strong><p>${AI_DEMO[lang()][1]}</p></div><small class="muted">${a.state==='cached'?t('ai.cached'):t('ai.left',{n:left})}</small>`;
   else if(left<=0)card=`<p>${t('ai.limit')}</p>`;
   else card=`<button class="btn3d blue" data-act="askAi">${t('ai.ask',{n:left})}</button><small class="muted">${t('ai.note')}</small>`;
   return `<div class="screen">${backbar(t('scan.title'))}<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${txt}</h3>
-    <p class="found" style="color:var(--brandDk)">${t('scan.notInApp')}</p>
+    ${kabi('confused',72)}<p class="found" style="color:var(--brandDk)">${t('scan.notInApp')}</p>
     <div class="ai-card"><b>${t('ai.title')}</b>${card}</div></div>
     <div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div></div>`}
 function answerBody(s,withStar=true){const p=P(s.id),c=CAT[s.cat];
@@ -1205,10 +1239,11 @@ function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:t('dlg.tts.
 function choiceDialog(title,list,cur,apply){dialog({title,opts:list.map(v=>({l:String(v.l??v),on:(v.v??v)===cur,v:v.v??v})),btns:[{l:t('common.cancel'),kind:'text',fn:closeOverlay}]});dlg.pick=v=>{apply(v);closeOverlay();render()}}
 let toastT;function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;
   t.style.bottom=['home','wordbook','progress','settings'].includes(S.screen)?'80px':(S.screen==='session'?'150px':'24px');document.getElementById('phone').appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
-function confetti(){const box=document.createElement('div');box.className='confetti';const cols=['#58CC02','#1CB0F6','#FF9600','#FFC800','#FF4B4B','#CE82FF'];
-  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%6];p.style.animationDelay=Math.random()*.3+'s';p.style.animationDuration=.7+Math.random()*.5+'s';box.appendChild(p)}
+function confetti(){if(document.body.classList.contains('reduce-motion'))return;const box=document.createElement('div');box.className='confetti';const se=season();if(se)box.dataset.season=se;
+  const cols=se?{spring:['#F9B4C8','#F48FB1','#FFD6E0','#E8487A'],summer:['#4FC3F7','#2A9D8F','#80DEEA','#FFD66B'],autumn:['#E8743B','#F2A33A','#C0392B','#B5651D'],winter:['#FFFFFF','#DDEFFF','#B3D4F0','#8FB8DE']}[se]:['#58CC02','#1CB0F6','#FF9600','#FFC800','#FF4B4B','#CE82FF'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');if(se)p.className=se.slice(0,2);p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.3+'s';p.style.animationDuration=.7+Math.random()*.5+'s';box.appendChild(p)}
   document.getElementById('phone').appendChild(box);setTimeout(()=>box.remove(),1600);const c=document.getElementById('cnt');if(c&&S.lastResult)setTimeout(()=>c.textContent=S.lastResult.streak,600)}
-function flash(txt){const f=document.createElement('div');f.className='flash';f.textContent=txt;document.getElementById('phone').appendChild(f);setTimeout(()=>f.remove(),720)}
+function flash(txt){const f=document.createElement('div');f.className='flash';f.innerHTML=kabi('happy',44,'fk')+'<span></span>';f.lastChild.textContent=txt;document.getElementById('phone').appendChild(f);setTimeout(()=>f.remove(),720)}
 
 /* Audio: cached Typecast clip → device TTS fallback (FR-21/22) + tiny UI sounds */
 function koVoice(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).find(v=>/^ko/i.test(v.lang))}
@@ -1256,7 +1291,7 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{
-  const tg=e.target.closest('[data-act],[data-go],[data-age],[data-pin],[data-mapf],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],.syl');if(!tg)return;const d=tg.dataset;
+  const tg=e.target.closest('[data-act],[data-go],[data-age],[data-pin],[data-mapf],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-season],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],.syl');if(!tg)return;const d=tg.dataset;
   if(tg.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===tg));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
   if(d.go){go(d.go);return}
   if(d.age){setAge(d.age);S.agePicked=true;render();return}
@@ -1266,6 +1301,7 @@ document.getElementById('phone').addEventListener('click',e=>{
   if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast(t('toast.oneTopic'));return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
   if(d.catstudy){startSession({cats:[d.catstudy]});return}
   if(d.course){startSession({course:d.course});return}
+  if(d.season){startSession({season:d.season});return}
   if(d.detail){S.detail=d.detail;S.detailFrom=d.from||'wordbook';go('detail');return}
   if(d.toggle){const k=d.toggle;S.settings[k]=!S.settings[k];render();if(k==='reminder'&&S.settings.reminder)toast(t('toast.reminder',{t:S.settings.time}));return}
   if(d.wbf){S.wb.filter=d.wbf;render();return}
@@ -1335,10 +1371,11 @@ document.querySelector('.tools').addEventListener('click',e=>{const t=e.target.c
   case 'theme':{const r=document.documentElement,dark=r.dataset.theme==='dark';r.dataset.theme=dark?'light':'dark';break}
   case 'nextday':S.dayOffset++;toast('Moved to the next day');if(S.screen!=='session')render();break;
   case 'sample':loadSample();break;
+  case 'season':{const order=[null,'spring','summer','autumn','winter'];S.seasonPreview=order[(order.indexOf(S.seasonPreview||null)+1)%order.length];toast('Season: '+(S.seasonPreview||'today ('+seasonOf(now())+')'));render();break}
   case 'motion':document.body.classList.toggle('reduce-motion');toast('Reduce motion: '+(document.body.classList.contains('reduce-motion')?'on':'off'));break;
   case 'reset':S=freshState();closeOverlay();setLang(S.settings.lang);break}});
 function loadSample(){const t=now(),set=(id,box,days,seen,known,saved)=>{if(!BY[id])return;S.progress[id]={box,next:t+days*DAY,seen,known,unknown:seen-known,mastered:box>=5&&days>5,saved:!!saved,savedAt:saved?t-Math.random()*1e6:0}};
-  set('s04',5,30,6,6);set('s143',5,25,5,5);set('s02',4,-1,4,4,1);set('s09',3,-1,3,3);set('s01',1,0,4,1,1);set('s144',2,-1,3,2,1);set('s08',1,0,3,0,1);set('s12',2,1,2,2);set('s157',1,0,2,0,1);
+  set('s04',5,30,6,6);set('s142',5,25,5,5);set('s02',4,-1,4,4,1);set('s09',3,-1,3,3);set('s01',1,0,4,1,1);set('s144',2,-1,3,2,1);set('s08',1,0,3,0,1);set('s12',2,1,2,2);set('s157',1,0,2,0,1);
   S.onboardingDone=true;S.stats={streak:4,last:dkey(t-DAY),sessions:9,days:{},done:{}};for(let k=1;k<=4;k++){S.stats.done[dkey(t-k*DAY)]=1;S.stats.days[dkey(t-k*DAY)]=6+k*3}toast('Sample progress loaded');go('home')}
 function setLang(l){S.settings.lang=l;document.documentElement.lang=l;document.querySelectorAll('#langTools button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));render()}
 document.getElementById('langTools').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){closeOverlay();setLang(b.dataset.lang)}});

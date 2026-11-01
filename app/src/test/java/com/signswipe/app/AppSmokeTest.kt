@@ -15,13 +15,13 @@ class AppSmokeTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test fun `app launches and shows its name`() {
-        compose.onNodeWithText("Sign Swipe").assertIsDisplayed()
+        compose.onNodeWithText("Kabi Lens").assertIsDisplayed()
     }
 
     @Test fun `content assets are packaged`() {
         val assets = compose.activity.assets
         val signs = assets.list("signs").orEmpty()
-        kotlin.test.assertEquals(181, signs.count { it.endsWith(".webp") })
+        kotlin.test.assertEquals(105, signs.count { it.endsWith(".webp") })
         kotlin.test.assertTrue(assets.list("content").orEmpty().contains("signs.json"))
         kotlin.test.assertTrue(assets.list("voice/gemini").orEmpty().contains("manifest.json"))
     }

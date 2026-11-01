@@ -75,18 +75,9 @@ fun SplashScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
     ) {
-        Box(
-            Modifier
-                .rotate(-6f)
-                .size(104.dp)
-                .popShadow(Dimens.popMd, 30.dp)
-                .background(Palette.known, RoundedCornerShape(30.dp))
-                .border(1.dp, Palette.outline, RoundedCornerShape(30.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text("간", fontSize = 54.sp, style = MaterialTheme.typography.displayLarge, color = Palette.ink)
-        }
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
+        // v1.13: Kabi reads while the app loads
+        com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.READING, size = 150.dp)
+        Text(stringResource(R.string.app_fullName), style = MaterialTheme.typography.headlineLarge)
         Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleSmall, color = Palette.textSub)
     }
 }

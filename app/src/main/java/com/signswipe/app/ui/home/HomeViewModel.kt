@@ -22,6 +22,9 @@ sealed interface HomeAction {
     /** v1.3 FR-131: start a regional food course. */
     data class Course(val course: com.signswipe.core.domain.model.Course) : HomeAction
     data object StreakTip : HomeAction
+
+    /** v1.15 FR-201: learn this season's signs as one short course. */
+    data class Season(val picks: com.signswipe.core.application.SeasonalPicks) : HomeAction
 }
 
 sealed interface HomeEffect {
@@ -35,7 +38,11 @@ class HomeViewModel(
     private val startSession: StartSession,
     private val finishLeftover: com.signswipe.core.application.FinishSession? = null,
     private val ageRecommendation: com.signswipe.core.application.GetAgeRecommendation? = null,
+    private val seasonal: com.signswipe.core.application.GetSeasonalPicks? = null,
 ) : ViewModel() {
+    private val _season = MutableStateFlow<com.signswipe.core.application.SeasonalPicks?>(null)
+    /** v1.15 FR-201: this season's signs; null when seasonal touches are off. */
+    val season: StateFlow<com.signswipe.core.application.SeasonalPicks?> = _season.asStateFlow()
     private val _state = MutableStateFlow<HomeSummary?>(null)
     val state: StateFlow<HomeSummary?> = _state.asStateFlow()
     private val _forYou = MutableStateFlow<com.signswipe.core.application.AgeRecommendation?>(null)
@@ -50,6 +57,7 @@ class HomeViewModel(
             // A session finished but never closed (app killed on the last sheet) still counts toward the streak.
             finishLeftover?.invoke()
             _forYou.value = ageRecommendation?.invoke()
+            _season.value = seasonal?.invoke()
             _state.value = summary()
         }
     }
@@ -64,6 +72,7 @@ class HomeViewModel(
             }
             is HomeAction.Topic -> start(SessionMode.Topic(a.category))
             is HomeAction.Course -> start(SessionMode.Course(a.course.id, a.course.signIds))
+            is HomeAction.Season -> start(SessionMode.Course("season-${a.picks.season.key}", a.picks.signIds))
         }
     }
 

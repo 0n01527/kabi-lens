@@ -40,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -58,6 +59,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.signswipe.app.R
 import com.signswipe.app.ui.common.SignThumb
+import com.signswipe.app.ui.common.LocalSeason
+import com.signswipe.app.ui.common.confetti
+import com.signswipe.core.domain.model.Season
 import com.signswipe.app.ui.components.PopButton
 import com.signswipe.app.ui.components.TextAction
 import com.signswipe.app.ui.navigation.LocalAppContainer
@@ -174,7 +178,8 @@ fun ResultScreen(r: SessionResult, signs: Map<SignId, Sign>, onContinue: () -> U
 @Composable
 private fun Hero(good: Boolean) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 0.dp).padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(if (good) "🎉" else "💪", fontSize = 76.sp, lineHeight = 80.sp)
+        // v1.13: a finished session always gets Kabi's happy face (the title still says how it went)
+        com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.HAPPY, size = 120.dp)
         Text(
             stringResource(if (good) R.string.result_good_title else R.string.result_meh_title),
             style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, fontWeight = FontWeight.Black),
@@ -241,20 +246,25 @@ private val CONFETTI = listOf(Color(0xFF58CC02), Color(0xFF1CB0F6), Color(0xFFFF
 
 private class Piece(val x: Float, val delay: Float, val duration: Float, val color: Color, val spin: Float)
 
-/** FR-50: 46 pieces falling for 0.7–1.2 s (delay up to 0.3 s); skipped with reduced motion. */
+/**
+ * FR-50: 46 pieces falling for 0.7–1.2 s (delay up to 0.3 s); skipped with reduced motion.
+ * v1.15 FR-201: with seasonal touches on, the pieces become petals, drops, leaves or snowflakes.
+ */
 @Composable
 private fun Confetti() {
+    val season = LocalSeason.current
     // Plays once per result: not again after rotation or coming back from a sign detail.
     var played by rememberSaveable { mutableStateOf(false) }
     if (rememberReducedMotion() || played) return
-    val pieces = remember { List(46) { i -> Piece(Random.nextFloat(), Random.nextFloat() * 0.3f, 0.7f + Random.nextFloat() * 0.5f, CONFETTI[i % 6], Random.nextFloat() * 360f) } }
+    val colors = season?.confetti() ?: CONFETTI
+    val pieces = remember { List(46) { i -> Piece(Random.nextFloat(), Random.nextFloat() * 0.3f, 0.7f + Random.nextFloat() * 0.5f, colors[i % colors.size], Random.nextFloat() * 360f) } }
     val t = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         t.animateTo(1.6f, tween(1_600, easing = LinearEasing))
         played = true
     }
     if (t.value >= 1.6f) return
-    Canvas(Modifier.fillMaxSize().testTag("confetti")) {
+    Canvas(Modifier.fillMaxSize().testTag(if (season == null) "confetti" else "confetti:${season.key}")) {
         val w = 9.dp.toPx()
         val h = 14.dp.toPx()
         pieces.forEach { p ->
@@ -263,7 +273,17 @@ private fun Confetti() {
             val eased = local * local // ease-in fall
             val y = -h + eased * (size.height + h)
             rotate(p.spin + local * 540f, Offset(p.x * size.width, y)) {
-                drawRoundRect(p.color, Offset(p.x * size.width - w / 2, y - h / 2), Size(w, h), CornerRadius(2.dp.toPx()))
+                val at = Offset(p.x * size.width - w / 2, y - h / 2)
+                when (season) {
+                    null -> drawRoundRect(p.color, at, Size(w, h), CornerRadius(2.dp.toPx()))
+                    Season.SPRING -> drawOval(p.color, at, Size(w * 1.2f, h * 0.8f)) // petal
+                    Season.SUMMER -> drawOval(p.color, at, Size(w, h)) // drop
+                    Season.AUTUMN -> drawRoundRect(p.color, at, Size(w * 1.3f, h), CornerRadius(w, w * 0.2f)) // leaf
+                    Season.WINTER -> {
+                        drawCircle(p.color, w * 0.6f, Offset(p.x * size.width, y)) // snow
+                        drawCircle(Color(0xFF8FB8DE), w * 0.6f, Offset(p.x * size.width, y), style = Stroke(1.dp.toPx()))
+                    }
+                }
             }
         }
     }

@@ -1,5 +1,10 @@
 package com.signswipe.app.ui.progress
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.offset
+import com.signswipe.app.ui.common.LocalSeason
+import com.signswipe.app.ui.common.accent
+import com.signswipe.app.ui.common.emoji
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -194,6 +199,7 @@ private fun Lang.locale(): Locale = when (this) {
     Lang.JA -> Locale.JAPANESE
     Lang.ZH -> Locale.SIMPLIFIED_CHINESE
     Lang.ZH_TW -> Locale.TRADITIONAL_CHINESE
+    Lang.KO -> Locale.KOREAN
     else -> Locale.ENGLISH
 }
 
@@ -266,6 +272,8 @@ private fun DayCell(d: CalendarDay, lang: Lang) {
     }
     val desc = d.date.format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(lang.locale())) +
         if (d.count > 0) ", " + pluralStringResource(R.plurals.progress_cards, d.count, d.count) else ""
+    // v1.15 FR-201: with seasonal touches on, today's ring takes the season's color and a tiny mark.
+    val season = LocalSeason.current
     Box(
         Modifier
             .size(36.dp)
@@ -273,9 +281,16 @@ private fun DayCell(d: CalendarDay, lang: Lang) {
             .semantics { contentDescription = desc }
             // studied = streak orange (full when a session was finished, soft when only some cards were answered); today = ink ring
             .then(if (d.studied) Modifier.background(if (d.done) Palette.amber else Palette.amberSoft, circle) else Modifier)
-            .then(if (d.isToday) Modifier.border(2.dp, Palette.ink, circle) else Modifier),
+            .then(if (d.isToday) Modifier.border(2.dp, season?.accent() ?: Palette.ink, circle) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
+        if (d.isToday && season != null) {
+            Text(
+                season.emoji(),
+                fontSize = 9.sp,
+                modifier = Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp).testTag("cal:season:${season.key}").clearAndSetSemantics { },
+            )
+        }
         Text(
             "${d.date.dayOfMonth}",
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (d.studied || d.isToday) FontWeight.Bold else FontWeight.Normal),
@@ -315,7 +330,8 @@ private fun Podium(top: List<PodiumEntry>, signs: Map<SignId, Sign>, onOpen: (Si
                             .semantics { contentDescription = label }
                             .testTag("podium:${i + 1}:${e.id.value}"),
                     ) { sign?.let { AssetImage(it.image, null, Modifier.fillMaxSize()) } }
-                    Text(sign?.hangul.orEmpty(), style = MaterialTheme.typography.titleMedium, color = Palette.ink, maxLines = 1, modifier = Modifier.padding(top = 6.dp))
+                    // v1.14.1 (expert): a long name (나도먹고 너도먹고) shrinks on one line instead of breaking mid-word
+                    com.signswipe.app.ui.common.AutoSizeText(sign?.hangul.orEmpty(), style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center), color = Palette.ink, modifier = Modifier.padding(top = 6.dp).testTag("podium:name"))
                     Text(stringResource(R.string.progress_timesRight, e.known), style = MaterialTheme.typography.labelMedium, color = Palette.textSub, maxLines = 1)
                 }
                 Box(

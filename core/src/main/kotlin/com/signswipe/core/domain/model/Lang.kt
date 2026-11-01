@@ -9,7 +9,20 @@ value class Lang(val code: String) {
         /** v1.4: Simplified Chinese — mainland China is the largest group of visitors to Korea. */
         val ZH = Lang("zh")
 
-        /** "JA", "ja-JP", "ja_JP" → Lang("ja"); "zh-Hans-CN" → Lang("zh"). */
-        fun of(tag: String): Lang = Lang(tag.trim().lowercase().split('-', '_').first())
+        /** v1.12: Traditional Chinese, written for Taiwan; Hong Kong and Macau devices use it too. */
+        val ZH_TW = Lang("zh-TW")
+
+        private val TRADITIONAL = setOf("tw", "hk", "mo", "hant")
+
+        /**
+         * "JA", "ja-JP", "ja_JP" → Lang("ja"); "zh-Hans-CN", "zh-CN" → Lang("zh");
+         * "zh-TW", "zh-Hant", "zh-HK", "zh-MO" → Lang("zh-TW").
+         */
+        fun of(tag: String): Lang {
+            val parts = tag.trim().lowercase().split('-', '_').filter { it.isNotEmpty() }
+            val base = parts.firstOrNull() ?: return EN
+            if (base == "zh") return if (parts.drop(1).any { it in TRADITIONAL } && "hans" !in parts) ZH_TW else ZH
+            return Lang(base)
+        }
     }
 }

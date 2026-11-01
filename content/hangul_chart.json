@@ -6,7 +6,8 @@
    "reading": {
     "en": "g/k",
     "ja": "カ・ガ",
-    "zh": "g/k"
+    "zh": "g/k",
+    "zh-TW": "g/k"
    }
   },
   {
@@ -15,7 +16,8 @@
    "reading": {
     "en": "n",
     "ja": "ナ",
-    "zh": "n"
+    "zh": "n",
+    "zh-TW": "n"
    }
   },
   {
@@ -24,7 +26,8 @@
    "reading": {
     "en": "d/t",
     "ja": "タ・ダ",
-    "zh": "d/t"
+    "zh": "d/t",
+    "zh-TW": "d/t"
    }
   },
   {
@@ -33,7 +36,8 @@
    "reading": {
     "en": "r/l",
     "ja": "ラ",
-    "zh": "r/l"
+    "zh": "r/l",
+    "zh-TW": "r/l"
    }
   },
   {
@@ -42,7 +46,8 @@
    "reading": {
     "en": "m",
     "ja": "マ",
-    "zh": "m"
+    "zh": "m",
+    "zh-TW": "m"
    }
   },
   {
@@ -51,7 +56,8 @@
    "reading": {
     "en": "b/p",
     "ja": "パ・バ",
-    "zh": "b/p"
+    "zh": "b/p",
+    "zh-TW": "b/p"
    }
   },
   {
@@ -60,7 +66,8 @@
    "reading": {
     "en": "s",
     "ja": "サ",
-    "zh": "s"
+    "zh": "s",
+    "zh-TW": "s"
    }
   },
   {
@@ -69,7 +76,8 @@
    "reading": {
     "en": "-/ng",
     "ja": "無音・ン",
-    "zh": "-/ng"
+    "zh": "-/ng",
+    "zh-TW": "-/ng"
    }
   },
   {
@@ -78,7 +86,8 @@
    "reading": {
     "en": "j",
     "ja": "チャ・ジャ",
-    "zh": "j"
+    "zh": "j",
+    "zh-TW": "j"
    }
   },
   {
@@ -87,7 +96,8 @@
    "reading": {
     "en": "ch",
     "ja": "チャ(強)",
-    "zh": "ch"
+    "zh": "ch",
+    "zh-TW": "ch"
    }
   },
   {
@@ -96,7 +106,8 @@
    "reading": {
     "en": "k",
     "ja": "カ(強)",
-    "zh": "k"
+    "zh": "k",
+    "zh-TW": "k"
    }
   },
   {
@@ -105,7 +116,8 @@
    "reading": {
     "en": "t",
     "ja": "タ(強)",
-    "zh": "t"
+    "zh": "t",
+    "zh-TW": "t"
    }
   },
   {
@@ -114,7 +126,8 @@
    "reading": {
     "en": "p",
     "ja": "パ(強)",
-    "zh": "p"
+    "zh": "p",
+    "zh-TW": "p"
    }
   },
   {
@@ -123,7 +136,8 @@
    "reading": {
     "en": "h",
     "ja": "ハ",
-    "zh": "h"
+    "zh": "h",
+    "zh-TW": "h"
    }
   },
   {
@@ -132,7 +146,8 @@
    "reading": {
     "en": "kk",
     "ja": "ッカ",
-    "zh": "kk"
+    "zh": "kk",
+    "zh-TW": "kk"
    }
   },
   {
@@ -141,7 +156,8 @@
    "reading": {
     "en": "tt",
     "ja": "ッタ",
-    "zh": "tt"
+    "zh": "tt",
+    "zh-TW": "tt"
    }
   },
   {
@@ -150,7 +166,8 @@
    "reading": {
     "en": "pp",
     "ja": "ッパ",
-    "zh": "pp"
+    "zh": "pp",
+    "zh-TW": "pp"
    }
   },
   {
@@ -159,7 +176,8 @@
    "reading": {
     "en": "ss",
     "ja": "ッサ",
-    "zh": "ss"
+    "zh": "ss",
+    "zh-TW": "ss"
    }
   },
   {
@@ -168,7 +186,8 @@
    "reading": {
     "en": "jj",
     "ja": "ッチャ",
-    "zh": "jj"
+    "zh": "jj",
+    "zh-TW": "jj"
    }
   }
  ],
@@ -179,7 +198,8 @@
    "reading": {
     "en": "a",
     "ja": "ア",
-    "zh": "a"
+    "zh": "a",
+    "zh-TW": "a"
    }
   },
   {
@@ -188,7 +208,8 @@
    "reading": {
     "en": "ya",
     "ja": "ヤ",
-    "zh": "ya"
+    "zh": "ya",
+    "zh-TW": "ya"
    }
   },
   {
@@ -197,7 +218,8 @@
    "reading": {
     "en": "eo",
     "ja": "オ(口を開く)",
-    "zh": "eo"
+    "zh": "eo",
+    "zh-TW": "eo"
    }
   },
   {
@@ -206,7 +228,8 @@
    "reading": {
     "en": "yeo",
     "ja": "ヨ(口を開く)",
-    "zh": "yeo"
+    "zh": "yeo",
+    "zh-TW": "yeo"
    }
   },
   {
@@ -215,7 +238,8 @@
    "reading": {
     "en": "o",
     "ja": "オ(唇を丸く)",
-    "zh": "o"
+    "zh": "o",
+    "zh-TW": "o"
    }
   },
   {
@@ -224,7 +248,8 @@
    "reading": {
     "en": "yo",
     "ja": "ヨ(唇を丸く)",
-    "zh": "yo"
+    "zh": "yo",
+    "zh-TW": "yo"
    }
   },
   {
@@ -233,7 +258,8 @@
    "reading": {
     "en": "u",
     "ja": "ウ(唇を丸く)",
-    "zh": "u"
+    "zh": "u",
+    "zh-TW": "u"
    }
   },
   {
@@ -242,7 +268,8 @@
    "reading": {
     "en": "yu",
     "ja": "ユ",
-    "zh": "yu"
+    "zh": "yu",
+    "zh-TW": "yu"
    }
   },
   {
@@ -251,7 +278,8 @@
    "reading": {
     "en": "eu",
     "ja": "ウ(唇を横に)",
-    "zh": "eu"
+    "zh": "eu",
+    "zh-TW": "eu"
    }
   },
   {
@@ -260,7 +288,8 @@
    "reading": {
     "en": "i",
     "ja": "イ",
-    "zh": "i"
+    "zh": "i",
+    "zh-TW": "i"
    }
   },
   {
@@ -269,7 +298,8 @@
    "reading": {
     "en": "ae",
     "ja": "エ",
-    "zh": "ae"
+    "zh": "ae",
+    "zh-TW": "ae"
    }
   },
   {
@@ -278,7 +308,8 @@
    "reading": {
     "en": "yae",
     "ja": "イェ",
-    "zh": "yae"
+    "zh": "yae",
+    "zh-TW": "yae"
    }
   },
   {
@@ -287,7 +318,8 @@
    "reading": {
     "en": "e",
     "ja": "エ",
-    "zh": "e"
+    "zh": "e",
+    "zh-TW": "e"
    }
   },
   {
@@ -296,7 +328,8 @@
    "reading": {
     "en": "ye",
     "ja": "イェ",
-    "zh": "ye"
+    "zh": "ye",
+    "zh-TW": "ye"
    }
   },
   {
@@ -305,7 +338,8 @@
    "reading": {
     "en": "wa",
     "ja": "ワ",
-    "zh": "wa"
+    "zh": "wa",
+    "zh-TW": "wa"
    }
   },
   {
@@ -314,7 +348,8 @@
    "reading": {
     "en": "wae",
     "ja": "ウェ",
-    "zh": "wae"
+    "zh": "wae",
+    "zh-TW": "wae"
    }
   },
   {
@@ -323,7 +358,8 @@
    "reading": {
     "en": "oe",
     "ja": "ウェ",
-    "zh": "oe"
+    "zh": "oe",
+    "zh-TW": "oe"
    }
   },
   {
@@ -332,7 +368,8 @@
    "reading": {
     "en": "wo",
     "ja": "ウォ",
-    "zh": "wo"
+    "zh": "wo",
+    "zh-TW": "wo"
    }
   },
   {
@@ -341,7 +378,8 @@
    "reading": {
     "en": "we",
     "ja": "ウェ",
-    "zh": "we"
+    "zh": "we",
+    "zh-TW": "we"
    }
   },
   {
@@ -350,7 +388,8 @@
    "reading": {
     "en": "wi",
     "ja": "ウィ",
-    "zh": "wi"
+    "zh": "wi",
+    "zh-TW": "wi"
    }
   },
   {
@@ -359,7 +398,8 @@
    "reading": {
     "en": "ui",
     "ja": "ウィ",
-    "zh": "ui"
+    "zh": "ui",
+    "zh-TW": "ui"
    }
   }
  ],

@@ -6,7 +6,7 @@
 <title>Sign Swipe Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,0..1,0&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
@@ -706,6 +706,8 @@ html:lang(zh){--brand:#C24A3A;--brandDk:#A33A2C;--brandSoft:#FDF1EC;--bg:#FFFFFF
 .deck{height:min(432px,calc(100% - 290px))!important;aspect-ratio:3/4.15;width:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
 .hint{top:calc(116px + min(432px,100% - 290px))!important}
 
+/* v1.12 Traditional Chinese (Taiwan): jade theme, Noto Sans TC. Must come after html:lang(zh), which also matches zh-TW. */
+html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plus Jakarta Sans","Noto Sans TC","Noto Sans KR",system-ui,sans-serif}
 /* v1.11 (expert review, FR-190~195): age step, calendar, podium, casual map, settings icons, short course cards */
 .ob-body{white-space:pre-line}.scan-note{white-space:pre-line}
 .stepbar{display:flex;align-items:center;gap:6px;height:56px;padding:0 8px}.stepbar b{flex:1;font-size:14px;font-weight:700;color:var(--brandDk);padding-left:4px}
@@ -769,7 +771,7 @@ html:lang(zh){--brand:#C24A3A;--brandDk:#A33A2C;--brandSoft:#FDF1EC;--bg:#FFFFFF
     <h1>Sign Swipe · Prototype v1.2</h1>
     <p class="sub">Interactive design for PRD_SRS v1.0 (Android, Kotlin). This HTML is the reference the app is built from. Swipe with mouse/finger.</p>
     <h2>App language</h2>
-    <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="zh">中文</button></div>
+    <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="zh">简体</button><button data-lang="zh-TW">繁體</button></div>
     <h2>Screens</h2>
     <div class="jump" id="jump"></div>
     <h2>Prototype tools</h2>
@@ -812,7 +814,8 @@ const ageLabel=k=>t('age.'+k);
 const ageProfile=()=>AGES.find(a=>a.group===S.settings.age);
 const CHART=/*CHART_JSON*/{};
 const STR=/*STRINGS_JSON*/{};
-const LANGS=['en','ja','zh'];
+const LANGS=['en','ja','zh','zh-TW']; /* v1.12: Traditional Chinese (Taiwan) */
+const langKey=l=>l==='zh-TW'?'lang.zhTW':'lang.'+l;
 const IMG_DIR='../assets/';
 /* i18n: UI strings from content/strings.json, sign text from signs.json l10n. Fallback: lang -> en -> key */
 const lang=()=>S.settings.lang;
@@ -851,12 +854,12 @@ function decompose(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return nu
 /* State */
 const DAY=864e5, INTERVAL={0:0,1:0,2:1,3:3,4:7,5:21};
 function freshState(){return{scan:{i:0,phase:'aim'},screen:'splash',dayOffset:0,onboardingDone:false,ob:0,obFromSettings:false,selCats:[],catStep:0,agePicked:false,calOff:0,map:{f:'all',sel:null},
-  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?'zh':'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none'},
+  settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?(/-(tw|hk|mo|hant)/.test(l)?'zh-TW':'zh'):'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none'},
   progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null,ai:{day:null,used:0,cache:{},state:'ready',key:false}}}
 let S=freshState();
 const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장','하늘라면']; /* v1.10: the last one is not in the app -> Ask AI */
 const AI_LIMIT=5;
-const AI_DEMO={en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
+const AI_DEMO={'zh-TW':['天空拉麵','一家小拉麵店，在櫃檯點餐，大多有辣和不辣兩種口味。'],en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
 function aiLeft(){if(S.ai.day!==today()){S.ai.day=today();S.ai.used=0}return AI_LIMIT-S.ai.used}
 const now=()=>Date.now()+S.dayOffset*DAY;
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -925,7 +928,7 @@ const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pr
 
 
 /* v1.11 FR-190/191: study calendar + top-3 podium; FR-192 casual map */
-const LOC={en:'en',ja:'ja',zh:'zh-CN'};
+const LOC={en:'en',ja:'ja',zh:'zh-CN','zh-TW':'zh-TW'};
 function monthTitle(y,m){return lang()==='en'?new Date(y,m,1).toLocaleDateString('en',{month:'long',year:'numeric'}):`${y}年${m+1}月`}
 function weekdays(){return [0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang()]||'en',{weekday:'short'}))}
 function podium(){const idx={};SIGNS.forEach((s,i)=>idx[s.id]=i);
@@ -1097,8 +1100,8 @@ map:()=>{const all=COURSES.filter(c=>c.pin),f=S.map.f,vis=all.filter(c=>f==='all
 settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></span>`;
   return `<div class="screen"><div class="topbar"><h1>${t('settings.title')}</h1></div><div class="scroll">
   <div class="set-h v11"><span>📚</span>${t('settings.learning')}</div><div class="set-group">
-  <button class="set-row" data-act="pickLang"><span class="sic" style="background:#1B64DA"><span class="ms">language</span></span><span>${t('settings.language')}</span><span class="v">${t('lang.'+st.lang)}<span class="ms">chevron_right</span></span></button>
-  <button class="set-row" data-act="pickLang"><span class="sic" style="background:#C2416B"><span class="ms">palette</span></span><span>${t('settings.theme')}</span><span class="v"><i class="dot"></i>${t('theme.'+({en:'sky',ja:'sakura',zh:'lantern'}[st.lang]||'sky'))}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-act="pickLang"><span class="sic" style="background:#1B64DA"><span class="ms">language</span></span><span>${t('settings.language')}</span><span class="v">${t(langKey(st.lang))}<span class="ms">chevron_right</span></span></button>
+  <button class="set-row" data-act="pickLang"><span class="sic" style="background:#C2416B"><span class="ms">palette</span></span><span>${t('settings.theme')}</span><span class="v"><i class="dot"></i>${t('theme.'+({en:'sky',ja:'sakura',zh:'lantern','zh-TW':'jade'}[st.lang]||'sky'))}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-act="pickAge"><span class="sic" style="background:#C2410C"><span class="ms">cake</span></span><span>${t('settings.age')}</span><span class="v">${ageLabel(st.age)}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-act="pickSize"><span class="sic" style="background:#5B4FCF"><span class="ms">style</span></span><span>${t('settings.size')}</span><span class="v">${st.size}<span class="ms">chevron_right</span></span></button>
   <button class="set-row" data-toggle="target"><span class="sic" style="background:#0E7490"><span class="ms">crop_free</span></span><span>${t('settings.target')}</span>${sw(st.target)}</button>
@@ -1296,7 +1299,7 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'scanAgain':S.scan.phase='aim';if(S.ai.state!=='asking')S.ai.state='ready';render();break;
     case 'sort':choiceDialog(t('sort.title'),[{l:t('sort.recent'),v:'recent'},{l:t('sort.az'),v:'az'},{l:t('sort.hard'),v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
     case 'studySaved':{const ids=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter)).map(s=>s.id);startSession({ids,cats:CATS.map(c=>c.k)});break}
-    case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t('lang.'+l),v:l})),S.settings.lang,v=>setLang(v));break;
+    case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t(langKey(l)),v:l})),S.settings.lang,v=>setLang(v));break;
     case 'pickAge':choiceDialog(t('settings.age'),AGE_KEYS.map(k=>({l:ageLabel(k),v:k})),S.settings.age,v=>{setAge(v);if(v!=='none')setTimeout(()=>toast(t('age.applied')),50)});break;
     case 'aiKey':S.ai.key=!S.ai.key;toast(S.ai.key?t('ai.keyDone'):t('ai.keyNone'));render();break;
     case 'askAi':if(S.ai.state!=='ready'||aiLeft()<=0)break;{const ck=lang()+':하늘라면';if(S.ai.cache[ck]){S.ai.state='cached';render();break}S.ai.state='asking';render();setTimeout(()=>{if(S.screen!=='scan')return;S.ai.used++;S.ai.cache[ck]=1;S.ai.state='done';render()},1200)}break;

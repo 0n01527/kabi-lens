@@ -61,8 +61,32 @@ class L10nTest {
         assertEquals(emptyList(), signs.filter { s -> s.text(Lang.ZH).let { kana.containsMatchIn(it.meaning + it.description + it.tip) } }.map { it.hangul })
     }
 
-    @Test fun `LR-12 Taiwanese and Hong Kong devices also resolve to Chinese`() {
-        assertEquals(Lang.ZH, Lang.of("zh-Hant-TW"))
-        assertEquals(Lang.ZH, Lang.of("zh_HK"))
+    @Test fun `LR-13 Taiwanese and Hong Kong devices get Traditional Chinese`() {
+        assertEquals(Lang.ZH_TW, Lang.of("zh-Hant-TW"))
+        assertEquals(Lang.ZH_TW, Lang.of("zh_HK"))
+        assertEquals(Lang.ZH, Lang.of("zh-Hans-CN"))
+    }
+
+    /** Characters that only exist in Simplified Chinese — none may appear in the Traditional texts. */
+    private val simplifiedOnly = Regex("[简显罗张还语这说门车钱读认识让东时会对们来个国学书买卖见长马鱼鸟应开关发听进边过热电视话该样实点无为与业丽从仅优传体儿关养内务动区单卫厅压厂历县参双变号吗员团图场块坏声处备复头夺奖妈实宝宁层岁师币带帮广库应废开张弯归录总战户扑执扩扫扬护报担拥择择换据产挤热]")
+
+    @Test fun `LR-13 Traditional Chinese UI, signs, courses and chart, with Taiwan words`() {
+        val tw = res("zh-TW")
+        assertEquals("繁體中文", tw.getString(R.string.lang_zhTW))
+        assertEquals("顯示羅馬音", tw.getString(R.string.settings_reading))
+        assertEquals("還剩 1 張", tw.getQuantityString(R.plurals.home_hero_cardsLeft, 1, 1))
+        assertEquals(tw.getString(R.string.settings_reading), res("zh-HK").getString(R.string.settings_reading)) // Hong Kong uses it too
+        val repo = AssetContentRepository(ctx.assets)
+        val signs = repo.signs()
+        val bad = signs.filter { s -> val t = s.text(Lang.ZH_TW); t.meaning.isBlank() || simplifiedOnly.containsMatchIn(t.meaning + t.description + t.tip) }.map { it.hangul }
+        assertEquals(emptyList(), bad)
+        assertTrue(signs.all { it.text(Lang.ZH_TW).reading == it.text(Lang.EN).reading }) // romanization, like Simplified
+        val byText = signs.associateBy { it.hangul }
+        assertEquals("便利商店", byText.getValue("편의점").text(Lang.ZH_TW).meaning)
+        assertEquals("公車站", byText.getValue("버스정류장").text(Lang.ZH_TW).meaning)
+        assertEquals("計程車", byText.getValue("택시").text(Lang.ZH_TW).meaning)
+        assertTrue(repo.courses().all { c -> c.l10n.containsKey(Lang.ZH_TW) && !simplifiedOnly.containsMatchIn(c.text(Lang.ZH_TW).title + c.text(Lang.ZH_TW).place) })
+        assertTrue(repo.chart().consonants.all { it.reading[Lang.ZH_TW] != null })
+        assertTrue(Lang.ZH_TW in repo.languages())
     }
 }

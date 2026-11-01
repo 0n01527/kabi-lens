@@ -193,6 +193,7 @@ private fun Section(title: String) = Text(
 private fun Lang.locale(): Locale = when (this) {
     Lang.JA -> Locale.JAPANESE
     Lang.ZH -> Locale.SIMPLIFIED_CHINESE
+    Lang.ZH_TW -> Locale.TRADITIONAL_CHINESE
     else -> Locale.ENGLISH
 }
 

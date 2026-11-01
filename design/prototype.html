@@ -958,7 +958,7 @@ const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pr
 
 /* v1.11 FR-190/191: study calendar + top-3 podium; FR-192 casual map */
 const LOC={en:'en',ja:'ja',zh:'zh-CN','zh-TW':'zh-TW',ko:'ko'};
-function monthTitle(y,m){return lang()==='en'?new Date(y,m,1).toLocaleDateString('en',{month:'long',year:'numeric'}):`${y}年${m+1}月`}
+function monthTitle(y,m){return lang()==='en'?new Date(y,m,1).toLocaleDateString('en',{month:'long',year:'numeric'}):lang()==='ko'?`${y}년 ${m+1}월`:`${y}年${m+1}月`}
 function weekdays(){return [0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang()]||'en',{weekday:'short'}))}
 function podium(){const idx={};SIGNS.forEach((s,i)=>idx[s.id]=i);
   return Object.entries(S.progress).filter(([id,p])=>p.known>0&&BY[id]).sort((a,b)=>b[1].known-a[1].known||a[1].unknown-b[1].unknown||idx[a[0]]-idx[b[0]]).slice(0,3).map(([id,p])=>({id,known:p.known}))}

@@ -112,7 +112,7 @@ fun OnboardingScreen(signs: List<Sign>, onFinish: () -> Unit) {
                     Modifier
                         .height(10.dp)
                         .width(if (i == page) 26.dp else 10.dp)
-                        .background(if (i == page) Palette.brand else Palette.surface, RoundedCornerShape(5.dp))
+                        .background(pageDotColor(i == page), RoundedCornerShape(5.dp))
                         .border(1.dp, Palette.outline, RoundedCornerShape(5.dp)),
                 )
             }
@@ -210,3 +210,8 @@ private fun FlipDemo(sign: Sign?) {
         }
     }
 }
+
+/** Tutorial page dots: the current page is the accent, the others grey (QA Q-15: were white on white, 3.1:1 now). */
+internal fun pageDotColor(current: Boolean): androidx.compose.ui.graphics.Color = if (current) Palette.brand else IDLE_DOT
+
+private val IDLE_DOT = androidx.compose.ui.graphics.Color(0xFF8B95A1)

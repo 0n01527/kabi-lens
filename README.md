@@ -106,7 +106,7 @@ python tools/gen_android_strings.py            # content/strings.json → res/va
   - Flickr 사진 중 35장은 비영리(NC) 라이선스예요. 지금처럼 무료·비상업 학습 앱으로 배포할 때는 괜찮지만, 유료·광고 앱으로 바꾸면 교체해야 해요.
   - 잘라 낸 사진은 원본이 CC BY-SA이면 같은 BY-SA 조건으로 배포해야 해요.
 - **발음 음성:** Typecast 성우 **필재**, Gemini TTS **Kore**, 기기 TTS 중에서 골라요.
-  - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요. 지금 저장소에는 Gemini 229개가 있고 Typecast는 아직 0개예요.
+  - Typecast와 Gemini 음성은 개발자 PC에서 **한 번만 내려받아** 앱에 넣어요. Gemini 음성은 저장소에 있어요. Typecast 필재 음성 152개(간판 105 + 자모표)는 2026-11-02 노트북에서 받아 APK에 넣었고, 라이선스 때문에 저장소에는 올리지 않아요(`voice_cache/typecast`는 git 제외). 노트북에서는 Python 없이 `laptop_sync/Typecast_음성받기.bat`(PowerShell)으로 받을 수 있어요.
   - 음성 재생에는 네트워크를 쓰지 않아요. 해당 음성 파일이 없으면 기기 TTS로 읽어요.
 
 ## Typecast 음성 내려받기 (한 번만)

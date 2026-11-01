@@ -41,6 +41,18 @@ class StatsCalculatorsTest {
         assertEquals(Greeting.DONE, h.greeting)
     }
 
+    /** QA Q-17: after today's session the home showed DONE TODAY and still asked "Ready for today's signs?". */
+    @Test fun `Q-17 finished today but more to learn greets with today done`() {
+        val h = home(stats = Stats(sessions = 1, lastDoneDay = today))
+        assertTrue(h.doneToday)
+        assertEquals(Greeting.TODAY, h.greeting)
+    }
+
+    @Test fun `Q-17 nothing left at all still says all caught up even when done today`() {
+        val progress = signs.associate { it.id to CardProgress(box = 3, seen = 2, next = now + 1) }
+        assertEquals(Greeting.DONE, home(progress, Stats(sessions = 1, lastDoneDay = today)).greeting)
+    }
+
     @Test fun `first visit greeting`() {
         assertEquals(Greeting.FIRST, home().greeting)
     }

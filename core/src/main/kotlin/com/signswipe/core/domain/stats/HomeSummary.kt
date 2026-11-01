@@ -14,7 +14,8 @@ import com.signswipe.core.domain.model.Stats
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
-enum class Greeting { FIRST, BACK, DONE }
+/** TODAY (QA Q-17): today's session is done but there is more to learn. */
+enum class Greeting { FIRST, BACK, TODAY, DONE }
 
 /** Hero card state (FR-14). */
 sealed interface HeroMode {
@@ -86,6 +87,7 @@ object HomeSummaryCalculator {
 
         val greeting = when {
             allDone -> Greeting.DONE
+            stats.lastDoneDay == today -> Greeting.TODAY
             stats.sessions > 0 -> Greeting.BACK
             else -> Greeting.FIRST
         }

@@ -204,7 +204,8 @@ private fun FlipDemo(sign: Sign?) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(sign?.hangul.orEmpty(), style = MaterialTheme.typography.displayLarge.copy(fontSize = MaterialTheme.typography.displayLarge.fontSize * 0.75f))
-                Text(sign?.romanization.orEmpty(), style = MaterialTheme.typography.titleSmall, color = Palette.textSub)
+                // QA Q-10: the reading in the learner's language (katakana in Japanese), like the answer sheet
+                Text(sign?.let { demoReading(it, lang) }.orEmpty(), style = MaterialTheme.typography.titleSmall, color = Palette.textSub)
                 Text(sign?.text(lang)?.meaning.orEmpty(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             }
         }
@@ -215,3 +216,7 @@ private fun FlipDemo(sign: Sign?) {
 internal fun pageDotColor(current: Boolean): androidx.compose.ui.graphics.Color = if (current) Palette.brand else IDLE_DOT
 
 private val IDLE_DOT = androidx.compose.ui.graphics.Color(0xFF8B95A1)
+
+/** The reading on the tutorial's answer side (QA Q-10). */
+internal fun demoReading(sign: Sign, lang: com.signswipe.core.domain.model.Lang): String =
+    sign.text(lang).reading.ifBlank { sign.romanization } // katakana in Japanese, like the answer sheet

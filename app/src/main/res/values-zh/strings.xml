@@ -54,11 +54,11 @@
     <string name="ai_ask">问 AI · 今天还剩 %1$d 次</string>
     <string name="ai_note">只把这张照片发给 Google Gemini 识别，不会保存。</string>
     <string name="ai_asking">AI 正在识别…</string>
-    <string name="ai_noKey">要使用 AI，请在“更多 › AI 读招牌”里填入你的 Gemini API 密钥。</string>
+    <string name="ai_noKey">要使用 AI，请在“我的 › AI 读招牌”里填入你的 Gemini API 密钥。</string>
     <string name="ai_limit">今天的 5 次 AI 识别已用完，明天会恢复。</string>
     <string name="ai_noKorean">AI 没在这张照片里找到韩文。</string>
     <string name="ai_failNetwork">网络连接失败，这次不计次数。</string>
-    <string name="ai_failKey">AI 密钥无效，请到“更多 › AI 读招牌”检查。</string>
+    <string name="ai_failKey">AI 密钥无效，请到“我的 › AI 读招牌”检查。</string>
     <string name="ai_failBusy">AI 正忙，请稍后再试。</string>
     <string name="ai_failBad">没能看懂 AI 的回答，请再试一次。</string>
     <string name="ai_cached">这是今天已识别过的结果，不占次数。</string>
@@ -96,6 +96,7 @@
     <string name="category_local">地区</string>
     <string name="home_hello_first">来读你的第一块韩国招牌吧！</string>
     <string name="home_hello_back">今天的招牌，准备好了吗？</string>
+    <string name="home_hello_today">今天的完成啦！再来几张？</string>
     <string name="home_hello_done">今天的都学完了！🎉</string>
     <string name="home_hero_today">今日街景</string>
     <string name="home_hero_continue">继续上次的学习</string>
@@ -259,7 +260,7 @@
     <string name="lang_en">English</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_zh">简体中文</string>
-    <string name="lang_zhTW">繁体中文</string>
+    <string name="lang_zhTW">繁體中文</string>
     <string name="lang_ko">한국어 (개발자 버전)</string>
     <string name="setcats_title">主题</string>
     <string name="setcats_body">至少选一个。学习时只出现这些主题。</string>
@@ -295,7 +296,7 @@
     <string name="season_summer">夏天</string>
     <string name="season_autumn">秋天</string>
     <string name="season_winter">冬天</string>
-    <string name="home_season">应季招牌</string>
+    <string name="home_seasonTitle">%1$s的招牌</string>
     <string name="home_seasonGo">一起学</string>
     <string name="settings_seasonal">季节装饰</string>
     <string name="scan_maybe">不太确定。是下面这些吗?</string>

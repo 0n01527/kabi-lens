@@ -105,7 +105,7 @@ class SeasonalTouchesTest {
                 SignSwipeTheme { HomeScreen(summary, signs.associateBy { it.id }, { action = it }, {}, season = picks) }
             }
         }
-        compose.onNodeWithText("🍁 This season's signs · Autumn").performScrollTo().assertExists()
+        compose.onNodeWithText("🍁 Autumn signs").performScrollTo().assertExists()
         compose.onNodeWithTag("home:season:autumn").assertExists()
         compose.onNodeWithTag("season:${picks.signIds.first().value}").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         assertEquals(HomeAction.Season(picks), action)

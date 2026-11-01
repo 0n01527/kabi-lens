@@ -22,7 +22,7 @@ class AssetContentRepositoryTest {
 
     @Test fun `TC-A06 bundled signs are complete and consistent`() {
         val signs = repo.signs()
-        assertEquals(105, signs.size) // v1.14.1: only real signs — the 81 pasted-panel photos were removed
+        assertEquals(106, signs.size) // v1.16.5: + 경복궁 (QA Q-03). v1.14.1: only real signs — the 81 pasted-panel photos were removed
         // v1.1: every topic has 20 signs; v1.3 adds 40 signs from the TOP 10 regions (FR-130).
         val perTopic = signs.groupingBy { it.category }.eachCount()
         assertEquals(6, perTopic[Category.BRANDS]) // v1.14: real chain-store signs
@@ -80,6 +80,17 @@ class AssetContentRepositoryTest {
         val shares = spots.map { assertNotNull(it.visitShare) }
         assertEquals(shares.sortedDescending(), shares)
         spots.forEach { assertTrue(it.signIds.size in 3..12, "${it.id} has ${it.signIds.size} stops") }
+    }
+
+    /** QA Q-03: the Gyeongbokgung card showed a Changdeokgung sign — the course had no sign of its own place. */
+    @Test fun `Q-03 a spot course opens with the sign of its own place`() {
+        val byId = repo.signs().associateBy { it.id }
+        val spots = repo.courses().filter { it.kind == com.signswipe.core.domain.model.CourseKind.SPOT }
+        assertEquals("경복궁", byId.getValue(spots.first { it.id == "gyeongbokgung" }.signIds.first()).hangul)
+        spots.forEach { c ->
+            val own = repo.signs().firstOrNull { it.hangul == c.region }
+            if (own != null) assertEquals(own.id, c.signIds.first(), "${c.id} cover")
+        }
     }
 
     @Test fun `v1_7 English-first - every course place name is in the reader's script, Hangul only in the signs`() {

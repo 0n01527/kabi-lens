@@ -5248,5 +5248,55 @@
       "source_url": "https://www.flickr.com/photos/pedsxing/3943833494",
       "modified": "cropped"
     }
+  },
+  {
+    "id": "s205",
+    "text": "경복궁",
+    "romanization": "Gyeongbokgung",
+    "pronunciation": "[경복꿍]",
+    "category": "transport",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s205.webp",
+    "target_box": [
+      0.565,
+      0.38,
+      0.395,
+      0.125
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Gyeongbokgung",
+        "meaning": "Gyeongbokgung (station)",
+        "description": "Gyeongbokgung Station on subway Line 3 (orange). Exit 5 takes you straight into the palace grounds. The smaller line, 정부서울청사, is the government complex nearby.",
+        "tip": "경복 = 'great blessings' (景福), 궁 = palace."
+      },
+      "ja": {
+        "reading": "キョンボックン",
+        "meaning": "景福宮（駅）",
+        "description": "地下鉄3号線（オレンジ）の景福宮駅。5番出口を出ると、そのまま景福宮の敷地に入れます。下の정부서울청사は近くの政府ソウル庁舎のことです。",
+        "tip": "경복=景福、궁=宮。駅名にもなっています。"
+      },
+      "zh": {
+        "reading": "Gyeongbokgung",
+        "meaning": "景福宫（站）",
+        "description": "地铁3号线（橙色）景福宫站。从5号出口出来就能直接走进景福宫。下面一行的정부서울청사是附近的政府首尔办公楼。",
+        "tip": "경복＝景福，궁＝宫。也是地铁站名。"
+      },
+      "zh-TW": {
+        "reading": "Gyeongbokgung",
+        "meaning": "景福宮（站）",
+        "description": "地鐵3號線（橙色）景福宮站。從5號出口出來就能直接走進景福宮。下面一行的정부서울청사是附近的政府首爾辦公樓。",
+        "tip": "경복＝景福，궁＝宮。也是地鐵站名。"
+      }
+    },
+    "image_credit": {
+      "title": "Seoul-metro-327-Gyeongbokgung-station-sign-20181126-084454",
+      "author": "LERK",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul-metro-327-Gyeongbokgung-station-sign-20181126-084454.jpg",
+      "modified": "cropped"
+    }
   }
 ]

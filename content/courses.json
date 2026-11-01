@@ -519,6 +519,7 @@
     "rank": 2,
     "visit_share": 6.9,
     "signs": [
+      "s205",
       "s124",
       "s129",
       "s125",
@@ -531,27 +532,27 @@
     "l10n": {
       "en": {
         "title": "Gyeongbokgung: palaces & Bukchon",
-        "description": "Palace gates next door — Changdeokgung, Deoksugung — then the hanok lanes of Bukchon.",
+        "description": "Start at Gyeongbokgung Station, then the palace gates next door — Changdeokgung, Deoksugung — and the hanok lanes of Bukchon.",
         "place": "Gyeongbokgung"
       },
       "ja": {
         "title": "景福宮 王宮と北村",
-        "description": "隣の昌徳宮・徳寿宮の看板、そして北村の韓屋の路地へ。",
+        "description": "景福宮駅から出発。隣の昌徳宮・徳寿宮の看板、そして北村の韓屋の路地へ。",
         "place": "景福宮"
       },
       "zh": {
         "title": "景福宫：王宫与北村",
-        "description": "旁边的昌德宫、德寿宫，再走进北村的韩屋小巷。",
+        "description": "从景福宫站出发，再到旁边的昌德宫、德寿宫，走进北村的韩屋小巷。",
         "place": "景福宫"
       },
       "zh-TW": {
         "title": "景福宮：王宮與北村",
-        "description": "旁邊的昌德宮、德壽宮，再走進北村的韓屋小巷。",
+        "description": "從景福宮站出發，再到旁邊的昌德宮、德壽宮，走進北村的韓屋小巷。",
         "place": "景福宮"
       },
       "ko": {
         "title": "경복궁: 궁궐과 북촌",
-        "description": "옆의 창덕궁·덕수궁, 그리고 북촌 한옥 골목.",
+        "description": "경복궁역에서 출발해 옆의 창덕궁·덕수궁, 그리고 북촌 한옥 골목.",
         "place": "경복궁"
       }
     },

@@ -59,10 +59,10 @@
     "is_loanword": false,
     "image": "signs/s02.webp",
     "target_box": [
-      0.2333,
-      0.08,
-      0.5333,
-      0.13
+      0.295,
+      0.3228,
+      0.41,
+      0.1545
     ],
     "l10n": {
       "en": {
@@ -91,12 +91,12 @@
       }
     },
     "image_credit": {
-      "title": "허브천문공원 화장실",
-      "author": "Pectus Solentis",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=59914976",
-      "modified": "cropped; Korean sign \"화장실\" added by Sign Swipe"
+      "title": "Hwaseong Fortress",
+      "author": "Stuart Wainstock",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/pedsxing/4413765506",
+      "modified": "cropped"
     }
   },
   {
@@ -209,10 +209,10 @@
     "is_loanword": false,
     "image": "signs/s07.webp",
     "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
+      0.3757,
+      0.235,
+      0.2486,
+      0.53
     ],
     "l10n": {
       "en": {
@@ -241,12 +241,12 @@
       }
     },
     "image_credit": {
-      "title": "2020-04-17 22.19.24 올리브영 원주단구점",
+      "title": "20200806_171744_things_places_in_south_korea_IMG_9702",
       "author": "Choi Kwang-mo",
       "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89222815",
-      "modified": "cropped; Korean sign \"화장품\" added by Sign Swipe"
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A20200806_171744_things_places_in_south_korea_IMG_9702.jpg",
+      "modified": "cropped"
     }
   },
   {
@@ -259,10 +259,10 @@
     "is_loanword": false,
     "image": "signs/s08.webp",
     "target_box": [
-      0.2,
-      0.09,
-      0.6,
-      0.13
+      0.4312,
+      0.3659,
+      0.1376,
+      0.3415
     ],
     "l10n": {
       "en": {
@@ -291,12 +291,12 @@
       }
     },
     "image_credit": {
-      "title": "Korea GwangjangMarket Eats 17 (13885505724)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109149662",
-      "modified": "cropped; Korean sign \"광장시장\" added by Sign Swipe"
+      "title": "IMG_1498",
+      "author": "Euii_Brain",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/euii/7177310394",
+      "modified": "cropped"
     }
   },
   {
@@ -400,56 +400,6 @@
     }
   },
   {
-    "id": "s11",
-    "text": "한복대여",
-    "romanization": "hanbok daeyeo",
-    "pronunciation": "[한복대여]",
-    "category": "service",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s11.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hanbok daeyeo",
-        "meaning": "Hanbok rental",
-        "description": "Rent traditional clothes near the palaces — wearing hanbok gets you into Gyeongbokgung for free.",
-        "tip": "한복 = Korean clothes (韓服), 대여 = rental (貸與)."
-      },
-      "ja": {
-        "reading": "ハンボクテヨ",
-        "meaning": "韓服レンタル",
-        "description": "王宮のそばに多いお店。韓服を着ると景福宮に無料で入れます。",
-        "tip": "한복=韓服、대여=貸与(レンタル)。"
-      },
-      "zh": {
-        "reading": "hanbok daeyeo",
-        "meaning": "韩服租赁",
-        "description": "在宫殿附近租传统服装——穿韩服可以免费进景福宫。",
-        "tip": "한복＝韩服（韓服），대여＝贷与（出租）。"
-      },
-      "zh-TW": {
-        "reading": "hanbok daeyeo",
-        "meaning": "韓服租賃",
-        "description": "在宮殿附近租傳統服裝——穿韓服可以免費進景福宮。",
-        "tip": "한복＝韓服（韓服），대여＝貸與（出租）。"
-      }
-    },
-    "image_credit": {
-      "title": "March 1st Gwanghwamun Plaza coronavirus 8",
-      "author": "Bonnielou2013",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=87591109",
-      "modified": "cropped; Korean sign \"한복대여\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s12",
     "text": "김밥천국",
     "romanization": "Gimbap Cheonguk",
@@ -497,256 +447,6 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=94108767",
       "modified": "cropped"
-    }
-  },
-  {
-    "id": "s15",
-    "text": "카페",
-    "romanization": "kape",
-    "pronunciation": "[카페]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": true,
-    "image": "signs/s15.webp",
-    "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "kape",
-        "meaning": "Cafe",
-        "description": "Korea has more cafes per person than almost anywhere. Many stay open late and have free Wi‑Fi.",
-        "tip": "Loanword from 'café'. Korean has no 'f' sound, so it becomes ㅍ (p)."
-      },
-      "ja": {
-        "reading": "カペ",
-        "meaning": "カフェ",
-        "description": "韓国はカフェ大国。夜遅くまで開いている店も多く、Wi‑Fiも使えます。",
-        "tip": "外来語の「カフェ」。韓国語には f の音がないのでㅍ(p)になります。"
-      },
-      "zh": {
-        "reading": "kape",
-        "meaning": "咖啡店",
-        "description": "韩国人均咖啡店数量世界前列，很多营业到很晚，还有免费Wi‑Fi。",
-        "tip": "外来词 café。韩语没有 f 音，所以写成 ㅍ（p）。"
-      },
-      "zh-TW": {
-        "reading": "kape",
-        "meaning": "咖啡店",
-        "description": "韓國人均咖啡店數量世界前列，很多營業到很晚，還有免費Wi‑Fi。",
-        "tip": "外來詞 café。韓語沒有 f 音，所以寫成 ㅍ（p）。"
-      }
-    },
-    "image_credit": {
-      "title": "20250617 신길문화체육도서관 1층 카페 내부",
-      "author": "Striker9498",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=167859072",
-      "modified": "cropped; Korean sign \"카페\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s17",
-    "text": "포장마차",
-    "romanization": "pojangmacha",
-    "pronunciation": "[포장마차]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s17.webp",
-    "target_box": [
-      0.2,
-      0.08,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "pojangmacha",
-        "meaning": "Street tent bar",
-        "description": "An orange-tented street stall serving soju, fish cakes and spicy snacks late into the night.",
-        "tip": "포장 = covering, 마차 = wagon: a covered cart."
-      },
-      "ja": {
-        "reading": "ポジャンマチャ",
-        "meaning": "屋台",
-        "description": "オレンジ色のテントの屋台。おでんや焼酎を夜遅くまで楽しめます。",
-        "tip": "포장=幌(ほろ)、마차=馬車。幌付きの屋台という意味です。"
-      },
-      "zh": {
-        "reading": "pojangmacha",
-        "meaning": "路边帐篷酒摊",
-        "description": "橙色帐篷的路边摊，卖烧酒、鱼糕和辣味小吃，一直开到深夜。",
-        "tip": "포장＝包装（遮盖），마차＝马车：带篷的小车。"
-      },
-      "zh-TW": {
-        "reading": "pojangmacha",
-        "meaning": "路邊帳篷酒攤",
-        "description": "橙色帳篷的路邊攤，賣燒酒、魚糕和辣味小吃，一直開到深夜。",
-        "tip": "포장＝包裝（遮蓋），마차＝馬車：帶篷的小車。"
-      }
-    },
-    "image_credit": {
-      "title": "Chilseong Market Pojangmacha Street",
-      "author": "Choi2451",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89056602",
-      "modified": "cropped; Korean sign \"포장마차\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s18",
-    "text": "인사동",
-    "romanization": "Insadong",
-    "pronunciation": "[인사동]",
-    "category": "sights",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s18.webp",
-    "target_box": [
-      0.2667,
-      0.07,
-      0.4,
-      0.11
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Insadong",
-        "meaning": "Insadong",
-        "description": "Street of tea houses, galleries and traditional crafts. Even global chains write their signs in Hangul here.",
-        "tip": "동 = neighbourhood (洞)."
-      },
-      "ja": {
-        "reading": "インサドン",
-        "meaning": "仁寺洞",
-        "description": "伝統茶屋や画廊、工芸品店が並ぶ通り。外資チェーンの看板もここではハングル表記です。",
-        "tip": "동=洞(町)。"
-      },
-      "zh": {
-        "reading": "Insadong",
-        "meaning": "仁寺洞",
-        "description": "茶馆、画廊和传统工艺品店林立的街道。在这里连国际连锁店的招牌都用韩文写。",
-        "tip": "동＝洞，韩国城市里“街区”的意思。"
-      },
-      "zh-TW": {
-        "reading": "Insadong",
-        "meaning": "仁寺洞",
-        "description": "茶館、畫廊和傳統工藝品店林立的街道。在這裡連國際連鎖店的招牌都用韓文寫。",
-        "tip": "동＝洞，韓國城市裡「街區」的意思。"
-      }
-    },
-    "image_credit": {
-      "title": "Insa-dong 인사동 October 1 2020 8",
-      "author": "S h y numis",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=94682159",
-      "modified": "cropped; Korean sign \"인사동\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s19",
-    "text": "경복궁",
-    "romanization": "Gyeongbokgung",
-    "pronunciation": "[경복꿍]",
-    "category": "sights",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s19.webp",
-    "target_box": [
-      0.4333,
-      0.552,
-      0.28,
-      0.076
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Gyeongbokgung",
-        "meaning": "Gyeongbokgung Palace",
-        "description": "The grandest Joseon palace. Its main gate, Gwanghwamun, hosts the guard-changing ceremony. Old palace plaques are written in Chinese characters (Hanja).",
-        "tip": "The gate plaque reads 光化門 (광화문) in Hanja. 궁 = palace (宮): 경복궁 = 景福宮."
-      },
-      "ja": {
-        "reading": "キョンボックン",
-        "meaning": "景福宮",
-        "description": "朝鮮王朝最大の王宮。正門の光化門では守門将交代式が見られます。王宮の扁額は漢字で書かれています。",
-        "tip": "門の扁額は「光化門(광화문)」。경복궁=景福宮、궁=宮です。"
-      },
-      "zh": {
-        "reading": "Gyeongbokgung",
-        "meaning": "景福宫",
-        "description": "朝鲜王朝最大的宫殿。正门光化门有守门将换岗仪式。古代宫殿的牌匾都用汉字书写。",
-        "tip": "门上的牌匾是“光化門”（광화문）。궁＝宫：경복궁＝景福宫。"
-      },
-      "zh-TW": {
-        "reading": "Gyeongbokgung",
-        "meaning": "景福宮",
-        "description": "朝鮮王朝最大的宮殿。正門光化門有守門將換崗儀式。古代宮殿的牌匾都用漢字書寫。",
-        "tip": "門上的牌匾是「光化門」（광화문）。궁＝宮：경복궁＝景福宮。"
-      }
-    },
-    "image_credit": {
-      "title": "경복궁 광화문",
-      "author": "Eunmi Park",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=51921166",
-      "modified": "cropped; Korean sign \"경복궁\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s20",
-    "text": "올리브영",
-    "romanization": "Ollibeu-yeong",
-    "pronunciation": "[올리브영]",
-    "category": "shopping",
-    "difficulty": 1,
-    "is_loanword": true,
-    "image": "signs/s20.webp",
-    "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Ollibeu-yeong",
-        "meaning": "Olive Young (beauty store)",
-        "description": "Korea's go-to health-and-beauty chain — sheet masks, sunscreen and K-beauty bestsellers. Tourists can get tax refunds at many branches.",
-        "tip": "A brand name built from English 'Olive' + 'Young'. ㅇ at the start of a syllable is silent."
-      },
-      "ja": {
-        "reading": "オルリブヨン",
-        "meaning": "オリーブヤング(コスメ店)",
-        "description": "韓国コスメといえばここ。パックや日焼け止めの定番が揃い、多くの店舗で免税手続きもできます。",
-        "tip": "英語の Olive + Young。お土産探しの定番スポットです。"
-      },
-      "zh": {
-        "reading": "Ollibeu-yeong",
-        "meaning": "Olive Young（美妆店）",
-        "description": "韩国最常见的健康美妆连锁，面膜、防晒和韩妆爆款都在这里。很多门店可以退税。",
-        "tip": "品牌名来自英语 Olive＋Young。音节开头的 ㅇ 不发音。"
-      },
-      "zh-TW": {
-        "reading": "Ollibeu-yeong",
-        "meaning": "Olive Young（美妝店）",
-        "description": "韓國最常見的健康美妝連鎖，面膜、防曬和韓妝爆款都在這裡。很多門店可以退稅。",
-        "tip": "品牌名來自英語 Olive＋Young。音節開頭的 ㅇ 不發音。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-04-17 22.17.55 올리브영 원주단구점",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89222813",
-      "modified": "cropped; Korean sign \"올리브영\" added by Sign Swipe"
     }
   },
   {
@@ -1000,56 +700,6 @@
     }
   },
   {
-    "id": "s038",
-    "text": "공항철도",
-    "romanization": "Gonghang Cheoldo",
-    "pronunciation": "[공항철또]",
-    "category": "transport",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s038.webp",
-    "target_box": [
-      0.2,
-      0.12,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Gonghang Cheoldo",
-        "meaning": "Airport Railroad (AREX)",
-        "description": "Train linking Incheon Airport to Hongdae and Seoul Station. The all-stop train is cheaper than the express.",
-        "tip": "철도 = railway (鐵道), said [철또]."
-      },
-      "ja": {
-        "reading": "コンハンチョルド",
-        "meaning": "空港鉄道",
-        "description": "仁川空港と弘大・ソウル駅を結ぶ路線。各駅停車は直通列車より安く乗れます。",
-        "tip": "공항=空港、철도=鉄道。"
-      },
-      "zh": {
-        "reading": "Gonghang Cheoldo",
-        "meaning": "机场铁路（AREX）",
-        "description": "连接仁川机场与弘大、首尔站的列车。普通车比直达车便宜。",
-        "tip": "철도＝铁道，读[철또]。"
-      },
-      "zh-TW": {
-        "reading": "Gonghang Cheoldo",
-        "meaning": "機場鐵路（AREX）",
-        "description": "連線仁川機場與弘大、首爾站的列車。普通車比直達車便宜。",
-        "tip": "철도＝鐵道，讀[철또]。"
-      }
-    },
-    "image_credit": {
-      "title": "공항철도 - 1",
-      "author": "Jinho Jung",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=37876524",
-      "modified": "cropped; Korean sign \"공항철도\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s039",
     "text": "지하철",
     "romanization": "jihacheol",
@@ -1059,10 +709,10 @@
     "is_loanword": false,
     "image": "signs/s039.webp",
     "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
+      0.3067,
+      0.18,
+      0.395,
+      0.4613
     ],
     "l10n": {
       "en": {
@@ -1091,62 +741,12 @@
       }
     },
     "image_credit": {
-      "title": "서울 지하철 4호선 이수역 환승 통로.jpg",
-      "author": "ko:User:Pectus Solentis (前 ko:User:바리반디)",
+      "title": "2007-11-19 지하철 입구",
+      "author": "summerz",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88422257",
-      "modified": "cropped; Korean sign \"지하철\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s040",
-    "text": "버스정류장",
-    "romanization": "beoseu jeongnyujang",
-    "pronunciation": "[버스정뉴장]",
-    "category": "transport",
-    "difficulty": 3,
-    "is_loanword": true,
-    "image": "signs/s040.webp",
-    "target_box": [
-      0.2,
-      0.2,
-      0.6,
-      0.12
-    ],
-    "l10n": {
-      "en": {
-        "reading": "beoseu jeongnyujang",
-        "meaning": "Bus stop",
-        "description": "Screens at most stops show arrival times. Board at the front, tap your card, and tap again when getting off for transfers.",
-        "tip": "버스 is the loanword 'bus'; 정류장 = stop. ㅇ+ㄹ blends: [정뉴장]."
-      },
-      "ja": {
-        "reading": "ポスチョンニュジャン",
-        "meaning": "バス停",
-        "description": "到着時間が電光掲示板に出ます。前から乗ってカードをタッチ、乗り換えるなら降りるときもタッチ。",
-        "tip": "버스=バス、정류장=停留場。"
-      },
-      "zh": {
-        "reading": "beoseu jeongnyujang",
-        "meaning": "公交车站",
-        "description": "大多数车站有电子屏显示到站时间。前门上车刷卡，下车再刷一次才能享受换乘优惠。",
-        "tip": "버스是外来词 bus；정류장＝停留场。ㅇ+ㄹ连读：[정뉴장]。"
-      },
-      "zh-TW": {
-        "reading": "beoseu jeongnyujang",
-        "meaning": "公車站",
-        "description": "大多數車站有電子看板顯示到站時間。前門上車刷卡，下車再刷一次才能享受轉乘優惠。",
-        "tip": "버스是外來詞 bus；정류장＝停留場。ㅇ+ㄹ連讀：[정뉴장]。"
-      }
-    },
-    "image_credit": {
-      "title": "남촌농수산물도매시장 버스정류장 과일동측 2024",
-      "author": "Narubaru7",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=153878734",
-      "modified": "cropped; Korean sign \"버스정류장\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/19135130@N02/2046426073",
+      "modified": "cropped"
     }
   },
   {
@@ -1185,8 +785,8 @@
       },
       "zh-TW": {
         "reading": "gonghang beoseu",
-        "meaning": "機場大巴",
-        "description": "從酒店和主要商圈直達機場的大巴，行李多的時候很方便。",
+        "meaning": "機場巴士",
+        "description": "從酒店和主要商圈直達機場的巴士，行李多的時候很方便。",
         "tip": "공항＝空港＋버스＝bus。口語常說[뻐쓰]。"
       }
     },
@@ -1259,10 +859,10 @@
     "is_loanword": false,
     "image": "signs/s043.webp",
     "target_box": [
-      0.24,
-      0.14,
-      0.52,
-      0.13
+      0.3787,
+      0.3044,
+      0.2426,
+      0.1911
     ],
     "l10n": {
       "en": {
@@ -1291,12 +891,12 @@
       }
     },
     "image_credit": {
-      "title": "설화명곡역 3번 출구",
-      "author": "Me358",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=51471647",
-      "modified": "cropped; Korean sign \"출구\" added by Sign Swipe"
+      "title": "Subway Exit Sign",
+      "author": "Lee Zamastil",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/elzed/3847233176",
+      "modified": "cropped"
     }
   },
   {
@@ -1309,10 +909,10 @@
     "is_loanword": false,
     "image": "signs/s044.webp",
     "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
+      0.3597,
+      0.3225,
+      0.2806,
+      0.155
     ],
     "l10n": {
       "en": {
@@ -1341,12 +941,12 @@
       }
     },
     "image_credit": {
-      "title": "화랑대역 출구",
-      "author": "approving",
-      "license": "CC BY 2.5",
-      "license_url": "https://creativecommons.org/licenses/by/2.5/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=87533550",
-      "modified": "cropped; Korean sign \"입구\" added by Sign Swipe"
+      "title": "Seoul-metro-432-Chongshin-university-station-sign-20191022-160728",
+      "author": "LERK",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeoul-metro-432-Chongshin-university-station-sign-20191022-160728.jpg",
+      "modified": "cropped"
     }
   },
   {
@@ -1500,156 +1100,6 @@
     }
   },
   {
-    "id": "s048",
-    "text": "교통카드",
-    "romanization": "gyotong kadeu",
-    "pronunciation": "[교통카드]",
-    "category": "transport",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s048.webp",
-    "target_box": [
-      0.2333,
-      0.03,
-      0.5333,
-      0.12
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gyotong kadeu",
-        "meaning": "Transit card",
-        "description": "T-money and similar cards work on subways, buses and taxis — top them up at convenience stores.",
-        "tip": "교통 = traffic/transport (交通) + 카드 = card."
-      },
-      "ja": {
-        "reading": "キョトンカドゥ",
-        "meaning": "交通カード",
-        "description": "T-moneyなどのカードで地下鉄・バス・タクシーに乗れます。チャージはコンビニで。",
-        "tip": "교통=交通、카드=カード。"
-      },
-      "zh": {
-        "reading": "gyotong kadeu",
-        "meaning": "交通卡",
-        "description": "T‑money 等交通卡地铁、公交、出租车都能用，在便利店充值。",
-        "tip": "교통＝交通＋카드＝card。"
-      },
-      "zh-TW": {
-        "reading": "gyotong kadeu",
-        "meaning": "交通卡",
-        "description": "T‑money 等交通卡地鐵、公車、計程車都能用，在便利商店儲值。",
-        "tip": "교통＝交通＋카드＝card。"
-      }
-    },
-    "image_credit": {
-      "title": "운연역 교통카드 정산·충전기",
-      "author": "메이",
-      "license": "CC BY-SA 1.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=53974775",
-      "modified": "cropped; Korean sign \"교통카드\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s049",
-    "text": "고속버스터미널",
-    "romanization": "gosok beoseu teomineol",
-    "pronunciation": "[고속뻐스터미널]",
-    "category": "transport",
-    "difficulty": 3,
-    "is_loanword": true,
-    "image": "signs/s049.webp",
-    "target_box": [
-      0.1,
-      0.12,
-      0.8,
-      0.12
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gosok beoseu teomineol",
-        "meaning": "Express Bus Terminal",
-        "description": "Long-distance buses to Busan and other cities leave from here; the station is also a big underground shopping area.",
-        "tip": "고속 = high speed (高速). Two loanwords follow: bus + terminal."
-      },
-      "ja": {
-        "reading": "コソクポストミノル",
-        "meaning": "高速バスターミナル",
-        "description": "釜山など地方へ行く高速バスの発着所。地下は大きなショッピング街です。",
-        "tip": "고속=高速、버스=バス、터미널=ターミナル。"
-      },
-      "zh": {
-        "reading": "gosok beoseu teomineol",
-        "meaning": "高速巴士客运站",
-        "description": "开往釜山等城市的长途大巴从这里出发，车站地下也是大型购物街。",
-        "tip": "고속＝高速，后面是两个外来词：bus＋terminal。"
-      },
-      "zh-TW": {
-        "reading": "gosok beoseu teomineol",
-        "meaning": "高速巴士客運站",
-        "description": "開往釜山等城市的長途大巴從這裡出發，車站地下也是大型購物街。",
-        "tip": "고속＝高速，後面是兩個外來詞：bus＋terminal。"
-      }
-    },
-    "image_credit": {
-      "title": "Uijeongbu Terminal",
-      "author": "Korail2012",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=23663816",
-      "modified": "cropped; Korean sign \"고속버스터미널\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s050",
-    "text": "따릉이",
-    "romanization": "ttareungi",
-    "pronunciation": "[따릉이]",
-    "category": "transport",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s050.webp",
-    "target_box": [
-      0.2667,
-      0.11,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "ttareungi",
-        "meaning": "Seoul public bikes",
-        "description": "Green-and-white rental bikes all over Seoul. Rent with the app and ride along the Han River.",
-        "tip": "따릉 copies a bicycle bell's 'ring-ring' — a cute nickname."
-      },
-      "ja": {
-        "reading": "タルンイ",
-        "meaning": "ソウル公共自転車",
-        "description": "ソウルじゅうにある緑と白のシェアサイクル。アプリで借りて漢江沿いを走れます。",
-        "tip": "따릉は自転車のベルの「チリンチリン」。かわいい愛称です。"
-      },
-      "zh": {
-        "reading": "ttareungi",
-        "meaning": "首尔共享单车",
-        "description": "首尔到处都有绿白相间的公共自行车，用App租车，沿着汉江骑。",
-        "tip": "따릉模仿自行车铃“叮铃叮铃”，是个可爱的昵称。"
-      },
-      "zh-TW": {
-        "reading": "ttareungi",
-        "meaning": "首爾共享單車",
-        "description": "首爾到處都有綠白相間的公共腳踏車，用App租車，沿著漢江騎。",
-        "tip": "따릉模仿腳踏車鈴「叮鈴叮鈴」，是個可愛的暱稱。"
-      }
-    },
-    "image_credit": {
-      "title": "Seoul Bike 31590",
-      "author": "*Youngjin",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89022629",
-      "modified": "cropped; Korean sign \"따릉이\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s051",
     "text": "주차장",
     "romanization": "juchajang",
@@ -1750,56 +1200,6 @@
     }
   },
   {
-    "id": "s053",
-    "text": "무신사",
-    "romanization": "Musinsa",
-    "pronunciation": "[무신사]",
-    "category": "shopping",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s053.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Musinsa",
-        "meaning": "Musinsa (fashion store)",
-        "description": "Korea's biggest online fashion platform, now with flagship stores in Seongsu and Hongdae full of local brands.",
-        "tip": "Started as a sneaker forum; the name is short for 'a place with lots of shoes' (무진장 신발 사진)."
-      },
-      "ja": {
-        "reading": "ムシンサ",
-        "meaning": "ムシンサ(ファッション店)",
-        "description": "韓国発ブランドが揃うファッション通販の最大手。聖水や弘大の実店舗も観光客でにぎわいます。",
-        "tip": "スニーカー好きのコミュニティから始まったブランド名です。"
-      },
-      "zh": {
-        "reading": "Musinsa",
-        "meaning": "Musinsa（时装店）",
-        "description": "韩国最大的网上时装平台，在圣水洞、弘大开了满是本土品牌的旗舰店。",
-        "tip": "起初是球鞋论坛，名字是“无尽藏鞋子照片”的缩写。"
-      },
-      "zh-TW": {
-        "reading": "Musinsa",
-        "meaning": "Musinsa（時裝店）",
-        "description": "韓國最大的網路服飾平台，在聖水洞、弘大開了滿是本土品牌的旗艦店。",
-        "tip": "起初是球鞋論壇，名字是「無盡藏鞋子照片」的縮寫。"
-      }
-    },
-    "image_credit": {
-      "title": "Korea Sale Festa 06 (29811230403)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109106494",
-      "modified": "cropped; Korean sign \"무신사\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s054",
     "text": "마트",
     "romanization": "mateu",
@@ -1859,10 +1259,10 @@
     "is_loanword": false,
     "image": "signs/s055.webp",
     "target_box": [
-      0.2333,
-      0.08,
-      0.5333,
-      0.13
+      0.5547,
+      0.3043,
+      0.1157,
+      0.1914
     ],
     "l10n": {
       "en": {
@@ -1891,62 +1291,12 @@
       }
     },
     "image_credit": {
-      "title": "광주신세계",
-      "author": "기여자",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=86491141",
-      "modified": "cropped; Korean sign \"백화점\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s056",
-    "text": "아울렛",
-    "romanization": "aullet",
-    "pronunciation": "[아울렛]",
-    "category": "shopping",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s056.webp",
-    "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "aullet",
-        "meaning": "Outlet",
-        "description": "Discounted brand stores, often in large malls outside the city.",
-        "tip": "From English 'outlet'."
-      },
-      "ja": {
-        "reading": "アウルレッ",
-        "meaning": "アウトレット",
-        "description": "ブランド品が割引価格で買える郊外型のモールが多いです。",
-        "tip": "英語の outlet から。"
-      },
-      "zh": {
-        "reading": "aullet",
-        "meaning": "奥特莱斯",
-        "description": "品牌折扣店，常在城郊的大型商场里。",
-        "tip": "来自英语 outlet。"
-      },
-      "zh-TW": {
-        "reading": "aullet",
-        "meaning": "奧特萊斯",
-        "description": "品牌折扣店，常在城郊的大型商場裡。",
-        "tip": "來自英語 outlet。"
-      }
-    },
-    "image_credit": {
-      "title": "서울역 롯데 아울렛",
-      "author": "Narubaru7",
+      "title": "Olympic_Blvd._in_Koreatown,_Los_Angeles",
+      "author": "Ken Hively, Los Angeles Times",
       "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=154011098",
-      "modified": "cropped; Korean sign \"아울렛\" added by Sign Swipe"
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOlympic_Blvd._in_Koreatown%2C_Los_Angeles.jpg",
+      "modified": "cropped"
     }
   },
   {
@@ -2000,56 +1350,6 @@
     }
   },
   {
-    "id": "s058",
-    "text": "동대문시장",
-    "romanization": "Dongdaemun Sijang",
-    "pronunciation": "[동대문시장]",
-    "category": "shopping",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s058.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Dongdaemun Sijang",
-        "meaning": "Dongdaemun Market",
-        "description": "A fashion district of wholesale malls that run late into the night, next to the DDP.",
-        "tip": "동대문 = Great East Gate (東大門)."
-      },
-      "ja": {
-        "reading": "トンデムンシジャン",
-        "meaning": "東大門市場",
-        "description": "夜遅くまで営業する卸売ファッションビルが集まるエリア。DDPのすぐそばです。",
-        "tip": "동대문=東大門、시장=市場。"
-      },
-      "zh": {
-        "reading": "Dongdaemun Sijang",
-        "meaning": "东大门市场",
-        "description": "批发商场聚集的时装区，营业到深夜，就在DDP旁边。",
-        "tip": "동대문＝东大门。"
-      },
-      "zh-TW": {
-        "reading": "Dongdaemun Sijang",
-        "meaning": "東大門市場",
-        "description": "批發商場聚集的時裝區，營業到深夜，就在DDP旁邊。",
-        "tip": "동대문＝東大門。"
-      }
-    },
-    "image_credit": {
-      "title": "Socks at Dongdaemun Market",
-      "author": "becker.abigail",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/129650167@N03/16829480412",
-      "modified": "cropped; Korean sign \"동대문시장\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s059",
     "text": "기념품",
     "romanization": "ginyeompum",
@@ -2059,10 +1359,10 @@
     "is_loanword": false,
     "image": "signs/s059.webp",
     "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
+      0.295,
+      0.1773,
+      0.41,
+      0.2435
     ],
     "l10n": {
       "en": {
@@ -2091,62 +1391,12 @@
       }
     },
     "image_credit": {
-      "title": "서울 인사동 - panoramio - 우한길(HK Woo) (4)",
-      "author": "우한길(HK Woo)",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=52634033",
-      "modified": "cropped; Korean sign \"기념품\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s060",
-    "text": "세일",
-    "romanization": "seil",
-    "pronunciation": "[세일]",
-    "category": "shopping",
-    "difficulty": 1,
-    "is_loanword": true,
-    "image": "signs/s060.webp",
-    "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "seil",
-        "meaning": "Sale",
-        "description": "Shops put it up with a percentage: 50% 세일 means half price.",
-        "tip": "From English 'sale'."
-      },
-      "ja": {
-        "reading": "セイル",
-        "meaning": "セール",
-        "description": "「50% 세일」なら半額という意味です。",
-        "tip": "英語の sale から。"
-      },
-      "zh": {
-        "reading": "seil",
-        "meaning": "打折（SALE）",
-        "description": "商店会标出百分比：50% 세일 就是半价。",
-        "tip": "来自英语 sale。"
-      },
-      "zh-TW": {
-        "reading": "seil",
-        "meaning": "打折（SALE）",
-        "description": "商店會標出百分比：50% 세일 就是半價。",
-        "tip": "來自英語 sale。"
-      }
-    },
-    "image_credit": {
-      "title": "Korea Sale Festa 01 (30406838966)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109106532",
-      "modified": "cropped; Korean sign \"세일\" added by Sign Swipe"
+      "title": "dmz souvenir shop",
+      "author": "heidi dolamore",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/thisisnotaheidi/531806864",
+      "modified": "cropped"
     }
   },
   {
@@ -2159,10 +1409,10 @@
     "is_loanword": false,
     "image": "signs/s061.webp",
     "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.14
+      0.4016,
+      0.4524,
+      0.1968,
+      0.2176
     ],
     "l10n": {
       "en": {
@@ -2191,312 +1441,12 @@
       }
     },
     "image_credit": {
-      "title": "2020-03-17 21.39.11 다이소 원주단구점",
-      "author": "MatthieuRicard",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754656",
-      "modified": "cropped; Korean sign \"할인\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s062",
-    "text": "계산대",
-    "romanization": "gyesandae",
-    "pronunciation": "[계산대]",
-    "category": "shopping",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s062.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gyesandae",
-        "meaning": "Checkout counter",
-        "description": "Where you pay. Staff may ask 봉투 필요하세요? — do you need a bag?",
-        "tip": "계산 = calculation/paying (計算), 대 = counter (臺)."
-      },
-      "ja": {
-        "reading": "ケサンデ",
-        "meaning": "レジ",
-        "description": "お会計の場所。「봉투 필요하세요?(袋はいりますか)」とよく聞かれます。",
-        "tip": "계산=計算(会計)、대=台。"
-      },
-      "zh": {
-        "reading": "gyesandae",
-        "meaning": "收银台",
-        "description": "付款的地方。店员可能会问 봉투 필요하세요?——要袋子吗？",
-        "tip": "계산＝计算（结账），대＝台。"
-      },
-      "zh-TW": {
-        "reading": "gyesandae",
-        "meaning": "結帳櫃檯",
-        "description": "付款的地方。店員可能會問 봉투 필요하세요?——要袋子嗎？",
-        "tip": "계산＝計算（結賬），대＝臺。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-03-28 11.46.35 용인휴게소 편의점",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88962048",
-      "modified": "cropped; Korean sign \"계산대\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s063",
-    "text": "교환 환불",
-    "romanization": "gyohwan hwanbul",
-    "pronunciation": "[교환 환불]",
-    "category": "shopping",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s063.webp",
-    "target_box": [
-      0.2,
-      0.15,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gyohwan hwanbul",
-        "meaning": "Exchange & refund",
-        "description": "The desk or policy for swapping or returning items. Keep your receipt (영수증).",
-        "tip": "교환 = exchange (交換), 환불 = refund (還拂)."
-      },
-      "ja": {
-        "reading": "キョファン ファンブル",
-        "meaning": "交換・返品",
-        "description": "商品の交換や返金の案内。レシート(영수증)は捨てずに持っておきましょう。",
-        "tip": "교환=交換、환불=還払(払い戻し)。"
-      },
-      "zh": {
-        "reading": "gyohwan hwanbul",
-        "meaning": "换货·退款",
-        "description": "换货或退货的柜台或规定。记得保留小票（영수증）。",
-        "tip": "교환＝交换，환불＝还拂（退款）。"
-      },
-      "zh-TW": {
-        "reading": "gyohwan hwanbul",
-        "meaning": "換貨·退款",
-        "description": "換貨或退貨的櫃檯或規定。記得保留小票（영수증）。",
-        "tip": "교환＝交換，환불＝還拂（退款）。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-03-17 21.39.49 다이소 원주단구점",
-      "author": "MatthieuRicard",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754661",
-      "modified": "cropped; Korean sign \"교환 환불\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s064",
-    "text": "즉시 환급",
-    "romanization": "jeuksi hwangeup",
-    "pronunciation": "[즉씨 환급]",
-    "category": "shopping",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s064.webp",
-    "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jeuksi hwangeup",
-        "meaning": "Instant tax refund",
-        "description": "Stores with this sign deduct VAT right at the till when you show your passport.",
-        "tip": "즉시 = immediately (卽時), 환급 = refund (還給)."
-      },
-      "ja": {
-        "reading": "チュクシ ファングプ",
-        "meaning": "即時還付",
-        "description": "パスポートを見せると、レジでその場で付加価値税を差し引いてくれるお店の目印です。",
-        "tip": "즉시=即時、환급=還給。"
-      },
-      "zh": {
-        "reading": "jeuksi hwangeup",
-        "meaning": "即时退税",
-        "description": "有这个标志的店，出示护照就能在收银台直接扣除增值税。",
-        "tip": "즉시＝即时，환급＝还给（退还）。"
-      },
-      "zh-TW": {
-        "reading": "jeuksi hwangeup",
-        "meaning": "即時退稅",
-        "description": "有這個標誌的店，出示護照就能在結帳櫃檯直接扣除增值稅。",
-        "tip": "즉시＝即時，환급＝還給（退還）。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-04-17 22.17.43 올리브영 원주단구점",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89222812",
-      "modified": "cropped; Korean sign \"즉시 환급\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s065",
-    "text": "신상품",
-    "romanization": "sinsangpum",
-    "pronunciation": "[신상품]",
-    "category": "shopping",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s065.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "sinsangpum",
-        "meaning": "New arrivals",
-        "description": "Marks the latest products. Shoppers often shorten it to 신상.",
-        "tip": "신 = new (新), 상품 = goods (商品)."
-      },
-      "ja": {
-        "reading": "シンサンプム",
-        "meaning": "新商品",
-        "description": "入荷したばかりの商品。会話では「신상」と略します。",
-        "tip": "신=新、상품=商品。"
-      },
-      "zh": {
-        "reading": "sinsangpum",
-        "meaning": "新品",
-        "description": "标出最新上架的商品，大家常简称 신상。",
-        "tip": "신＝新，상품＝商品。"
-      },
-      "zh-TW": {
-        "reading": "sinsangpum",
-        "meaning": "新品",
-        "description": "標出最新上架的商品，大家常簡稱 신상。",
-        "tip": "신＝新，상품＝商品。"
-      }
-    },
-    "image_credit": {
-      "title": "2020-03-17 21.39.20 다이소 원주단구점",
-      "author": "MatthieuRicard",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88754659",
-      "modified": "cropped; Korean sign \"신상품\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s066",
-    "text": "안경",
-    "romanization": "angyeong",
-    "pronunciation": "[안경]",
-    "category": "shopping",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s066.webp",
-    "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "angyeong",
-        "meaning": "Glasses / optician",
-        "description": "Optical shops in Korea are fast and cheap — glasses can be ready within an hour.",
-        "tip": "안 = eye (眼), 경 = lens/mirror (鏡)."
-      },
-      "ja": {
-        "reading": "アンギョン",
-        "meaning": "メガネ(眼鏡店)",
-        "description": "韓国のメガネ店は早くて安く、1時間ほどで仕上がることもあります。",
-        "tip": "안=眼、경=鏡。「眼鏡」です。"
-      },
-      "zh": {
-        "reading": "angyeong",
-        "meaning": "眼镜店",
-        "description": "韩国配眼镜又快又便宜，一个小时内就能取。",
-        "tip": "안＝眼，경＝镜：“眼镜”。"
-      },
-      "zh-TW": {
-        "reading": "angyeong",
-        "meaning": "眼鏡店",
-        "description": "韓國配眼鏡又快又便宜，一個小時內就能取。",
-        "tip": "안＝眼，경＝鏡：「眼鏡」。"
-      }
-    },
-    "image_credit": {
-      "title": "White Fish-shaped Water Dropper in Underglaze Cobalt Blue, Spectacles and Spectacle case (2)",
-      "author": "고려",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=97527990",
-      "modified": "cropped; Korean sign \"안경\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s067",
-    "text": "휴대폰",
-    "romanization": "hyudaepon",
-    "pronunciation": "[휴대폰]",
-    "category": "shopping",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s067.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hyudaepon",
-        "meaning": "Mobile phones",
-        "description": "Phone shops sell SIMs and cases. 핸드폰 is the everyday word for a cell phone.",
-        "tip": "휴대 = carry (携帯) + 폰 from 'phone'."
-      },
-      "ja": {
-        "reading": "ヒュデポン",
-        "meaning": "携帯電話",
-        "description": "SIMカードやケースを扱う携帯ショップ。日常会話では「핸드폰」ともいいます。",
-        "tip": "휴대=携帯、폰=phone。"
-      },
-      "zh": {
-        "reading": "hyudaepon",
-        "meaning": "手机",
-        "description": "手机店卖电话卡和手机壳。日常更常说 핸드폰。",
-        "tip": "휴대＝携带＋폰＝phone。"
-      },
-      "zh-TW": {
-        "reading": "hyudaepon",
-        "meaning": "手機",
-        "description": "手機店賣電話卡和手機殼。日常更常說 핸드폰。",
-        "tip": "휴대＝攜帶＋폰＝phone。"
-      }
-    },
-    "image_credit": {
-      "title": "LG Gentle",
-      "author": "LG Electronics",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=43883308",
-      "modified": "cropped; Korean sign \"휴대폰\" added by Sign Swipe"
+      "title": "Variety Network Hair Castle - IMG_7921",
+      "author": "Jeroen Elfferich",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/jeroen020/1473359890",
+      "modified": "cropped"
     }
   },
   {
@@ -2509,10 +1459,10 @@
     "is_loanword": false,
     "image": "signs/s068.webp",
     "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
+      0.3847,
+      0.3316,
+      0.2307,
+      0.1368
     ],
     "l10n": {
       "en": {
@@ -2541,12 +1491,12 @@
       }
     },
     "image_credit": {
-      "title": "KPU Bookstore.jpg",
-      "author": "altostratus",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=59557231",
-      "modified": "cropped; Korean sign \"서점\" added by Sign Swipe"
+      "title": "bookstore",
+      "author": "lee hwa geyong",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/lyuo33/41858115751",
+      "modified": "cropped"
     }
   },
   {
@@ -2609,10 +1559,10 @@
     "is_loanword": false,
     "image": "signs/s070.webp",
     "target_box": [
-      0.2667,
-      0.09,
-      0.4667,
-      0.13
+      0.4099,
+      0.2572,
+      0.1803,
+      0.1744
     ],
     "l10n": {
       "en": {
@@ -2641,112 +1591,12 @@
       }
     },
     "image_credit": {
-      "title": "대전선병원-20200621 172007",
-      "author": "Bongsun",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=91422327",
-      "modified": "cropped; Korean sign \"의원\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s071",
-    "text": "응급실",
-    "romanization": "eunggeupsil",
-    "pronunciation": "[응급씰]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s071.webp",
-    "target_box": [
-      0.3333,
-      0.225,
-      0.4933,
-      0.095
-    ],
-    "l10n": {
-      "en": {
-        "reading": "eunggeupsil",
-        "meaning": "Emergency room",
-        "description": "Open 24 hours at large hospitals. In an emergency call 119.",
-        "tip": "응급 = emergency (應急), 실 = room (室). ㅂ makes 실 tense: [응급씰]."
-      },
-      "ja": {
-        "reading": "ウングプシル",
-        "meaning": "救急室",
-        "description": "大きな病院で24時間対応。緊急時は119番に電話を。",
-        "tip": "응급=応急、실=室。"
-      },
-      "zh": {
-        "reading": "eunggeupsil",
-        "meaning": "急诊室",
-        "description": "大医院24小时开放。紧急情况拨打119。",
-        "tip": "응급＝应急，실＝室。ㅂ让실变紧音：[응급씰]。"
-      },
-      "zh-TW": {
-        "reading": "eunggeupsil",
-        "meaning": "急診室",
-        "description": "大醫院24小時開放。緊急情況撥打119。",
-        "tip": "응급＝應急，실＝室。ㅂ讓실變緊音：[응급씰]。"
-      }
-    },
-    "image_credit": {
-      "title": "20240603 한림대학교강남성심병원 중앙수술실(응급실)",
-      "author": "Striker9498",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=149155708",
-      "modified": "cropped; Korean sign \"응급실\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s072",
-    "text": "피부과",
-    "romanization": "pibugwa",
-    "pronunciation": "[피부꽈]",
-    "category": "health",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s072.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "pibugwa",
-        "meaning": "Dermatology",
-        "description": "Skin clinics are a big draw for visitors — many offer laser and skincare treatments with English or Japanese support.",
-        "tip": "피부 = skin (皮膚), 과 = department (科), often said [꽈]."
-      },
-      "ja": {
-        "reading": "ピブクァ",
-        "meaning": "皮膚科",
-        "description": "肌管理を目的に訪れる外国人も多い人気のクリニック。外国語対応の院も増えています。",
-        "tip": "피부=皮膚、과=科。"
-      },
-      "zh": {
-        "reading": "pibugwa",
-        "meaning": "皮肤科",
-        "description": "皮肤科是游客的热门目的地——很多提供激光和护肤疗程，并有中文、英语服务。",
-        "tip": "피부＝皮肤，과＝科，常读[꽈]。"
-      },
-      "zh-TW": {
-        "reading": "pibugwa",
-        "meaning": "皮膚科",
-        "description": "皮膚科是遊客的熱門目的地——很多提供鐳射和護膚療程，並有中文、英語服務。",
-        "tip": "피부＝皮膚，과＝科，常讀[꽈]。"
-      }
-    },
-    "image_credit": {
-      "title": "세브란스 병원 본관 입구 - Entrance to the main building of Severance Hospital",
-      "author": "RyuMinjoo",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=182107222",
-      "modified": "cropped; Korean sign \"피부과\" added by Sign Swipe"
+      "title": "Nowon Culture Street Area",
+      "author": "Seoul Guide Korea",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/86137128@N07/8404007447",
+      "modified": "cropped"
     }
   },
   {
@@ -2759,10 +1609,10 @@
     "is_loanword": false,
     "image": "signs/s073.webp",
     "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
+      0.295,
+      0.3428,
+      0.41,
+      0.1144
     ],
     "l10n": {
       "en": {
@@ -2791,12 +1641,12 @@
       }
     },
     "image_credit": {
-      "title": "더자인병원 갤러리",
-      "author": "조수원",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=161170605",
-      "modified": "cropped; Korean sign \"성형외과\" added by Sign Swipe"
+      "title": "서면 西面 Seomyeon, Busan",
+      "author": "Scarlet Sappho",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/skinnylawyer/5452865868",
+      "modified": "cropped"
     }
   },
   {
@@ -2809,10 +1659,10 @@
     "is_loanword": false,
     "image": "signs/s074.webp",
     "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
+      0.2306,
+      0.4267,
+      0.5389,
+      0.1833
     ],
     "l10n": {
       "en": {
@@ -2841,312 +1691,12 @@
       }
     },
     "image_credit": {
-      "title": "안양 올림픽 치과 6.JPG",
-      "author": "sm2031",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=26546237",
-      "modified": "cropped; Korean sign \"치과\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s075",
-    "text": "한의원",
-    "romanization": "hanuiwon",
-    "pronunciation": "[하늬원]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s075.webp",
-    "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hanuiwon",
-        "meaning": "Korean medicine clinic",
-        "description": "Traditional Korean medicine: acupuncture, cupping and herbal tonics.",
-        "tip": "한 = Korean (韓), 의원 = clinic. Spoken as [하늬원]."
-      },
-      "ja": {
-        "reading": "ハニウォン",
-        "meaning": "韓方医院",
-        "description": "鍼(はり)や吸い玉、漢方薬など韓国伝統医学のクリニックです。",
-        "tip": "한=韓、의원=医院。発音は[하늬원]。"
-      },
-      "zh": {
-        "reading": "hanuiwon",
-        "meaning": "韩医院（中医诊所）",
-        "description": "韩国传统医学：针灸、拔罐和草药补品。",
-        "tip": "한＝韩，의원＝医院。读[하늬원]。"
-      },
-      "zh-TW": {
-        "reading": "hanuiwon",
-        "meaning": "韓醫院（中醫診所）",
-        "description": "韓國傳統醫學：針灸、拔罐和草藥補品。",
-        "tip": "한＝韓，의원＝醫院。讀[하늬원]。"
-      }
-    },
-    "image_credit": {
-      "title": "중국 안산 玉佛寺 경내 기념품 매점 2006년 - panoramio.jpg",
-      "author": "Chanilim714",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=52472795",
-      "modified": "cropped; Korean sign \"한의원\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s076",
-    "text": "내과",
-    "romanization": "naegwa",
-    "pronunciation": "[내꽈]",
-    "category": "health",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s076.webp",
-    "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "naegwa",
-        "meaning": "Internal medicine",
-        "description": "Your first stop for colds, fever or stomach trouble.",
-        "tip": "내 = inside (內), 과 = department (科)."
-      },
-      "ja": {
-        "reading": "ネクァ",
-        "meaning": "内科",
-        "description": "風邪や熱、おなかの不調のときはまずここへ。",
-        "tip": "내=内、과=科。「内科」です。"
-      },
-      "zh": {
-        "reading": "naegwa",
-        "meaning": "内科",
-        "description": "感冒、发烧、肠胃不适先看这里。",
-        "tip": "내＝内，과＝科：“内科”。"
-      },
-      "zh-TW": {
-        "reading": "naegwa",
-        "meaning": "內科",
-        "description": "感冒、發燒、腸胃不適先看這裡。",
-        "tip": "내＝內，과＝科：「內科」。"
-      }
-    },
-    "image_credit": {
-      "title": "Fio2ICU set",
-      "author": "하얀곰",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=121056124",
-      "modified": "cropped; Korean sign \"내과\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s077",
-    "text": "안과",
-    "romanization": "angwa",
-    "pronunciation": "[안꽈]",
-    "category": "health",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s077.webp",
-    "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "angwa",
-        "meaning": "Eye clinic",
-        "description": "For eye infections, contact-lens trouble and vision tests.",
-        "tip": "안 = eye (眼), 과 = department."
-      },
-      "ja": {
-        "reading": "アンクァ",
-        "meaning": "眼科",
-        "description": "目の炎症やコンタクトレンズのトラブル、視力検査はこちら。",
-        "tip": "안=眼、과=科。"
-      },
-      "zh": {
-        "reading": "angwa",
-        "meaning": "眼科",
-        "description": "眼睛发炎、隐形眼镜问题和视力检查。",
-        "tip": "안＝眼，과＝科：“眼科”。"
-      },
-      "zh-TW": {
-        "reading": "angwa",
-        "meaning": "眼科",
-        "description": "眼睛發炎、隱形眼鏡問題和視力檢查。",
-        "tip": "안＝眼，과＝科：「眼科」。"
-      }
-    },
-    "image_credit": {
-      "title": "Gwanakgu Office 20150126 09 (16351262456)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109093186",
-      "modified": "cropped; Korean sign \"안과\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s078",
-    "text": "이비인후과",
-    "romanization": "ibiinhugwa",
-    "pronunciation": "[이비인후꽈]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s078.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "ibiinhugwa",
-        "meaning": "ENT clinic",
-        "description": "Ear, nose and throat — Koreans go here for colds and sore throats, too.",
-        "tip": "이 = ear (耳), 비 = nose (鼻), 인후 = throat (咽喉)."
-      },
-      "ja": {
-        "reading": "イビイヌクァ",
-        "meaning": "耳鼻咽喉科",
-        "description": "耳・鼻・のどの専門。韓国では風邪のときにもよく行きます。",
-        "tip": "이=耳、비=鼻、인후=咽喉。漢字を並べただけです。"
-      },
-      "zh": {
-        "reading": "ibiinhugwa",
-        "meaning": "耳鼻喉科",
-        "description": "耳朵、鼻子、喉咙——韩国人感冒、嗓子疼也常来这里。",
-        "tip": "이＝耳，비＝鼻，인후＝咽喉：“耳鼻咽喉科”。"
-      },
-      "zh-TW": {
-        "reading": "ibiinhugwa",
-        "meaning": "耳鼻喉科",
-        "description": "耳朵、鼻子、喉嚨——韓國人感冒、嗓子疼也常來這裡。",
-        "tip": "이＝耳，비＝鼻，인후＝咽喉：「耳鼻咽喉科」。"
-      }
-    },
-    "image_credit": {
-      "title": "Gwanakgu Office 20150126 10 (16376338802)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109093176",
-      "modified": "cropped; Korean sign \"이비인후과\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s079",
-    "text": "정형외과",
-    "romanization": "jeonghyeong oegwa",
-    "pronunciation": "[정형외꽈]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s079.webp",
-    "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jeonghyeong oegwa",
-        "meaning": "Orthopedics",
-        "description": "For sprains, back pain or injuries from too much walking.",
-        "tip": "정형 = setting the form (整形), 외과 = surgery. Not the same as 성형!"
-      },
-      "ja": {
-        "reading": "チョンヒョンウェクァ",
-        "meaning": "整形外科",
-        "description": "ねんざや腰痛、歩きすぎのケガなど骨や関節の診療科です。",
-        "tip": "정형=整形。美容整形の「성형」とは別物です。"
-      },
-      "zh": {
-        "reading": "jeonghyeong oegwa",
-        "meaning": "骨科（矫形外科）",
-        "description": "扭伤、腰疼，或者走太多路受伤都看这一科。",
-        "tip": "정형＝整形，외과＝外科。注意：和 성형（整容）不是一回事！"
-      },
-      "zh-TW": {
-        "reading": "jeonghyeong oegwa",
-        "meaning": "骨科（矯形外科）",
-        "description": "扭傷、腰疼，或者走太多路受傷都看這一科。",
-        "tip": "정형＝整形，외과＝外科。注意：和 성형（整容）不是一回事！"
-      }
-    },
-    "image_credit": {
-      "title": "아주대 의대",
-      "author": "silsagusi",
-      "license": "CC BY 2.5",
-      "license_url": "https://creativecommons.org/licenses/by/2.5/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=86427455",
-      "modified": "cropped; Korean sign \"정형외과\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s080",
-    "text": "소아청소년과",
-    "romanization": "soa cheongsonyeongwa",
-    "pronunciation": "[소아청소년꽈]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s080.webp",
-    "target_box": [
-      0.1333,
-      0.07,
-      0.7333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "soa cheongsonyeongwa",
-        "meaning": "Pediatrics",
-        "description": "Children's clinic, covering babies to teenagers.",
-        "tip": "소아 = child (小兒), 청소년 = youth (靑少年)."
-      },
-      "ja": {
-        "reading": "ソアチョンソニョンクァ",
-        "meaning": "小児科",
-        "description": "赤ちゃんから10代までを診るクリニックです。",
-        "tip": "소아=小児、청소년=青少年。"
-      },
-      "zh": {
-        "reading": "soa cheongsonyeongwa",
-        "meaning": "儿科",
-        "description": "儿童诊所，从婴儿到青少年都看。",
-        "tip": "소아＝小儿，청소년＝青少年。"
-      },
-      "zh-TW": {
-        "reading": "soa cheongsonyeongwa",
-        "meaning": "兒科",
-        "description": "兒童診所，從嬰兒到青少年都看。",
-        "tip": "소아＝小兒，청소년＝青少年。"
-      }
-    },
-    "image_credit": {
-      "title": "Gwanakgu Office 20150126 01 (15754798144)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109093299",
-      "modified": "cropped; Korean sign \"소아청소년과\" added by Sign Swipe"
+      "title": "정인 치과",
+      "author": "Seokhoon Jeong",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/124330469@N03/13927557277",
+      "modified": "cropped"
     }
   },
   {
@@ -3200,56 +1750,6 @@
     }
   },
   {
-    "id": "s082",
-    "text": "보건소",
-    "romanization": "bogeonso",
-    "pronunciation": "[보건소]",
-    "category": "health",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s082.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bogeonso",
-        "meaning": "Public health center",
-        "description": "Run by each district, offering cheap vaccinations and basic care.",
-        "tip": "보건 = health care (保健), 소 = place (所)."
-      },
-      "ja": {
-        "reading": "ポゴンソ",
-        "meaning": "保健所",
-        "description": "区ごとにある公的機関。予防接種などを安く受けられます。",
-        "tip": "보건=保健、소=所。"
-      },
-      "zh": {
-        "reading": "bogeonso",
-        "meaning": "保健所（社区卫生中心）",
-        "description": "由各区运营，打疫苗和基础诊疗都很便宜。",
-        "tip": "보건＝保健，소＝所。"
-      },
-      "zh-TW": {
-        "reading": "bogeonso",
-        "meaning": "保健所（社群衛生中心）",
-        "description": "由各區運營，打疫苗和基礎診療都很便宜。",
-        "tip": "보건＝保健，소＝所。"
-      }
-    },
-    "image_credit": {
-      "title": "남동구보건소 건물 2024",
-      "author": "Narubaru7",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=153922226",
-      "modified": "cropped; Korean sign \"보건소\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s083",
     "text": "접수",
     "romanization": "jeopsu",
@@ -3259,10 +1759,10 @@
     "is_loanword": false,
     "image": "signs/s083.webp",
     "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
+      0.295,
+      0.3182,
+      0.41,
+      0.1211
     ],
     "l10n": {
       "en": {
@@ -3291,212 +1791,12 @@
       }
     },
     "image_credit": {
-      "title": "Gwanakgu Office 20150126 08 (16377232845)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=109093199",
-      "modified": "cropped; Korean sign \"접수\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s084",
-    "text": "진료시간",
-    "romanization": "jillyo sigan",
-    "pronunciation": "[질료시간]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s084.webp",
-    "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jillyo sigan",
-        "meaning": "Office hours",
-        "description": "Clinic hours, often listed with a lunch break (점심시간) and Saturday hours.",
-        "tip": "진료 = medical care (診療), 시간 = time. ㄴ+ㄹ becomes [질료]."
-      },
-      "ja": {
-        "reading": "チルリョシガン",
-        "meaning": "診療時間",
-        "description": "昼休み(점심시간)や土曜の時間も一緒に書かれています。",
-        "tip": "진료=診療、시간=時間。発音は[질료]。"
-      },
-      "zh": {
-        "reading": "jillyo sigan",
-        "meaning": "门诊时间",
-        "description": "诊所的营业时间，通常会写午休（점심시간）和周六时间。",
-        "tip": "진료＝诊疗，시간＝时间。ㄴ+ㄹ读成[질료]。"
-      },
-      "zh-TW": {
-        "reading": "jillyo sigan",
-        "meaning": "門診時間",
-        "description": "診所的營業時間，通常會寫午休（점심시간）和週六時間。",
-        "tip": "진료＝診療，시간＝時間。ㄴ+ㄹ讀成[질료]。"
-      }
-    },
-    "image_credit": {
-      "title": "안양 올림픽 치과 7.JPG",
-      "author": "sm2031",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=26546227",
-      "modified": "cropped; Korean sign \"진료시간\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s085",
-    "text": "처방전",
-    "romanization": "cheobangjeon",
-    "pronunciation": "[처방전]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s085.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "cheobangjeon",
-        "meaning": "Prescription",
-        "description": "Clinics give you this slip; take it to a nearby pharmacy to get your medicine.",
-        "tip": "처방 = prescribe (處方), 전 = slip (箋)."
-      },
-      "ja": {
-        "reading": "チョバンジョン",
-        "meaning": "処方箋",
-        "description": "病院でもらう紙。近くの薬局に出すと薬を受け取れます。",
-        "tip": "처방=処方、전=箋。「処方箋」です。"
-      },
-      "zh": {
-        "reading": "cheobangjeon",
-        "meaning": "处方笺",
-        "description": "诊所开的单子，拿到附近药店就能取药。",
-        "tip": "처방＝处方，전＝笺。"
-      },
-      "zh-TW": {
-        "reading": "cheobangjeon",
-        "meaning": "處方箋",
-        "description": "診所開的單子，拿到附近藥局就能取藥。",
-        "tip": "처방＝處方，전＝箋。"
-      }
-    },
-    "image_credit": {
-      "title": "옵티마 웰니스 뮤지엄 약국 P20250928 180208316 EBC044AC-74A9-4C42-814C-3616F111487C",
-      "author": "Choikwangmo25",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=176009678",
-      "modified": "cropped; Korean sign \"처방전\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s086",
-    "text": "건강검진",
-    "romanization": "geongang geomjin",
-    "pronunciation": "[건강검진]",
-    "category": "health",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s086.webp",
-    "target_box": [
-      0.2,
-      0.06,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "geongang geomjin",
-        "meaning": "Health checkup",
-        "description": "Medical tourism packages often include a full checkup at large hospitals.",
-        "tip": "건강 = health (健康), 검진 = examination (檢診)."
-      },
-      "ja": {
-        "reading": "コンガンコムジン",
-        "meaning": "健康診断",
-        "description": "大病院の健診を目的にした医療観光も人気です。",
-        "tip": "건강=健康、검진=検診。"
-      },
-      "zh": {
-        "reading": "geongang geomjin",
-        "meaning": "体检",
-        "description": "医疗旅游套餐常包括大医院的全面体检。",
-        "tip": "건강＝健康，검진＝检诊。"
-      },
-      "zh-TW": {
-        "reading": "geongang geomjin",
-        "meaning": "體檢",
-        "description": "醫療旅遊套餐常包括大醫院的全面體檢。",
-        "tip": "건강＝健康，검진＝檢診。"
-      }
-    },
-    "image_credit": {
-      "title": "남동구 보건소.JPG",
-      "author": "메이",
-      "license": "CC BY-SA 1.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=47427112",
-      "modified": "cropped; Korean sign \"건강검진\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s087",
-    "text": "휴진",
-    "romanization": "hyujin",
-    "pronunciation": "[휴진]",
-    "category": "health",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s087.webp",
-    "target_box": [
-      0.3,
-      0.09,
-      0.4,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hyujin",
-        "meaning": "Closed today",
-        "description": "Means the clinic is not seeing patients — check the date posted next to it.",
-        "tip": "휴 = rest (休), 진 = examining (診)."
-      },
-      "ja": {
-        "reading": "ヒュジン",
-        "meaning": "休診",
-        "description": "その日は診察がないという意味。横に書かれた日付を確認しましょう。",
-        "tip": "휴=休、진=診。「休診」です。"
-      },
-      "zh": {
-        "reading": "hyujin",
-        "meaning": "今日停诊",
-        "description": "表示诊所不接诊——看看旁边贴的日期。",
-        "tip": "휴＝休，진＝诊：“休诊”。"
-      },
-      "zh-TW": {
-        "reading": "hyujin",
-        "meaning": "今日停診",
-        "description": "表示診所不接診——看看旁邊貼的日期。",
-        "tip": "휴＝休，진＝診：「休診」。"
-      }
-    },
-    "image_credit": {
-      "title": "안양 올림픽 치과 5.JPG",
-      "author": "sm2031",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=26546228",
-      "modified": "cropped; Korean sign \"휴진\" added by Sign Swipe"
+      "title": "경찰병원 접수, 수납처",
+      "author": "kiyong2",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/kiyong2/8184556464",
+      "modified": "cropped"
     }
   },
   {
@@ -3550,56 +1850,6 @@
     }
   },
   {
-    "id": "s089",
-    "text": "코인세탁",
-    "romanization": "koin setak",
-    "pronunciation": "[코인세탁]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s089.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "koin setak",
-        "meaning": "Coin laundry",
-        "description": "Self-service washers and dryers, often open 24 hours — handy on longer trips.",
-        "tip": "코인 = coin, 세탁 = washing (洗濯)."
-      },
-      "ja": {
-        "reading": "コインセタク",
-        "meaning": "コインランドリー",
-        "description": "24時間使えるセルフ式の洗濯機と乾燥機。長期旅行に便利です。",
-        "tip": "코인=コイン、세탁=洗濯。"
-      },
-      "zh": {
-        "reading": "koin setak",
-        "meaning": "自助洗衣店",
-        "description": "自助洗衣机和烘干机，很多24小时营业——长途旅行很方便。",
-        "tip": "코인＝coin（硬币），세탁＝洗濯（洗衣）。"
-      },
-      "zh-TW": {
-        "reading": "koin setak",
-        "meaning": "自助洗衣店",
-        "description": "自助洗衣機和烘乾機，很多24小時營業——長途旅行很方便。",
-        "tip": "코인＝coin（硬幣），세탁＝洗濯（洗衣）。"
-      }
-    },
-    "image_credit": {
-      "title": "Laundromat in korea",
-      "author": "Sgroey",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=154683119",
-      "modified": "cropped; Korean sign \"코인세탁\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s090",
     "text": "미용실",
     "romanization": "miyongsil",
@@ -3609,10 +1859,10 @@
     "is_loanword": false,
     "image": "signs/s090.webp",
     "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
+      0.3566,
+      0.3424,
+      0.2868,
+      0.1152
     ],
     "l10n": {
       "en": {
@@ -3641,162 +1891,12 @@
       }
     },
     "image_credit": {
-      "title": "한국 미용실 Qingdao China - panoramio",
-      "author": "Chanilim714",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=52390010",
-      "modified": "cropped; Korean sign \"미용실\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s091",
-    "text": "네일",
-    "romanization": "neil",
-    "pronunciation": "[네일]",
-    "category": "service",
-    "difficulty": 1,
-    "is_loanword": true,
-    "image": "signs/s091.webp",
-    "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "neil",
-        "meaning": "Nail salon",
-        "description": "Detailed nail art at reasonable prices, often booked through apps.",
-        "tip": "From English 'nail'."
-      },
-      "ja": {
-        "reading": "ネイル",
-        "meaning": "ネイルサロン",
-        "description": "凝ったネイルアートが手頃な値段で。アプリで予約するのが一般的です。",
-        "tip": "英語の nail から。"
-      },
-      "zh": {
-        "reading": "neil",
-        "meaning": "美甲店",
-        "description": "精致美甲，价格合理，常用App预约。",
-        "tip": "来自英语 nail。"
-      },
-      "zh-TW": {
-        "reading": "neil",
-        "meaning": "美甲店",
-        "description": "精緻美甲，價格合理，常用App預約。",
-        "tip": "來自英語 nail。"
-      }
-    },
-    "image_credit": {
-      "title": "In Myeong-dong - a Sanrio shop",
-      "author": "tawalker",
+      "title": "old skool hotel signs",
+      "author": "catiemagee",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/30139045@N00/2883430242",
-      "modified": "cropped; Korean sign \"네일\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s092",
-    "text": "인생네컷",
-    "romanization": "Insaeng Ne-keot",
-    "pronunciation": "[인생네컫]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s092.webp",
-    "target_box": [
-      0.2333,
-      0.08,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Insaeng Ne-keot",
-        "meaning": "Photo booth (Life Four Cuts)",
-        "description": "Self photo booths printing four-frame strips with props — a must-do with friends.",
-        "tip": "인생 = life (人生), 네 = four, 컷 = cut/shot."
-      },
-      "ja": {
-        "reading": "インセンネコッ",
-        "meaning": "フォトブース(人生4カット)",
-        "description": "小道具を使って4コマ写真を撮るセルフ写真館。友達との旅の定番です。",
-        "tip": "인생=人生、네=4つ、컷=カット。"
-      },
-      "zh": {
-        "reading": "Insaeng Ne-keot",
-        "meaning": "人生四格（自助照相馆）",
-        "description": "自助拍照亭，配道具，打印四格照片——和朋友必拍。",
-        "tip": "인생＝人生，네＝四，컷＝cut（张）。"
-      },
-      "zh-TW": {
-        "reading": "Insaeng Ne-keot",
-        "meaning": "人生四格（自助照相館）",
-        "description": "自助拍照亭，配道具，列印四格照片——和朋友必拍。",
-        "tip": "인생＝人生，네＝四，컷＝cut（張）。"
-      }
-    },
-    "image_credit": {
-      "title": "Hongdae streets with Korea soccer team supporters",
-      "author": "Lifetime Travelmates",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/42372838@N00/4782011111",
-      "modified": "cropped; Korean sign \"인생네컷\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s093",
-    "text": "환전소",
-    "romanization": "hwanjeonso",
-    "pronunciation": "[환전소]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s093.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hwanjeonso",
-        "meaning": "Currency exchange",
-        "description": "Private exchange booths in Myeongdong often beat airport rates. Compare the boards.",
-        "tip": "환전 = exchange money (換錢), 소 = place (所)."
-      },
-      "ja": {
-        "reading": "ファンジョンソ",
-        "meaning": "両替所",
-        "description": "明洞の両替所は空港よりレートが良いことが多いです。掲示板を比べてみましょう。",
-        "tip": "환전=換銭(両替)、소=所。"
-      },
-      "zh": {
-        "reading": "hwanjeonso",
-        "meaning": "换钱所",
-        "description": "明洞的私人换钱所汇率常比机场好，多比较几家的牌价。",
-        "tip": "환전＝换钱，소＝所：“换钱所”。"
-      },
-      "zh-TW": {
-        "reading": "hwanjeonso",
-        "meaning": "換錢所",
-        "description": "明洞的私人換錢所匯率常比機場好，多比較幾家的牌價。",
-        "tip": "환전＝換錢，소＝所：「換錢所」。"
-      }
-    },
-    "image_credit": {
-      "title": "인천공항T2 환전소 2",
-      "author": "Narubaru7",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=153883172",
-      "modified": "cropped; Korean sign \"환전소\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/catiemagee/1389941916",
+      "modified": "cropped"
     }
   },
   {
@@ -3809,10 +1909,10 @@
     "is_loanword": false,
     "image": "signs/s094.webp",
     "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
+      0.4069,
+      0.3138,
+      0.1862,
+      0.1724
     ],
     "l10n": {
       "en": {
@@ -3841,12 +1941,12 @@
       }
     },
     "image_credit": {
-      "title": "인천공항T2 환전소",
-      "author": "Narubaru7",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=153883173",
-      "modified": "cropped; Korean sign \"은행\" added by Sign Swipe"
+      "title": "Seoul_Jungang_Market_2",
+      "author": "hyolee2",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeoul_Jungang_Market_2.JPG",
+      "modified": "cropped"
     }
   },
   {
@@ -3959,10 +2059,10 @@
     "is_loanword": true,
     "image": "signs/s097.webp",
     "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
+      0.295,
+      0.3176,
+      0.41,
+      0.1647
     ],
     "l10n": {
       "en": {
@@ -3991,12 +2091,12 @@
       }
     },
     "image_credit": {
-      "title": "20150130 퀸 마가렛 호텔 - panoramio.jpg",
-      "author": "문세진",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=60118791",
-      "modified": "cropped; Korean sign \"호텔\" added by Sign Swipe"
+      "title": "Changkwangsan Hotel in Pyongyang",
+      "author": "Uri Tours",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/northkoreatravel/15957693927",
+      "modified": "cropped"
     }
   },
   {
@@ -4009,10 +2109,10 @@
     "is_loanword": true,
     "image": "signs/s098.webp",
     "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
+      0.4357,
+      0.2963,
+      0.41,
+      0.2073
     ],
     "l10n": {
       "en": {
@@ -4041,62 +2141,12 @@
       }
     },
     "image_credit": {
-      "title": "In Myeong-dong - a branch of Nolboo Restaurant",
-      "author": "tawalker",
+      "title": "Hamilton Hotel & Happy Ending",
+      "author": "Andrew Currie",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/30139045@N00/2883431178",
-      "modified": "cropped; Korean sign \"마사지\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s099",
-    "text": "방탈출",
-    "romanization": "bangtalchul",
-    "pronunciation": "[방탈출]",
-    "category": "service",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s099.webp",
-    "target_box": [
-      0.2333,
-      0.08,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bangtalchul",
-        "meaning": "Escape room",
-        "description": "Teams solve puzzles to escape within an hour. Some themes are Korean-only, so check language support.",
-        "tip": "방 = room, 탈출 = escape (脫出)."
-      },
-      "ja": {
-        "reading": "バンタルチュル",
-        "meaning": "脱出ゲーム",
-        "description": "1時間以内に謎を解いて部屋から出るゲーム。韓国語専用のテーマもあるので確認を。",
-        "tip": "방=部屋、탈출=脱出。"
-      },
-      "zh": {
-        "reading": "bangtalchul",
-        "meaning": "密室逃脱",
-        "description": "组队在一小时内解谜逃出。有些主题只有韩语，先确认语言。",
-        "tip": "방＝房，탈출＝脱出（逃脱）。"
-      },
-      "zh-TW": {
-        "reading": "bangtalchul",
-        "meaning": "密室逃脫",
-        "description": "組隊在一小時內解謎逃出。有些主題只有韓語，先確認語言。",
-        "tip": "방＝房，탈출＝脫出（逃脫）。"
-      }
-    },
-    "image_credit": {
-      "title": "방탈출",
-      "author": "mirrors are more fun",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/39824398@N06/52393442269",
-      "modified": "cropped; Korean sign \"방탈출\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/andrewcurrie/341815592",
+      "modified": "cropped"
     }
   },
   {
@@ -4150,56 +2200,6 @@
     }
   },
   {
-    "id": "s101",
-    "text": "사진관",
-    "romanization": "sajingwan",
-    "pronunciation": "[사진관]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s101.webp",
-    "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "sajingwan",
-        "meaning": "Photo studio",
-        "description": "Korean photo studios do retouched ID photos and stylish profile shoots.",
-        "tip": "사진 = photograph (寫眞), 관 = hall (館)."
-      },
-      "ja": {
-        "reading": "サジングァン",
-        "meaning": "写真館",
-        "description": "補正つきの証明写真やプロフィール撮影が人気です。",
-        "tip": "사진=写真、관=館。「写真館」です。"
-      },
-      "zh": {
-        "reading": "sajingwan",
-        "meaning": "照相馆",
-        "description": "韩国照相馆能拍精修证件照和时髦的形象照。",
-        "tip": "사진＝写真（照片），관＝馆。"
-      },
-      "zh-TW": {
-        "reading": "sajingwan",
-        "meaning": "照相館",
-        "description": "韓國照相館能拍精修證件照和時髦的形象照。",
-        "tip": "사진＝寫真（照片），관＝館。"
-      }
-    },
-    "image_credit": {
-      "title": "시립서울청소년센터 '사진관' - 움",
-      "author": "김민주08",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=112493757",
-      "modified": "cropped; Korean sign \"사진관\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s102",
     "text": "세탁소",
     "romanization": "setakso",
@@ -4209,10 +2209,10 @@
     "is_loanword": false,
     "image": "signs/s102.webp",
     "target_box": [
-      0.2333,
-      0.09,
-      0.5333,
-      0.13
+      0.226,
+      0.1631,
+      0.5481,
+      0.1935
     ],
     "l10n": {
       "en": {
@@ -4241,212 +2241,12 @@
       }
     },
     "image_credit": {
-      "title": "Seoul signs by night 13",
-      "author": "Syced",
+      "title": "20200806_164454_things_places_in_south_korea_IMG_9607",
+      "author": "Choi Kwang-mo",
       "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=146639442",
-      "modified": "cropped; Korean sign \"세탁소\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s103",
-    "text": "헬스장",
-    "romanization": "helseujang",
-    "pronunciation": "[헬스장]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s103.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "helseujang",
-        "meaning": "Gym",
-        "description": "Day passes are available at many gyms. 헬스 comes from English 'health'.",
-        "tip": "헬스 (from 'health') + 장 = place (場)."
-      },
-      "ja": {
-        "reading": "ヘルスジャン",
-        "meaning": "ジム",
-        "description": "一日券を売っているジムも多いです。헬스は英語の health から。",
-        "tip": "헬스=health、장=場。"
-      },
-      "zh": {
-        "reading": "helseujang",
-        "meaning": "健身房",
-        "description": "很多健身房可以买一日券。헬스 来自英语 health。",
-        "tip": "헬스（health）＋장＝场。"
-      },
-      "zh-TW": {
-        "reading": "helseujang",
-        "meaning": "健身房",
-        "description": "很多健身房可以買一日券。헬스 來自英語 health。",
-        "tip": "헬스（health）＋장＝場。"
-      }
-    },
-    "image_credit": {
-      "title": "시립서울청소년센터 헬스장",
-      "author": "김민주08",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=112493749",
-      "modified": "cropped; Korean sign \"헬스장\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s104",
-    "text": "짐보관",
-    "romanization": "jim bogwan",
-    "pronunciation": "[짐보관]",
-    "category": "service",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s104.webp",
-    "target_box": [
-      0.2333,
-      0.08,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jim bogwan",
-        "meaning": "Luggage storage",
-        "description": "Leave your bags at stations or shops before check-in or after check-out.",
-        "tip": "짐 = luggage, 보관 = storage (保管)."
-      },
-      "ja": {
-        "reading": "チムボグァン",
-        "meaning": "荷物預かり",
-        "description": "チェックイン前後に駅やお店で荷物を預けられます。",
-        "tip": "짐=荷物、보관=保管。"
-      },
-      "zh": {
-        "reading": "jim bogwan",
-        "meaning": "行李寄存",
-        "description": "入住前或退房后，可以把行李寄存在车站或店里。",
-        "tip": "짐＝行李，보관＝保管。"
-      },
-      "zh-TW": {
-        "reading": "jim bogwan",
-        "meaning": "行李寄放",
-        "description": "入住前或退房後，可以把行李寄放在車站或店裡。",
-        "tip": "짐＝行李，보관＝保管。"
-      }
-    },
-    "image_credit": {
-      "title": "20241230 GTX-A 서울역 환승통로2",
-      "author": "Striker9498",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=157310849",
-      "modified": "cropped; Korean sign \"짐보관\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s105",
-    "text": "남자",
-    "romanization": "namja",
-    "pronunciation": "[남자]",
-    "category": "public",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s105.webp",
-    "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "namja",
-        "meaning": "Men",
-        "description": "On restroom doors, usually in blue.",
-        "tip": "남 = male (男), 자 = person (子)."
-      },
-      "ja": {
-        "reading": "ナムジャ",
-        "meaning": "男性",
-        "description": "トイレのドアの表示。たいてい青色です。",
-        "tip": "남=男、자=子。"
-      },
-      "zh": {
-        "reading": "namja",
-        "meaning": "男",
-        "description": "洗手间门上，通常是蓝色。",
-        "tip": "남＝男，자＝子：“男子”。"
-      },
-      "zh-TW": {
-        "reading": "namja",
-        "meaning": "男",
-        "description": "洗手間門上，通常是藍色。",
-        "tip": "남＝男，자＝子：「男子」。"
-      }
-    },
-    "image_credit": {
-      "title": "올림픽공원 화장실.jpg",
-      "author": "Pectus Solentis",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=58941248",
-      "modified": "cropped; Korean sign \"남자\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s106",
-    "text": "여자",
-    "romanization": "yeoja",
-    "pronunciation": "[여자]",
-    "category": "public",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s106.webp",
-    "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "yeoja",
-        "meaning": "Women",
-        "description": "On restroom doors, usually in red.",
-        "tip": "여 = female (女), 자 = person (子)."
-      },
-      "ja": {
-        "reading": "ヨジャ",
-        "meaning": "女性",
-        "description": "トイレのドアの表示。たいてい赤色です。",
-        "tip": "여=女、자=子。"
-      },
-      "zh": {
-        "reading": "yeoja",
-        "meaning": "女",
-        "description": "洗手间门上，通常是红色。",
-        "tip": "여＝女，자＝子：“女子”。"
-      },
-      "zh-TW": {
-        "reading": "yeoja",
-        "meaning": "女",
-        "description": "洗手間門上，通常是紅色。",
-        "tip": "여＝女，자＝子：「女子」。"
-      }
-    },
-    "image_credit": {
-      "title": "유림공원 관리시설 및 화장실",
-      "author": "UniCon",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=123640229",
-      "modified": "cropped; Korean sign \"여자\" added by Sign Swipe"
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+      "modified": "cropped"
     }
   },
   {
@@ -4509,10 +2309,10 @@
     "is_loanword": false,
     "image": "signs/s108.webp",
     "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
+      0.3604,
+      0.3432,
+      0.2791,
+      0.1135
     ],
     "l10n": {
       "en": {
@@ -4541,12 +2341,12 @@
       }
     },
     "image_credit": {
-      "title": "서울 용산 삼각지 버스정류장 - panoramio.jpg",
-      "author": "우한길(HK Woo)",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=52769303",
-      "modified": "cropped; Korean sign \"금연\" added by Sign Swipe"
+      "title": "20150208금연건물_안내표지(과천고등학교)",
+      "author": "최광모",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A20150208%EA%B8%88%EC%97%B0%EA%B1%B4%EB%AC%BC_%EC%95%88%EB%82%B4%ED%91%9C%EC%A7%80%28%EA%B3%BC%EC%B2%9C%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90%29.jpg",
+      "modified": "cropped"
     }
   },
   {
@@ -4709,10 +2509,10 @@
     "is_loanword": false,
     "image": "signs/s112.webp",
     "target_box": [
-      0.3,
-      0.07,
-      0.4,
-      0.13
+      0.025,
+      0.3622,
+      0.511,
+      0.1914
     ],
     "l10n": {
       "en": {
@@ -4741,112 +2541,12 @@
       }
     },
     "image_credit": {
-      "title": "인천시청역 2호선 승강장 출입 계단",
-      "author": "메이",
-      "license": "CC BY-SA 1.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=72573774",
-      "modified": "cropped; Korean sign \"계단\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s113",
-    "text": "분실물센터",
-    "romanization": "bunsilmul senteo",
-    "pronunciation": "[분실물쎈터]",
-    "category": "public",
-    "difficulty": 3,
-    "is_loanword": true,
-    "image": "signs/s113.webp",
-    "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "bunsilmul senteo",
-        "meaning": "Lost and found",
-        "description": "Subway lines and big stations each have one. Note the car number when you lose something.",
-        "tip": "분실물 = lost item (紛失物) + 센터 = center."
-      },
-      "ja": {
-        "reading": "プンシルムルセント",
-        "meaning": "遺失物センター",
-        "description": "地下鉄の各路線や大きな駅にあります。忘れ物をしたら車両番号を控えて。",
-        "tip": "분실물=紛失物、센터=センター。"
-      },
-      "zh": {
-        "reading": "bunsilmul senteo",
-        "meaning": "失物招领处",
-        "description": "各条地铁线和大站都有。丢东西时记下车厢号。",
-        "tip": "분실물＝纷失物（遗失物）＋센터＝center。"
-      },
-      "zh-TW": {
-        "reading": "bunsilmul senteo",
-        "meaning": "失物招領處",
-        "description": "各條地鐵線和大站都有。丟東西時記下車廂號。",
-        "tip": "분실물＝紛失物（遺失物）＋센터＝center。"
-      }
-    },
-    "image_credit": {
-      "title": "Q59984 Magongnaru A03",
-      "author": "*Youngjin",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=79027274",
-      "modified": "cropped; Korean sign \"분실물센터\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s114",
-    "text": "파출소",
-    "romanization": "pachulso",
-    "pronunciation": "[파출쏘]",
-    "category": "public",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s114.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "pachulso",
-        "meaning": "Police box",
-        "description": "A small neighbourhood police office. In an emergency call 112.",
-        "tip": "파출 = dispatch (派出), 소 = place."
-      },
-      "ja": {
-        "reading": "パチュルソ",
-        "meaning": "交番(派出所)",
-        "description": "地域の小さな警察施設。緊急時は112番へ。",
-        "tip": "파출=派出、소=所。「派出所」です。"
-      },
-      "zh": {
-        "reading": "pachulso",
-        "meaning": "派出所",
-        "description": "社区里的小型警务站。紧急情况拨打112。",
-        "tip": "파출＝派出，소＝所：“派出所”，和中文一样。"
-      },
-      "zh-TW": {
-        "reading": "pachulso",
-        "meaning": "派出所",
-        "description": "社群裡的小型警務站。緊急情況撥打112。",
-        "tip": "파출＝派出，소＝所：「派出所」，和中文一樣。"
-      }
-    },
-    "image_credit": {
-      "title": "군포대야 파출소",
-      "author": "This photo was taken with Samsung Galaxy A30",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=91478852",
-      "modified": "cropped; Korean sign \"파출소\" added by Sign Swipe"
+      "title": "Caution of Stairs",
+      "author": "parhessiastes",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/parrhesiastes/2241010837",
+      "modified": "cropped"
     }
   },
   {
@@ -4900,106 +2600,6 @@
     }
   },
   {
-    "id": "s116",
-    "text": "미시오",
-    "romanization": "misio",
-    "pronunciation": "[미시오]",
-    "category": "public",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s116.webp",
-    "target_box": [
-      0.3333,
-      0.38,
-      0.3333,
-      0.11
-    ],
-    "l10n": {
-      "en": {
-        "reading": "misio",
-        "meaning": "Push",
-        "description": "On doors. The opposite is 당기시오 (pull).",
-        "tip": "From 밀다 (to push) in a polite command form."
-      },
-      "ja": {
-        "reading": "ミシオ",
-        "meaning": "押す",
-        "description": "ドアの表示。反対は「당기시오(引く)」です。",
-        "tip": "밀다(押す)の丁寧な命令形です。"
-      },
-      "zh": {
-        "reading": "misio",
-        "meaning": "推",
-        "description": "贴在门上。反面是 당기시오（拉）。",
-        "tip": "来自 밀다（推）的礼貌命令形。"
-      },
-      "zh-TW": {
-        "reading": "misio",
-        "meaning": "推",
-        "description": "貼在門上。反面是 당기시오（拉）。",
-        "tip": "來自 밀다（推）的禮貌命令形。"
-      }
-    },
-    "image_credit": {
-      "title": "인천대공원역 엘리베이터",
-      "author": "메이",
-      "license": "CC BY-SA 1.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=53972418",
-      "modified": "cropped; Korean sign \"미시오\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s117",
-    "text": "당기시오",
-    "romanization": "danggisio",
-    "pronunciation": "[당기시오]",
-    "category": "public",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s117.webp",
-    "target_box": [
-      0.3,
-      0.38,
-      0.4,
-      0.11
-    ],
-    "l10n": {
-      "en": {
-        "reading": "danggisio",
-        "meaning": "Pull",
-        "description": "On doors. If you see 미시오 on the other side, push.",
-        "tip": "From 당기다 (to pull) + -시오 (polite command)."
-      },
-      "ja": {
-        "reading": "タンギシオ",
-        "meaning": "引く",
-        "description": "ドアの表示。反対側には「미시오(押す)」と書かれています。",
-        "tip": "당기다(引く)+-시오(丁寧な命令)。"
-      },
-      "zh": {
-        "reading": "danggisio",
-        "meaning": "拉",
-        "description": "贴在门上。另一面写着 미시오 就推。",
-        "tip": "당기다（拉）＋-시오（礼貌命令）。"
-      },
-      "zh-TW": {
-        "reading": "danggisio",
-        "meaning": "拉",
-        "description": "貼在門上。另一面寫著 미시오 就推。",
-        "tip": "당기다（拉）＋-시오（禮貌命令）。"
-      }
-    },
-    "image_credit": {
-      "title": "국립중앙도서관 내 편의점",
-      "author": "국립중앙도서관",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=45187966",
-      "modified": "cropped; Korean sign \"당기시오\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s118",
     "text": "안내",
     "romanization": "annae",
@@ -5009,10 +2609,10 @@
     "is_loanword": false,
     "image": "signs/s118.webp",
     "target_box": [
-      0.3333,
-      0.07,
-      0.3333,
-      0.13
+      0.0845,
+      0.306,
+      0.1482,
+      0.1879
     ],
     "l10n": {
       "en": {
@@ -5041,12 +2641,12 @@
       }
     },
     "image_credit": {
-      "title": "Tongdosa Tourist information",
-      "author": "hyolee2",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=21131690",
-      "modified": "cropped; Korean sign \"안내\" added by Sign Swipe"
+      "title": "20150406 Bulguksa - 불국사",
+      "author": "Michael Daines",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/ax2groin/17294626481",
+      "modified": "cropped"
     }
   },
   {
@@ -5059,10 +2659,10 @@
     "is_loanword": false,
     "image": "signs/s119.webp",
     "target_box": [
-      0.2,
-      0.07,
-      0.6,
-      0.13
+      0.295,
+      0.3329,
+      0.41,
+      0.1341
     ],
     "l10n": {
       "en": {
@@ -5091,62 +2691,12 @@
       }
     },
     "image_credit": {
-      "title": "Seoul",
-      "author": "Ү",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/7811493@N07/7384249914",
-      "modified": "cropped; Korean sign \"분리수거\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s120",
-    "text": "수유실",
-    "romanization": "suyusil",
-    "pronunciation": "[수유실]",
-    "category": "public",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s120.webp",
-    "target_box": [
-      0.2667,
-      0.07,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "suyusil",
-        "meaning": "Nursing room",
-        "description": "A room for breastfeeding and changing diapers in stations and malls.",
-        "tip": "수유 = nursing (授乳), 실 = room."
-      },
-      "ja": {
-        "reading": "スユシル",
-        "meaning": "授乳室",
-        "description": "駅やモールにある授乳とおむつ替えの部屋です。",
-        "tip": "수유=授乳、실=室。"
-      },
-      "zh": {
-        "reading": "suyusil",
-        "meaning": "母婴室",
-        "description": "车站和商场里哺乳、换尿布的房间。",
-        "tip": "수유＝授乳（哺乳），실＝室。"
-      },
-      "zh-TW": {
-        "reading": "suyusil",
-        "meaning": "母嬰室",
-        "description": "車站和商場裡哺乳、換尿布的房間。",
-        "tip": "수유＝授乳（哺乳），실＝室。"
-      }
-    },
-    "image_credit": {
-      "title": "20250108 서울역",
-      "author": "Striker9498",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=157647172",
-      "modified": "cropped; Korean sign \"수유실\" added by Sign Swipe"
+      "title": "분리수거 by tune",
+      "author": "JaeHun LEE",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/jaehune/4067252486",
+      "modified": "cropped"
     }
   },
   {
@@ -5159,10 +2709,10 @@
     "is_loanword": false,
     "image": "signs/s121.webp",
     "target_box": [
-      0.3333,
-      0.07,
-      0.3333,
-      0.13
+      0.3394,
+      0.3329,
+      0.3211,
+      0.1342
     ],
     "l10n": {
       "en": {
@@ -5191,12 +2741,12 @@
       }
     },
     "image_credit": {
-      "title": "서원역 (공사중)",
-      "author": "This photo was taken with Samsung Galaxy A30",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=92385089",
-      "modified": "cropped; Korean sign \"주의\" added by Sign Swipe"
+      "title": "caution! mind the gap!",
+      "author": "anokarina",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/anokarina/26255365536",
+      "modified": "cropped"
     }
   },
   {
@@ -5209,10 +2759,10 @@
     "is_loanword": false,
     "image": "signs/s122.webp",
     "target_box": [
-      0.3333,
-      0.07,
-      0.3333,
-      0.13
+      0.0992,
+      0.0578,
+      0.8016,
+      0.366
     ],
     "l10n": {
       "en": {
@@ -5241,12 +2791,12 @@
       }
     },
     "image_credit": {
-      "title": "Hongdae street on a normal Thursday evening",
-      "author": "Lifetime Travelmates",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/42372838@N00/5139204467",
-      "modified": "cropped; Korean sign \"무료\" added by Sign Swipe"
+      "title": "Insadong",
+      "author": "Stuart Wainstock",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/pedsxing/3957976041",
+      "modified": "cropped"
     }
   },
   {
@@ -5259,10 +2809,10 @@
     "is_loanword": false,
     "image": "signs/s123.webp",
     "target_box": [
-      0.2333,
-      0.07,
-      0.5333,
-      0.13
+      0.23,
+      0.1552,
+      0.5682,
+      0.1866
     ],
     "l10n": {
       "en": {
@@ -5291,12 +2841,12 @@
       }
     },
     "image_credit": {
-      "title": "2020-03-31 12.27.56 횡성군 횡성읍 공사중 주상복합건물",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88818094",
-      "modified": "cropped; Korean sign \"공사중\" added by Sign Swipe"
+      "title": "IMG_2281 - Jongmyo Shrine (under construction sign)",
+      "author": "Kevin Sato",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/papakev/23635992235",
+      "modified": "cropped"
     }
   },
   {
@@ -5309,10 +2859,10 @@
     "is_loanword": false,
     "image": "signs/s124.webp",
     "target_box": [
-      0.3,
-      0.09,
-      0.4,
-      0.11
+      0.0985,
+      0.2862,
+      0.803,
+      0.2333
     ],
     "l10n": {
       "en": {
@@ -5341,12 +2891,12 @@
       }
     },
     "image_credit": {
-      "title": "창덕궁 돈화문",
-      "author": "Osidaj",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=71191376",
-      "modified": "cropped; Korean sign \"창덕궁\" added by Sign Swipe"
+      "title": "Changdeokgun Palace 청덕궁- US Army Korea - Yongsan-1",
+      "author": "Expert Infantry",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/expertinfantry/5440963958",
+      "modified": "cropped"
     }
   },
   {
@@ -5359,10 +2909,10 @@
     "is_loanword": false,
     "image": "signs/s125.webp",
     "target_box": [
-      0.3,
-      0.09,
-      0.4,
-      0.11
+      0.3587,
+      0.3178,
+      0.2827,
+      0.1645
     ],
     "l10n": {
       "en": {
@@ -5391,12 +2941,12 @@
       }
     },
     "image_credit": {
-      "title": "20131215 덕수궁 중화전",
-      "author": "Hangidan",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=51372644",
-      "modified": "cropped; Korean sign \"덕수궁\" added by Sign Swipe"
+      "title": "20121103_정동_역사탐방",
+      "author": "참여연대",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/pspd1994/8180616781",
+      "modified": "cropped"
     }
   },
   {
@@ -5409,10 +2959,10 @@
     "is_loanword": false,
     "image": "signs/s126.webp",
     "target_box": [
-      0.3333,
-      0.08,
-      0.3333,
-      0.13
+      0.295,
+      0.3101,
+      0.41,
+      0.1798
     ],
     "l10n": {
       "en": {
@@ -5441,62 +2991,12 @@
       }
     },
     "image_credit": {
-      "title": "Myeong-dong",
-      "author": "Disgwylfa",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/24413864@N05/5065599746",
-      "modified": "cropped; Korean sign \"명동\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s127",
-    "text": "홍대",
-    "romanization": "Hongdae",
-    "pronunciation": "[홍대]",
-    "category": "sights",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s127.webp",
-    "target_box": [
-      0.3333,
-      0.08,
-      0.3333,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Hongdae",
-        "meaning": "Hongdae",
-        "description": "University area known for street performers, clubs and indie shops.",
-        "tip": "Short for 홍익대학교 (Hongik University)."
-      },
-      "ja": {
-        "reading": "ホンデ",
-        "meaning": "弘大",
-        "description": "路上ライブやクラブ、個性的なお店で知られる大学街です。",
-        "tip": "홍익대학교(弘益大学校)の略です。"
-      },
-      "zh": {
-        "reading": "Hongdae",
-        "meaning": "弘大",
-        "description": "大学街区，以街头表演、夜店和独立小店出名。",
-        "tip": "홍익대학교（弘益大学）的简称。"
-      },
-      "zh-TW": {
-        "reading": "Hongdae",
-        "meaning": "弘大",
-        "description": "大學街區，以街頭表演、夜店和獨立小店出名。",
-        "tip": "홍익대학교（弘益大學）的簡稱。"
-      }
-    },
-    "image_credit": {
-      "title": "Hongdae Streets",
-      "author": "U0894629",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=142125951",
-      "modified": "cropped; Korean sign \"홍대\" added by Sign Swipe"
+      "title": "명동교자 칼국수집",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/16284950680",
+      "modified": "cropped"
     }
   },
   {
@@ -5509,10 +3009,10 @@
     "is_loanword": true,
     "image": "signs/s128.webp",
     "target_box": [
-      0.1333,
-      0.08,
-      0.7333,
-      0.12
+      0.2835,
+      0.2117,
+      0.4331,
+      0.1234
     ],
     "l10n": {
       "en": {
@@ -5541,12 +3041,12 @@
       }
     },
     "image_credit": {
-      "title": "N Seoul Tower",
-      "author": "^Joe",
+      "title": "N Seoul Tower Path",
+      "author": "Terrazzo",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/66239816@N08/35100591312",
-      "modified": "cropped; Korean sign \"남산서울타워\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/terrazzo/43812366645",
+      "modified": "cropped"
     }
   },
   {
@@ -5559,10 +3059,10 @@
     "is_loanword": false,
     "image": "signs/s129.webp",
     "target_box": [
-      0.1667,
-      0.08,
-      0.6667,
-      0.12
+      0.4473,
+      0.3481,
+      0.1054,
+      0.1038
     ],
     "l10n": {
       "en": {
@@ -5591,62 +3091,12 @@
       }
     },
     "image_credit": {
-      "title": "Bukchon Hanok Village 북촌 한옥마을 October 1 2020 15",
-      "author": "S h y numis",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=94734577",
-      "modified": "cropped; Korean sign \"북촌한옥마을\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s130",
-    "text": "동대문디자인플라자",
-    "romanization": "Dongdaemun Dijain Peullaja",
-    "pronunciation": "[동대문디자인플라자]",
-    "category": "sights",
-    "difficulty": 3,
-    "is_loanword": true,
-    "image": "signs/s130.webp",
-    "target_box": [
-      0.0533,
-      0.08,
-      0.8933,
-      0.12
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Dongdaemun Dijain Peullaja",
-        "meaning": "Dongdaemun Design Plaza (DDP)",
-        "description": "Zaha Hadid's silver curved landmark with exhibitions and a night market.",
-        "tip": "동대문 + three loanwords: design, plaza."
-      },
-      "ja": {
-        "reading": "トンデムンディジャインプルラジャ",
-        "meaning": "東大門デザインプラザ(DDP)",
-        "description": "ザハ・ハディド設計の曲線的な建物。展示やナイトマーケットが開かれます。",
-        "tip": "동대문=東大門、디자인=デザイン、플라자=プラザ。"
-      },
-      "zh": {
-        "reading": "Dongdaemun Dijain Peullaja",
-        "meaning": "东大门设计广场（DDP）",
-        "description": "扎哈·哈迪德设计的银色曲面地标，有展览和夜市。",
-        "tip": "동대문＋三个外来词：design、plaza。"
-      },
-      "zh-TW": {
-        "reading": "Dongdaemun Dijain Peullaja",
-        "meaning": "東大門設計廣場（DDP）",
-        "description": "扎哈·哈迪德設計的銀色曲面地標，有展覽和夜市。",
-        "tip": "동대문＋三個外來詞：design、plaza。"
-      }
-    },
-    "image_credit": {
-      "title": "Dongdaemun Design Plaza & Park",
-      "author": "Nestor's Blurrylife",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/7711906@N07/13462190584",
-      "modified": "cropped; Korean sign \"동대문디자인플라자\" added by Sign Swipe"
+      "title": "“Shssssss for silence, please!!!!”",
+      "author": "anokarina",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/anokarina/25864546041",
+      "modified": "cropped"
     }
   },
   {
@@ -5659,10 +3109,10 @@
     "is_loanword": true,
     "image": "signs/s131.webp",
     "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.13
+      0.1197,
+      0.3246,
+      0.7606,
+      0.2158
     ],
     "l10n": {
       "en": {
@@ -5691,12 +3141,12 @@
       }
     },
     "image_credit": {
-      "title": "Lotte World Theme Park",
-      "author": "Ziggymaster",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=5744026",
-      "modified": "cropped; Korean sign \"롯데월드\" added by Sign Swipe"
+      "title": "Lotte World, Seoul, South Korea",
+      "author": "Jirka Matousek",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/jirka_matousek/8376959775",
+      "modified": "cropped"
     }
   },
   {
@@ -5709,10 +3159,10 @@
     "is_loanword": true,
     "image": "signs/s132.webp",
     "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
+      0.3304,
+      0.3256,
+      0.3392,
+      0.1488
     ],
     "l10n": {
       "en": {
@@ -5741,212 +3191,12 @@
       }
     },
     "image_credit": {
-      "title": "Starfield Library(Suwon) (55204830000)",
-      "author": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=190207170",
-      "modified": "cropped; Korean sign \"코엑스\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s133",
-    "text": "청계천",
-    "romanization": "Cheonggyecheon",
-    "pronunciation": "[청계천]",
-    "category": "sights",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s133.webp",
-    "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Cheonggyecheon",
-        "meaning": "Cheonggyecheon Stream",
-        "description": "A restored stream running through downtown — a cool walk on summer nights.",
-        "tip": "청계 = clear valley (淸溪), 천 = stream (川)."
-      },
-      "ja": {
-        "reading": "チョンゲチョン",
-        "meaning": "清渓川",
-        "description": "都心を流れる復元された小川。夏の夜の散歩にぴったりです。",
-        "tip": "청계=清渓、천=川。"
-      },
-      "zh": {
-        "reading": "Cheonggyecheon",
-        "meaning": "清溪川",
-        "description": "穿过市中心的复原溪流——夏夜散步很凉快。",
-        "tip": "청계＝清溪，천＝川。"
-      },
-      "zh-TW": {
-        "reading": "Cheonggyecheon",
-        "meaning": "清溪川",
-        "description": "穿過市中心的復原溪流——夏夜散步很涼快。",
-        "tip": "청계＝清溪，천＝川。"
-      }
-    },
-    "image_credit": {
-      "title": "Cheonggyecheon Umbrellas",
-      "author": "travel oriented",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/99958070@N02/13436863354",
-      "modified": "cropped; Korean sign \"청계천\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s134",
-    "text": "한강공원",
-    "romanization": "Hangang Gongwon",
-    "pronunciation": "[한강공원]",
-    "category": "sights",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s134.webp",
-    "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Hangang Gongwon",
-        "meaning": "Han River Park",
-        "description": "Picnic spot by the river — order chicken or try convenience-store ramyeon there.",
-        "tip": "한강 = Han River (漢江), 공원 = park (公園)."
-      },
-      "ja": {
-        "reading": "ハンガンコンウォン",
-        "meaning": "漢江公園",
-        "description": "川辺でピクニック。チキンの出前やコンビニのラーメンが定番です。",
-        "tip": "한강=漢江、공원=公園。"
-      },
-      "zh": {
-        "reading": "Hangang Gongwon",
-        "meaning": "汉江公园",
-        "description": "江边野餐的好地方——叫个炸鸡外卖，或者试试便利店的现煮拉面。",
-        "tip": "한강＝汉江，공원＝公园。"
-      },
-      "zh-TW": {
-        "reading": "Hangang Gongwon",
-        "meaning": "漢江公園",
-        "description": "江邊野餐的好地方——叫個炸雞外送，或者試試便利商店的現煮拉麵。",
-        "tip": "한강＝漢江，공원＝公園。"
-      }
-    },
-    "image_credit": {
-      "title": "Typical evening in Han river park Seoul",
-      "author": "Ziggymaster",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=5743912",
-      "modified": "cropped; Korean sign \"한강공원\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s135",
-    "text": "이태원",
-    "romanization": "Itaewon",
-    "pronunciation": "[이태원]",
-    "category": "sights",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s135.webp",
-    "target_box": [
-      0.3,
-      0.6,
-      0.4,
-      0.12
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Itaewon",
-        "meaning": "Itaewon",
-        "description": "Seoul's most international neighbourhood, with food from around the world.",
-        "tip": "A historic place name (梨泰院)."
-      },
-      "ja": {
-        "reading": "イテウォン",
-        "meaning": "梨泰院",
-        "description": "世界の料理が集まる、ソウルで最も国際色豊かな街です。",
-        "tip": "이태원=梨泰院。"
-      },
-      "zh": {
-        "reading": "Itaewon",
-        "meaning": "梨泰院",
-        "description": "首尔最国际化的街区，世界各地的美食都有。",
-        "tip": "历史地名（梨泰院）。"
-      },
-      "zh-TW": {
-        "reading": "Itaewon",
-        "meaning": "梨泰院",
-        "description": "首爾最國際化的街區，世界各地的美食都有。",
-        "tip": "歷史地名（梨泰院）。"
-      }
-    },
-    "image_credit": {
-      "title": "Itaewon 이태원",
-      "author": "InSapphoWeTrust",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/56619626@N05/5464358190",
-      "modified": "cropped; Korean sign \"이태원\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s136",
-    "text": "성수동",
-    "romanization": "Seongsu-dong",
-    "pronunciation": "[성수동]",
-    "category": "sights",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s136.webp",
-    "target_box": [
-      0.2667,
-      0.08,
-      0.4667,
-      0.13
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Seongsu-dong",
-        "meaning": "Seongsu-dong",
-        "description": "Old factories turned into cafés and pop-up stores — Seoul's trendiest area.",
-        "tip": "성수 = a place name (聖水), 동 = neighbourhood."
-      },
-      "ja": {
-        "reading": "ソンスドン",
-        "meaning": "聖水洞",
-        "description": "工場跡がカフェやポップアップストアに変わった、今いちばん流行の街です。",
-        "tip": "성수=聖水、동=洞。"
-      },
-      "zh": {
-        "reading": "Seongsu-dong",
-        "meaning": "圣水洞",
-        "description": "旧工厂改造成的咖啡店和快闪店——首尔最潮的街区。",
-        "tip": "성수＝圣水（地名），동＝洞。"
-      },
-      "zh-TW": {
-        "reading": "Seongsu-dong",
-        "meaning": "聖水洞",
-        "description": "舊工廠改造成的咖啡店和快閃店——首爾最潮的街區。",
-        "tip": "성수＝聖水（地名），동＝洞。"
-      }
-    },
-    "image_credit": {
-      "title": "Snowy shopping street in Seongsu-dong",
-      "author": "CartoonChess",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=133125649",
-      "modified": "cropped; Korean sign \"성수동\" added by Sign Swipe"
+      "title": "2015 라면박람회 입구",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/20197058124",
+      "modified": "cropped"
     }
   },
   {
@@ -6059,10 +3309,10 @@
     "is_loanword": false,
     "image": "signs/s139.webp",
     "target_box": [
-      0.3,
-      0.08,
-      0.4,
-      0.13
+      0.3688,
+      0.3381,
+      0.2623,
+      0.1238
     ],
     "l10n": {
       "en": {
@@ -6091,12 +3341,12 @@
       }
     },
     "image_credit": {
-      "title": "August Afternoon in Haeundae 2.jpg",
-      "author": "Jens-Olaf Walter",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=20836383",
-      "modified": "cropped; Korean sign \"해운대\" added by Sign Swipe"
+      "title": "해운대 시장",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/15815210360",
+      "modified": "cropped"
     }
   },
   {
@@ -6109,9 +3359,9 @@
     "is_loanword": false,
     "image": "signs/s140.webp",
     "target_box": [
-      0.1333,
-      0.08,
-      0.7333,
+      0.39,
+      0.35,
+      0.58,
       0.12
     ],
     "l10n": {
@@ -6141,12 +3391,12 @@
       }
     },
     "image_credit": {
-      "title": "Gamcheon",
-      "author": "strogoscope",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/7788419@N05/21462970884",
-      "modified": "cropped; Korean sign \"감천문화마을\" added by Sign Swipe"
+      "title": "甘川文化村 (Gamcheon Culture Village, 감천문화마을)",
+      "author": "Tidus Lin",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/193594590@N04/51393507177",
+      "modified": "cropped"
     }
   },
   {
@@ -6209,10 +3459,10 @@
     "is_loanword": true,
     "image": "signs/s142.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.3544,
+      0.3072,
+      0.2911,
+      0.1856
     ],
     "l10n": {
       "en": {
@@ -6241,62 +3491,12 @@
       }
     },
     "image_credit": {
-      "title": "Bon Chon Korean Fried Chicken",
-      "author": "arnold | inuyaki",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/58819758@N00/1435410013",
-      "modified": "cropped; Korean sign \"치킨집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s143",
-    "text": "고깃집",
-    "romanization": "gogitjip",
-    "pronunciation": "[고기찝]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s143.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gogitjip",
-        "meaning": "Korean BBQ restaurant",
-        "description": "Meat grilled at your table — pork belly, marinated ribs and more. Usually ordered for two or more people.",
-        "tip": "고기 = meat, 집 = shop. The ㅅ between them (사이시옷) makes 집 tense: [고기찝]."
-      },
-      "ja": {
-        "reading": "コギッチプ",
-        "meaning": "焼肉屋",
-        "description": "テーブルで肉を焼くお店。サムギョプサルやカルビが定番で、注文は2人前からが一般的です。",
-        "tip": "고기=肉、집=店。間のㅅで집が濃音[찝]になります。"
-      },
-      "zh": {
-        "reading": "gogitjip",
-        "meaning": "烤肉店",
-        "description": "在桌上现烤五花肉、调味排骨等。通常两人份起点。",
-        "tip": "고기＝肉，집＝店。中间的 ㅅ（间隔音）让집变紧音：[고기찝]。"
-      },
-      "zh-TW": {
-        "reading": "gogitjip",
-        "meaning": "烤肉店",
-        "description": "在桌上現烤五花肉、調味排骨等。通常兩人份起點。",
-        "tip": "고기＝肉，집＝店。中間的 ㅅ（間隔音）讓집變緊音：[고기찝]。"
-      }
-    },
-    "image_credit": {
-      "title": "Gas + charcoal BBQ - Sydney Madang Restaurant",
-      "author": "avlxyz",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/10559879@N00/3902025934",
-      "modified": "cropped; Korean sign \"고깃집\" added by Sign Swipe"
+      "title": "Two Two Fried Chicken",
+      "author": "Travis Estell",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/taestell/29809086896",
+      "modified": "cropped"
     }
   },
   {
@@ -6309,10 +3509,10 @@
     "is_loanword": false,
     "image": "signs/s144.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.295,
+      0.3062,
+      0.41,
+      0.1877
     ],
     "l10n": {
       "en": {
@@ -6341,12 +3541,12 @@
       }
     },
     "image_credit": {
-      "title": "준비한 다대기와 냉면.jpg",
-      "author": "Hj03064",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=64464131",
-      "modified": "cropped; Korean sign \"냉면집\" added by Sign Swipe"
+      "title": "pyeongyangmyeonok",
+      "author": "lazy fri13th",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/fri13th/5550366316",
+      "modified": "cropped"
     }
   },
   {
@@ -6359,10 +3559,10 @@
     "is_loanword": false,
     "image": "signs/s145.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.4017,
+      0.275,
+      0.1967,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -6391,312 +3591,12 @@
       }
     },
     "image_credit": {
-      "title": "돼지국밥1",
-      "author": "Tmannya",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=32057009",
-      "modified": "cropped; Korean sign \"국밥집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s146",
-    "text": "횟집",
-    "romanization": "hoetjip",
-    "pronunciation": "[회찝]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s146.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hoetjip",
-        "meaning": "Raw fish restaurant",
-        "description": "Pick a live fish from the tank and it's sliced as sashimi (회). Common by the sea in Busan and at fish markets.",
-        "tip": "회 = raw fish (膾), 집 = shop. The ㅅ under 회 makes 집 tense: [회찝]."
-      },
-      "ja": {
-        "reading": "フェッチプ",
-        "meaning": "刺身屋",
-        "description": "水槽から魚を選ぶと刺身(フェ)にしてくれます。釜山の海辺や魚市場に多いお店です。",
-        "tip": "회=刺身(膾)、집=店。発音は[회찝]。"
-      },
-      "zh": {
-        "reading": "hoetjip",
-        "meaning": "生鱼片店",
-        "description": "从水箱里挑活鱼，现切成生鱼片（회）。釜山海边和鱼市场很常见。",
-        "tip": "회＝脍（生鱼片），집＝店。회下的 ㅅ 让집变紧音：[회찝]。"
-      },
-      "zh-TW": {
-        "reading": "hoetjip",
-        "meaning": "生魚片店",
-        "description": "從水箱裡挑活魚，現切成生魚片（회）。釜山海邊和魚市場很常見。",
-        "tip": "회＝膾（生魚片），집＝店。회下的 ㅅ 讓집變緊音：[회찝]。"
-      }
-    },
-    "image_credit": {
-      "title": "Giant rabs Jagalchi fish market Busan Korea",
-      "author": "amanderson2",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/49399018@N00/15004145955",
-      "modified": "cropped; Korean sign \"횟집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s147",
-    "text": "빵집",
-    "romanization": "ppangjip",
-    "pronunciation": "[빵찝]",
-    "category": "food",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s147.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "ppangjip",
-        "meaning": "Bakery",
-        "description": "Korean bakeries sell sweet breads, cream buns and cakes. Grab a tray and tongs, pick what you like and pay at the counter.",
-        "tip": "빵 = bread (from Portuguese 'pão'), 집 = shop."
-      },
-      "ja": {
-        "reading": "パンチプ",
-        "meaning": "パン屋",
-        "description": "甘いパンやクリームパン、ケーキが並びます。トレーとトングで選んでレジへ。",
-        "tip": "빵=パン(ポルトガル語由来)、집=店。"
-      },
-      "zh": {
-        "reading": "ppangjip",
-        "meaning": "面包店",
-        "description": "韩国面包店卖甜面包、奶油包和蛋糕。拿托盘和夹子自己挑，到柜台结账。",
-        "tip": "빵＝面包（来自葡萄牙语 pão），집＝店。"
-      },
-      "zh-TW": {
-        "reading": "ppangjip",
-        "meaning": "麵包店",
-        "description": "韓國麵包店賣甜麵包、奶油包和蛋糕。拿托盤和夾子自己挑，到櫃檯結賬。",
-        "tip": "빵＝麵包（來自葡萄牙語 pão），집＝店。"
-      }
-    },
-    "image_credit": {
-      "title": "Tous les Jours",
-      "author": "debbietingzon",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/32031278@N03/6333303041",
-      "modified": "cropped; Korean sign \"빵집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s148",
-    "text": "호프",
-    "romanization": "hopeu",
-    "pronunciation": "[호프]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": true,
-    "image": "signs/s148.webp",
-    "target_box": [
-      0.2333,
-      0.06,
-      0.5333,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hopeu",
-        "meaning": "Pub (hof)",
-        "description": "A casual beer pub serving draft beer with fried chicken or dried snacks. Often written 호프집.",
-        "tip": "From German 'Hof' (as in Hofbräuhaus) — it means a beer hall in Korea, not 'hope'."
-      },
-      "ja": {
-        "reading": "ホプ",
-        "meaning": "ビアホール",
-        "description": "生ビールとチキンや乾き物を楽しむ気軽な居酒屋。「호프집」とも書きます。",
-        "tip": "ドイツ語の Hof から。韓国では「ビアホール」の意味です。"
-      },
-      "zh": {
-        "reading": "hopeu",
-        "meaning": "啤酒屋",
-        "description": "随意的啤酒馆，卖生啤配炸鸡或干果零食。常写作 호프집。",
-        "tip": "来自德语 Hof（啤酒馆），不是英语 hope。"
-      },
-      "zh-TW": {
-        "reading": "hopeu",
-        "meaning": "啤酒屋",
-        "description": "隨意的啤酒館，賣生啤配炸雞或乾果零食。常寫作 호프집。",
-        "tip": "來自德語 Hof（啤酒館），不是英語 hope。"
-      }
-    },
-    "image_credit": {
-      "title": "Seoul by night",
-      "author": "doegox",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/8034873@N07/478469027",
-      "modified": "cropped; Korean sign \"호프\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s149",
-    "text": "한식뷔페",
-    "romanization": "hansik bwipe",
-    "pronunciation": "[한식뿨페]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": true,
-    "image": "signs/s149.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hansik bwipe",
-        "meaning": "Korean buffet",
-        "description": "All-you-can-eat Korean home cooking at a fixed price, popular with office workers at lunch.",
-        "tip": "한식 = Korean food (韓食) + 뷔페 = buffet."
-      },
-      "ja": {
-        "reading": "ハンシクブィペ",
-        "meaning": "韓国料理ビュッフェ",
-        "description": "定額で家庭料理が食べ放題。昼休みの会社員に人気です。",
-        "tip": "한식=韓食、뷔페=ビュッフェ。"
-      },
-      "zh": {
-        "reading": "hansik bwipe",
-        "meaning": "韩式自助餐",
-        "description": "固定价格随便吃的韩国家常菜，上班族午餐的最爱。",
-        "tip": "한식＝韩食＋뷔페＝buffet。"
-      },
-      "zh-TW": {
-        "reading": "hansik bwipe",
-        "meaning": "韓式自助餐",
-        "description": "固定價格隨便吃的韓國家常菜，上班族午餐的最愛。",
-        "tip": "한식＝韓食＋뷔페＝buffet。"
-      }
-    },
-    "image_credit": {
-      "title": "Banchan, fermented soy paste, shrimp sauce - Sydney Madang Restaurant",
-      "author": "avlxyz",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/10559879@N00/3902026094",
-      "modified": "cropped; Korean sign \"한식뷔페\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s150",
-    "text": "기사식당",
-    "romanization": "gisa sikdang",
-    "pronunciation": "[기사식땅]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s150.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gisa sikdang",
-        "meaning": "Drivers' diner",
-        "description": "Restaurants for taxi drivers: fast, filling and cheap, with easy parking. Locals trust them for good food.",
-        "tip": "기사 = driver (技士), 식당 = restaurant (食堂)."
-      },
-      "ja": {
-        "reading": "キサシクタン",
-        "meaning": "運転手食堂",
-        "description": "タクシー運転手向けの食堂。早い・安い・おいしいので地元の人にも人気です。",
-        "tip": "기사=運転手、식당=食堂。"
-      },
-      "zh": {
-        "reading": "gisa sikdang",
-        "meaning": "司机食堂",
-        "description": "给出租车司机开的饭馆：上菜快、分量足、价格低、好停车。本地人认这种店好吃。",
-        "tip": "기사＝技士（司机），식당＝食堂。"
-      },
-      "zh-TW": {
-        "reading": "gisa sikdang",
-        "meaning": "司機食堂",
-        "description": "給計程車司機開的飯館：上菜快、分量足、價格低、好停車。本地人認這種店好吃。",
-        "tip": "기사＝技士（司機），식당＝食堂。"
-      }
-    },
-    "image_credit": {
-      "title": "기사식당",
-      "author": "mirrors are more fun",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/39824398@N06/52393442269",
-      "modified": "cropped; Korean sign \"기사식당\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s151",
-    "text": "중국집",
-    "romanization": "junggukjip",
-    "pronunciation": "[중국찝]",
-    "category": "food",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s151.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "junggukjip",
-        "meaning": "Korean-Chinese restaurant",
-        "description": "Serves jjajangmyeon (black bean noodles), jjamppong and sweet-and-sour pork, and delivers almost anywhere.",
-        "tip": "중국 = China (中國), 집 = shop."
-      },
-      "ja": {
-        "reading": "チュングクチプ",
-        "meaning": "中華料理屋",
-        "description": "ジャジャン麺やチャンポン、酢豚が定番。ほぼどこへでも出前してくれます。",
-        "tip": "중국=中国、집=店。"
-      },
-      "zh": {
-        "reading": "junggukjip",
-        "meaning": "中华料理店（韩式中餐）",
-        "description": "卖炸酱面、炒码面和糖醋肉，几乎哪里都能外卖。",
-        "tip": "중국＝中国，집＝店。"
-      },
-      "zh-TW": {
-        "reading": "junggukjip",
-        "meaning": "中華料理店（韓式中餐）",
-        "description": "賣炸醬麵、炒碼麵和糖醋肉，幾乎哪裡都能外送。",
-        "tip": "중국＝中國，집＝店。"
-      }
-    },
-    "image_credit": {
-      "title": "Jjampon with handmade noodles - Hello Cook AUD8",
-      "author": "avlxyz",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/10559879@N00/3475062829",
-      "modified": "cropped; Korean sign \"중국집\" added by Sign Swipe"
+      "title": "영동시장 절구미집",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/8992215479",
+      "modified": "cropped"
     }
   },
   {
@@ -6709,10 +3609,10 @@
     "is_loanword": false,
     "image": "signs/s152.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.4183,
+      0.3204,
+      0.2717,
+      0.1592
     ],
     "l10n": {
       "en": {
@@ -6741,12 +3641,12 @@
       }
     },
     "image_credit": {
-      "title": "닭칼국수",
-      "author": "Tmannya",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=31956750",
-      "modified": "cropped; Korean sign \"칼국수집\" added by Sign Swipe"
+      "title": "연희동 칼국수. 저녁8시가 ..",
+      "author": "TFurban",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/3844604421",
+      "modified": "cropped"
     }
   },
   {
@@ -6759,10 +3659,10 @@
     "is_loanword": false,
     "image": "signs/s153.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.3841,
+      0.324,
+      0.2318,
+      0.152
     ],
     "l10n": {
       "en": {
@@ -6791,12 +3691,12 @@
       }
     },
     "image_credit": {
-      "title": "JOKBAL, pigs' trotters",
-      "author": "KOREA.NET - Official page of the Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/42438955@N05/4618277706",
-      "modified": "cropped; Korean sign \"족발집\" added by Sign Swipe"
+      "title": "박명수 족발",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/10839733835",
+      "modified": "cropped"
     }
   },
   {
@@ -6809,10 +3709,10 @@
     "is_loanword": false,
     "image": "signs/s154.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.295,
+      0.3384,
+      0.41,
+      0.1193
     ],
     "l10n": {
       "en": {
@@ -6841,112 +3741,12 @@
       }
     },
     "image_credit": {
-      "title": "sonukjung gopchang",
-      "author": "lazy fri13th",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/73479994@N00/52128854128",
-      "modified": "cropped; Korean sign \"곱창집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s155",
-    "text": "백반집",
-    "romanization": "baekbanjip",
-    "pronunciation": "[백빤찝]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s155.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "baekbanjip",
-        "meaning": "Home-style set meal diner",
-        "description": "One price gets you rice, soup and a spread of side dishes (반찬) that changes daily.",
-        "tip": "백반 = plain rice meal (白飯), 집 = shop."
-      },
-      "ja": {
-        "reading": "ペクパンチプ",
-        "meaning": "定食屋",
-        "description": "ご飯・スープ・日替わりのおかず(パンチャン)がセットの家庭料理の店。",
-        "tip": "백반=白飯(定食)、집=店。"
-      },
-      "zh": {
-        "reading": "baekbanjip",
-        "meaning": "家常套餐店",
-        "description": "一个价钱就有米饭、汤和每天不同的一桌小菜（반찬）。",
-        "tip": "백반＝白饭，집＝店。"
-      },
-      "zh-TW": {
-        "reading": "baekbanjip",
-        "meaning": "家常套餐店",
-        "description": "一個價錢就有米飯、湯和每天不同的一桌小菜（반찬）。",
-        "tip": "백반＝白飯，집＝店。"
-      }
-    },
-    "image_credit": {
-      "title": "Soon Du Boo - Food & Tea Gallery Korean Restaurant",
-      "author": "avlxyz",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/10559879@N00/786238129",
-      "modified": "cropped; Korean sign \"백반집\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s156",
-    "text": "한정식",
-    "romanization": "hanjeongsik",
-    "pronunciation": "[한정식]",
-    "category": "food",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s156.webp",
-    "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hanjeongsik",
-        "meaning": "Korean full-course restaurant",
-        "description": "A table covered with many small dishes served in courses — great for a special meal.",
-        "tip": "한 = Korean (韓), 정식 = set meal (定食)."
-      },
-      "ja": {
-        "reading": "ハンジョンシク",
-        "meaning": "韓定食",
-        "description": "小皿料理がテーブルいっぱいに並ぶコース料理。特別な日の食事にぴったりです。",
-        "tip": "한=韓、정식=定食。「韓定食」です。"
-      },
-      "zh": {
-        "reading": "hanjeongsik",
-        "meaning": "韩定食",
-        "description": "一道道上的满桌小菜，适合特别的一餐。",
-        "tip": "한＝韩，정식＝定食（套餐）。"
-      },
-      "zh-TW": {
-        "reading": "hanjeongsik",
-        "meaning": "韓定食",
-        "description": "一道道上的滿桌小菜，適合特別的一餐。",
-        "tip": "한＝韓，정식＝定食（套餐）。"
-      }
-    },
-    "image_credit": {
-      "title": "IMG_1860 copy",
-      "author": "NamuLim",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/94455631@N04/8691953984",
-      "modified": "cropped; Korean sign \"한정식\" added by Sign Swipe"
+      "title": "korea food",
+      "author": "kiyong2",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/kiyong2/863290137",
+      "modified": "cropped"
     }
   },
   {
@@ -6959,10 +3759,10 @@
     "is_loanword": false,
     "image": "signs/s157.webp",
     "target_box": [
-      0.1,
-      0.06,
-      0.8,
-      0.14
+      0.3176,
+      0.2474,
+      0.3648,
+      0.1518
     ],
     "l10n": {
       "en": {
@@ -6991,12 +3791,12 @@
       }
     },
     "image_credit": {
-      "title": "2020-04-09 14.48.23 엄청난떡볶이 떡볶이",
-      "author": "Choi Kwang-mo",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=89058647",
-      "modified": "cropped; Korean sign \"떡볶이집\" added by Sign Swipe"
+      "title": "국대떡볶이 포장마차",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/9759751261",
+      "modified": "cropped"
     }
   },
   {
@@ -7009,10 +3809,10 @@
     "is_loanword": false,
     "image": "signs/s158.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.2239,
+      0.255,
+      0.5522,
+      0.1783
     ],
     "l10n": {
       "en": {
@@ -7041,12 +3841,12 @@
       }
     },
     "image_credit": {
-      "title": "Dwaeji-gukbap with dadaegi",
-      "author": "chomjong",
+      "title": "yeongjin gukbap",
+      "author": "lazy fri13th",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88785334",
-      "modified": "cropped; Korean sign \"돼지국밥\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/fri13th/45964539145",
+      "modified": "cropped"
     }
   },
   {
@@ -7059,10 +3859,10 @@
     "is_loanword": false,
     "image": "signs/s159.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.45,
+      0.2,
+      0.45,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -7091,62 +3891,12 @@
       }
     },
     "image_credit": {
-      "title": "Busan Milmyeon 20200522 001.jpg",
-      "author": "Mobius6",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABusan_Milmyeon_20200522_001.jpg",
-      "modified": "cropped; Korean sign \"밀면\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s160",
-    "text": "씨앗호떡",
-    "romanization": "ssiat hotteok",
-    "pronunciation": "[씨아토떡]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s160.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "ssiat hotteok",
-        "meaning": "Seed-filled hotteok",
-        "description": "A Busan street snack from BIFF Square: a fried sweet pancake split open and stuffed with sunflower and pumpkin seeds.",
-        "tip": "씨앗 = seeds. 앗 + 호 blends into [아토]."
-      },
-      "ja": {
-        "reading": "シアッホットク",
-        "meaning": "種入りホットク",
-        "description": "釜山・BIFF広場の名物。揚げたホットクを割って、ひまわりやかぼちゃの種をたっぷり詰めます。",
-        "tip": "씨앗=種。発音は[씨아토떡]とつながります。"
-      },
-      "zh": {
-        "reading": "ssiat hotteok",
-        "meaning": "坚果糖饼",
-        "description": "釜山BIFF广场的街头小吃：炸好的甜饼切开，塞满葵花籽和南瓜子。",
-        "tip": "씨앗＝种子。앗+호连读成[아토]。"
-      },
-      "zh-TW": {
-        "reading": "ssiat hotteok",
-        "meaning": "堅果糖餅",
-        "description": "釜山BIFF廣場的街頭小吃：炸好的甜餅切開，塞滿葵花籽和南瓜子。",
-        "tip": "씨앗＝種子。앗+호連讀成[아토]。"
-      }
-    },
-    "image_credit": {
-      "title": "Ssiat-hotteok",
-      "author": "bryan...",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=88883817",
-      "modified": "cropped; Korean sign \"씨앗호떡\" added by Sign Swipe"
+      "title": "milmyeon",
+      "author": "lazy fri13th",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/fri13th/24518722987",
+      "modified": "cropped"
     }
   },
   {
@@ -7159,10 +3909,10 @@
     "is_loanword": false,
     "image": "signs/s161.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.4475,
+      0.4463,
+      0.1051,
+      0.1468
     ],
     "l10n": {
       "en": {
@@ -7191,12 +3941,12 @@
       }
     },
     "image_credit": {
-      "title": "古來思魚餅, 古來思魚糕, 釜山, 釜山廣域市, 韓國, 南韓, 大韓民國, Goresa Fish Cake Haeundae, Busan, Pusan, Busan Metropolitan City, South Korea, Republic of Korea, ROK, Daehan Minguk, 고래사, 고래사어묵, 부산, 광역시, 부산광역시, 대한민국",
-      "author": "bryan...",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/91049143@N00/45749142121",
-      "modified": "cropped; Korean sign \"어묵\" added by Sign Swipe"
+      "title": "부산 삼진어묵 (영도 본점)",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/19910060756",
+      "modified": "cropped"
     }
   },
   {
@@ -7259,10 +4009,10 @@
     "is_loanword": false,
     "image": "signs/s163.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.384,
+      0.7782,
+      0.41,
+      0.1827
     ],
     "l10n": {
       "en": {
@@ -7291,12 +4041,12 @@
       }
     },
     "image_credit": {
-      "title": "Makgeolli",
-      "author": "Jon Åslund from Sweden",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=12752800",
-      "modified": "cropped; Korean sign \"막걸리\" added by Sign Swipe"
+      "title": "시장표 족발!",
+      "author": "kiyong2",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/kiyong2/4758816355",
+      "modified": "cropped"
     }
   },
   {
@@ -7309,10 +4059,10 @@
     "is_loanword": false,
     "image": "signs/s164.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.6478,
+      0.275,
+      0.1479,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -7341,12 +4091,12 @@
       }
     },
     "image_credit": {
-      "title": "Dakgalbi",
-      "author": "Nagyman, a flickr user",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=959487",
-      "modified": "cropped; Korean sign \"닭갈비\" added by Sign Swipe"
+      "title": "IMG_1326",
+      "author": "The Subcultured Traveler",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/the-central-office/37534461380",
+      "modified": "cropped"
     }
   },
   {
@@ -7400,306 +4150,6 @@
     }
   },
   {
-    "id": "s166",
-    "text": "닭갈비골목",
-    "romanization": "dakgalbi golmok",
-    "pronunciation": "[닥깔비골목]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s166.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "dakgalbi golmok",
-        "meaning": "Dakgalbi Street",
-        "description": "An alley in Chuncheon packed with dakgalbi restaurants. 골목 signs mark streets famous for one food.",
-        "tip": "골목 = alley. Look for ○○골목 in every city."
-      },
-      "ja": {
-        "reading": "タッカルビコルモク",
-        "meaning": "タッカルビ通り",
-        "description": "春川のタッカルビ店が集まる路地。「○○골목」は名物料理の通りの目印です。",
-        "tip": "골목=路地。どの街にもあります。"
-      },
-      "zh": {
-        "reading": "dakgalbi golmok",
-        "meaning": "辣炒鸡排一条街",
-        "description": "春川满是辣炒鸡排店的小巷。“골목”招牌表示以某种美食出名的街。",
-        "tip": "골목＝胡同。每个城市都能看到“○○골목”。"
-      },
-      "zh-TW": {
-        "reading": "dakgalbi golmok",
-        "meaning": "辣炒雞排一條街",
-        "description": "春川滿是辣炒雞排店的小巷。「골목」招牌表示以某種美食出名的街。",
-        "tip": "골목＝衚衕。每個城市都能看到「○○골목」。"
-      }
-    },
-    "image_credit": {
-      "title": "치즈닭갈비 01",
-      "author": "revi",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=86000626",
-      "modified": "cropped; Korean sign \"닭갈비골목\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s167",
-    "text": "남이섬",
-    "romanization": "Namiseom",
-    "pronunciation": "[나미섬]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s167.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Namiseom",
-        "meaning": "Nami Island",
-        "description": "Tree-lined island famous from the drama Winter Sonata, reached by ferry or zipline.",
-        "tip": "섬 = island. 남이 links into [나미]."
-      },
-      "ja": {
-        "reading": "ナミソム",
-        "meaning": "南怡島(ナミソム)",
-        "description": "ドラマ「冬のソナタ」で有名な並木道の島。フェリーやジップラインで渡ります。",
-        "tip": "섬=島。"
-      },
-      "zh": {
-        "reading": "Namiseom",
-        "meaning": "南怡岛",
-        "description": "林荫道很美的小岛，因电视剧《冬季恋歌》出名，坐渡船或滑索上岛。",
-        "tip": "섬＝岛。남이连读成[나미]。"
-      },
-      "zh-TW": {
-        "reading": "Namiseom",
-        "meaning": "南怡島",
-        "description": "林蔭道很美的小島，因電視劇《冬季戀歌》出名，坐渡船或滑索上島。",
-        "tip": "섬＝島。남이連讀成[나미]。"
-      }
-    },
-    "image_credit": {
-      "title": "Nami Island",
-      "author": "whyyan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/84804694@N06/8207710993",
-      "modified": "cropped; Korean sign \"남이섬\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s168",
-    "text": "막창",
-    "romanization": "makchang",
-    "pronunciation": "[막창]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s168.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "makchang",
-        "meaning": "Grilled pork intestines (Daegu)",
-        "description": "Daegu's favourite late-night grill, dipped in a soybean paste sauce.",
-        "tip": "막 = last, 창 = intestine (腸): the last part of the gut."
-      },
-      "ja": {
-        "reading": "マクチャン",
-        "meaning": "豚ホルモン焼き",
-        "description": "大邱名物の夜のごちそう。テンジャン系のタレにつけて食べます。",
-        "tip": "창=腸。"
-      },
-      "zh": {
-        "reading": "makchang",
-        "meaning": "烤猪大肠头（大邱）",
-        "description": "大邱人最爱的夜宵烧烤，蘸大酱酱汁吃。",
-        "tip": "막＝最后，창＝肠：肠子的最后一段。"
-      },
-      "zh-TW": {
-        "reading": "makchang",
-        "meaning": "烤豬大腸頭（大邱）",
-        "description": "大邱人最愛的夜宵燒烤，蘸大醬醬汁吃。",
-        "tip": "막＝最後，창＝腸：腸子的最後一段。"
-      }
-    },
-    "image_credit": {
-      "title": "Korean.food-Makchang-04",
-      "author": "by ~Mers",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=2755979",
-      "modified": "cropped; Korean sign \"막창\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s169",
-    "text": "납작만두",
-    "romanization": "napjak mandu",
-    "pronunciation": "[납짱만두]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s169.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "napjak mandu",
-        "meaning": "Flat dumplings (Daegu)",
-        "description": "Paper-thin dumplings pan-fried and topped with soy sauce, chilli flakes and spring onion.",
-        "tip": "납작 = flat, 만두 = dumpling. Said [납짱]."
-      },
-      "ja": {
-        "reading": "ナプチャクマンドゥ",
-        "meaning": "ぺったんこ餃子",
-        "description": "薄く平たい餃子を焼いて、醤油と唐辛子、ネギをかける大邱の軽食です。",
-        "tip": "납작=平たい、만두=餃子。"
-      },
-      "zh": {
-        "reading": "napjak mandu",
-        "meaning": "扁饺子（大邱）",
-        "description": "薄如纸的饺子煎好后浇酱油，撒辣椒粉和葱花。",
-        "tip": "납작＝扁平，만두＝馒头（饺子）。读[납짱]。"
-      },
-      "zh-TW": {
-        "reading": "napjak mandu",
-        "meaning": "扁餃子（大邱）",
-        "description": "薄如紙的餃子煎好後澆醬油，撒辣椒粉和蔥花。",
-        "tip": "납작＝扁平，만두＝饅頭（餃子）。讀[납짱]。"
-      }
-    },
-    "image_credit": {
-      "title": "Napjak-mandu",
-      "author": "kijeong kwon",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=75464116",
-      "modified": "cropped; Korean sign \"납작만두\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s170",
-    "text": "찜갈비",
-    "romanization": "jjimgalbi",
-    "pronunciation": "[찜갈비]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s170.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jjimgalbi",
-        "meaning": "Spicy braised short ribs (Daegu)",
-        "description": "Beef ribs braised in a dented pot with garlic and lots of chilli — Dongin-dong alley is famous for it.",
-        "tip": "찜 = steamed/braised, 갈비 = ribs."
-      },
-      "ja": {
-        "reading": "チムカルビ",
-        "meaning": "辛い牛カルビ蒸し",
-        "description": "にんにくと唐辛子たっぷりの牛カルビ煮込み。東仁洞の路地が有名です。",
-        "tip": "찜=蒸し煮、갈비=カルビ。"
-      },
-      "zh": {
-        "reading": "jjimgalbi",
-        "meaning": "辣蒸排骨（大邱）",
-        "description": "用凹凸不平的铝锅加大蒜和大量辣椒焖牛排骨——东仁洞小巷最有名。",
-        "tip": "찜＝蒸/焖，갈비＝排骨。"
-      },
-      "zh-TW": {
-        "reading": "jjimgalbi",
-        "meaning": "辣蒸排骨（大邱）",
-        "description": "用凹凸不平的鋁鍋加大蒜和大量辣椒燜牛排骨——東仁洞小巷最有名。",
-        "tip": "찜＝蒸/燜，갈비＝排骨。"
-      }
-    },
-    "image_credit": {
-      "title": "Maeun-galbi-jjim.jpg",
-      "author": "happy11u",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=61357912",
-      "modified": "cropped; Korean sign \"찜갈비\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s171",
-    "text": "서문시장",
-    "romanization": "Seomun Sijang",
-    "pronunciation": "[서문시장]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s171.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Seomun Sijang",
-        "meaning": "Seomun Market (Daegu)",
-        "description": "Daegu's largest traditional market, with a lively night market of food stalls.",
-        "tip": "서문 = west gate (西門)."
-      },
-      "ja": {
-        "reading": "ソムンシジャン",
-        "meaning": "西門市場",
-        "description": "大邱最大の伝統市場。夜は屋台が並ぶナイトマーケットになります。",
-        "tip": "서문=西門。"
-      },
-      "zh": {
-        "reading": "Seomun Sijang",
-        "meaning": "西门市场（大邱）",
-        "description": "大邱最大的传统市场，夜市小吃摊很热闹。",
-        "tip": "서문＝西门。"
-      },
-      "zh-TW": {
-        "reading": "Seomun Sijang",
-        "meaning": "西門市場（大邱）",
-        "description": "大邱最大的傳統市場，夜市小吃攤很熱鬧。",
-        "tip": "서문＝西門。"
-      }
-    },
-    "image_credit": {
-      "title": "Seomun Night Market, Daegu on April 7th, 2017",
-      "author": "Choi2451",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=94449499",
-      "modified": "cropped; Korean sign \"서문시장\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s172",
     "text": "동성로",
     "romanization": "Dongseong-ro",
@@ -7709,10 +4159,10 @@
     "is_loanword": false,
     "image": "signs/s172.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.4221,
+      0.2825,
+      0.1559,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -7741,12 +4191,12 @@
       }
     },
     "image_credit": {
-      "title": "Downtown Daegu",
-      "author": "~Mers",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/96262218@N00/781792202",
-      "modified": "cropped; Korean sign \"동성로\" added by Sign Swipe"
+      "title": "Dongseongro festival 다가오는 동성로축제 2010",
+      "author": "Ara Seong",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/ara21c/4626262363",
+      "modified": "cropped"
     }
   },
   {
@@ -7850,56 +4300,6 @@
     }
   },
   {
-    "id": "s175",
-    "text": "장칼국수",
-    "romanization": "jang kalguksu",
-    "pronunciation": "[장칼국쑤]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s175.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "jang kalguksu",
-        "meaning": "Spicy paste noodles (Gangneung)",
-        "description": "Knife-cut noodles in a broth of red pepper and soybean paste — warming and a bit spicy.",
-        "tip": "장 = paste (醬), 칼국수 = knife-cut noodles."
-      },
-      "ja": {
-        "reading": "チャンカルグクス",
-        "meaning": "味噌カルグクス",
-        "description": "コチュジャンと味噌のスープで煮た手打ち麺。体が温まる江陵の味です。",
-        "tip": "장=醤(みそ)、칼국수=手打ち麺。"
-      },
-      "zh": {
-        "reading": "jang kalguksu",
-        "meaning": "酱刀切面（江陵）",
-        "description": "用辣椒酱和大酱熬汤的刀切面——暖身，微辣。",
-        "tip": "장＝酱，칼국수＝刀切面。"
-      },
-      "zh-TW": {
-        "reading": "jang kalguksu",
-        "meaning": "醬刀切面（江陵）",
-        "description": "用辣椒醬和大醬熬湯的刀切面——暖身，微辣。",
-        "tip": "장＝醬，칼국수＝刀切面。"
-      }
-    },
-    "image_credit": {
-      "title": "Jangkalguksu 20220501 001",
-      "author": "Mobius6",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=118298990",
-      "modified": "cropped; Korean sign \"장칼국수\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s176",
     "text": "중앙시장",
     "romanization": "Jungang Sijang",
@@ -7950,156 +4350,6 @@
     }
   },
   {
-    "id": "s177",
-    "text": "경포대",
-    "romanization": "Gyeongpodae",
-    "pronunciation": "[경포대]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s177.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "Gyeongpodae",
-        "meaning": "Gyeongpo (Gangneung)",
-        "description": "A lakeside pavilion and the beach next to it, famous for sunrise views.",
-        "tip": "대 = pavilion/terrace (臺)."
-      },
-      "ja": {
-        "reading": "キョンポデ",
-        "meaning": "鏡浦台",
-        "description": "湖のほとりのあずまやと隣のビーチ。日の出の名所です。",
-        "tip": "대=台。"
-      },
-      "zh": {
-        "reading": "Gyeongpodae",
-        "meaning": "镜浦台（江陵）",
-        "description": "湖边的亭台和旁边的海滩，以看日出出名。",
-        "tip": "대＝台：“镜浦台”。"
-      },
-      "zh-TW": {
-        "reading": "Gyeongpodae",
-        "meaning": "鏡浦臺（江陵）",
-        "description": "湖邊的亭臺和旁邊的海灘，以看日出出名。",
-        "tip": "대＝臺：「鏡浦臺」。"
-      }
-    },
-    "image_credit": {
-      "title": "Gyeongpodae Pavilion Gangneung",
-      "author": "Scroozle",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=30426020",
-      "modified": "cropped; Korean sign \"경포대\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s178",
-    "text": "흑돼지",
-    "romanization": "heukdwaeji",
-    "pronunciation": "[흑뙈지]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s178.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "heukdwaeji",
-        "meaning": "Jeju black pork",
-        "description": "Jeju's famous black pig, grilled thick and dipped in anchovy sauce.",
-        "tip": "흑 = black (黑), 돼지 = pig. Said [흑뙈지]."
-      },
-      "ja": {
-        "reading": "フクテジ",
-        "meaning": "済州黒豚",
-        "description": "済州名物の黒豚。厚切りを焼いてカタクチイワシのタレで食べます。",
-        "tip": "흑=黒、돼지=豚。"
-      },
-      "zh": {
-        "reading": "heukdwaeji",
-        "meaning": "济州黑猪",
-        "description": "济州有名的黑猪，厚切烤，蘸鳀鱼酱吃。",
-        "tip": "흑＝黑，돼지＝猪。读[흑뙈지]。"
-      },
-      "zh-TW": {
-        "reading": "heukdwaeji",
-        "meaning": "濟州黑豬",
-        "description": "濟州有名的黑豬，厚切烤，蘸鯷魚醬吃。",
-        "tip": "흑＝黑，돼지＝豬。讀[흑뙈지]。"
-      }
-    },
-    "image_credit": {
-      "title": "Black Pork cooking Jeju Kroea",
-      "author": "amanderson2",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/49399018@N00/14865680750",
-      "modified": "cropped; Korean sign \"흑돼지\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s179",
-    "text": "고기국수",
-    "romanization": "gogi guksu",
-    "pronunciation": "[고기국쑤]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s179.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gogi guksu",
-        "meaning": "Pork noodle soup (Jeju)",
-        "description": "Thick noodles in rich pork broth topped with sliced pork — Jeju's comfort food.",
-        "tip": "고기 = meat, 국수 = noodles."
-      },
-      "ja": {
-        "reading": "コギククス",
-        "meaning": "豚肉そうめん",
-        "description": "濃い豚骨スープに太めの麺、豚肉をのせた済州のソウルフードです。",
-        "tip": "고기=肉、국수=麺。"
-      },
-      "zh": {
-        "reading": "gogi guksu",
-        "meaning": "肉面（济州）",
-        "description": "粗面条配浓郁猪骨汤，上面铺猪肉片——济州的家常味道。",
-        "tip": "고기＝肉，국수＝面条。"
-      },
-      "zh-TW": {
-        "reading": "gogi guksu",
-        "meaning": "肉面（濟州）",
-        "description": "粗麵條配濃郁豬骨湯，上面鋪豬肉片——濟州的家常味道。",
-        "tip": "고기＝肉，국수＝麵條。"
-      }
-    },
-    "image_credit": {
-      "title": "Gogi-guksu 2024",
-      "author": "Seefooddiet",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=158303878",
-      "modified": "cropped; Korean sign \"고기국수\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s180",
     "text": "갈치조림",
     "romanization": "galchi jorim",
@@ -8109,10 +4359,10 @@
     "is_loanword": false,
     "image": "signs/s180.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.3872,
+      0.0383,
+      0.2256,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -8141,12 +4391,12 @@
       }
     },
     "image_credit": {
-      "title": "Galchi-jorim",
-      "author": "세미짱",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=58381335",
-      "modified": "cropped; Korean sign \"갈치조림\" added by Sign Swipe"
+      "title": "RIMG0017.JPG",
+      "author": "Mayu Shimizu",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/mayu/5147641843",
+      "modified": "cropped"
     }
   },
   {
@@ -8200,56 +4450,6 @@
     }
   },
   {
-    "id": "s182",
-    "text": "감귤",
-    "romanization": "gamgyul",
-    "pronunciation": "[감귤]",
-    "category": "local",
-    "difficulty": 1,
-    "is_loanword": false,
-    "image": "signs/s182.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "gamgyul",
-        "meaning": "Tangerines (Jeju)",
-        "description": "Jeju's tangerines are everywhere — on signs, snacks and souvenirs.",
-        "tip": "감 = sweet (甘), 귤 = citrus (橘)."
-      },
-      "ja": {
-        "reading": "カムギュル",
-        "meaning": "みかん",
-        "description": "済州のみかんは看板にもお菓子にもお土産にもあふれています。",
-        "tip": "감=甘、귤=橘。"
-      },
-      "zh": {
-        "reading": "gamgyul",
-        "meaning": "柑橘（济州）",
-        "description": "济州到处都是柑橘——招牌、零食和纪念品上都有。",
-        "tip": "감＝甘，귤＝橘：“甘橘”。"
-      },
-      "zh-TW": {
-        "reading": "gamgyul",
-        "meaning": "柑橘（濟州）",
-        "description": "濟州到處都是柑橘——招牌、零食和紀念品上都有。",
-        "tip": "감＝甘，귤＝橘：「甘橘」。"
-      }
-    },
-    "image_credit": {
-      "title": "Jeju Tangerine Stand",
-      "author": "ecodallaluna",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/12364718@N00/9685441842",
-      "modified": "cropped; Korean sign \"감귤\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s183",
     "text": "수원화성",
     "romanization": "suwon hwaseong",
@@ -8259,10 +4459,10 @@
     "is_loanword": false,
     "image": "signs/s183.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.295,
+      0.1487,
+      0.41,
+      0.1231
     ],
     "l10n": {
       "en": {
@@ -8291,12 +4491,12 @@
       }
     },
     "image_credit": {
-      "title": "Suwon Hwaseong Fortress, Seoul, South Korea",
-      "author": "dconvertini",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/42477684@N08/11054376126",
-      "modified": "cropped; Korean sign \"수원화성\" added by Sign Swipe"
+      "title": "Map of Hwaseong Fortress, Suwon, South Korea, 2015",
+      "author": "Terry Feuerborn",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/travfotos/18026531018",
+      "modified": "cropped"
     }
   },
   {
@@ -8309,10 +4509,10 @@
     "is_loanword": false,
     "image": "signs/s184.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.4329,
+      0.275,
+      0.1343,
+      0.25
     ],
     "l10n": {
       "en": {
@@ -8341,12 +4541,12 @@
       }
     },
     "image_credit": {
-      "title": "Korea-Gyeongju-Galbi-01",
-      "author": "by Junho Jung at Flickr from South Korea",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7854145",
-      "modified": "cropped; Korean sign \"왕갈비\" added by Sign Swipe"
+      "title": "DSC01633",
+      "author": "ume-y",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/ume-y/6999396046",
+      "modified": "cropped"
     }
   },
   {
@@ -8359,10 +4559,10 @@
     "is_loanword": false,
     "image": "signs/s185.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.5053,
+      0.2759,
+      0.41,
+      0.2483
     ],
     "l10n": {
       "en": {
@@ -8391,12 +4591,12 @@
       }
     },
     "image_credit": {
-      "title": "Bon Chon Korean Fried Chicken",
-      "author": "arnold | inuyaki",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/58819758@N00/1435410013",
-      "modified": "cropped; Korean sign \"통닭거리\" added by Sign Swipe"
+      "title": "수원 장안통닭",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/16251362824",
+      "modified": "cropped"
     }
   },
   {
@@ -8409,10 +4609,10 @@
     "is_loanword": true,
     "image": "signs/s186.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.295,
+      0.3363,
+      0.41,
+      0.1274
     ],
     "l10n": {
       "en": {
@@ -8441,12 +4641,12 @@
       }
     },
     "image_credit": {
-      "title": "인천 차이나타운 정문 Incheon chinatown, Main gate",
-      "author": "이강철",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=84276065",
-      "modified": "cropped; Korean sign \"차이나타운\" added by Sign Swipe"
+      "title": "부산역앞 차이나타운",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/14103325501",
+      "modified": "cropped"
     }
   },
   {
@@ -8459,10 +4659,10 @@
     "is_loanword": false,
     "image": "signs/s187.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.2448,
+      0.5142,
+      0.5104,
+      0.1764
     ],
     "l10n": {
       "en": {
@@ -8491,12 +4691,12 @@
       }
     },
     "image_credit": {
-      "title": "Jajangmyeon",
-      "author": "stu_spivack",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/35034346243@N01/370040691",
-      "modified": "cropped; Korean sign \"짜장면\" added by Sign Swipe"
+      "title": "팔도 부스. 팔도 짜장면 시식줄 (라면 박람회)",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/20810189422",
+      "modified": "cropped"
     }
   },
   {
@@ -8509,10 +4709,10 @@
     "is_loanword": false,
     "image": "signs/s188.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.0292,
+      0.0983,
+      0.9417,
+      0.5
     ],
     "l10n": {
       "en": {
@@ -8541,12 +4741,12 @@
       }
     },
     "image_credit": {
-      "title": "Incheon | Wolmido",
-      "author": "travel oriented",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://www.flickr.com/photos/99958070@N02/15099360582",
-      "modified": "cropped; Korean sign \"월미도\" added by Sign Swipe"
+      "title": "Wolmido",
+      "author": "ok korea",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/okkorea/3291523377",
+      "modified": "cropped"
     }
   },
   {
@@ -8559,10 +4759,10 @@
     "is_loanword": false,
     "image": "signs/s189.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.2889,
+      0.4448,
+      0.4221,
+      0.1696
     ],
     "l10n": {
       "en": {
@@ -8591,162 +4791,12 @@
       }
     },
     "image_credit": {
-      "title": "Korea-Gyeongju-Bulguksa-33",
-      "author": "Samuel Orchard from Australia",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7304917",
-      "modified": "cropped; Korean sign \"불국사\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s190",
-    "text": "황리단길",
-    "romanization": "hwangnidan-gil",
-    "pronunciation": "[황니단낄]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s190.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "hwangnidan-gil",
-        "meaning": "Hwangnidan-gil (Gyeongju)",
-        "description": "A hanok street of cafés and small shops next to Gyeongju's royal tombs, named in the style of Seoul's 경리단길.",
-        "tip": "길 = road. ㅇ + ㄹ turns 리 into [니]: [황니단낄]."
-      },
-      "ja": {
-        "reading": "ファンリダンギル",
-        "meaning": "皇理団通り",
-        "description": "慶州の古墳群のそばにある韓屋カフェ通り。ソウルの경리단길をもじった名前です。",
-        "tip": "길=道。発音は[황니단낄]。"
-      },
-      "zh": {
-        "reading": "hwangnidan-gil",
-        "meaning": "皇理团路（庆州）",
-        "description": "庆州古坟群旁的韩屋咖啡街，名字模仿首尔的“经理团路”。",
-        "tip": "길＝路。ㅇ+ㄹ让리读成[니]：[황니단낄]。"
-      },
-      "zh-TW": {
-        "reading": "hwangnidan-gil",
-        "meaning": "皇理團路（慶州）",
-        "description": "慶州古墳群旁的韓屋咖啡街，名字模仿首爾的「經理團路」。",
-        "tip": "길＝路。ㅇ+ㄹ讓리讀成[니]：[황니단낄]。"
-      }
-    },
-    "image_credit": {
-      "title": "Street in Gyeongju",
-      "author": "Christophe95",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=98532836",
-      "modified": "cropped; Korean sign \"황리단길\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s191",
-    "text": "안동찜닭",
-    "romanization": "andong jjimdak",
-    "pronunciation": "[안동찜닥]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s191.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "andong jjimdak",
-        "meaning": "Andong braised chicken",
-        "description": "Chicken, potatoes and glass noodles braised in a sweet soy-garlic sauce, from the city of Andong.",
-        "tip": "찜 = braised/steamed, 닭 = chicken. The final ㄺ is read [닥]."
-      },
-      "ja": {
-        "reading": "アンドンチムタク",
-        "meaning": "安東チムタク",
-        "description": "鶏肉とじゃがいも、春雨を甘辛い醤油だれで煮込んだ安東の名物です。",
-        "tip": "찜=蒸し煮、닭=鶏。"
-      },
-      "zh": {
-        "reading": "andong jjimdak",
-        "meaning": "安东炖鸡",
-        "description": "鸡肉、土豆和粉条用甜咸的酱油蒜汁焖煮，来自安东。",
-        "tip": "찜＝焖，닭＝鸡。收音 ㄺ 读[닥]。"
-      },
-      "zh-TW": {
-        "reading": "andong jjimdak",
-        "meaning": "安東燉雞",
-        "description": "雞肉、馬鈴薯和粉條用甜鹹的醬油蒜汁燜煮，來自安東。",
-        "tip": "찜＝燜，닭＝雞。收音 ㄺ 讀[닥]。"
-      }
-    },
-    "image_credit": {
-      "title": "Andong Jjimdak",
-      "author": "OriginalJo",
+      "title": "Gyeongju IMG_1162P Korea",
+      "author": "Ian Cochrane",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://www.flickr.com/photos/20081689@N00/5385056997",
-      "modified": "cropped; Korean sign \"안동찜닭\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s192",
-    "text": "충무김밥",
-    "romanization": "chungmu gimbap",
-    "pronunciation": "[충무김밥]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s192.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "chungmu gimbap",
-        "meaning": "Chungmu gimbap (Tongyeong)",
-        "description": "Plain finger-sized gimbap served with spicy squid and radish on the side — a fishermen's lunch from Tongyeong.",
-        "tip": "충무 is Tongyeong's old name. The rice rolls are plain; the flavour is in the side dishes."
-      },
-      "ja": {
-        "reading": "チュンムキンパプ",
-        "meaning": "忠武キンパ",
-        "description": "具なしの小さなキンパに、辛いイカと大根を添えて食べる統営の名物。漁師の弁当が始まりです。",
-        "tip": "충무は統営の旧名。味付けはおかずの方にあります。"
-      },
-      "zh": {
-        "reading": "chungmu gimbap",
-        "meaning": "忠武紫菜包饭（统营）",
-        "description": "手指大小的白饭紫菜卷，配辣鱿鱼和萝卜——统营渔民的便当。",
-        "tip": "충무是统营的旧称。饭卷本身没有馅，味道都在小菜里。"
-      },
-      "zh-TW": {
-        "reading": "chungmu gimbap",
-        "meaning": "忠武韓式飯捲（統營）",
-        "description": "手指大小的白飯紫菜卷，配辣魷魚和蘿蔔——統營漁民的便當。",
-        "tip": "충무是統營的舊稱。飯卷本身沒有餡，味道都在小菜裡。"
-      }
-    },
-    "image_credit": {
-      "title": "Korea-Tongyeong food-Chungmu gimbap-01",
-      "author": "by Junho Jung at Flickr from South Korea",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=7806581",
-      "modified": "cropped; Korean sign \"충무김밥\" added by Sign Swipe"
+      "source_url": "https://www.flickr.com/photos/iancochrane_2011/14866101972",
+      "modified": "cropped"
     }
   },
   {
@@ -8759,10 +4809,10 @@
     "is_loanword": true,
     "image": "signs/s193.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.2334,
+      0.4879,
+      0.5332,
+      0.1332
     ],
     "l10n": {
       "en": {
@@ -8791,12 +4841,12 @@
       }
     },
     "image_credit": {
-      "title": "Tongyeong Cable Car2",
-      "author": "Asfreeas",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=11322444",
-      "modified": "cropped; Korean sign \"케이블카\" added by Sign Swipe"
+      "title": "Seoraksan (88)",
+      "author": "Bryan Dorrough",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/bryan_retreat/10824672624",
+      "modified": "cropped"
     }
   },
   {
@@ -8850,156 +4900,6 @@
     }
   },
   {
-    "id": "s195",
-    "text": "언양불고기",
-    "romanization": "eonyang bulgogi",
-    "pronunciation": "[어냥불고기]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s195.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "eonyang bulgogi",
-        "meaning": "Eonyang bulgogi (Ulsan)",
-        "description": "Thin minced beef patties grilled over charcoal, from Eonyang near Ulsan.",
-        "tip": "The ㄴ of 언 links to 양: [어냥]."
-      },
-      "ja": {
-        "reading": "オニャンプルコギ",
-        "meaning": "彦陽プルコギ",
-        "description": "細かく刻んだ牛肉を薄くのばし、炭火で焼く蔚山・彦陽の名物です。",
-        "tip": "언のㄴが양につながり[어냥]と発音します。"
-      },
-      "zh": {
-        "reading": "eonyang bulgogi",
-        "meaning": "彦阳烤肉（蔚山）",
-        "description": "把剁碎的牛肉压成薄饼，用炭火烤，来自蔚山附近的彦阳。",
-        "tip": "언的ㄴ连到양：[어냥]。"
-      },
-      "zh-TW": {
-        "reading": "eonyang bulgogi",
-        "meaning": "彥陽烤肉（蔚山）",
-        "description": "把剁碎的牛肉壓成薄餅，用炭火烤，來自蔚山附近的彥陽。",
-        "tip": "언的ㄴ連到양：[어냥]。"
-      }
-    },
-    "image_credit": {
-      "title": "Korean.food-Bulgogi-02",
-      "author": "nate steiner (a flickr user)",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=1661003",
-      "modified": "cropped; Korean sign \"언양불고기\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s196",
-    "text": "대왕암공원",
-    "romanization": "daewangam gongwon",
-    "pronunciation": "[대왕암공원]",
-    "category": "local",
-    "difficulty": 3,
-    "is_loanword": false,
-    "image": "signs/s196.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "daewangam gongwon",
-        "meaning": "Daewangam Park (Ulsan)",
-        "description": "Pine forest and red rocks on the Ulsan coast, with a suspension bridge over the sea.",
-        "tip": "대왕 = great king, 암 = rock, 공원 = park."
-      },
-      "ja": {
-        "reading": "テワンアムコンウォン",
-        "meaning": "大王岩公園",
-        "description": "蔚山の海岸の松林と赤い岩。海の上に吊り橋があります。",
-        "tip": "대왕=大王、암=岩、공원=公園。"
-      },
-      "zh": {
-        "reading": "daewangam gongwon",
-        "meaning": "大王岩公园（蔚山）",
-        "description": "蔚山海岸的松林和红色岩石，还有横跨海面的吊桥。",
-        "tip": "대왕＝大王，암＝岩，공원＝公园。"
-      },
-      "zh-TW": {
-        "reading": "daewangam gongwon",
-        "meaning": "大王巖公園（蔚山）",
-        "description": "蔚山海岸的松林和紅色岩石，還有橫跨海面的吊橋。",
-        "tip": "대왕＝大王，암＝巖，공원＝公園。"
-      }
-    },
-    "image_credit": {
-      "title": "Daewangam Park",
-      "author": "Shinfull",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=63975117",
-      "modified": "cropped; Korean sign \"대왕암공원\" added by Sign Swipe"
-    }
-  },
-  {
-    "id": "s197",
-    "text": "태화강",
-    "romanization": "taehwagang",
-    "pronunciation": "[태화강]",
-    "category": "local",
-    "difficulty": 2,
-    "is_loanword": false,
-    "image": "signs/s197.webp",
-    "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
-    ],
-    "l10n": {
-      "en": {
-        "reading": "taehwagang",
-        "meaning": "Taehwa River (Ulsan)",
-        "description": "Ulsan's river park with a national garden and a bamboo grove walk in the city centre.",
-        "tip": "강 = river. Signs for the garden say 태화강 국가정원."
-      },
-      "ja": {
-        "reading": "テファガン",
-        "meaning": "太和江",
-        "description": "蔚山の市街地を流れる川。国家庭園と竹林の散歩道があります。",
-        "tip": "강=川。庭園の看板は태화강 국가정원です。"
-      },
-      "zh": {
-        "reading": "taehwagang",
-        "meaning": "太和江（蔚山）",
-        "description": "蔚山市中心的河滨公园，有国家庭园和竹林步道。",
-        "tip": "강＝江。庭园的招牌写 태화강 국가정원（国家庭园）。"
-      },
-      "zh-TW": {
-        "reading": "taehwagang",
-        "meaning": "太和江（蔚山）",
-        "description": "蔚山市中心的河濱公園，有國家庭園和竹林步道。",
-        "tip": "강＝江。庭園的招牌寫 태화강 국가정원（國家庭園）。"
-      }
-    },
-    "image_credit": {
-      "title": "Taehwagang National Garden 20221125 004",
-      "author": "Mobius6",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/w/index.php?curid=129267693",
-      "modified": "cropped; Korean sign \"태화강\" added by Sign Swipe"
-    }
-  },
-  {
     "id": "s198",
     "text": "우도",
     "romanization": "udo",
@@ -9009,10 +4909,10 @@
     "is_loanword": false,
     "image": "signs/s198.webp",
     "target_box": [
-      0.1667,
-      0.07,
-      0.6667,
-      0.14
+      0.0959,
+      0.1681,
+      0.41,
+      0.1756
     ],
     "l10n": {
       "en": {
@@ -9041,12 +4941,312 @@
       }
     },
     "image_credit": {
-      "title": "Udo, Jeju Province, South Korea 13.jpg",
-      "author": "Jeju Visual Culture Industry Promotion Agency (제주영상문화산업진흥원)",
-      "license": "KOGL Type 1",
-      "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AUdo%2C_Jeju_Province%2C_South_Korea_13.jpg",
-      "modified": "cropped; Korean sign \"우도\" added by Sign Swipe"
+      "title": "Udo Island - Jeju, South Korea",
+      "author": "William Bright",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/littlebill/15531189542",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s199",
+    "text": "빽다방",
+    "romanization": "Ppaek Dabang",
+    "pronunciation": "[빽따방]",
+    "category": "brands",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s199.webp",
+    "target_box": [
+      0.3252,
+      0.207,
+      0.3495,
+      0.25
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Ppaek Dabang",
+        "meaning": "Paik's Coffee",
+        "description": "Cheap, huge iced drinks from TV chef Baek Jong-won's chain — the yellow sign is on almost every street.",
+        "tip": "빽 is Baek (the chef's name) said hard and fast; 다방 = an old-style coffee house. [빽따방]"
+      },
+      "ja": {
+        "reading": "ペクタバン",
+        "meaning": "パイクスコーヒー（빽다방）",
+        "description": "人気料理研究家ペク・ジョンウォンのカフェチェーン。安くて大きいアイスドリンクが定番で、黄色い看板はどこの街にもあります。",
+        "tip": "빽はペクさんの「ペク」を強く言ったもの、다방は昔ながらの喫茶店。発音は[빽따방]。"
+      },
+      "zh": {
+        "reading": "Ppaek Dabang",
+        "meaning": "平价咖啡连锁（Paik’s Coffee）",
+        "description": "韩国名厨白钟元开的平价咖啡连锁，冰饮又大又便宜，黄色招牌几乎每条街都有。",
+        "tip": "빽来自白钟元的“白(백)”，读得又重又短；다방＝老式茶馆（茶房）。发音[빽따방]。"
+      },
+      "zh-TW": {
+        "reading": "Ppaek Dabang",
+        "meaning": "平價咖啡連鎖（Paik’s Coffee）",
+        "description": "韓國名廚白鍾元開的平價咖啡連鎖，冰飲又大又便宜，黃色招牌幾乎每條街都有。",
+        "tip": "빽來自白鍾元的「白(백)」，讀得又重又短；다방＝老式茶館（茶房）。發音[빽따방]。"
+      }
+    },
+    "image_credit": {
+      "title": "빽다방 논현동 본점",
+      "author": "TFurban",
+      "license": "CC BY-NC-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source_url": "https://www.flickr.com/photos/tfurban/19196253558",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s200",
+    "text": "스타벅스",
+    "romanization": "Seutabeokseu",
+    "pronunciation": "[스타벅쓰]",
+    "category": "brands",
+    "difficulty": 2,
+    "is_loanword": true,
+    "image": "signs/s200.webp",
+    "target_box": [
+      0.2369,
+      0.1905,
+      0.5262,
+      0.1174
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Seutabeokseu",
+        "meaning": "Starbucks",
+        "description": "Most branches show only the green logo, but older and heritage-area shops (Insadong, Jeju) spell the name in Hangul.",
+        "tip": "Each English sound gets its own syllable: Star-bucks → 스-타-벅-스. ㄱ batchim makes the last 스 tense: [스타벅쓰]."
+      },
+      "ja": {
+        "reading": "スタボクス",
+        "meaning": "スターバックス",
+        "description": "ほとんどの店はロゴだけですが、仁寺洞など古い街並みの店ではハングルで店名を書いています。",
+        "tip": "英語の音を1音ずつハングルに：스-타-벅-스。ㄱパッチムで最後の스が詰まって[스타벅쓰]。"
+      },
+      "zh": {
+        "reading": "Seutabeokseu",
+        "meaning": "星巴克",
+        "description": "大多数门店只有绿色标志，但仁寺洞等老街区的门店会用韩文写店名。",
+        "tip": "英语的每个音拆成一个音节：스-타-벅-스。ㄱ收音让最后的스变紧音[스타벅쓰]。"
+      },
+      "zh-TW": {
+        "reading": "Seutabeokseu",
+        "meaning": "星巴克",
+        "description": "大多數門店只有綠色標誌，但仁寺洞等老街區的門店會用韓文寫店名。",
+        "tip": "英語的每個音拆成一個音節：스-타-벅-스。ㄱ收音讓最後的스變緊音[스타벅쓰]。"
+      }
+    },
+    "image_credit": {
+      "title": "인사동",
+      "author": "C. J. Lee",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/telecastered/35718456024",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s201",
+    "text": "이마트",
+    "romanization": "Emart",
+    "pronunciation": "[이마트]",
+    "category": "brands",
+    "difficulty": 1,
+    "is_loanword": true,
+    "image": "signs/s201.webp",
+    "target_box": [
+      0.3889,
+      0.3357,
+      0.2221,
+      0.1116
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Emart",
+        "meaning": "E-mart",
+        "description": "Korea’s biggest hypermarket chain: groceries, snacks to take home, and a tax-refund desk at big branches.",
+        "tip": "이 = E, 마트 = mart (from English). Two loanword pieces glued together."
+      },
+      "ja": {
+        "reading": "イマトゥ",
+        "meaning": "イーマート",
+        "description": "韓国最大の大型スーパー。お土産用のお菓子やのりが安く、大きな店舗には免税カウンターもあります。",
+        "tip": "이＝E、마트＝英語の mart。外来語をそのままハングルで書いた店名です。"
+      },
+      "zh": {
+        "reading": "Emart",
+        "meaning": "易买得（Emart）",
+        "description": "韩国最大的大卖场连锁，零食、海苔等伴手礼很便宜，大店还有退税柜台。",
+        "tip": "이＝E，마트＝英语 mart 的音译。"
+      },
+      "zh-TW": {
+        "reading": "Emart",
+        "meaning": "易買得（Emart）",
+        "description": "韓國最大的大賣場連鎖，零食、海苔等伴手禮很便宜，大店還有退稅櫃檯。",
+        "tip": "이＝E，마트＝英語 mart 的音譯。"
+      }
+    },
+    "image_credit": {
+      "title": "E마트_명일점",
+      "author": "Pectus Solentis",
+      "license": "CC BY-SA 2.0 kr",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AE%EB%A7%88%ED%8A%B8_%EB%AA%85%EC%9D%BC%EC%A0%90.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s202",
+    "text": "롯데마트",
+    "romanization": "Lotte Mart",
+    "pronunciation": "[롣떼마트]",
+    "category": "brands",
+    "difficulty": 2,
+    "is_loanword": true,
+    "image": "signs/s202.webp",
+    "target_box": [
+      0.1767,
+      0.2048,
+      0.6467,
+      0.1362
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Lotte Mart",
+        "meaning": "Lotte Mart",
+        "description": "Big supermarket chain; the Seoul Station branch is a favourite for last-minute souvenir shopping.",
+        "tip": "롯데 = Lotte (the group name), 마트 = mart. The ㅅ batchim makes 데 sound tense: [롣떼]."
+      },
+      "ja": {
+        "reading": "ロッテマトゥ",
+        "meaning": "ロッテマート",
+        "description": "大型スーパーのチェーン。ソウル駅店は帰国前のお土産まとめ買いの定番です。",
+        "tip": "롯데＝ロッテ、마트＝マート。ㅅパッチムで次の데が詰まった音[롣떼]になります。"
+      },
+      "zh": {
+        "reading": "Lotte Mart",
+        "meaning": "乐天玛特（Lotte Mart）",
+        "description": "大型超市连锁，首尔站店是回国前集中买伴手礼的热门地点。",
+        "tip": "롯데＝乐天（Lotte），마트＝超市（mart）。ㅅ收音让后面的데读成紧音[롣떼]。"
+      },
+      "zh-TW": {
+        "reading": "Lotte Mart",
+        "meaning": "樂天瑪特（Lotte Mart）",
+        "description": "大型超市連鎖，首爾站店是回國前集中買伴手禮的熱門地點。",
+        "tip": "롯데＝樂天（Lotte），마트＝超市（mart）。ㅅ收音讓後面的데讀成緊音[롣떼]。"
+      }
+    },
+    "image_credit": {
+      "title": "롯데마트_월드점",
+      "author": "Pectus Solentis",
+      "license": "CC BY-SA 2.0 kr",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8_%EC%9B%94%EB%93%9C%EC%A0%90.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s203",
+    "text": "교보문고",
+    "romanization": "Gyobo Mungo",
+    "pronunciation": "[교보문고]",
+    "category": "brands",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s203.webp",
+    "target_box": [
+      0.3311,
+      0.352,
+      0.3379,
+      0.096
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Gyobo Mungo",
+        "meaning": "Kyobo Book Centre",
+        "description": "Korea’s largest bookstore chain; the Gwanghwamun flagship is huge, with stationery, music and a big reading table.",
+        "tip": "교보 = the company name, 문고 = library/book collection (文庫)."
+      },
+      "ja": {
+        "reading": "キョボムンゴ",
+        "meaning": "教保文庫",
+        "description": "韓国最大の書店チェーン。光化門の本店は文房具や音楽売り場もあり、大きな読書テーブルが人気です。",
+        "tip": "교보＝会社名（教保）、문고＝文庫。漢字語なので日本語の「文庫」とそのまま対応します。"
+      },
+      "zh": {
+        "reading": "Gyobo Mungo",
+        "meaning": "教保文库",
+        "description": "韩国最大的连锁书店，光化门总店很大，有文具、音乐区和一张超长的阅读桌。",
+        "tip": "교보＝教保（公司名），문고＝文库。汉字词，和中文“文库”直接对应。"
+      },
+      "zh-TW": {
+        "reading": "Gyobo Mungo",
+        "meaning": "教保文庫",
+        "description": "韓國最大的連鎖書店，光化門總店很大，有文具、音樂區和一張超長的閱讀桌。",
+        "tip": "교보＝教保（公司名），문고＝文庫。漢字詞，和中文「文庫」直接對應。"
+      }
+    },
+    "image_credit": {
+      "title": "Daegu_Kyobo_books",
+      "author": "Visviva",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADaegu_Kyobo_books.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "id": "s204",
+    "text": "하나은행",
+    "romanization": "Hana Eunhaeng",
+    "pronunciation": "[하나은행]",
+    "category": "brands",
+    "difficulty": 2,
+    "is_loanword": false,
+    "image": "signs/s204.webp",
+    "target_box": [
+      0.295,
+      0.6002,
+      0.41,
+      0.2315
+    ],
+    "l10n": {
+      "en": {
+        "reading": "Hana Eunhaeng",
+        "meaning": "Hana Bank",
+        "description": "Big Korean bank; its ATMs (often 24-hour, many with English menus) let foreign cards withdraw won.",
+        "tip": "하나 = one (the bank’s name), 은행 = bank (銀行). ㄴ before ㅇ links smoothly: 하나-은행."
+      },
+      "ja": {
+        "reading": "ハナウネン",
+        "meaning": "ハナ銀行",
+        "description": "大手銀行。24時間ATMが多く、英語・日本語メニューで海外カードからウォンを引き出せる機械もあります。",
+        "tip": "하나＝「ひとつ」（銀行名）、은행＝銀行。漢字語なので「ウネン」と「銀行」が対応します。"
+      },
+      "zh": {
+        "reading": "Hana Eunhaeng",
+        "meaning": "韩亚银行（Hana Bank）",
+        "description": "韩国大型银行，很多24小时ATM支持中文/英文菜单，可用境外卡取韩元。",
+        "tip": "하나＝“一”（银行名），은행＝银行（銀行），汉字词直接对应。"
+      },
+      "zh-TW": {
+        "reading": "Hana Eunhaeng",
+        "meaning": "韓亞銀行（Hana Bank）",
+        "description": "韓國大型銀行，很多24小時ATM支援中文/英文選單，可用境外卡取韓元。",
+        "tip": "하나＝「一」（銀行名），은행＝銀行（銀行），漢字詞直接對應。"
+      }
+    },
+    "image_credit": {
+      "title": "Busan/Haeundae",
+      "author": "Stuart Wainstock",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/pedsxing/3943833494",
+      "modified": "cropped"
     }
   }
 ]

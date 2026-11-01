@@ -290,6 +290,9 @@
     <string name="dlg_reset_title">진도를 모두 초기화할까요?</string>
     <string name="dlg_reset_body">연속 기록, 통계, 복습 일정이 지워져요. 저장한 간판은 남아요. 되돌릴 수 없어요.</string>
     <string name="dlg_reset_reset">초기화</string>
+    <string name="dlg_notif_title">알림이 꺼져 있어요</string>
+    <string name="dlg_notif_body">알림을 허용해야 알려 드릴 수 있어요. 휴대폰 설정에서 켜 주세요.</string>
+    <string name="dlg_notif_open">설정 열기</string>
     <string name="dlg_tts_title">소리를 낼 수 없어요</string>
     <string name="dlg_tts_body">이 폰에 한국어 음성이 아직 없어요. 시스템 설정에서 한국어 음성 합성을 설치하면 발음을 들을 수 있어요.</string>
     <string name="dlg_tts_open">설정 열기</string>

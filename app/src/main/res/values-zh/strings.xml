@@ -285,6 +285,9 @@
     <string name="dlg_reset_title">要重置全部进度吗？</string>
     <string name="dlg_reset_body">连续天数、统计和复习计划都会被删除，收藏会保留。此操作无法撤销。</string>
     <string name="dlg_reset_reset">重置</string>
+    <string name="dlg_notif_title">通知已关闭</string>
+    <string name="dlg_notif_body">允许通知后才能提醒你。请到手机设置里打开。</string>
+    <string name="dlg_notif_open">打开设置</string>
     <string name="dlg_tts_title">无法播放语音</string>
     <string name="dlg_tts_body">你的手机还没有韩语语音。请在系统设置中安装韩语文字转语音，就能听发音了。</string>
     <string name="dlg_tts_open">打开设置</string>

@@ -81,6 +81,16 @@ fun settingsViewModel(): SettingsViewModel {
     )
 }
 
+/** QA Q-06: what happens after Android answers the notification permission request. */
+internal enum class ReminderNext { ENABLE, NOTHING, OPEN_SETTINGS }
+
+internal fun afterNotificationRequest(granted: Boolean, canAskAgain: Boolean): ReminderNext =
+    when {
+        granted -> ReminderNext.ENABLE
+        canAskAgain -> ReminderNext.NOTHING // a first "Don't allow" is respected quietly
+        else -> ReminderNext.OPEN_SETTINGS // Android won't ask again: only the phone settings can turn it on
+    }
+
 @Composable
 fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel()) {
     val c = LocalAppContainer.current
@@ -92,9 +102,27 @@ fun SettingsRoute(nav: SettingsNav, vm: SettingsViewModel = settingsViewModel())
     LaunchedEffect(state?.settings?.seasonal) { c.refreshSeason() }
     LaunchedEffect(vm) { vm.effect.collect { if (it is SettingsEffect.Toast) toast.show(it.text.asString(context.resources)) } }
     // FR-89: Android 13+ asks for notification permission; if refused the toggle stays off.
+    var notifOff by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) vm.change(SettingsChange.Reminder(true))
+        val activity = context as? android.app.Activity
+        val canAskAgain = activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) ?: true
+        when (afterNotificationRequest(granted, canAskAgain)) {
+            ReminderNext.ENABLE -> vm.change(SettingsChange.Reminder(true))
+            ReminderNext.OPEN_SETTINGS -> notifOff = true
+            ReminderNext.NOTHING -> Unit
+        }
     }
+    if (notifOff) NotificationsOffDialog(
+        onOpen = {
+            notifOff = false
+            context.startActivity(
+                android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        },
+        onDismiss = { notifOff = false },
+    )
     val reminderOn: () -> Unit = {
         val needs = Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -350,3 +378,15 @@ private fun AboutKabi() {
         }
     }
 }
+
+/** QA Q-06: notifications are blocked for good, so point the learner to the phone settings. */
+@Composable
+internal fun NotificationsOffDialog(onOpen: () -> Unit, onDismiss: () -> Unit) = com.signswipe.app.ui.components.PopDialog(
+    title = stringResource(R.string.dlg_notif_title),
+    body = stringResource(R.string.dlg_notif_body),
+    onDismiss = onDismiss,
+    buttons = listOf(
+        com.signswipe.app.ui.components.DialogButton(stringResource(R.string.dlg_notif_open)) { onOpen() },
+        com.signswipe.app.ui.components.DialogButton(stringResource(R.string.common_cancel), null) { onDismiss() },
+    ),
+)

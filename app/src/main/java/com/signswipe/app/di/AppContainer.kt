@@ -113,7 +113,7 @@ class AppContainer(context: Context, private val o: Overrides = Overrides()) {
     val explainer: com.signswipe.core.port.SignExplainer by lazy { o.explainer ?: com.signswipe.app.adapter.ai.GeminiSignExplainer() }
     val aiKeys: com.signswipe.core.port.AiKeyStore by lazy { o.aiKeys ?: com.signswipe.app.adapter.ai.KeystoreAiKeyStore(app) }
     val aiUsage: com.signswipe.core.port.AiUsageRepository by lazy { o.aiUsage ?: com.signswipe.app.adapter.store.JsonAiUsageRepository(store) }
-    val explainWithAi by lazy { com.signswipe.core.application.ExplainWithAi(explainer, aiKeys, aiUsage, clock, lock) }
+    val explainWithAi by lazy { com.signswipe.core.application.ExplainWithAi(explainer, aiKeys, aiUsage, clock, lock, content) }
     val aiStatus by lazy { com.signswipe.core.application.GetAiStatus(aiKeys, aiUsage, clock) }
     val updateAiKey by lazy { com.signswipe.core.application.UpdateAiKey(aiKeys) }
     /** v1.15 FR-201: seasonal touches. [seasonDecor] is what the UI decorates with (null = off), refreshed after settings change. */

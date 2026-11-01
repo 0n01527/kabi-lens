@@ -89,4 +89,4 @@ internal data class AiUsageDto(
 )
 
 @Serializable
-internal data class AiReadingDto(val hangul: String, val romanization: String = "", val meaning: String = "", val explanation: String = "")
+internal data class AiReadingDto(val hangul: String, val romanization: String = "", val meaning: String = "", val explanation: String = "", val lines: List<String> = emptyList())

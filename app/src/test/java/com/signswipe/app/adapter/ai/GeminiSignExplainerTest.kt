@@ -41,6 +41,16 @@ class GeminiSignExplainerTest {
         assertEquals(ExplainResult.Failed(ExplainResult.Reason.NETWORK), offline.explain(byteArrayOf(), Lang.EN, key))
     }
 
+    @Test fun `FR-203 every Korean line is kept (Hangul only, capped), a thought part is skipped`() = runTest {
+        val json = """{"found":true,"hangul":"김밥천국","lines":["김밥천국","24시 OPEN","☎ 326-1286", "분식"],"romanization":"gimbap cheonguk","meaning":"Kimbap Heaven","explanation":"A snack bar."}"""
+        val body = """{"candidates":[{"content":{"parts":[{"text":"thinking...","thought":true},{"text":${kotlinx.serialization.json.JsonPrimitive(json)}}]}}]}"""
+        val reading = assertIs<ExplainResult.Read>(gemini(200, body).explain(byteArrayOf(), Lang.EN, key)).reading
+        assertEquals(listOf("김밥천국", "24시", "분식"), reading.lines) // latin and the phone number dropped
+        assertTrue("every Korean text" in sent && "exactly as written" in sent)
+        // an older answer without lines still works
+        assertEquals(emptyList(), assertIs<ExplainResult.Read>(gemini(200, answer("""{"found":true,"hangul":"약국"}""")).explain(byteArrayOf(), Lang.EN, key)).reading.lines)
+    }
+
     @Test fun `SEC-05 the HTTP client refuses anything but HTTPS`() {
         val e = runCatching { UrlConnectionPost().post("http://example.com", emptyMap(), "") }.exceptionOrNull()
         assertIs<IllegalArgumentException>(e)

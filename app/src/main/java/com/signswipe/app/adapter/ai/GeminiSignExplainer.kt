@@ -65,25 +65,36 @@ class GeminiSignExplainer(
         put("generationConfig", buildJsonObject {
             put("responseMimeType", "application/json")
             put("temperature", 0.2)
-            put("maxOutputTokens", 400)
+            put("maxOutputTokens", 700)
         })
     }.toString()
 
     internal fun parse(body: String): ExplainResult = runCatching {
         val root = json.parseToJsonElement(body).jsonObject
-        val text = root["candidates"]!!.jsonArray[0].jsonObject["content"]!!.jsonObject["parts"]!!.jsonArray[0].jsonObject["text"]!!.jsonPrimitive.content
+        // v1.16: newer models may put a "thought" part first — use the answer parts only
+        val text = root["candidates"]!!.jsonArray[0].jsonObject["content"]!!.jsonObject["parts"]!!.jsonArray
+            .map { it.jsonObject }
+            .filter { (it["thought"] as? JsonPrimitive)?.content != "true" }
+            .joinToString("") { (it["text"] as? JsonPrimitive)?.content.orEmpty() }
         val o = json.parseToJsonElement(text.trim().removePrefix("```json").removePrefix("```").removeSuffix("```")).jsonObject
         fun s(k: String) = (o[k] as? JsonPrimitive)?.content?.trim().orEmpty()
         val found = (o["found"] as? JsonPrimitive)?.content != "false"
         val hangul = s("hangul").filter { it in '가'..'힣' || it == ' ' }.trim()
         if (!found || hangul.isEmpty()) ExplainResult.NoKorean
-        else ExplainResult.Read(AiReading(hangul.take(40), s("romanization").take(60), s("meaning").take(80), s("explanation").take(300)))
+        else {
+            // v1.16 FR-203: all Korean texts it saw (Hangul, digits, spaces; lines without Hangul dropped), at most 12
+            val lines = (o["lines"] as? kotlinx.serialization.json.JsonArray).orEmpty()
+                .mapNotNull { (it as? JsonPrimitive)?.content?.filter { c -> c in '가'..'힣' || c == ' ' || c.isDigit() }?.trim()?.takeIf { t -> t.any { c -> c in '가'..'힣' } }?.take(40) }
+                .take(12)
+            ExplainResult.Read(AiReading(hangul.take(40), s("romanization").take(60), s("meaning").take(80), s("explanation").take(300), lines))
+        }
     }.getOrElse { ExplainResult.Failed(ExplainResult.Reason.BAD_ANSWER) }
 
     private fun prompt(lang: Lang): String {
         val language = when (lang) { Lang.JA -> "Japanese"; Lang.ZH -> "Simplified Chinese"; Lang.ZH_TW -> "Traditional Chinese as written in Taiwan"; Lang.KO -> "Korean"; else -> "English" }
         return """You help a foreign traveller read Korean street signs. Look at the photo and find the main Korean sign text.
-Reply only with JSON: {"found": true, "hangul": "<the Korean text>", "romanization": "<Revised Romanization>", "meaning": "<short meaning in $language>", "explanation": "<one or two short sentences in $language: what the place is and what to do there>"}.
+Read the letters exactly as written; do not guess a word that is not there.
+Reply only with JSON: {"found": true, "hangul": "<the main Korean text>", "lines": ["<every Korean text on the signs, exactly as written>"], "romanization": "<Revised Romanization>", "meaning": "<short meaning in $language>", "explanation": "<one or two short sentences in $language: what the place is and what to do there>"}.
 If there is no Korean text, reply {"found": false}. Never add anything else."""
     }
 

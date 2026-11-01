@@ -1,4 +1,4 @@
-# HTML 프로토타입 ↔ Android 대조 체크리스트 (Phase 29, v1.2 갱신 · v1.10·v1.11 추가)
+# HTML 프로토타입 ↔ Android 대조 체크리스트 (Phase 29, v1.2 갱신 · v1.10~v1.13 추가)
 
 기준: `design/prototype.html` v1.2 (파스텔 하늘색 네오팝 테마). HTML이 우선한다. v1.2 대조는 2026-10-24에 다시 캡처해 확인했다.
 방법: Playwright(Chromium)로 프로토타입 화면을 `#phone` 영역만 캡처하고, Robolectric(NATIVE 그래픽)으로 같은 화면을 캡처해 나란히 비교했다.
@@ -59,6 +59,34 @@ v1.11 디자인 전문가 검토는 안드로이드 앱(1.11.0)에 먼저 넣고
 | SCR-10 홈 | 코스 카드 사진 + 장소 + 비율 한 줄, 줄 머리 "🗺️ Map" | 동일 | 동일 | 일치 |
 | SCR-11 지도 | 전국 지도 + 서울·부산 확대, 지역 원·명소 네모, TOP 3 배지, 필터, 핀 → 카드 → 코스 | SVG + HTML 핀 | Canvas + Compose 핀 | 일치(같은 외곽선·좌표) |
 | SCR-40 진도 | 학습 캘린더(요일 단어, 이전 달만), TOP 3 단상 → 상세 | 동일 | 동일 | 일치 |
-| SCR-50 설정 | 행 색 아이콘, 이모지 묶음 제목, 테마 행, 오른쪽 정렬, 버전 1.11.0 | 동일 | 동일 | 일치 |
+| SCR-50 설정 | 행 색 아이콘, 이모지 묶음 제목, 테마 행, 오른쪽 정렬, 버전(v1.13: 1.13.0) | 동일 | 동일 | 일치 |
 | SCR-60 카메라 | 개인정보 문구 두 줄 | 동일 | 동일 | 일치 |
 | 문자열 | 쓰지 않게 된 키 8개(home.progress·home.seeAll·progress.week·progress.byTopic·stat.studied·week.initials·home.reviews·home.newSigns) 삭제 → en/ja/zh 273키 | — | — | 정리 |
+
+## v1.12~v1.13 대조 (2026-10-31)
+번체 중국어와 까비를 앱(1.13.0)과 HTML 프로토타입·아이폰 웹앱에 같은 날 넣었다. Playwright로 簡体/繁體 전환, 까비가 나오는 화면을 돌려 콘솔 오류 0을 확인했다.
+
+| 화면 | 항목 | HTML | Android | 결과 |
+|---|---|---|---|---|
+| 언어 | 繁體中文(zh-TW), 비취 테마, 번체 글꼴 | `html:lang(zh-TW)`, Noto Sans TC | values-zh-rTW/HK/MO, JADE | 일치 |
+| SCR-00 스플래시 | 까비(읽는 중) + "Kabi Lens" | SVG(`design/kabi`) | PNG drawable | 일치 |
+| SCR-10 홈 | 상단 "Kabi Lens", 인사말 옆 까비 | 동일 | 동일 | 일치 |
+| SCR-01·02 온보딩 | 까비 기본(튜토리얼·나이 단계) | 동일 | 동일 | 일치 |
+| 빈 화면 | 이모지 대신 까비 기본 | 동일 | 동일 | 일치 |
+| SCR-24 결과·칭찬 | 까비 웃음 | 동일 | 동일 | 일치 |
+| SCR-60 카메라 | 판독 중 읽는 표정, 찾음 웃음, 실패·없음 헷갈림, AI 묻는 중·답·실패 | 동일 | 동일 | 일치 |
+| SCR-50 설정 | ℹ️ About 첫 줄 까비 + Kabi Lens + 소개 | 동일 | 동일 | 일치 |
+| 출처 | 까비·아이콘 출처 줄(웃는 까비) | 동일 | 동일 | 일치 |
+| 아이콘 | 홈 화면 아이콘 | 웹앱 apple-touch-icon(까비) | 적응형 아이콘·알림 아이콘 | 일치 |
+| AI 키 오류 | 잘못된 키 → 헷갈린 까비 | 표본(키 켜기/끄기만) | 있음 | HTML 생략(표본) |
+
+## v1.15 대조 (2026-11-01)
+| 항목 | 내용 | HTML | 앱 | 결과 |
+|---|---|---|---|---|
+| 계절 판별 | 3~5 봄, 6~8 여름, 9~11 가을, 12~2 겨울 | `seasonOf(now())` | `Season.of(clock.today())` | 일치 |
+| 까비 계절 옷 | 모든 표정 위 덧그림 | `.kso` SVG(`design/kabi/season`) | `kkabi_season_<key>` PNG | 일치 |
+| SCR-10 홈 | 🍁 이번 계절 간판 · 가을 + Learn these, 사진 카드 6장 → 한 번에 학습 | `seasonSection()`, `startSession({season})` | `SeasonRow`, `HomeAction.Season` | 일치 |
+| SCR-24 결과 | 꽃잎·물방울·나뭇잎·눈송이, 동작 줄이기면 없음 | `.confetti i.sp/su/au/wi` | `Confetti()` 계절 모양 | 일치 |
+| SCR-40 캘린더 | 오늘 동그라미 계절 색 + 작은 표시 | `.d.td.sea` | `DayCell` accent + `cal:season` | 일치 |
+| SCR-50 설정 | Learning › Seasonal touches(기본 켜짐) | `data-toggle="seasonal"` | `settings:seasonal` | 일치 |
+| 계절 바꿔 보기 | 프로토타입 도구 Season ⟳ | 있음 | 없음(날짜를 따름) | HTML 전용 도구 |

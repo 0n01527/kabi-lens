@@ -78,7 +78,7 @@ class L10nTest {
     @Test fun `LR-13 Traditional Chinese UI, signs, courses and chart, with Taiwan words`() {
         val tw = res("zh-TW")
         assertEquals("繁體中文", tw.getString(R.string.lang_zhTW))
-        assertEquals("顯示羅馬音", tw.getString(R.string.settings_reading))
+        assertEquals("顯示羅馬拼音", tw.getString(R.string.settings_reading))
         assertEquals("還剩 1 張", tw.getQuantityString(R.plurals.home_hero_cardsLeft, 1, 1))
         assertEquals(tw.getString(R.string.settings_reading), res("zh-HK").getString(R.string.settings_reading)) // Hong Kong uses it too
         val repo = AssetContentRepository(ctx.assets)

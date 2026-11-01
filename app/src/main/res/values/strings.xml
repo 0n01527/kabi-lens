@@ -55,11 +55,11 @@
     <string name="ai_ask">Ask AI · %1$d left today</string>
     <string name="ai_note">Sends this one photo to Google Gemini to read it. Nothing is saved.</string>
     <string name="ai_asking">Reading with AI…</string>
-    <string name="ai_noKey">To use AI, add your own Gemini API key in More › AI sign reading.</string>
+    <string name="ai_noKey">To use AI, add your own Gemini API key in Profile › AI sign reading.</string>
     <string name="ai_limit">You’ve used today’s 5 AI readings. They reset tomorrow.</string>
     <string name="ai_noKorean">AI didn’t find Korean text in this photo.</string>
     <string name="ai_failNetwork">No connection — this try wasn’t counted.</string>
-    <string name="ai_failKey">The AI key was refused. Check it in More › AI sign reading.</string>
+    <string name="ai_failKey">The AI key was refused. Check it in Profile › AI sign reading.</string>
     <string name="ai_failBusy">AI is busy right now. Please try again later.</string>
     <string name="ai_failBad">Couldn’t understand the AI’s answer. Please try again.</string>
     <string name="ai_cached">From today’s saved readings — no AI use.</string>
@@ -97,6 +97,7 @@
     <string name="category_local">Regions</string>
     <string name="home_hello_first">Let’s read your first Korean signs!</string>
     <string name="home_hello_back">Ready for today’s signs?</string>
+    <string name="home_hello_today">Today’s done! Up for a few more?</string>
     <string name="home_hello_done">All caught up! 🎉</string>
     <string name="home_hero_today">Today’s street</string>
     <string name="home_hero_continue">Continue your session</string>
@@ -211,7 +212,7 @@
     <string name="saved_practice">Practice these · %1$d</string>
     <string name="sort_title">Sort by</string>
     <string name="sort_recent">Recently saved</string>
-    <string name="sort_az">A–Z (Hangul)</string>
+    <string name="sort_az">Korean order (ㄱㄴㄷ)</string>
     <string name="sort_hard">Hardest first</string>
     <string name="detail_level">Level %1$d/5</string>
     <string name="detail_seen">Seen %1$d×</string>
@@ -238,7 +239,7 @@
     <string name="settings_topicsAll">All</string>
     <string name="settings_topicsN">%1$d selected</string>
     <string name="settings_language">App language</string>
-    <string name="settings_theme">Colour theme</string>
+    <string name="settings_theme">Color theme</string>
     <string name="theme_sky">Seoul Sky</string>
     <string name="theme_sakura">Sakura</string>
     <string name="theme_lantern">Lantern Red</string>
@@ -300,7 +301,7 @@
     <string name="season_summer">Summer</string>
     <string name="season_autumn">Autumn</string>
     <string name="season_winter">Winter</string>
-    <string name="home_season">This season\'s signs</string>
+    <string name="home_seasonTitle">%1$s signs</string>
     <string name="home_seasonGo">Learn these</string>
     <string name="settings_seasonal">Seasonal touches</string>
     <string name="scan_maybe">Not sure. Is it one of these?</string>

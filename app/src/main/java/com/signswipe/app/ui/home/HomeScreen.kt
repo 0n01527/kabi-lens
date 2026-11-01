@@ -127,6 +127,7 @@ fun HomeScreen(
                     stringResource(
                         when (s.greeting) {
                             Greeting.DONE -> R.string.home_hello_done
+                            Greeting.TODAY -> R.string.home_hello_today
                             Greeting.BACK -> R.string.home_hello_back
                             Greeting.FIRST -> R.string.home_hello_first
                         },
@@ -164,7 +165,8 @@ fun HomeScreen(
             if (season != null) {
                 val go = { onAction(HomeAction.Season(season)) }
                 SectionHeader(
-                    season.season.emoji() + " " + stringResource(R.string.home_season) + " · " + stringResource(season.season.label()),
+                    // QA Q-11: one phrase ("Autumn signs", "秋の看板") instead of "This season's signs · Autumn", which wrapped
+                    season.season.emoji() + " " + stringResource(R.string.home_seasonTitle, stringResource(season.season.label())),
                     action = stringResource(R.string.home_seasonGo), onAction = go,
                 )
                 SeasonRow(season.signIds.mapNotNull { signs[it] }, Modifier.testTag("home:season:${season.season.key}"), go)

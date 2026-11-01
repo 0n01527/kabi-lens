@@ -3,4 +3,6 @@
     <color name="bg">#FFF8FAFC</color>
     <color name="known">#FF34D399</color>
     <color name="ink">#FF0F172A</color>
+    <!-- v1.13 Kabi app icon background -->
+    <color name="ic_launcher_background">#FFFFD66B</color>
 </resources>

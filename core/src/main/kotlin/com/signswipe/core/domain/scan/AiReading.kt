@@ -3,7 +3,14 @@ package com.signswipe.core.domain.scan
 import java.time.LocalDate
 
 /** v1.10 (FR-180): what the AI read on a photo, written for the learner's language. */
-data class AiReading(val hangul: String, val romanization: String, val meaning: String, val explanation: String)
+data class AiReading(
+    val hangul: String,
+    val romanization: String,
+    val meaning: String,
+    val explanation: String,
+    /** v1.16 FR-203: every Korean text the AI saw in the photo, so a bundled sign next to the main one is found too. */
+    val lines: List<String> = emptyList(),
+)
 
 /** Answer of the AI port. Only [Read] and [NoKorean] mean the service actually answered (and billed) the request. */
 sealed interface ExplainResult {

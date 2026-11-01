@@ -69,6 +69,22 @@ class AiTest {
         assertEquals(4, assertIs<AiAnswer.NoKorean>(ai(photo, emptyList(), Lang.EN)).remaining)
     }
 
+    @Test fun `FR-203 the AI reading is matched against the bundled signs, verbatim only`() = runTest {
+        val content = com.signswipe.core.fakes.FakeContentRepository(listOf(
+            com.signswipe.core.fakes.TestSigns.sign("gimbap", hangul = "김밥천국"),
+            com.signswipe.core.fakes.TestSigns.sign("dent", hangul = "치과"),
+            com.signswipe.core.fakes.TestSigns.sign("pharm", hangul = "약국"),
+        ))
+        val checked = ExplainWithAi(SignExplainer { _, _, _ -> calls++; next }, keys, usage, clock, StateLock(), content)
+        next = ExplainResult.Read(AiReading("김밥천국", "gimbap cheonguk", "Kimbap Heaven", "A snack bar.", listOf("김밥천국", "24시 영업", "온누리 약굴")))
+        val r = assertIs<AiAnswer.Read>(checked(photo, listOf("지상가치"), Lang.EN))
+        assertEquals(listOf("gimbap"), r.matches.map { it.sign.id.value }) // 약굴 is only close to 약국: not claimed
+        // the cached answer is matched the same way
+        assertEquals(listOf("gimbap"), assertIs<AiAnswer.Read>(checked(photo, listOf("지상 가치"), Lang.EN)).matches.map { it.sign.id.value })
+        // without content (older wiring) nothing is matched
+        assertEquals(emptyList(), assertIs<AiAnswer.Read>(ai(photo, listOf("다른 간판"), Lang.EN)).matches)
+    }
+
     @Test fun `FR-182 without a key nothing is sent`() = runTest {
         keys.k = null
         assertEquals(AiAnswer.NoKey, ai(photo, listOf("가"), Lang.EN))

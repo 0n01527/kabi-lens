@@ -5,9 +5,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -53,6 +55,18 @@ class AnswerSheetTest {
         compose.onNodeWithTag("syl:약").performClick()
         compose.onNodeWithTag("syl:약").assertIsSelected()
         compose.onNodeWithContentDescription("약 = ㅇ + ㅑ + ㄱ").assertExists()
+    }
+
+    /** QA Q-13 (S25 Ultra): with a long description the breakdown landed below the fold, so the tap seemed to do nothing. */
+    @Config(qualifiers = "w360dp-h640dp")
+    @Test fun `Q-13 the jamo breakdown scrolls into view after tapping a syllable`() {
+        val lang = com.signswipe.core.domain.model.Lang.EN
+        val s = signs.filter { it.hangul.isNotEmpty() }.maxBy { it.text(lang).description.length + it.text(lang).tip.length }
+        show(s)
+        val first = com.signswipe.core.domain.hangul.HangulDecomposer.blocks(s.hangul).first()
+        compose.onAllNodesWithTag("syl:$first")[0].performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("jamo").assertIsDisplayed()
     }
 
     @Test fun `FR-41 shows reading, pronunciation, meaning, tags and tip`() {

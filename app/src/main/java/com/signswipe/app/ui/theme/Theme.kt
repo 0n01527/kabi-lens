@@ -2,6 +2,7 @@ package com.signswipe.app.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -126,14 +127,16 @@ val Jakarta = FontFamily(
 
 private val base = TextStyle(fontFamily = Jakarta, color = Palette.text)
 
+// QA Q-05/Q-11/Q-18: titles break at phrase boundaries with balanced lines (Japanese no longer splits a word
+// like スポ/ット, and a last word such as "· Autumn" or "吗?" is not left alone on its own line).
 val SignSwipeTypography = Typography(
     // v1.8: lighter weights and no tracking — bold is kept for titles, body text is medium (REDESIGN_V2 §2.5).
     displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 52.sp, letterSpacing = (-0.5).sp),
-    headlineLarge = base.copy(fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 32.sp, letterSpacing = (-0.3).sp),
-    headlineMedium = base.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 30.sp, letterSpacing = (-0.3).sp),
-    headlineSmall = base.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 28.sp, letterSpacing = (-0.2).sp),
-    titleLarge = base.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp),
-    titleMedium = base.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 24.sp),
+    headlineLarge = base.copy(fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 32.sp, letterSpacing = (-0.3).sp, lineBreak = LineBreak.Heading),
+    headlineMedium = base.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 30.sp, letterSpacing = (-0.3).sp, lineBreak = LineBreak.Heading),
+    headlineSmall = base.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 28.sp, letterSpacing = (-0.2).sp, lineBreak = LineBreak.Heading),
+    titleLarge = base.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp, lineBreak = LineBreak.Heading),
+    titleMedium = base.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 24.sp, lineBreak = LineBreak.Heading),
     titleSmall = base.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 22.sp),
     bodyLarge = base.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium, lineHeight = 25.sp),
     bodyMedium = base.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 24.sp),

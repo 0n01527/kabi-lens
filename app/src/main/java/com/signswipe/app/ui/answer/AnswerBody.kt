@@ -1,5 +1,9 @@
 package com.signswipe.app.ui.answer
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -53,7 +57,7 @@ import com.signswipe.core.domain.model.Sign
  * FR-41 answer body shared by the answer sheet (SCR-22) and the sign detail (SCR-31).
  * [saved] null hides ☆ (detail has it in the top bar). [speak] is the listen button, [voices] the voice switch.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun AnswerBody(
     sign: Sign,
@@ -112,7 +116,10 @@ fun AnswerBody(
                 Text(text.tip, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = Palette.textBody)
             }
         }
-        JamoLine(picked?.substringAfter(':'))
+        // QA Q-13: with a long description the breakdown sat below the fold; bring it into view on every tap.
+        val bring = remember { BringIntoViewRequester() }
+        LaunchedEffect(picked) { if (picked != null) bring.bringIntoView() }
+        JamoLine(picked?.substringAfter(':'), Modifier.bringIntoViewRequester(bring))
     }
 }
 
@@ -138,9 +145,9 @@ private fun Syllable(ch: String, on: Boolean, onClick: () -> Unit) {
 /** "약 = ㅇ + ㅑ + ㄱ", or the hint until a block is tapped. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun JamoLine(syllable: String?) {
+private fun JamoLine(syllable: String?, modifier: Modifier = Modifier) {
     val jamo = syllable?.let(HangulDecomposer::decompose)
-    val mod = Modifier.padding(top = 14.dp).heightIn(min = 22.dp).testTag("jamo").semantics { liveRegion = LiveRegionMode.Polite }
+    val mod = modifier.padding(top = 14.dp).heightIn(min = 22.dp).testTag("jamo").semantics { liveRegion = LiveRegionMode.Polite }
     if (syllable == null || jamo == null) {
         Text(stringResource(R.string.answer_tapSyllable), style = MaterialTheme.typography.bodyMedium, color = Palette.textSub, modifier = mod)
         return
@@ -178,7 +185,7 @@ private fun Tag(text: String, description: String? = null) {
 }
 
 /** v1.5 FR-142: tappable syllable blocks + jamo line for any Korean text (e.g. a sign the camera read that is not bundled). */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun SyllableBreakdown(text: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
     var picked by rememberSaveable(text) { mutableStateOf<String?>(null) }
@@ -189,6 +196,9 @@ fun SyllableBreakdown(text: String, modifier: Modifier = Modifier, trailing: @Co
             }
             trailing()
         }
-        JamoLine(picked?.substringAfter(':'))
+        // QA Q-13: with a long description the breakdown sat below the fold; bring it into view on every tap.
+        val bring = remember { BringIntoViewRequester() }
+        LaunchedEffect(picked) { if (picked != null) bring.bringIntoView() }
+        JamoLine(picked?.substringAfter(':'), Modifier.bringIntoViewRequester(bring))
     }
 }

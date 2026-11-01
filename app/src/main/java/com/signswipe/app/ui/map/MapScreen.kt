@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -74,6 +73,15 @@ import com.signswipe.core.domain.stats.CourseMap
 import com.signswipe.core.domain.stats.MapArea
 import com.signswipe.core.domain.stats.MapPin
 import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.wrapContentHeight
+import com.signswipe.core.domain.stats.PinBox
+import com.signswipe.core.domain.stats.PinLayout
+import com.signswipe.core.domain.stats.PlacedPin
 
 /**
  * v1.11 FR-192 (expert review): the TOP 10 regions and spots on a casual, cartoon-style map of Korea.
@@ -117,7 +125,8 @@ fun MapScreen(courses: List<Course>, signs: Map<SignId, Sign>, onBack: () -> Uni
             Filter.SPOTS -> it.course.kind == CourseKind.SPOT
         }
     }
-    val selected = all.firstOrNull { it.course.id == selectedId }?.course
+    // QA Q-07: a pin hidden by the filter no longer keeps its card open
+    val selected = pins.firstOrNull { it.course.id == selectedId }?.course
     // v1.16.2: the title sat under the status bar on a real phone (edge-to-edge), like the other full screens now
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:map")) {
         BackBar(stringResource(R.string.map_title), stringResource(R.string.common_back), onBack)
@@ -176,16 +185,33 @@ private val RIVER = Color(0xFF9CC8F5)
 
 @Composable
 private fun MapBox(area: MapArea, pins: List<MapPin>, selectedId: String?, onPick: (MapPin) -> Unit, modifier: Modifier) {
+    val lang = currentLang()
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
+    val density = LocalDensity.current
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val w = maxWidth
         val h = w * area.aspect.coerceIn(0.55f, 1.75f)
         val shape = RoundedCornerShape(24.dp)
+        // QA Q-04: badges are nudged apart and each name takes a free side, so nothing overlaps or runs off the box.
+        val ordered = pins.sortedBy { it.course.rank }
+        val placed = remember(ordered, w, lang, density) {
+            val boxes = ordered.map { p ->
+                val textW = with(density) { measurer.measure(p.course.place(lang), labelStyle, maxLines = 1).size.width.toDp() }
+                PinBox(p.course.id, (w * p.x).value, (h * p.y).value, pinSize(p).value, (textW + LABEL_PAD * 2).value.coerceAtMost(w.value), LABEL_H.value)
+            }
+            PinLayout.arrange(boxes, w.value, h.value).associateBy { it.id }
+        }
         Box(Modifier.width(w).height(h).clip(shape).background(SEA, shape).border(2.dp, INK, shape)) {
             Canvas(Modifier.fillMaxSize()) { drawArea(area) }
-            pins.forEach { p -> PinView(p, p.course.id == selectedId, w, h) { onPick(p) } }
+            ordered.forEach { p -> placed[p.course.id]?.let { PinView(p, it, p.course.id == selectedId, labelStyle) { onPick(p) } } }
         }
     }
 }
+
+private val LABEL_PAD = 4.dp
+private val LABEL_H = 18.dp
+private fun pinSize(p: MapPin): Dp = if (p.hot) 44.dp else 34.dp
 
 /** Cartoon land: a soft drop shadow, a cream fill and a thick ink outline; little waves in the sea. */
 private fun DrawScope.drawArea(area: MapArea) {
@@ -230,43 +256,47 @@ private fun DrawScope.path(area: MapArea, pts: List<GeoPoint>, close: Boolean = 
 }
 
 @Composable
-private fun PinView(p: MapPin, selected: Boolean, w: Dp, h: Dp, onClick: () -> Unit) {
+private fun PinView(p: MapPin, at: PlacedPin, selected: Boolean, labelStyle: TextStyle, onClick: () -> Unit) {
     val lang = currentLang()
     val name = p.course.place(lang)
-    val size = if (p.hot) 44.dp else 34.dp
+    val size = pinSize(p)
     val shape = if (p.course.kind == CourseKind.SPOT) RoundedCornerShape(10.dp) else CircleShape
     val rankLabel = stringResource(R.string.home_courseRank, p.course.rank)
-    // An 80dp lane centred on the point; the tap target is the icon + label, at least 48dp wide.
-    Box(Modifier.offset(x = w * p.x - 40.dp, y = h * p.y - size / 2).width(80.dp), contentAlignment = Alignment.TopCenter) {
-    Column(
-        Modifier
-            .widthIn(min = 48.dp)
-            .clip(RoundedCornerShape(10.dp))
+    // The tap target is 48dp around the badge (TC-UI16); the name is a separate label placed by PinLayout.
+    val hit = 48.dp
+    Box(
+        Modifier.offset(x = at.x.dp - hit / 2, y = at.y.dp - hit / 2).size(hit)
+            .clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = "$name, $rankLabel" }
             .testTag("pin:${p.course.id}"),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        contentAlignment = Alignment.Center,
     ) {
-        Box(contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(size)
+                .background(if (selected) Palette.ink else if (p.hot) Palette.brandSoft else Palette.surface, shape)
+                .border(if (p.hot || selected) 3.dp else 2.dp, if (p.hot) Palette.brand else INK, shape)
+                .testTag("pin:${p.course.id}:icon"),
+            contentAlignment = Alignment.Center,
+        ) { Text(p.course.icon, fontSize = if (p.hot) 21.sp else 16.sp) }
+        if (p.hot) {
             Box(
-                Modifier.size(size)
-                    .background(if (selected) Palette.ink else if (p.hot) Palette.brandSoft else Palette.surface, shape)
-                    .border(if (p.hot || selected) 3.dp else 2.dp, if (p.hot) Palette.brand else INK, shape),
+                Modifier.align(Alignment.Center).offset(x = size / 2 - 2.dp, y = -size / 2 + 4.dp).size(20.dp)
+                    .background(Palette.amber, CircleShape).border(1.5.dp, INK, CircleShape).testTag("pin:${p.course.id}:hot"),
                 contentAlignment = Alignment.Center,
-            ) { Text(p.course.icon, fontSize = if (p.hot) 21.sp else 16.sp) }
-            if (p.hot) {
-                Box(
-                    Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp).size(20.dp)
-                        .background(Palette.amber, CircleShape).border(1.5.dp, INK, CircleShape).testTag("pin:${p.course.id}:hot"),
-                    contentAlignment = Alignment.Center,
-                ) { Text("${p.course.rank}", fontSize = 11.sp, color = INK, style = MaterialTheme.typography.labelSmall) }
-            }
+            ) { Text("${p.course.rank}", fontSize = 11.sp, color = INK, style = MaterialTheme.typography.labelSmall) }
         }
-        Text(
-            name, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp), color = INK, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 2.dp).background(Color.White.copy(alpha = 0.92f), RoundedCornerShape(6.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
-        )
     }
+    at.labelRect?.let { r ->
+        Text(
+            name, style = labelStyle, color = INK, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+            modifier = Modifier.offset(x = r.left.dp, y = r.top.dp).size((r.right - r.left).dp, (r.bottom - r.top).dp)
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.White.copy(alpha = 0.92f))
+                // the badge already reads the name; the label only keeps a tag for tests
+                .clearAndSetSemantics { testTag = "pin:${p.course.id}:label" }
+                .wrapContentHeight(Alignment.CenterVertically),
+        )
     }
 }
 

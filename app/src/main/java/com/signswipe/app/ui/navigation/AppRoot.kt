@@ -23,6 +23,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -71,16 +75,19 @@ fun AppRoot(container: AppContainer, nav: NavHostController = rememberNavControl
         CompositionLocalProvider(LocalAppContainer provides container, LocalToast provides toast, LocalSeason provides season) {
             Box(Modifier.fillMaxSize().dottedBackground()) {
                 AppNavHost(nav)
-                // FR-123: above the tab bar on tab screens, above the buttons in a session.
-                val bottom = when (route) {
-                    in Routes.TABS -> 80.dp
-                    Routes.SESSION -> 150.dp
-                    else -> 24.dp
-                }
-                ToastHost(toast, bottom)
+                // QA Q-01: the app draws edge to edge, so the system navigation bar is added on every screen.
+                val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                ToastHost(toast, toastBottom(route, navBar))
             }
         }
     }
+}
+
+/** FR-123: above the tab bar on tab screens, above the buttons in a session — always above the system [navBar]. */
+internal fun toastBottom(route: String?, navBar: Dp): Dp = navBar + when (route) {
+    in Routes.TABS -> 80.dp
+    Routes.SESSION -> 150.dp
+    else -> 24.dp
 }
 
 @Composable

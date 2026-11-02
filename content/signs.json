@@ -2951,43 +2951,43 @@
   },
   {
     "id": "s126",
-    "text": "명동",
-    "romanization": "Myeongdong",
-    "pronunciation": "[명동]",
-    "category": "sights",
+    "text": "명동교자",
+    "romanization": "Myeongdong Gyoja",
+    "pronunciation": "[명동교자]",
+    "category": "food",
     "difficulty": 1,
     "is_loanword": false,
     "image": "signs/s126.webp",
     "target_box": [
       0.295,
       0.3101,
-      0.41,
+      0.7,
       0.1798
     ],
     "l10n": {
       "en": {
-        "reading": "Myeongdong",
-        "meaning": "Myeongdong",
-        "description": "Seoul's busiest shopping street for visitors — cosmetics shops by day, food stalls by night.",
-        "tip": "명 = bright (明), 동 = neighborhood."
+        "reading": "Myeongdong Gyoja",
+        "meaning": "Myeongdong Gyoja (dumpling house)",
+        "description": "명동 (Myeongdong, the shopping street) + 교자 (gyoja, dumplings): a noodle and dumpling restaurant open since 1966 — see 1966 창업 on the sign. Famous for kalguksu, knife-cut noodle soup.",
+        "tip": "교자 = dumplings (餃子) — the same word as Japanese gyōza and Chinese jiǎozi."
       },
       "ja": {
-        "reading": "ミョンドン",
-        "meaning": "明洞",
-        "description": "昼は化粧品店、夜は屋台が並ぶ、外国人観光客に一番人気の街です。",
-        "tip": "명=明、동=洞。"
+        "reading": "ミョンドンギョジャ",
+        "meaning": "明洞餃子（餃子とうどんの店）",
+        "description": "명동（明洞、ショッピング街）＋교자（餃子）。1966年創業（看板の1966 창업）のカルグクス（韓国式うどん）と餃子の店です。",
+        "tip": "교자＝餃子。日本語の「ギョーザ」と同じ漢字語です。"
       },
       "zh": {
-        "reading": "Myeongdong",
-        "meaning": "明洞",
-        "description": "外国游客最爱的购物街——白天是化妆品店，晚上是小吃摊。",
-        "tip": "명＝明，동＝洞。"
+        "reading": "Myeongdong Gyoja",
+        "meaning": "明洞饺子（面馆）",
+        "description": "명동（明洞，购物街）＋교자（饺子）。1966 年开业（招牌上的 1966 창업），以刀切面（칼국수）和饺子出名。",
+        "tip": "교자＝饺子，和中文“饺子”是同一个汉字词。"
       },
       "zh-TW": {
-        "reading": "Myeongdong",
-        "meaning": "明洞",
-        "description": "外國遊客最愛的購物街——白天是化妝品店，晚上是小吃攤。",
-        "tip": "명＝明，동＝洞。"
+        "reading": "Myeongdong Gyoja",
+        "meaning": "明洞餃子（麵館）",
+        "description": "명동（明洞，購物街）＋교자（餃子）。1966 年開業（招牌上的 1966 창업），以刀切面（칼국수）和餃子出名。",
+        "tip": "교자＝餃子，和中文「餃子」是同一個漢字詞。"
       }
     },
     "image_credit": {

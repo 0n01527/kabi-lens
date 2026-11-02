@@ -34,6 +34,7 @@
     <string name="app_tagline">一塊招牌一塊招牌，讀懂韓國</string>
     <string name="tab_learn">學習</string>
     <string name="tab_saved">收藏</string>
+    <string name="tab_map">地圖</string>
     <string name="tab_progress">進度</string>
     <string name="tab_profile">我的</string>
     <string name="common_back">返回</string>

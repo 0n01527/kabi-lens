@@ -951,7 +951,7 @@ function render(fade){app.innerHTML=VIEWS[S.screen]();const el=app.firstElementC
   if(S.screen==='session')bindDeck();
   if(S.screen==='splash')setTimeout(()=>{if(S.screen==='splash')go(S.onboardingDone?'home':'onboarding')},1000);
   markJump()}
-const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bookmark','tab.saved'],['progress','monitoring','tab.progress'],['settings','person','tab.profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${t(l)}</button>`).join('')}</nav>`;
+const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bookmark','tab.saved'],['map','map','tab.map'],['progress','monitoring','tab.progress'],['settings','person','tab.profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${t(l)}</button>`).join('')}</nav>`;
 const backbar=(title,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="${t('common.back')}"><span class="ms">arrow_back</span></button><h1>${title}</h1>${extra}</div>`;
 const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b>${s.text}</b><span>${esc(s.en)}</span></div></button>`;
 /* v1.10.2: calm topic tiles — icon, name, sign count (no busy street photo) */
@@ -1122,13 +1122,13 @@ map:()=>{const all=COURSES.filter(c=>c.pin),f=S.map.f,vis=all.filter(c=>f==='all
   let card=`<p class="muted" style="font-size:14px">👆 ${t('map.hint')}</p>`;
   if(sel){const tx=sel.l10n[lang()]||sel.l10n.en,place=tx.place||sel.l10n.en.place||sel.region,cv=BY[sel.signs[0]];
    card=`<div class="row"><img src="${cv?cv.img:''}" alt=""><div><b>${sel.icon} ${place}</b><small>${t('home.courseRank',{i:sel.rank})} · ${t(sel.kind==='spot'?'home.spotShare':'home.courseShare',{p:sel.visit_share})}</small><small>${t('home.courseSigns',{n:sel.signs.length})}</small></div></div><button class="btn3d" data-course="${sel.id}">${t('map.start')}</button>`}
-  return `<div class="screen">${backbar(t('map.title'))}
+  return `<div class="screen"><div class="topbar"><h1>${t('map.title')}</h1></div>
   <div class="mapf">${[['all','map.all'],['regions','map.regions'],['spots','map.spots']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-mapf="${k}">${t(l)}</button>`).join('')}</div>
   <div class="scroll"><div class="legend"><span><i class="c"></i>${t('map.legendRegion')}</span><span><i class="q"></i>${t('map.legendSpot')}</span><span><i class="h"></i>${t('map.legendHot')}</span></div>
   ${mapBox('korea',by('korea'))}
   ${by('seoul').length?`<div class="inset-h">🔍 ${t('map.seoul')}</div>${mapBox('seoul',by('seoul'))}`:''}
   ${by('busan').length?`<div class="inset-h">🔍 ${t('map.busan')}</div>${mapBox('busan',by('busan'))}`:''}
-  <div style="height:16px"></div></div><div class="mapcard">${card}</div></div>`},
+  <div style="height:16px"></div></div><div class="mapcard">${card}</div>${tabs('map')}</div>`},
 
 settings:()=>{const st=S.settings,sw=on=>`<span class="switch ${on?'on':''}"></span>`;
   return `<div class="screen"><div class="topbar"><h1>${t('settings.title')}</h1></div><div class="scroll">
@@ -1256,7 +1256,7 @@ function resetDialog(){setId('DLG-02 Reset progress');dialog({title:t('dlg.reset
 function ttsDialog(){setId('DLG-03 Audio unavailable');dialog({title:t('dlg.tts.title'),body:t('dlg.tts.body'),btns:[{l:t('dlg.tts.open'),kind:'blue',fn:()=>{S.ttsWarned=true;closeOverlay();toast('→ Android TTS settings')}},{l:t('dlg.tts.notNow'),kind:'text',fn:()=>{S.ttsWarned=true;closeOverlay()}}]})}
 function choiceDialog(title,list,cur,apply){dialog({title,opts:list.map(v=>({l:String(v.l??v),on:(v.v??v)===cur,v:v.v??v})),btns:[{l:t('common.cancel'),kind:'text',fn:closeOverlay}]});dlg.pick=v=>{apply(v);closeOverlay();render()}}
 let toastT;function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;
-  t.style.bottom=['home','wordbook','progress','settings'].includes(S.screen)?'80px':(S.screen==='session'?'150px':'24px');document.getElementById('phone').appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
+  t.style.bottom=['home','wordbook','map','progress','settings'].includes(S.screen)?'80px':(S.screen==='session'?'150px':'24px');document.getElementById('phone').appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1800)}
 function confetti(){if(document.body.classList.contains('reduce-motion'))return;const box=document.createElement('div');box.className='confetti';const se=season();if(se)box.dataset.season=se;
   const cols=se?{spring:['#F9B4C8','#F48FB1','#FFD6E0','#E8487A'],summer:['#4FC3F7','#2A9D8F','#80DEEA','#FFD66B'],autumn:['#E8743B','#F2A33A','#C0392B','#B5651D'],winter:['#FFFFFF','#DDEFFF','#B3D4F0','#8FB8DE']}[se]:['#58CC02','#1CB0F6','#FF9600','#FFC800','#FF4B4B','#CE82FF'];
   for(let i=0;i<46;i++){const p=document.createElement('i');if(se)p.className=se.slice(0,2);p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.3+'s';p.style.animationDuration=.7+Math.random()*.5+'s';box.appendChild(p)}

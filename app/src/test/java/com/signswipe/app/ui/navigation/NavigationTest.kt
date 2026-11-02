@@ -2,6 +2,7 @@ package com.signswipe.app.ui.navigation
 
 import android.content.Context
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -62,6 +63,19 @@ class NavigationTest {
         assertEquals(listOf(Routes.HOME, Routes.SETTINGS), nav.currentBackStack.value.mapNotNull { it.destination.route }.filter { it in Routes.TABS })
         compose.runOnUiThread { nav.popBackStack() }
         compose.onNodeWithTag("screen:home").assertExists()
+    }
+
+    /** v1.16.6 (user feedback): the map was hidden behind a small link on Home — it is now a tab right of Saved. */
+    @Test fun `the Map tab sits right of Saved and opens the map without a back button`() {
+        compose.setContent { AppRoot(container(done = true)) }
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("screen:home")).fetchSemanticsNodes().isNotEmpty() }
+        val labels = listOf("Learn", "Saved", "Map", "Progress", "Profile")
+        val xs = labels.map { compose.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.left }
+        assertEquals(xs.sorted(), xs, "tab order")
+        compose.onNodeWithText("Map").performClick()
+        compose.onNodeWithTag("screen:map").assertExists()
+        compose.onNodeWithTag("map:korea").assertExists()
+        compose.onNodeWithContentDescription("Back").assertDoesNotExist()
     }
 
     @Config(qualifiers = "w360dp-h780dp")

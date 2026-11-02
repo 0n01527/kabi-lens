@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Text
@@ -122,7 +123,7 @@ private fun AppNavHost(nav: NavHostController) {
         }
         composable(Routes.HOME) {
             TabScreen(nav, Routes.HOME) {
-                HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }, onScan = { nav.navigate(Routes.SCAN) }, onMap = { nav.navigate(Routes.MAP) })
+                HomeRoute(onOpenSession = { nav.navigate(Routes.SESSION) }, onSeeAll = { nav.goTab(Routes.PROGRESS) }, onScan = { nav.navigate(Routes.SCAN) }, onMap = { nav.goTab(Routes.MAP) })
             }
         }
         composable(Routes.SESSION) {
@@ -172,7 +173,9 @@ private fun AppNavHost(nav: NavHostController) {
         composable(Routes.TOPICS) { TopicsRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.CREDITS) { CreditsRoute(onBack = { nav.popBackStack() }) }
         composable(Routes.MAP) {
-            com.signswipe.app.ui.map.MapRoute(onBack = { nav.popBackStack() }, onOpenSession = { nav.navigate(Routes.SESSION) })
+            TabScreen(nav, Routes.MAP) {
+                com.signswipe.app.ui.map.MapRoute(onBack = null, onOpenSession = { nav.navigate(Routes.SESSION) })
+            }
         }
         composable(Routes.SCAN) {
             com.signswipe.app.ui.scan.ScanRoute(onBack = { nav.popBackStack() }, onOpenSign = { nav.navigate(Routes.detail(it.value, Routes.SCAN)) })
@@ -204,6 +207,7 @@ fun TabScreen(nav: NavHostController, route: String, content: @Composable Column
             items = listOf(
                 TabItem(Routes.HOME, Icons.Rounded.Home, stringResource(R.string.tab_learn)),
                 TabItem(Routes.SAVED, Icons.Rounded.Bookmark, stringResource(R.string.tab_saved)),
+                TabItem(Routes.MAP, Icons.Rounded.Map, stringResource(R.string.tab_map)),
                 TabItem(Routes.PROGRESS, Icons.Rounded.Insights, stringResource(R.string.tab_progress)),
                 TabItem(Routes.SETTINGS, Icons.Rounded.Person, stringResource(R.string.tab_profile)),
             ),

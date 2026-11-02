@@ -89,7 +89,7 @@ import com.signswipe.core.domain.stats.PlacedPin
  * Seoul and Busan spots sit a few km apart, so they get their own zoom boxes under the big map.
  */
 @Composable
-fun MapRoute(onBack: () -> Unit, onOpenSession: () -> Unit) {
+fun MapRoute(onBack: (() -> Unit)?, onOpenSession: () -> Unit) {
     val c = LocalAppContainer.current
     val toast = LocalToast.current
     val scope = rememberCoroutineScope()
@@ -114,7 +114,7 @@ fun MapRoute(onBack: () -> Unit, onOpenSession: () -> Unit) {
 private enum class Filter { ALL, REGIONS, SPOTS }
 
 @Composable
-fun MapScreen(courses: List<Course>, signs: Map<SignId, Sign>, onBack: () -> Unit, onStart: (Course) -> Unit) {
+fun MapScreen(courses: List<Course>, signs: Map<SignId, Sign>, onBack: (() -> Unit)?, onStart: (Course) -> Unit) {
     var filter by rememberSaveable { mutableStateOf(Filter.ALL) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     val all = remember(courses) { CourseMap.layout(courses) }
@@ -128,8 +128,11 @@ fun MapScreen(courses: List<Course>, signs: Map<SignId, Sign>, onBack: () -> Uni
     // QA Q-07: a pin hidden by the filter no longer keeps its card open
     val selected = pins.firstOrNull { it.course.id == selectedId }?.course
     // v1.16.2: the title sat under the status bar on a real phone (edge-to-edge), like the other full screens now
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:map")) {
-        BackBar(stringResource(R.string.map_title), stringResource(R.string.common_back), onBack)
+    // v1.16.6: as a tab (onBack == null) the tab frame owns the system bars and there is no back button
+    val frame = if (onBack != null) Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:map") else Modifier.fillMaxSize()
+    Column(frame) {
+        if (onBack != null) BackBar(stringResource(R.string.map_title), stringResource(R.string.common_back), onBack)
+        else com.signswipe.app.ui.components.TopBar(stringResource(R.string.map_title))
         Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(Filter.ALL to R.string.map_all, Filter.REGIONS to R.string.map_regions, Filter.SPOTS to R.string.map_spots).forEach { (f, label) ->
                 PopChip(stringResource(label), filter == f, { filter = f }, Modifier.testTag("map:filter:${f.name.lowercase()}"))

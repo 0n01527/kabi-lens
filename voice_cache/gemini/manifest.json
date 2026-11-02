@@ -234,7 +234,8 @@
     "이마트": "e19f971f4d9b31c1.mp3",
     "롯데마트": "74baea3f0a098066.mp3",
     "교보문고": "4539797f62e559ad.mp3",
-    "하나은행": "c86b957f3da14676.mp3"
+    "하나은행": "c86b957f3da14676.mp3",
+    "명동교자": "40773d4cd0ebdfdb.mp3"
   },
   "voice": "Kore",
   "model": "gemini-3.1-flash-tts-preview",
@@ -292,6 +293,7 @@
     "3dd4d4a92170cc49.mp3": "0dec4b7771a9ee37340d62b5dabef760f7dce05afc927b2aba0031e8940f35b5",
     "3f77756a0e749ca1.mp3": "effda17fca60e7a8cb215946d8fa85ba696bf25434bcb096b3fe7ccb2d100398",
     "405013b202e47e79.mp3": "3da878ff949f82f25d33f56e24d17acaa90ca6c8cf45078fe20bf3b622c788d2",
+    "40773d4cd0ebdfdb.mp3": "0b8014188dd4b2e3bd0e9b373739188d7aef278fbf6b569082a33dcdc1287c7d",
     "407e2f54fddfd97c.mp3": "87093054550aa0fb7f0f263d10a9fa2e6025ae64aeab88cb267aa1d916880658",
     "41ded48aa272a6c4.mp3": "1d568caa78eed9be000d352901843e5de6ca53dd097d0310df007629369de71a",
     "440e00d3b397fe53.mp3": "d9eeba99543bff2b99a0e9b55d90821fcab142007631a421ed4fe5a0068ac93b",

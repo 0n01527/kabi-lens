@@ -34,6 +34,7 @@
     <string name="app_tagline">看板が読めると、韓国旅はもっと楽しい</string>
     <string name="tab_learn">学ぶ</string>
     <string name="tab_saved">保存</string>
+    <string name="tab_map">マップ</string>
     <string name="tab_progress">記録</string>
     <string name="tab_profile">設定</string>
     <string name="common_back">戻る</string>

@@ -18,7 +18,7 @@ object Routes {
     const val SCAN = "scan"
     const val MAP = "map"
 
-    val TABS = listOf(HOME, SAVED, PROGRESS, SETTINGS)
+    val TABS = listOf(HOME, SAVED, MAP, PROGRESS, SETTINGS) // v1.16.6: Map is its own tab, right of Saved
 
     fun onboarding(fromSettings: Boolean) = "$ONBOARDING?fromSettings=$fromSettings"
     fun detail(id: String, from: String) = "$DETAIL/$id?from=$from"

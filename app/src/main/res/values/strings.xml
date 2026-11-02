@@ -35,6 +35,7 @@
     <string name="app_tagline">Read Korea, one sign at a time</string>
     <string name="tab_learn">Learn</string>
     <string name="tab_saved">Saved</string>
+    <string name="tab_map">Map</string>
     <string name="tab_progress">Progress</string>
     <string name="tab_profile">Profile</string>
     <string name="common_back">Back</string>

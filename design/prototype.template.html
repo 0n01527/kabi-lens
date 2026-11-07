@@ -307,6 +307,10 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .scan-note{text-align:center;font-size:11px;color:var(--textSub);font-weight:600;padding:0 24px 12px}
 .scan-res small{font-size:13px;font-weight:800;color:var(--textSub)}.scan-res h3{font-size:22px;margin:4px 0 16px}
 .scan-res .found{font-weight:900;color:var(--knownDk);margin-bottom:10px}
+.arcade{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#111}.arcade img{width:100%;height:100%;object-fit:cover}
+.viewfinder .arcade{position:absolute;inset:0;border-radius:0}
+.arcade .sbox{position:absolute;border:2px solid;border-radius:6px;pointer-events:none}.arcade .snum{position:absolute;transform:translate(-30%,-30%);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);font-weight:900;font-size:13px;display:grid;place-items:center;color:var(--ink);padding:0}
+.arcade .snum::after{content:'';position:absolute;inset:-11px}.scan-res .arcade{max-height:300px;margin:0 auto}
 .scan-match{display:flex;align-items:center;gap:12px;width:100%;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--pop-sm);text-align:left}
 .scan-match img{width:60px;height:60px;border-radius:12px;object-fit:cover}.scan-match span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .scan-match b{font-size:22px}.scan-match em{font-style:normal;color:var(--textSub);font-size:14px}
@@ -787,7 +791,7 @@ html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plu
 <body>
 <div class="layout">
   <aside class="panel" id="panel">
-    <h1>Kabi Lens (KL) · Prototype v1.16.0</h1>
+    <h1>Kabi Lens (KL) · Prototype v1.17.0</h1>
     <p class="sub">Interactive design for PRD_SRS v1.0 (Android, Kotlin). This HTML is the reference the app is built from. Swipe with mouse/finger.</p>
     <h2>App language</h2>
     <div class="tools" id="langTools"><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="zh">简体</button><button data-lang="zh-TW">繁體</button><button data-lang="ko">한국어(개발)</button></div>
@@ -886,7 +890,7 @@ function freshState(){return{scan:{i:0,phase:'aim'},screen:'splash',dayOffset:0,
   settings:{lang:(l=>l.startsWith('ja')?'ja':l.startsWith('zh')?(/-(tw|hk|mo|hant)/.test(l)?'zh-TW':'zh'):'en')((navigator.language||'en').toLowerCase()),size:10,rom:true,auto:true,sound:true,rate:0.75,voice:'typecast',cats:[],reminder:false,time:'20:00',target:true,age:'none',seasonal:true},
   progress:{},stats:{streak:0,last:null,sessions:0,days:{},done:{}},session:null,wb:{filter:'all',sort:'recent'},detail:null,detailFrom:'wordbook',chartTab:0,ttsWarned:false,lastResult:null,ai:{day:null,used:0,cache:{},state:'ready',key:false}}}
 let S=freshState();
-const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장','하늘라면','약곡']; /* v1.10: 하늘라면 is not in the app -> Ask AI; v1.16: 약곡 = a blurry 약국 the phone misread -> a guess, checked by AI */
+const SCAN_SAMPLES=['편의점','출구','막국수','약국','동문시장','하늘라면','약곡','상가']; /* v1.10: 하늘라면 is not in the app -> Ask AI; v1.16: 약곡 = a blurry 약국 the phone misread -> a guess, checked by AI */
 const AI_LIMIT=5;
 const AI_DEMO={ko:['하늘라면','작은 라면집이에요. 카운터에서 주문하고, 대부분 매운맛과 순한 맛이 있어요.'],'zh-TW':['天空拉麵','一家小拉麵店，在櫃檯點餐，大多有辣和不辣兩種口味。'],en:['Sky Ramen','A small ramen shop. Order at the counter; most have spicy and mild ramen.'],ja:['スカイラーメン','小さなラーメン店。カウンターで注文します。辛口とマイルドを選べる店が多いです。'],zh:['天空拉面','一家小拉面店，在柜台点餐，大多有辣和不辣两种口味。']};
 function aiLeft(){if(S.ai.day!==today()){S.ai.day=today();S.ai.used=0}return AI_LIMIT-S.ai.used}
@@ -1198,6 +1202,7 @@ credits:()=>`<div class="screen">${backbar(t('credits.title'))}<div class="scrol
 /* v1.5 SCR-60: camera sign reader. The app reads with on-device OCR (ML Kit); this prototype simulates the read on sample photos. */
 scan:()=>{const sc=S.scan,s=SIGNS.find(x=>x.text===SCAN_SAMPLES[sc.i]);
   if(SCAN_SAMPLES[sc.i]==='약곡')return scanMaybe(sc); /* v1.16 FR-202/203 */
+  if(SCAN_SAMPLES[sc.i]==='상가')return scanArcade(sc); /* v1.17 FR-204 */
   if(!s)return scanUnknown(sc); /* v1.10 FR-180: a sign that is not in the app */
   const body=sc.phase==='done'?`<div class="scroll pad scan-res"><small>${t('scan.read')}</small><h3>${s.text}</h3>
     ${kabi('happy',72)}<p class="found">${t('scan.found')}</p>
@@ -1230,6 +1235,26 @@ function scanMaybe(sc){const s=SIGNS.find(x=>x.text==='약국');
     ${kabi('confused',72)}<p class="found" style="color:var(--brandDk)" data-maybe>${t('scan.maybe')}</p>${row('?')}
     <div class="ai-card"><b>${t('ai.title')}</b>${card}</div></div>
     <div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div></div>`}
+
+/* v1.17 FR-204 (prototype): an "arcade" photo with four signs. Spots = the app's SignSpots result for eval item arcade01
+   (exported by CoreScreensShots.scanMulti), so the prototype shows exactly what the app does. The frame reads the sign inside it. */
+const ARCADE={"tiles": [{"sign": "s045", "area": [0.0, 0.0, 0.5, 0.5]}, {"sign": "s187", "area": [0.5, 0.0, 1.0, 0.5]}, {"sign": "s159", "area": [0.0, 0.5, 0.5, 1.0]}, {"sign": "s095", "area": [0.5, 0.5, 1.0, 1.0]}], "spots": [{"n": 1, "box": [0.596, 0.149, 0.861, 0.215], "lines": ["팔도짜장면은", "레토르트소스로건더기가살아있습니다"], "sign": "s187", "exact": true}, {"n": 2, "box": [0.141, 0.216, 0.473, 0.285], "lines": ["갈아타는 곳", "Transfer"], "sign": "s045", "exact": true}, {"n": 3, "box": [0.588, 0.256, 0.887, 0.387], "lines": ["짜장면", "팔도", "시식행사 진행중입니다"], "sign": "s187", "exact": true}, {"n": 4, "box": [0.633, 0.447, 0.705, 0.475], "lines": ["짜장면"], "sign": "s187", "exact": true}, {"n": 5, "box": [0.0, 0.573, 0.409, 0.729], "lines": ["량밀면"], "sign": "s159", "exact": true}, {"n": 6, "box": [0.375, 0.644, 0.467, 0.679], "lines": ["·왕만두"], "sign": null, "exact": false}, {"n": 7, "box": [0.648, 0.737, 0.836, 0.779], "lines": ["우 체 국"], "sign": "s095", "exact": true}]};
+function arcadePhoto(sel){return `<div class="arcade">${ARCADE.tiles.map(x=>`<img src="${BY[x.sign].img}" alt="">`).join('')}
+  ${ARCADE.spots.map(p=>{const[l,t2,r,b]=p.box,c=p.exact?'var(--known)':p.sign?'var(--xp)':'#fff';
+   return `<i class="sbox" style="left:${l*100}%;top:${t2*100}%;width:${(r-l)*100}%;height:${(b-t2)*100}%;border-color:${c};border-width:${sel===p.n?4:2}px"></i><button class="snum ${sel===p.n?'on':''}" data-spot="${p.n}" style="left:${l*100}%;top:${t2*100}%;background:${sel===p.n?'var(--brand)':c}" aria-label="${t('scan.spotA11y',{n:p.n,text:p.lines.join(' ')})}">${p.n}</button>`}).join('')}</div>`}
+function scanArcade(sc){
+  if(sc.phase!=='done')return `<div class="screen">${backbar(t('scan.title'))}<div class="viewfinder">${arcadePhoto(0)}<span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading">${kabi('reading',110)}<span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
+    <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
+    <p class="scan-note">${t('scan.privacy')}</p></div>`;
+  const sel=sc.spot||0,spot=ARCADE.spots.find(p=>p.n===sel),s=spot&&spot.sign?BY[spot.sign]:BY[ARCADE.tiles[1].sign];
+  const label=sel?t('scan.spotN',{n:sel}):t('scan.inFrame'),read=sel?spot.lines.join('  '):'짜장면  팔도';
+  const found=!sel||(spot&&spot.exact),ask=spot&&!spot.exact;
+  return `<div class="screen">${backbar(t('scan.title'))}<div class="scroll pad scan-res">
+    <b style="font-size:16px">${t('scan.spots')}</b><p class="muted" style="font-size:13px;margin:2px 0 8px">${t('scan.spotsHint')}</p>${arcadePhoto(sel)}
+    <small style="display:block;margin-top:14px">${t('scan.read')} · ${label}</small><h3>${read}</h3>
+    ${found?`${kabi('happy',72)}<p class="found">${t('scan.found')}</p><button class="scan-match" data-detail="${s.id}" data-from="scan"><img src="${s.img}" alt=""><span><b class="ko">${s.text}</b><em>${s.en}</em></span><span class="ms">chevron_right</span></button>`
+      :`${kabi('confused',72)}<p class="found" style="color:var(--brandDk)">${t('scan.notInApp')}</p><div class="ai-card"><b>${t('ai.title')}</b><button class="btn3d blue" data-act="askAi">${t('ai.ask',{n:aiLeft()})}</button><small class="muted">${t('ai.noteCrop')}</small></div>`}
+    </div><div class="pad" style="padding-bottom:16px"><button class="btn3d" data-act="scanAgain"><span class="ms">photo_camera</span> ${t('scan.again')}</button></div></div>`}
 function scanUnknown(sc){const txt=SCAN_SAMPLES[sc.i];
   if(sc.phase!=='done')return `<div class="screen">${backbar(t('scan.title'))}<div class="viewfinder"><div class="fake-sign ko">${txt}</div><span class="hint">${t('scan.hint')}</span><span class="frame"></span>${sc.phase==='reading'?`<div class="reading">${kabi('reading',110)}<span class="spin"></span>${t('scan.reading')}</div>`:''}</div>
     <div class="scan-bar"><button class="iconbtn" data-act="scanNext" aria-label="${t('scan.gallery')}"><span class="ms">photo_library</span></button><button class="shutter" data-act="scanShot" aria-label="${t('scan.shutter')}"><span class="ms">photo_camera</span></button><span style="width:44px"></span></div>
@@ -1330,11 +1355,12 @@ function fly(dir){if(busy||!S.session)return;const card=document.getElementById(
 
 /* Events */
 document.getElementById('phone').addEventListener('click',e=>{
-  const tg=e.target.closest('[data-act],[data-go],[data-age],[data-pin],[data-mapf],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-season],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],.syl');if(!tg)return;const d=tg.dataset;
+  const tg=e.target.closest('[data-act],[data-go],[data-age],[data-pin],[data-spot],[data-mapf],[data-selcat],[data-setcat],[data-catstudy],[data-course],[data-season],[data-detail],[data-toggle],[data-wbf],[data-dlg],[data-opt],[data-chart],[data-say],.syl');if(!tg)return;const d=tg.dataset;
   if(tg.classList.contains('syl')){document.querySelectorAll('.syl').forEach(x=>x.classList.toggle('on',x===tg));const j=decompose(d.syl),el=document.getElementById('jamo');if(el&&j)el.innerHTML=`<span class="ko" style="font-size:20px;font-weight:900;color:var(--text)">${d.syl}</span> = ${j.map(x=>`<span class="j">${x}</span>`).join(' + ')}`;return}
   if(d.go){go(d.go);return}
   if(d.age){setAge(d.age);S.agePicked=true;render();return}
   if(d.pin){S.map.sel=S.map.sel===d.pin?null:d.pin;render();return}
+  if(d.spot){if(S.scan.phase==='done'){S.scan.spot=+d.spot;S.ai.state='ready';render()}return} /* v1.17 FR-204 */
   if(d.mapf){S.map.f=d.mapf;render();return}
   if(d.selcat){const k=d.selcat;S.selCats=S.selCats.includes(k)?S.selCats.filter(x=>x!==k):[...S.selCats,k];render();return}
   if(d.setcat){let c=S.settings.cats.length?S.settings.cats.slice():CATS.map(c=>c.k);const k=d.setcat;if(c.includes(k)){if(c.length===1){toast(t('toast.oneTopic'));return}c=c.filter(x=>x!==k)}else c.push(k);S.settings.cats=c.length===CATS.length?[]:c;render();return}
@@ -1370,8 +1396,8 @@ document.getElementById('phone').addEventListener('click',e=>{
     case 'fullphoto':{const s=BY[d.id],fp=document.createElement('div');fp.className='fullphoto';fp.innerHTML=`<img src="${s.img}" alt=""><button class="iconbtn" aria-label="${t('common.close')}"><span class="ms">close</span></button><div class="cr">${credit(s)}</div>`;fp.onclick=()=>fp.remove();document.getElementById('phone').appendChild(fp);break}
     case 'back':go(S.screen==='detail'?S.detailFrom:(S.screen==='scan'||S.screen==='map')?'home':'settings');break;
     case 'scanShot':if(S.scan.phase!=='aim')break;S.scan.phase='reading';render();setTimeout(()=>{if(S.screen==='scan'&&S.scan.phase==='reading'){S.scan.phase='done';render()}},800);break;
-    case 'scanNext':S.scan.i=(S.scan.i+1)%SCAN_SAMPLES.length;S.scan.phase='aim';S.ai.state='ready';render();break;
-    case 'scanAgain':S.scan.phase='aim';if(S.ai.state!=='asking')S.ai.state='ready';render();break;
+    case 'scanNext':S.scan.i=(S.scan.i+1)%SCAN_SAMPLES.length;S.scan.phase='aim';S.scan.spot=0;S.ai.state='ready';render();break;
+    case 'scanAgain':S.scan.phase='aim';S.scan.spot=0;if(S.ai.state!=='asking')S.ai.state='ready';render();break;
     case 'sort':choiceDialog(t('sort.title'),[{l:t('sort.recent'),v:'recent'},{l:t('sort.az'),v:'az'},{l:t('sort.hard'),v:'hard'}],S.wb.sort,v=>S.wb.sort=v);break;
     case 'studySaved':{const ids=SIGNS.filter(s=>P(s.id).saved&&(S.wb.filter==='all'||s.cat===S.wb.filter)).map(s=>s.id);startSession({ids,cats:CATS.map(c=>c.k)});break}
     case 'pickLang':choiceDialog(t('settings.language'),LANGS.map(l=>({l:t(langKey(l)),v:l})),S.settings.lang,v=>setLang(v));break;

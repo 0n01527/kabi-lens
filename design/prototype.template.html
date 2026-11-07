@@ -762,13 +762,13 @@ html:lang(zh-TW){--brand:#0F766E;--brandDk:#0B5F59;--brandSoft:#E8F5F3;--ui:"Plu
 .legend i.c{border-radius:50%}.legend i.q{border-radius:4px}.legend i.h{border-radius:50%;background:var(--brand)}
 .kmap{position:relative;margin:0 16px;border:2px solid #26282B;border-radius:24px;overflow:hidden;background:#E3F0FF}
 .kmap svg{position:absolute;inset:0;width:100%;height:100%}
-.pin{position:absolute;transform:translate(-50%,-17px);display:flex;flex-direction:column;align-items:center;min-width:48px}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0;border:0;background:none}
 .pin i{width:34px;height:34px;display:grid;place-items:center;font-style:normal;font-size:16px;background:#fff;border:2px solid #26282B;border-radius:50%}
 .pin.spot i{border-radius:10px}
-.pin.hot{transform:translate(-50%,-22px)}.pin.hot i{width:44px;height:44px;font-size:21px;background:var(--brandSoft);border:3px solid var(--brand)}
+.pin.hot{}.pin.hot i{width:44px;height:44px;font-size:21px;background:var(--brandSoft);border:3px solid var(--brand)}
 .pin.sel i{background:#26282B}
-.pin b{position:absolute;top:-6px;left:calc(50% + 12px);width:20px;height:20px;border-radius:50%;background:#F59E0B;border:1.5px solid #26282B;font-size:11px;display:grid;place-items:center;color:#26282B}
-.pin span{margin-top:2px;font-size:11px;font-weight:700;color:#26282B;background:rgba(255,255,255,.92);border-radius:6px;padding:1px 4px;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+.pin b{position:absolute;top:-2px;left:calc(50% + 10px);width:20px;height:20px;border-radius:50%;background:#F59E0B;border:1.5px solid #26282B;font-size:11px;display:grid;place-items:center;color:#26282B}
+.pinlab{position:absolute;height:18px;line-height:18px;text-align:center;font-size:11px;font-weight:700;color:#26282B;background:rgba(255,255,255,.92);border-radius:6px;white-space:nowrap;overflow:hidden;cursor:pointer}
 .inset-h{font-size:16px;font-weight:800;margin:20px 16px 8px}
 .mapcard{border-top:1px solid var(--line);padding:16px;background:#fff}.mapcard .row{display:flex;gap:12px;align-items:center}
 .mapcard img{width:64px;height:64px;border-radius:14px;object-fit:cover}.mapcard b{font-size:17px;font-weight:800}.mapcard small{display:block;font-size:13px;color:var(--textSub)}
@@ -992,13 +992,30 @@ const aspect=a=>{const[s,n,w,e]=MAP_AREAS[a];return Math.min(1.75,Math.max(.55,(
 const proj=(a,lon,lat)=>{const[s,n,w,e]=MAP_AREAS[a];return[(lon-w)/(e-w),(n-lat)/(n-s)]};
 function svgPath(a,ps,H,close=true){return ps.map(([lon,lat],i)=>{const[x,y]=proj(a,lon,lat);return(i?'L':'M')+(x*1000).toFixed(1)+' '+(y*H).toFixed(1)}).join(' ')+(close?' Z':'')}
 function mapArea(c){const[lat,lon]=c.pin;if(c.kind==='spot'){for(const a of['seoul','busan']){const[s,n,w,e]=MAP_AREAS[a];if(lat>=s&&lat<=n&&lon>=w&&lon<=e)return a}}return 'korea'}
+function pinLayout(P,W,H){const GAP=24,cl=p=>{const r=p.icon/2;p.x=Math.min(Math.max(p.x,r),W-r);p.y=Math.min(Math.max(p.y,r),H-r)};P.forEach(cl);
+  for(let k=0;k<80;k++){let moved=false;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],need=(a.icon+b.icon)/2+GAP;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=need)continue;if(d<.01){dx=0;dy=1;d=1}const push=(need-d)/2+.01;a.x-=dx/d*push;a.y-=dy/d*push;b.x+=dx/d*push;b.y+=dy/d*push;cl(a);cl(b);moved=true}if(!moved)break}
+  const icons=P.map(p=>[p.x-p.icon/2,p.y-p.icon/2,p.x+p.icon/2,p.y+p.icon/2]),ov=(r,q)=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3];
+  const cands=p=>{const h=p.icon/2,{x,y,lw,lh}=p,bx=top=>{const l=Math.min(Math.max(x-lw/2,0),Math.max(W-lw,0));return[l,top,l+lw,top+lh]};
+    return[bx(y+h+2),bx(y-h-2-lh),[x+h+2,y-lh/2,x+h+2+lw,y+lh/2],[x-h-2-lw,y-lh/2,x-h-2,y+lh/2],
+      [x+h/2,y+h+2,x+h/2+lw,y+h+2+lh],[x-h/2-lw,y+h+2,x-h/2,y+h+2+lh],[x+h/2,y-h-2-lh,x+h/2+lw,y-h-2],[x-h/2-lw,y-h-2-lh,x-h/2,y-h-2]]};
+  const inside=r=>r[0]>=0&&r[1]>=0&&r[2]<=W&&r[3]<=H, clear=(i,r,ign=[],extra=null)=>inside(r)&&!icons.some((q,k)=>k!==i&&ov(r,q))&&!P.some((q,k)=>k!==i&&!ign.includes(k)&&q.label&&ov(r,q.label))&&!(extra&&ov(r,extra));
+  P.forEach((p,i)=>{p.label=cands(p).find(r=>clear(i,r))||null;if(p.label)return;
+    for(const r of cands(p)){if(!inside(r)||icons.some((q,k)=>k!==i&&ov(r,q)))continue;
+      const bl=P.map((q,k)=>k).filter(k=>P[k].label&&ov(P[k].label,r)),mv=bl.map(k=>cands(P[k]).find(br=>clear(k,br,bl,r)));
+      if(mv.some(m=>!m)||mv.some((m,x)=>mv.some((n,y)=>y>x&&ov(m,n))))continue;bl.forEach((k,x)=>P[k].label=mv[x]);p.label=r;break}})}
 function mapBox(a,list){const H=Math.round(1000*aspect(a));
   const lands=a==='korea'?[SHAPES.mainland,SHAPES.jeju,SHAPES.udo]:a==='busan'?[SHAPES.busan]:[];
   const waves=[[.12,.1],[.8,.22],[.1,.55],[.85,.62],[.62,.92],[.2,.85]].map(([x,y])=>`<path d="M${x*1000} ${y*H} q15 -12 30 0 t30 0" fill="none" stroke="#BBD7F7" stroke-width="4" stroke-linecap="round"/>`).join('');
   const land=a==='seoul'?`<rect width="1000" height="${H}" fill="#FFF3D1"/><path d="${svgPath(a,SHAPES.han,H,false)}" fill="none" stroke="#9CC8F5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>`:
    lands.map(l=>`<path d="${svgPath(a,l,H)}" fill="rgba(38,40,43,.16)" transform="translate(10 12)"/>`).join('')+lands.map(l=>`<path d="${svgPath(a,l,H)}" fill="#FFF3D1" stroke="#26282B" stroke-width="6" stroke-linejoin="round"/>`).join('');
-  const pins=list.map(c=>{const[x,y]=proj(a,c.pin[1],c.pin[0]),tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,hot=c.rank>=1&&c.rank<=3;
-   return `<button class="pin ${c.kind==='spot'?'spot':''} ${hot?'hot':''} ${S.map.sel===c.id?'sel':''}" data-pin="${c.id}" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%" aria-label="${place}, ${t('home.courseRank',{i:c.rank})}"><i>${c.icon||'📍'}</i>${hot?`<b>${c.rank}</b>`:''}<span>${place}</span></button>`}).join('');
+  /* v1.16.8: same layout as the app's PinLayout (QA Q-04) — badges nudged apart, each name on a free side */
+  const W=328,Hp=W*H/1000,ctx=(mapBox.c||(mapBox.c=document.createElement('canvas').getContext('2d')));ctx.font='700 11px "Plus Jakarta Sans",sans-serif';
+  const items=list.slice().sort((p,q)=>p.rank-q.rank).map(c=>{const[x,y]=proj(a,c.pin[1],c.pin[0]),tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,hot=c.rank>=1&&c.rank<=3;
+    return{c,place,hot,x:x*W,y:y*Hp,icon:hot?44:34,lw:Math.min(W,ctx.measureText(place).width+8),lh:18}});
+  pinLayout(items,W,Hp);
+  const pct=(v,t)=>(v/t*100).toFixed(2)+'%';
+  const pins=items.map(p=>{const c=p.c,lab=p.label?`<span class="pinlab" data-pin="${c.id}" style="left:${pct(p.label[0],W)};top:${pct(p.label[1],Hp)};width:${pct(p.label[2]-p.label[0],W)}">${p.place}</span>`:'';
+   return `<button class="pin ${c.kind==='spot'?'spot':''} ${p.hot?'hot':''} ${S.map.sel===c.id?'sel':''}" data-pin="${c.id}" style="left:${pct(p.x,W)};top:${pct(p.y,Hp)}" aria-label="${p.place}, ${t('home.courseRank',{i:c.rank})}"><i>${c.icon||'📍'}</i>${p.hot?`<b>${c.rank}</b>`:''}</button>${lab}`}).join('');
   return `<div class="kmap" style="aspect-ratio:1000/${H}"><svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true">${waves}${land}</svg>${pins}</div>`}
 const OB=[1,2,3].map(n=>({get t(){return t(`ob.${n}.title`)},get d(){return t(`ob.${n}.body`)}}));
 function obIllus(i){const a=SIGNS.find(s=>s.id==='s01')||SIGNS[0],b=SIGNS[1],c=SIGNS[4]||SIGNS[2],d=SIGNS[8]||SIGNS[3];

@@ -21,8 +21,8 @@ android {
         applicationId = "com.signswipe.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 24
-        versionName = "1.16.6"
+        versionCode = 25
+        versionName = "1.17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -151,3 +151,15 @@ PRD_SRS v1.14의 요구사항이 어느 구현 파일과 테스트에서 다뤄�
 | FR-203 | AI 답의 모든 한글 줄로 앱 간판 2차 확인 | AiReading.lines, GeminiSignExplainer(prompt·parse), ExplainWithAi(content), AiAnswer.Read.matches, AiCard | AiTest, GeminiSignExplainerTest, ScanTest |
 | FR-201 | 계절 장식: 까비 계절 옷, 홈 이번 계절 간판 6장, 계절 축하 효과, 캘린더 계절 색, 설정 켜기/끄기 | Season, Settings.seasonal, GetSeasonalPicks, content/seasons.json, ContentMapper.parseSeasons, LocalSeason, Kabi, HomeScreen.SeasonRow, Result.Confetti, Progress.DayCell, SettingsScreen(settings:seasonal) | SeasonalTest, SeasonalTouchesTest |
 | FR-200 | 디자인 2차 검토: 튜토리얼 반복 제거, 주제 선택 테두리만, 출처 맨 아래, 제목 크게·항목 작게, 단상 이름 한 줄 | strings.json(ob.2), CategoryTile, HomeScreen(SourceNote), SectionHeader, SettingsHeader, SettingRow, Progress.Podium | OnboardingTest(v1_14_1 ×2), HomeTest(v1_14_1) |
+| FR-204 | 여러 간판 사진: 조준 틀만 읽기(빗나가면 가장 가까운 간판), 사진 위 번호 상자(최대 10, 눌러서 그 간판만), AI에는 고른 부분만 | SignSpots, OcrLine, Area, ScanFocus, FrameMapper, MatchScannedText.withBoxes/forSpot, TextReader.readLines, MlKitTextReader, ScanViewModel(read frame·selectSpot·crop), ScanScreen(PhotoSpots·Viewfinder onFrame), strings scan.spots·spotsHint·inFrame·spotN·spotA11y·ai.noteCrop | SignSpotsTest, MatchScannedTextTest, MultiSignScanTest, ScanTest(FR-204 ×3), CoreScreensShots.scanMulti |
+| FR-41a | 간판 전체 읽기("On the sign"): 사진 속 전체 글자 + 부분별 풀이 23장 | Sign.fullSign, SignText.fullParts, SignDto.full, SignTextDto.full, AnswerBody, strings answer.fullSign | SignTest, AssetContentRepositoryTest(v1_17), AnswerSheetTest(v1_17) |
+| FR-17 (v1.16.6) | 하단 탭 5개(Map 추가) | Routes.TABS, TabScreen, MapRoute(onBack = null) | NavigationTest(Map 탭) |
+| FR-11 (v1.16.4) | 오늘 완료 인사 | Greeting.TODAY, HomeSummaryCalculator, strings home.hello.today | StatsCalculatorsTest(Q-17), QaCopyTest |
+| FR-51 (v1.16.5) | 틀린 적 있는 카드는 Not yet | StreakPolicy.finish | StreakPolicyTest(Q-19) |
+| FR-89a (v1.16.5) | 알림 권한을 다시 물을 수 없을 때 설정 안내 | afterNotificationRequest, NotificationsOffDialog | ReminderPermissionTest |
+| FR-123 (v1.16.3) | 토스트는 내비게이션 바 위 | toastBottom(route, navBar) | ToastPlacementTest |
+| FR-192 (v1.16.3·1.16.8) | 지도 핀·이름 겹침·잘림 없음, 필터 시 카드 닫기 | PinLayout, MapBox, prototype pinLayout() | PinLayoutTest, MapTest(Q-04·Q-07) |
+| QA 문구(v1.16.4) | 실제 탭 이름, 일본어 주제명, 언어 이름, 대만 용어, 계절 제목, 정렬 라벨, 미국식 철자, 튜토리얼 가타카나 | strings.json, gen_zh_tw.py(TW_PHRASES·OWN), signs.json, demoReading | QaCopyTest, OnboardingTest(Q-10), L10nTest |
+| QA 화면(v1.16.3·1.16.8) | 자모 분해 자동 스크롤, 튜토리얼 점 대비, 제목 구 단위 줄바꿈, 계절 카드 이름 | AnswerBody(BringIntoView), pageDotColor, SignSwipeTypography(LineBreak.Heading), SignThumb(AutoSizeText·thumbMeaning) | AnswerSheetTest(Q-13), PageDotsTest, SignThumbFitTest |
+| Q-03 (v1.16.5) | 명소 코스 표지 = 그 장소 간판(경복궁역 s205 추가) | signs.json s205, courses.json | AssetContentRepositoryTest(Q-03) |
+

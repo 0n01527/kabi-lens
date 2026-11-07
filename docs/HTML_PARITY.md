@@ -97,3 +97,17 @@ v1.11 디자인 전문가 검토는 안드로이드 앱(1.11.0)에 먼저 넣고
 | SCR-60 추측 | "Not sure. Is it one of these?" + "약국?" 카드 + AI 카드 | 표본 7번째(약곡, 흐린 약국) `scanMaybe()` | `ScanOutcome.maybe`, `MatchRow(guess)` | 일치 |
 | SCR-60 AI 확인 | "AI checked it: this sign is in Kabi Lens" + 간판 카드 | 표본(Ask AI 누르면) | `AiAnswer.Read.matches` | 일치(HTML은 흉내) |
 | 확답 규칙 | 단어 규칙·오답률 측정 | 없음(표본만) | `SignMatcher`, `ScanAccuracyTest` | HTML 생략 |
+
+## v1.16.2~v1.17 대조 (2026-11-07)
+| 항목 | 내용 | HTML | 앱 | 결과 |
+|---|---|---|---|---|
+| 하단 탭 | Learn · Saved · Map · Progress · Profile | `tabs()` 5칸 | `TabScreen` 5칸 | 일치 |
+| 지도 핀 | 겹침·잘림 없는 배치(밀기 + 빈 자리 + 막는 이름 옮기기) | `pinLayout()`(JS) | `PinLayout`(core) | 일치(같은 알고리즘, 5개 언어 브라우저 검사 겹침 0) |
+| 계절 카드 | 긴 이름 줄이기, 설명 끝 괄호 빼기 | `fitKo()`, `thumbCap()` | `AutoSizeText`, `thumbMeaning()` | 일치 |
+| 튜토리얼 점 | 다른 쪽 점 회색(#8B95A1) | `.ob-dots i:not(.on)` | `pageDotColor` | 일치 |
+| 오늘 완료 인사 | "Today’s done! Up for a few more?" | `home.hello.today` | `Greeting.TODAY` | 일치 |
+| 간판 전체 | "On the sign" 블록 + 풀이 | `answerBody()` `.ans-full` | `AnswerBody` `answer:full` | 일치 |
+| SCR-60 여러 간판 | "Signs in this photo", 번호 상자, 고르면 "We read · Sign n", 앱에 없으면 부분만 AI | 표본 8번째 '상가' `scanArcade()` + `ARCADE`(앱 결과 그대로) | `PhotoSpots`, `selectSpot`, `crop` | 일치(HTML은 표본) |
+| 조준 틀 | 틀 안만 읽기 | 안내 문구만 | `FrameMapper`, `ScanFocus` | HTML 생략(실제 카메라 없음) |
+| 아이콘 | 팻말 "KL" | 해당 없음 | mipmap | 앱 전용 |
+

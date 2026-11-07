@@ -27,3 +27,6 @@ voice_cache/*
 
 # Typecast voices zipped for sending to the build (contains generated audio only)
 typecast_voices.zip
+
+# Python cache from tools/*.py
+__pycache__/

@@ -40,6 +40,14 @@ class SignTest {
         assertFailsWith<IllegalArgumentException> { com.signswipe.core.domain.model.Box(-0.1f, 0f, 0.1f, 0.1f) }
     }
 
+    /** v1.17 (user feedback): read the whole sign — 화일약국 = 화일 (the shop's name) + 약국 — while the card still teaches 약국. */
+    @Test fun `the whole sign text must contain the word the card teaches`() {
+        val s = TestSigns.sign("s01", hangul = "약국").copy(fullSign = "화일약국")
+        assertEquals("화일약국", s.fullSign)
+        assertFailsWith<IllegalArgumentException> { TestSigns.sign("s02", hangul = "약국").copy(fullSign = "편의점") }
+        assertEquals(null, TestSigns.sign("s03").fullSign)
+    }
+
     @Test fun `difficulty is 1 to 3`() {
         assertFailsWith<IllegalArgumentException> { TestSigns.sign("s99").copy(difficulty = 4) }
     }

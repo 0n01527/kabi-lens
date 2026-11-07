@@ -11,8 +11,11 @@ data class Box(val x: Float, val y: Float, val w: Float, val h: Float) {
     }
 }
 
-/** Localised explanation of a sign. reading = romanization (en) or katakana (ja). LR-05. */
-data class SignText(val reading: String, val meaning: String, val description: String, val tip: String) {
+/**
+ * Localised explanation of a sign. reading = romanization (en) or katakana (ja). LR-05.
+ * v1.17 [fullParts]: how the whole sign breaks down, e.g. "화일 (the pharmacy's name) + 약국 (pharmacy)".
+ */
+data class SignText(val reading: String, val meaning: String, val description: String, val tip: String, val fullParts: String = "") {
     companion object {
         val EMPTY = SignText("", "", "", "")
     }
@@ -39,9 +42,12 @@ data class Sign(
     val targetBox: Box,
     val l10n: Map<Lang, SignText>,
     val credit: ImageCredit,
+    /** v1.17: the whole text on the photo when it is longer than the word the card teaches (화일약국 for 약국). */
+    val fullSign: String? = null,
 ) {
     init {
         require(hangul.isNotBlank()) { "sign ${id.value} has no text" }
+        require(fullSign == null || hangul.replace(" ", "") in fullSign.replace(" ", "")) { "whole sign of ${id.value} must contain $hangul" }
         require(difficulty in 1..3) { "difficulty must be 1..3 (${id.value})" }
     }
 

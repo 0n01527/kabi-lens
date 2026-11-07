@@ -178,6 +178,7 @@
     <string name="answer_save">收藏</string>
     <string name="answer_unsave">取消收藏</string>
     <string name="answer_difficulty">难度 %1$d/3</string>
+    <string name="answer_fullSign">招牌全文</string>
     <string name="photo_open">查看原图</string>
     <string name="voice_label">语音</string>
     <string name="voice_typecast">Typecast</string>

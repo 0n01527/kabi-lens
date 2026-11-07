@@ -112,8 +112,9 @@ internal object ContentMapper {
             isLoanword = isLoanword,
             image = image,
             targetBox = Box(targetBox[0], targetBox[1], targetBox[2], targetBox[3]),
-            l10n = l10n.entries.associate { (k, v) -> Lang.of(k) to SignText(v.reading, v.meaning, v.description, v.tip) },
+            l10n = l10n.entries.associate { (k, v) -> Lang.of(k) to SignText(v.reading, v.meaning, v.description, v.tip, v.full) },
             credit = ImageCredit(imageCredit.title, imageCredit.author, imageCredit.license, imageCredit.licenseUrl, imageCredit.sourceUrl, imageCredit.modified),
+            fullSign = full?.takeIf { it.isNotBlank() },
         )
     }
 

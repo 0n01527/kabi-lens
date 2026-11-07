@@ -2,6 +2,7 @@
   {
     "id": "s01",
     "text": "약국",
+    "full": "화일약국",
     "romanization": "yakguk",
     "pronunciation": "[약꾹]",
     "category": "health",
@@ -19,25 +20,29 @@
         "reading": "yakguk",
         "meaning": "Pharmacy",
         "description": "For cold medicine, pain relief and plasters. Many tourists also stock up on Korean ointments and vitamins here.",
-        "tip": "약 = medicine (藥), 국 = office (局). ㄱ makes the next ㄱ tense: [약꾹]."
+        "tip": "약 = medicine (藥), 국 = office (局). ㄱ makes the next ㄱ tense: [약꾹].",
+        "full": "화일 (the pharmacy's name) + 약국 (pharmacy)"
       },
       "ja": {
         "reading": "ヤックク",
         "meaning": "薬局",
         "description": "風邪薬や痛み止め、絆創膏はここで。韓国の塗り薬やビタミンも人気のお土産です。",
-        "tip": "약=薬、국=局。「薬局」そのままです。"
+        "tip": "약=薬、국=局。「薬局」そのままです。",
+        "full": "화일（店名）＋약국（薬局）"
       },
       "zh": {
         "reading": "yakguk",
         "meaning": "药店",
         "description": "感冒药、止痛药、创可贴都在这里买。很多游客也会顺便囤韩国药膏和维生素。",
-        "tip": "약국＝药局（藥局）。韩语里大多数汉字词都能对上汉字，读音也相近。发音[약꾹]。"
+        "tip": "약국＝药局（藥局）。韩语里大多数汉字词都能对上汉字，读音也相近。发音[약꾹]。",
+        "full": "화일（店名）＋약국（药店）"
       },
       "zh-TW": {
         "reading": "yakguk",
         "meaning": "藥局",
         "description": "感冒藥、止痛藥、OK繃都在這裡買。很多遊客也會順便囤韓國藥膏和維生素。",
-        "tip": "약국＝藥局（藥局）。韓語裡大多數漢字詞都能對上漢字，讀音也相近。發音[약꾹]。"
+        "tip": "약국＝藥局（藥局）。韓語裡大多數漢字詞都能對上漢字，讀音也相近。發音[약꾹]。",
+        "full": "화일（店名）＋약국（藥局）"
       }
     },
     "image_credit": {
@@ -702,6 +707,7 @@
   {
     "id": "s039",
     "text": "지하철",
+    "full": "지하철입구",
     "romanization": "jihacheol",
     "pronunciation": "[지하철]",
     "category": "transport",
@@ -719,25 +725,29 @@
         "reading": "jihacheol",
         "meaning": "Subway",
         "description": "Seoul's subway is cheap, clean and color-coded by line. Tap your card at the gate both in and out.",
-        "tip": "지하 = underground (地下), 철 = iron/rail."
+        "tip": "지하 = underground (地下), 철 = iron/rail.",
+        "full": "지하철 (subway) + 입구 (entrance) = subway entrance"
       },
       "ja": {
         "reading": "チハチョル",
         "meaning": "地下鉄",
         "description": "安くて清潔、路線は色分けされています。乗るときも降りるときもカードをタッチ。",
-        "tip": "지하=地下、철=鉄。そのまま「地下鉄」です。"
+        "tip": "지하=地下、철=鉄。そのまま「地下鉄」です。",
+        "full": "지하철（地下鉄）＋입구（入口）＝地下鉄の入口"
       },
       "zh": {
         "reading": "jihacheol",
         "meaning": "地铁",
         "description": "首尔地铁便宜干净，每条线一种颜色。进站出站都要刷卡。",
-        "tip": "지하＝地下，철＝铁：“地下铁”。"
+        "tip": "지하＝地下，철＝铁：“地下铁”。",
+        "full": "지하철（地铁）＋입구（入口）＝地铁入口"
       },
       "zh-TW": {
         "reading": "jihacheol",
         "meaning": "地鐵",
         "description": "首爾地鐵便宜乾淨，每條線一種顏色。進站出站都要刷卡。",
-        "tip": "지하＝地下，철＝鐵：「地下鐵」。"
+        "tip": "지하＝地下，철＝鐵：「地下鐵」。",
+        "full": "지하철（地鐵）＋입구（入口）＝地鐵入口"
       }
     },
     "image_credit": {
@@ -902,6 +912,7 @@
   {
     "id": "s044",
     "text": "입구",
+    "full": "총신대입구",
     "romanization": "ipgu",
     "pronunciation": "[입꾸]",
     "category": "transport",
@@ -919,25 +930,29 @@
         "reading": "ipgu",
         "meaning": "Entrance",
         "description": "The way in — on doors, stations and parking lots.",
-        "tip": "입 = enter (入), 구 = opening (口). ㅂ makes ㄱ tense: [입꾸]."
+        "tip": "입 = enter (入), 구 = opening (口). ㅂ makes ㄱ tense: [입꾸].",
+        "full": "총신대 (Chongshin University, shortened) + 입구 (entrance): a station named after the nearby university"
       },
       "ja": {
         "reading": "イプク",
         "meaning": "入口",
         "description": "建物や駅、駐車場の入口に書かれています。",
-        "tip": "입=入、구=口。「入口」です。"
+        "tip": "입=入、구=口。「入口」です。",
+        "full": "총신대（総神大学の略）＋입구（入口）。近くの大学の名前がついた駅名です"
       },
       "zh": {
         "reading": "ipgu",
         "meaning": "入口",
         "description": "门口、车站、停车场的进口。",
-        "tip": "입＝入，구＝口。ㅂ让ㄱ变紧音：[입꾸]。"
+        "tip": "입＝入，구＝口。ㅂ让ㄱ变紧音：[입꾸]。",
+        "full": "총신대（总神大学的简称）＋입구（入口），以附近大学命名的车站"
       },
       "zh-TW": {
         "reading": "ipgu",
         "meaning": "入口",
         "description": "門口、車站、停車場的進口。",
-        "tip": "입＝入，구＝口。ㅂ讓ㄱ變緊音：[입꾸]。"
+        "tip": "입＝入，구＝口。ㅂ讓ㄱ變緊音：[입꾸]。",
+        "full": "총신대（總神大學的簡稱）＋입구（入口），以附近大學命名的車站"
       }
     },
     "image_credit": {
@@ -1252,6 +1267,7 @@
   {
     "id": "s055",
     "text": "백화점",
+    "full": "신세계백화점",
     "romanization": "baekhwajeom",
     "pronunciation": "[배콰점]",
     "category": "shopping",
@@ -1269,25 +1285,29 @@
         "reading": "baekhwajeom",
         "meaning": "Department store",
         "description": "Lotte, Shinsegae and Hyundai department stores have food halls in the basement and foreigner discount desks.",
-        "tip": "백 = hundred (百), 화 = goods (貨), 점 = store. ㄱ+ㅎ blends into [콰]."
+        "tip": "백 = hundred (百), 화 = goods (貨), 점 = store. ㄱ+ㅎ blends into [콰].",
+        "full": "신세계 (Shinsegae, “new world” — the store's name) + 백화점 (department store)"
       },
       "ja": {
         "reading": "ペクァジョム",
         "meaning": "百貨店",
         "description": "地下のフードコートが充実。外国人向けの割引カウンターがある店も多いです。",
-        "tip": "백화점=百貨店。ㄱとㅎがつながって[배콰점]と発音します。"
+        "tip": "백화점=百貨店。ㄱとㅎがつながって[배콰점]と発音します。",
+        "full": "신세계（新世界＝店名）＋백화점（百貨店）"
       },
       "zh": {
         "reading": "baekhwajeom",
         "meaning": "百货商店",
         "description": "乐天、新世界、现代百货的地下有美食街，还有外国人优惠柜台。",
-        "tip": "백＝百，화＝货，점＝店：“百货店”。ㄱ+ㅎ合读成[콰]。"
+        "tip": "백＝百，화＝货，점＝店：“百货店”。ㄱ+ㅎ合读成[콰]。",
+        "full": "신세계（新世界，店名）＋백화점（百货商店）"
       },
       "zh-TW": {
         "reading": "baekhwajeom",
         "meaning": "百貨商店",
         "description": "樂天、新世界、現代百貨的地下有美食街，還有外國人優惠櫃檯。",
-        "tip": "백＝百，화＝貨，점＝店：「百貨店」。ㄱ+ㅎ合讀成[콰]。"
+        "tip": "백＝百，화＝貨，점＝店：「百貨店」。ㄱ+ㅎ合讀成[콰]。",
+        "full": "신세계（新世界，店名）＋백화점（百貨商店）"
       }
     },
     "image_credit": {
@@ -1352,6 +1372,7 @@
   {
     "id": "s059",
     "text": "기념품",
+    "full": "기념품판매점",
     "romanization": "ginyeompum",
     "pronunciation": "[기념품]",
     "category": "shopping",
@@ -1369,25 +1390,29 @@
         "reading": "ginyeompum",
         "meaning": "Souvenirs",
         "description": "Look here for magnets, Korean-pattern goods and snacks to take home.",
-        "tip": "기념 = commemorate (記念), 품 = goods (品)."
+        "tip": "기념 = commemorate (記念), 품 = goods (品).",
+        "full": "기념품 (souvenirs) + 판매점 (store)"
       },
       "ja": {
         "reading": "キニョムプム",
         "meaning": "お土産・記念品",
         "description": "マグネットや伝統柄の小物、お菓子など、持ち帰り用の品が並びます。",
-        "tip": "기념=記念、품=品。「記念品」です。"
+        "tip": "기념=記念、품=品。「記念品」です。",
+        "full": "기념품（記念品）＋판매점（販売店）"
       },
       "zh": {
         "reading": "ginyeompum",
         "meaning": "纪念品",
         "description": "冰箱贴、韩式花纹小物和零食伴手礼都在这里找。",
-        "tip": "기념＝纪念，품＝品：“纪念品”。"
+        "tip": "기념＝纪念，품＝品：“纪念品”。",
+        "full": "기념품（纪念品）＋판매점（商店）"
       },
       "zh-TW": {
         "reading": "ginyeompum",
         "meaning": "紀念品",
         "description": "冰箱貼、韓式花紋小物和零食伴手禮都在這裡找。",
-        "tip": "기념＝紀念，품＝品：「紀念品」。"
+        "tip": "기념＝紀念，품＝品：「紀念品」。",
+        "full": "기념품（紀念品）＋판매점（商店）"
       }
     },
     "image_credit": {
@@ -1452,6 +1477,7 @@
   {
     "id": "s068",
     "text": "서점",
+    "full": "한미서점",
     "romanization": "seojeom",
     "pronunciation": "[서점]",
     "category": "shopping",
@@ -1469,25 +1495,29 @@
         "reading": "seojeom",
         "meaning": "Bookstore",
         "description": "Big bookstores like Kyobo have stationery and K-pop corners, too.",
-        "tip": "서 = book (書), 점 = store (店)."
+        "tip": "서 = book (書), 점 = store (店).",
+        "full": "한미 (the bookstore's name, “Korea-America”) + 서점 (bookstore)"
       },
       "ja": {
         "reading": "ソジョム",
         "meaning": "書店",
         "description": "教保文庫のような大型書店には文房具やK-POPのコーナーもあります。",
-        "tip": "서=書、점=店。「書店」です。"
+        "tip": "서=書、점=店。「書店」です。",
+        "full": "한미（韓美＝店名）＋서점（書店）"
       },
       "zh": {
         "reading": "seojeom",
         "meaning": "书店",
         "description": "教保文库这样的大书店还有文具区和K‑pop专区。",
-        "tip": "서＝书，점＝店：“书店”。"
+        "tip": "서＝书，점＝店：“书店”。",
+        "full": "한미（韩美，店名）＋서점（书店）"
       },
       "zh-TW": {
         "reading": "seojeom",
         "meaning": "書店",
         "description": "教保文庫這樣的大書店還有文具區和K‑pop專區。",
-        "tip": "서＝書，점＝店：「書店」。"
+        "tip": "서＝書，점＝店：「書店」。",
+        "full": "한미（韓美，店名）＋서점（書店）"
       }
     },
     "image_credit": {
@@ -1502,6 +1532,7 @@
   {
     "id": "s069",
     "text": "병원",
+    "full": "대전선병원",
     "romanization": "byeongwon",
     "pronunciation": "[병원]",
     "category": "health",
@@ -1519,25 +1550,29 @@
         "reading": "byeongwon",
         "meaning": "Hospital / clinic",
         "description": "A general word for a medical facility. For serious cases, ask for a big hospital (큰 병원).",
-        "tip": "병 = illness (病), 원 = institution (院)."
+        "tip": "병 = illness (病), 원 = institution (院).",
+        "full": "대전 (Daejeon, the city) + 선 (Sun, the founder's family name) + 병원 (hospital)"
       },
       "ja": {
         "reading": "ピョンウォン",
         "meaning": "病院",
         "description": "医療機関全般を指します。重い症状なら「큰 병원(大きな病院)」へ。",
-        "tip": "병=病、원=院。「病院」です。"
+        "tip": "병=病、원=院。「病院」です。",
+        "full": "대전（大田＝都市名）＋선（ソン＝創設者の姓）＋병원（病院）"
       },
       "zh": {
         "reading": "byeongwon",
         "meaning": "医院",
         "description": "医疗机构的统称。病情严重就说“大医院”（큰 병원）。",
-        "tip": "병＝病，원＝院：“病院”。"
+        "tip": "병＝病，원＝院：“病院”。",
+        "full": "대전（大田，城市名）＋선（创办人的姓）＋병원（医院）"
       },
       "zh-TW": {
         "reading": "byeongwon",
         "meaning": "醫院",
         "description": "醫療機構的統稱。病情嚴重就說「大醫院」（큰 병원）。",
-        "tip": "병＝病，원＝院：「病院」。"
+        "tip": "병＝病，원＝院：「病院」。",
+        "full": "대전（大田，城市名）＋선（創辦人的姓）＋병원（醫院）"
       }
     },
     "image_credit": {
@@ -1552,6 +1587,7 @@
   {
     "id": "s070",
     "text": "의원",
+    "full": "예비뉴여성의원",
     "romanization": "uiwon",
     "pronunciation": "[의원]",
     "category": "health",
@@ -1569,25 +1605,29 @@
         "reading": "uiwon",
         "meaning": "Clinic",
         "description": "A small doctor's office, usually one specialty. You will see it at the end of names like ○○내과의원.",
-        "tip": "의 = medicine (醫), 원 = institution (院). Smaller than a 병원."
+        "tip": "의 = medicine (醫), 원 = institution (院). Smaller than a 병원.",
+        "full": "예비뉴 (the clinic's name) + 여성 (women) + 의원 (clinic) = a women's clinic"
       },
       "ja": {
         "reading": "ウィウォン",
         "meaning": "医院",
         "description": "個人の小さなクリニック。「○○内科医院」のように名前の最後につきます。",
-        "tip": "의=医、원=院。병원より小規模です。"
+        "tip": "의=医、원=院。병원より小規模です。",
+        "full": "예비뉴（医院名）＋여성（女性）＋의원（医院）＝女性クリニック"
       },
       "zh": {
         "reading": "uiwon",
         "meaning": "诊所",
         "description": "小型诊所，通常只看一科。常见于“○○内科医院”这类名字的结尾。",
-        "tip": "의＝医，원＝院。比 병원 规模小。"
+        "tip": "의＝医，원＝院。比 병원 规模小。",
+        "full": "예비뉴（诊所名）＋여성（女性）＋의원（诊所）＝女性诊所"
       },
       "zh-TW": {
         "reading": "uiwon",
         "meaning": "診所",
         "description": "小型診所，通常只看一科。常見於「○○內科醫院」這類名字的結尾。",
-        "tip": "의＝醫，원＝院。比 병원 規模小。"
+        "tip": "의＝醫，원＝院。比 병원 規模小。",
+        "full": "예비뉴（診所名）＋여성（女性）＋의원（診所）＝女性診所"
       }
     },
     "image_credit": {
@@ -1902,6 +1942,7 @@
   {
     "id": "s094",
     "text": "은행",
+    "full": "신한은행",
     "romanization": "eunhaeng",
     "pronunciation": "[은행]",
     "category": "service",
@@ -1919,25 +1960,29 @@
         "reading": "eunhaeng",
         "meaning": "Bank",
         "description": "Banks open roughly 9 am to 4 pm on weekdays. Look for ATMs marked 'Global'.",
-        "tip": "은 = silver (銀), 행 = shop (行)."
+        "tip": "은 = silver (銀), 행 = shop (行).",
+        "full": "신한 (Shinhan, the bank's name) + 은행 (bank)"
       },
       "ja": {
         "reading": "ウネン",
         "meaning": "銀行",
         "description": "平日9時〜16時ごろの営業。海外カードは「Global」表示のATMで。",
-        "tip": "은=銀、행=行。「銀行」です。"
+        "tip": "은=銀、행=行。「銀行」です。",
+        "full": "신한（新韓＝銀行名）＋은행（銀行）"
       },
       "zh": {
         "reading": "eunhaeng",
         "meaning": "银行",
         "description": "工作日大约上午9点到下午4点营业。找标有“Global”的ATM。",
-        "tip": "은＝银，행＝行：“银行”。"
+        "tip": "은＝银，행＝行：“银行”。",
+        "full": "신한（新韩，银行名）＋은행（银行）"
       },
       "zh-TW": {
         "reading": "eunhaeng",
         "meaning": "銀行",
         "description": "工作日大約上午9點到下午4點營業。找標有「Global」的ATM。",
-        "tip": "은＝銀，행＝行：「銀行」。"
+        "tip": "은＝銀，행＝行：「銀行」。",
+        "full": "신한（新韓，銀行名）＋은행（銀行）"
       }
     },
     "image_credit": {
@@ -2252,6 +2297,7 @@
   {
     "id": "s107",
     "text": "비상구",
+    "full": "비상구는 생명문!",
     "romanization": "bisanggu",
     "pronunciation": "[비상구]",
     "category": "public",
@@ -2269,25 +2315,29 @@
         "reading": "bisanggu",
         "meaning": "Emergency exit",
         "description": "The green running-figure sign over emergency doors.",
-        "tip": "비상 = emergency (非常), 구 = opening (口)."
+        "tip": "비상 = emergency (非常), 구 = opening (口).",
+        "full": "비상구 (emergency exit) + 는 (topic marker) + 생명문 (door of life): “The emergency exit is a lifesaving door!”"
       },
       "ja": {
         "reading": "ピサング",
         "meaning": "非常口",
         "description": "非常扉の上にある緑の人のマークの表示です。",
-        "tip": "비상=非常、구=口。「非常口」です。"
+        "tip": "비상=非常、구=口。「非常口」です。",
+        "full": "비상구（非常口）＋는（〜は）＋생명문（命の扉）＝「非常口は命の扉！」"
       },
       "zh": {
         "reading": "bisanggu",
         "meaning": "紧急出口",
         "description": "紧急门上方那个绿色奔跑小人的标志。",
-        "tip": "비상＝非常（紧急），구＝口。"
+        "tip": "비상＝非常（紧急），구＝口。",
+        "full": "비상구（安全出口）＋는（主题助词）＋생명문（生命之门）＝“安全出口是生命之门！”"
       },
       "zh-TW": {
         "reading": "bisanggu",
         "meaning": "緊急出口",
         "description": "緊急門上方那個綠色奔跑小人的標誌。",
-        "tip": "비상＝非常（緊急），구＝口。"
+        "tip": "비상＝非常（緊急），구＝口。",
+        "full": "비상구（安全出口）＋는（主題助詞）＋생명문（生命之門）＝「安全出口是生命之門！」"
       }
     },
     "image_credit": {
@@ -2302,6 +2352,7 @@
   {
     "id": "s108",
     "text": "금연",
+    "full": "금연건물",
     "romanization": "geumyeon",
     "pronunciation": "[그면]",
     "category": "public",
@@ -2319,25 +2370,29 @@
         "reading": "geumyeon",
         "meaning": "No smoking",
         "description": "Smoking is banned in most public places, including near bus stops. Look for 흡연구역 (smoking area).",
-        "tip": "금 = forbid (禁), 연 = smoke (煙). ㅁ links over: [그면]."
+        "tip": "금 = forbid (禁), 연 = smoke (煙). ㅁ links over: [그면].",
+        "full": "금연 (no smoking) + 건물 (building) = smoke-free building"
       },
       "ja": {
         "reading": "クミョン",
         "meaning": "禁煙",
         "description": "バス停の周りを含め、ほとんどの公共の場所が禁煙です。喫煙所は「흡연구역」。",
-        "tip": "금=禁、연=煙。「禁煙」です。"
+        "tip": "금=禁、연=煙。「禁煙」です。",
+        "full": "금연（禁煙）＋건물（建物）＝禁煙の建物"
       },
       "zh": {
         "reading": "geumyeon",
         "meaning": "禁止吸烟",
         "description": "大多数公共场所禁烟，公交站附近也不行。找 흡연구역（吸烟区）。",
-        "tip": "금＝禁，연＝烟：“禁烟”。ㅁ连读：[그면]。"
+        "tip": "금＝禁，연＝烟：“禁烟”。ㅁ连读：[그면]。",
+        "full": "금연（禁烟）＋건물（建筑）＝禁烟建筑"
       },
       "zh-TW": {
         "reading": "geumyeon",
         "meaning": "禁止吸菸",
         "description": "大多數公共場所禁菸，公車站附近也不行。找 흡연구역（吸菸區）。",
-        "tip": "금＝禁，연＝煙：「禁菸」。ㅁ連讀：[그면]。"
+        "tip": "금＝禁，연＝煙：「禁菸」。ㅁ連讀：[그면]。",
+        "full": "금연（禁菸）＋건물（建築）＝禁菸建築"
       }
     },
     "image_credit": {
@@ -2602,6 +2657,7 @@
   {
     "id": "s118",
     "text": "안내",
+    "full": "불국사 종합안내",
     "romanization": "annae",
     "pronunciation": "[안내]",
     "category": "public",
@@ -2619,25 +2675,29 @@
         "reading": "annae",
         "meaning": "Information",
         "description": "Information desks and signs. 안내 데스크 = info desk.",
-        "tip": "From 案內 (guidance) — the same characters as Japanese 案内."
+        "tip": "From 案內 (guidance) — the same characters as Japanese 案内.",
+        "full": "불국사 (Bulguksa Temple) + 종합 (general) + 안내 (information) = the temple's information board"
       },
       "ja": {
         "reading": "アンネ",
         "meaning": "案内",
         "description": "インフォメーションの表示。「안내 데스크」は案内カウンターです。",
-        "tip": "안내=案内。漢字も同じです。"
+        "tip": "안내=案内。漢字も同じです。",
+        "full": "불국사（仏国寺）＋종합（総合）＋안내（案内）＝仏国寺の総合案内"
       },
       "zh": {
         "reading": "annae",
         "meaning": "咨询（服务台）",
         "description": "问讯处和指示牌。안내 데스크＝服务台。",
-        "tip": "안내＝案内（指引），日语也写作“案内”。"
+        "tip": "안내＝案内（指引），日语也写作“案内”。",
+        "full": "불국사（佛国寺）＋종합（综合）＋안내（导览）＝佛国寺综合导览"
       },
       "zh-TW": {
         "reading": "annae",
         "meaning": "諮詢（服務檯）",
         "description": "問訊處和指示牌。안내 데스크＝服務檯。",
-        "tip": "안내＝案內（指引），日語也寫作「案內」。"
+        "tip": "안내＝案內（指引），日語也寫作「案內」。",
+        "full": "불국사（佛國寺）＋종합（綜合）＋안내（導覽）＝佛國寺綜合導覽"
       }
     },
     "image_credit": {
@@ -2702,6 +2762,7 @@
   {
     "id": "s121",
     "text": "주의",
+    "full": "미끄럼주의",
     "romanization": "jui",
     "pronunciation": "[주이]",
     "category": "public",
@@ -2719,25 +2780,29 @@
         "reading": "jui",
         "meaning": "Caution",
         "description": "Warning signs: 미끄럼 주의 = slippery floor.",
-        "tip": "주 = pour (注), 의 = mind (意): 'pay attention'. 의 is said [이] here."
+        "tip": "주 = pour (注), 의 = mind (意): 'pay attention'. 의 is said [이] here.",
+        "full": "미끄럼 (slipping) + 주의 (caution) = slippery floor, watch your step"
       },
       "ja": {
         "reading": "チュイ",
         "meaning": "注意",
         "description": "「미끄럼 주의」で「滑りやすいので注意」。",
-        "tip": "주의=注意。ここでは의を[이]と発音します。"
+        "tip": "주의=注意。ここでは의を[이]と発音します。",
+        "full": "미끄럼（滑ること）＋주의（注意）＝滑りやすいので注意"
       },
       "zh": {
         "reading": "jui",
         "meaning": "注意",
         "description": "警示标志：미끄럼 주의＝小心地滑。",
-        "tip": "주의＝注意，和中文完全一样。这里의读[이]。"
+        "tip": "주의＝注意，和中文完全一样。这里의读[이]。",
+        "full": "미끄럼（滑）＋주의（注意）＝小心地滑"
       },
       "zh-TW": {
         "reading": "jui",
         "meaning": "注意",
         "description": "警示標誌：미끄럼 주의＝小心地滑。",
-        "tip": "주의＝注意，和中文完全一樣。這裡의讀[이]。"
+        "tip": "주의＝注意，和中文完全一樣。這裡의讀[이]。",
+        "full": "미끄럼（滑）＋주의（注意）＝小心地滑"
       }
     },
     "image_credit": {
@@ -3302,6 +3367,7 @@
   {
     "id": "s139",
     "text": "해운대",
+    "full": "해운대전통시장",
     "romanization": "Haeundae",
     "pronunciation": "[해운대]",
     "category": "sights",
@@ -3319,25 +3385,29 @@
         "reading": "Haeundae",
         "meaning": "Haeundae Beach",
         "description": "Busan's most famous beach, busy all summer and lit up at night.",
-        "tip": "해운 = sea clouds (海雲), 대 = terrace (臺)."
+        "tip": "해운 = sea clouds (海雲), 대 = terrace (臺).",
+        "full": "해운대 (Haeundae) + 전통 (traditional) + 시장 (market)"
       },
       "ja": {
         "reading": "ヘウンデ",
         "meaning": "海雲台",
         "description": "釜山でいちばん有名なビーチ。夏はにぎわい、夜はライトアップされます。",
-        "tip": "해운=海雲、대=台。"
+        "tip": "해운=海雲、대=台。",
+        "full": "해운대（海雲台）＋전통（伝統）＋시장（市場）"
       },
       "zh": {
         "reading": "Haeundae",
         "meaning": "海云台",
         "description": "釜山最有名的海滩，整个夏天都很热闹，晚上灯光也很美。",
-        "tip": "해운＝海云，대＝台：“海云台”。"
+        "tip": "해운＝海云，대＝台：“海云台”。",
+        "full": "해운대（海云台）＋전통（传统）＋시장（市场）"
       },
       "zh-TW": {
         "reading": "Haeundae",
         "meaning": "海雲臺",
         "description": "釜山最有名的海灘，整個夏天都很熱鬧，晚上燈光也很美。",
-        "tip": "해운＝海雲，대＝臺：「海雲臺」。"
+        "tip": "해운＝海雲，대＝臺：「海雲臺」。",
+        "full": "해운대（海雲臺）＋전통（傳統）＋시장（市場）"
       }
     },
     "image_credit": {
@@ -3902,6 +3972,7 @@
   {
     "id": "s161",
     "text": "어묵",
+    "full": "부산삼진어묵",
     "romanization": "eomuk",
     "pronunciation": "[어묵]",
     "category": "local",
@@ -3919,25 +3990,29 @@
         "reading": "eomuk",
         "meaning": "Fish cakes",
         "description": "Busan is famous for fish cakes — skewers in hot broth at street stalls, or fancy bakery-style shops.",
-        "tip": "어 = fish (魚). Also called 오뎅 in casual speech."
+        "tip": "어 = fish (魚). Also called 오뎅 in casual speech.",
+        "full": "부산 (Busan) + 삼진 (Samjin, the maker's name) + 어묵 (fish cake)"
       },
       "ja": {
         "reading": "オムク",
         "meaning": "おでん(練り物)",
         "description": "釜山は練り物の本場。屋台の串おでんから、パン屋のような専門店まであります。",
-        "tip": "어=魚。会話では「오뎅」とも言います。"
+        "tip": "어=魚。会話では「오뎅」とも言います。",
+        "full": "부산（釜山）＋삼진（サムジン＝店名）＋어묵（練り物）"
       },
       "zh": {
         "reading": "eomuk",
         "meaning": "鱼糕",
         "description": "釜山以鱼糕出名——路边摊热汤里的鱼糕串，或面包店风格的鱼糕专卖店。",
-        "tip": "어＝鱼。口语也叫 오뎅。"
+        "tip": "어＝鱼。口语也叫 오뎅。",
+        "full": "부산（釜山）＋삼진（店名）＋어묵（鱼糕）"
       },
       "zh-TW": {
         "reading": "eomuk",
         "meaning": "魚糕",
         "description": "釜山以魚糕出名——路邊攤熱湯裡的魚糕串，或麵包店風格的魚糕專賣店。",
-        "tip": "어＝魚。口語也叫 오뎅。"
+        "tip": "어＝魚。口語也叫 오뎅。",
+        "full": "부산（釜山）＋삼진（店名）＋어묵（魚糕）"
       }
     },
     "image_credit": {
@@ -4152,6 +4227,7 @@
   {
     "id": "s172",
     "text": "동성로",
+    "full": "동성로축제",
     "romanization": "Dongseong-ro",
     "pronunciation": "[동성노]",
     "category": "local",
@@ -4169,25 +4245,29 @@
         "reading": "Dongseong-ro",
         "meaning": "Dongseong-ro (Daegu)",
         "description": "Daegu's main shopping street, the city's version of Myeongdong.",
-        "tip": "로 = road (路). ㅇ+ㄹ is said [동성노]."
+        "tip": "로 = road (路). ㅇ+ㄹ is said [동성노].",
+        "full": "동성로 (Dongseong-ro, Daegu's main shopping street) + 축제 (festival)"
       },
       "ja": {
         "reading": "トンソンノ",
         "meaning": "東城路",
         "description": "大邱いちばんの繁華街。大邱の「明洞」と呼ばれます。",
-        "tip": "로=路。発音は[동성노]。"
+        "tip": "로=路。発音は[동성노]。",
+        "full": "동성로（東城路＝大邱の繁華街）＋축제（祭り）"
       },
       "zh": {
         "reading": "Dongseong-ro",
         "meaning": "东城路（大邱）",
         "description": "大邱的主要购物街，相当于大邱的明洞。",
-        "tip": "로＝路。ㅇ+ㄹ读[동성노]。"
+        "tip": "로＝路。ㅇ+ㄹ读[동성노]。",
+        "full": "동성로（东城路，大邱的商业街）＋축제（节庆）"
       },
       "zh-TW": {
         "reading": "Dongseong-ro",
         "meaning": "東城路（大邱）",
         "description": "大邱的主要購物街，相當於大邱的明洞。",
-        "tip": "로＝路。ㅇ+ㄹ讀[동성노]。"
+        "tip": "로＝路。ㅇ+ㄹ讀[동성노]。",
+        "full": "동성로（東城路，大邱的商業街）＋축제（節慶）"
       }
     },
     "image_credit": {
@@ -4202,6 +4282,7 @@
   {
     "id": "s173",
     "text": "초당순두부",
+    "full": "원조초당순두부",
     "romanization": "Chodang sundubu",
     "pronunciation": "[초당순두부]",
     "category": "local",
@@ -4219,25 +4300,29 @@
         "reading": "Chodang sundubu",
         "meaning": "Chodang soft tofu",
         "description": "Gangneung tofu curdled with seawater — silky and mild. The Chodang village is full of tofu restaurants.",
-        "tip": "초당 = the village Chodang, 순두부 = soft tofu."
+        "tip": "초당 = the village Chodang, 순두부 = soft tofu.",
+        "full": "원조 (the original) + 초당 (Chodang, a village in Gangneung) + 순두부 (soft tofu)"
       },
       "ja": {
         "reading": "チョダンスンドゥブ",
         "meaning": "草堂おぼろ豆腐",
         "description": "海水でかためる江陵の豆腐。なめらかでやさしい味。草堂村は豆腐料理店だらけです。",
-        "tip": "초당=草堂、순두부=おぼろ豆腐。"
+        "tip": "초당=草堂、순두부=おぼろ豆腐。",
+        "full": "원조（元祖）＋초당（草堂＝江陵の地名）＋순두부（スンドゥブ）"
       },
       "zh": {
         "reading": "Chodang sundubu",
         "meaning": "草堂嫩豆腐",
         "description": "江陵用海水点卤的豆腐——滑嫩清淡。草堂村满是豆腐店。",
-        "tip": "초당＝草堂（村名），순두부＝嫩豆腐。"
+        "tip": "초당＝草堂（村名），순두부＝嫩豆腐。",
+        "full": "원조（元祖、老字号）＋초당（草堂，江陵的地名）＋순두부（嫩豆腐）"
       },
       "zh-TW": {
         "reading": "Chodang sundubu",
         "meaning": "草堂嫩豆腐",
         "description": "江陵用海水點滷的豆腐——滑嫩清淡。草堂村滿是豆腐店。",
-        "tip": "초당＝草堂（村名），순두부＝嫩豆腐。"
+        "tip": "초당＝草堂（村名），순두부＝嫩豆腐。",
+        "full": "원조（元祖、老字號）＋초당（草堂，江陵的地名）＋순두부（嫩豆腐）"
       }
     },
     "image_credit": {
@@ -4402,6 +4487,7 @@
   {
     "id": "s181",
     "text": "동문시장",
+    "full": "제주동문시장",
     "romanization": "Dongmun Sijang",
     "pronunciation": "[동문시장]",
     "category": "local",
@@ -4419,25 +4505,29 @@
         "reading": "Dongmun Sijang",
         "meaning": "Dongmun Market (Jeju)",
         "description": "Jeju City's main market: tangerines, hairtail and a busy night market.",
-        "tip": "동문 = east gate (東門)."
+        "tip": "동문 = east gate (東門).",
+        "full": "제주 (Jeju) + 동문 (east gate) + 시장 (market)"
       },
       "ja": {
         "reading": "トンムンシジャン",
         "meaning": "東門市場",
         "description": "済州市の代表的な市場。みかんや太刀魚、夜市で有名です。",
-        "tip": "동문=東門。"
+        "tip": "동문=東門。",
+        "full": "제주（済州）＋동문（東門）＋시장（市場）"
       },
       "zh": {
         "reading": "Dongmun Sijang",
         "meaning": "东门市场（济州）",
         "description": "济州市的主要市场：橘子、带鱼和热闹的夜市。",
-        "tip": "동문＝东门。"
+        "tip": "동문＝东门。",
+        "full": "제주（济州）＋동문（东门）＋시장（市场）"
       },
       "zh-TW": {
         "reading": "Dongmun Sijang",
         "meaning": "東門市場（濟州）",
         "description": "濟州市的主要市場：橘子、帶魚和熱鬧的夜市。",
-        "tip": "동문＝東門。"
+        "tip": "동문＝東門。",
+        "full": "제주（濟州）＋동문（東門）＋시장（市場）"
       }
     },
     "image_credit": {
@@ -4502,6 +4592,7 @@
   {
     "id": "s184",
     "text": "왕갈비",
+    "full": "수원왕갈비",
     "romanization": "wanggalbi",
     "pronunciation": "[왕갈비]",
     "category": "local",
@@ -4519,25 +4610,29 @@
         "reading": "wanggalbi",
         "meaning": "King-size galbi",
         "description": "Suwon's famous extra-long marinated beef ribs, grilled at the table. 왕 on a menu means 'jumbo'.",
-        "tip": "왕 = king, so 왕갈비 is a 'king-size' rib. You will also see 왕만두 (jumbo dumplings)."
+        "tip": "왕 = king, so 왕갈비 is a 'king-size' rib. You will also see 왕만두 (jumbo dumplings).",
+        "full": "수원 (Suwon, famous for big beef ribs) + 왕 (king, i.e. extra-large) + 갈비 (ribs)"
       },
       "ja": {
         "reading": "ワンカルビ",
         "meaning": "特大カルビ",
         "description": "水原名物の長い骨付き牛カルビ。テーブルで焼いて食べます。",
-        "tip": "왕=王。メニューの「王〜」は「特大」の意味です(왕만두=特大餃子)。"
+        "tip": "왕=王。メニューの「王〜」は「特大」の意味です(왕만두=特大餃子)。",
+        "full": "수원（水原）＋왕（王＝特大）＋갈비（カルビ）"
       },
       "zh": {
         "reading": "wanggalbi",
         "meaning": "特大排骨",
         "description": "水原有名的超长腌牛排骨，在桌上烤。菜单上的“왕”就是“特大”。",
-        "tip": "왕＝王：“王排骨”。还会看到 왕만두（特大包子）。"
+        "tip": "왕＝王：“王排骨”。还会看到 왕만두（特大包子）。",
+        "full": "수원（水原）＋왕（王，特大）＋갈비（排骨）"
       },
       "zh-TW": {
         "reading": "wanggalbi",
         "meaning": "特大排骨",
         "description": "水原有名的超長醃牛排骨，在桌上烤。選單上的「왕」就是「特大」。",
-        "tip": "왕＝王：「王排骨」。還會看到 왕만두（特大包子）。"
+        "tip": "왕＝王：「王排骨」。還會看到 왕만두（特大包子）。",
+        "full": "수원（水原）＋왕（王，特大）＋갈비（排骨）"
       }
     },
     "image_credit": {
@@ -4652,6 +4747,7 @@
   {
     "id": "s187",
     "text": "짜장면",
+    "full": "팔도짜장면",
     "romanization": "jjajangmyeon",
     "pronunciation": "[짜장면]",
     "category": "local",
@@ -4669,25 +4765,29 @@
         "reading": "jjajangmyeon",
         "meaning": "Black bean noodles",
         "description": "Noodles in a glossy black-bean sauce: Korea's favorite Chinese-style delivery food. Every 중국집 menu starts with it.",
-        "tip": "Both 짜장면 and 자장면 are correct spellings; signs almost always use 짜."
+        "tip": "Both 짜장면 and 자장면 are correct spellings; signs almost always use 짜.",
+        "full": "팔도 (Paldo, a food brand) + 짜장면 (black-bean noodles)"
       },
       "ja": {
         "reading": "チャジャンミョン",
         "meaning": "チャジャン麺(ジャージャー麺)",
         "description": "黒い味噌だれを絡めた韓国風中華の定番。どの中華料理店のメニューも、まずこれから始まります。",
-        "tip": "짜장면と자장면はどちらも正しい表記。看板はほぼ짜장면です。"
+        "tip": "짜장면と자장면はどちらも正しい表記。看板はほぼ짜장면です。",
+        "full": "팔도（パルド＝食品メーカー）＋짜장면（ジャージャー麺）"
       },
       "zh": {
         "reading": "jjajangmyeon",
         "meaning": "炸酱面（韩式）",
         "description": "黑亮的春酱拌面：韩国人最爱的中餐外卖。每家中华料理店的菜单第一行都是它。",
-        "tip": "源自中国山东的炸酱面。짜장면和자장면都是正确写法，招牌几乎都写 짜。"
+        "tip": "源自中国山东的炸酱面。짜장면和자장면都是正确写法，招牌几乎都写 짜。",
+        "full": "팔도（八道，食品品牌）＋짜장면（炸酱面）"
       },
       "zh-TW": {
         "reading": "jjajangmyeon",
         "meaning": "炸醬麵（韓式）",
         "description": "黑亮的春醬拌麵：韓國人最愛的中餐外送。每家中華料理店的選單第一行都是它。",
-        "tip": "源自中國山東的炸醬麵。짜장면和자장면都是正確寫法，招牌幾乎都寫 짜。"
+        "tip": "源自中國山東的炸醬麵。짜장면和자장면都是正確寫法，招牌幾乎都寫 짜。",
+        "full": "팔도（八道，食品品牌）＋짜장면（炸醬麵）"
       }
     },
     "image_credit": {
@@ -4802,6 +4902,7 @@
   {
     "id": "s193",
     "text": "케이블카",
+    "full": "케이블카 탑승",
     "romanization": "keibeulka",
     "pronunciation": "[케이블카]",
     "category": "local",
@@ -4819,25 +4920,29 @@
         "reading": "keibeulka",
         "meaning": "Cable car",
         "description": "Tongyeong, Busan and Yeosu all have sea-view cable cars; the sign leads you to the ticket office.",
-        "tip": "Loanword: cable car → 케이블카."
+        "tip": "Loanword: cable car → 케이블카.",
+        "full": "케이블카 (cable car) + 탑승 (boarding)"
       },
       "ja": {
         "reading": "ケイブルカ",
         "meaning": "ロープウェイ",
         "description": "統営や釜山、麗水などの海を見下ろすロープウェイ。この看板の先に切符売り場があります。",
-        "tip": "英語の cable car から来た外来語です。"
+        "tip": "英語の cable car から来た外来語です。",
+        "full": "케이블카（ロープウェイ）＋탑승（搭乗）"
       },
       "zh": {
         "reading": "keibeulka",
         "meaning": "缆车",
         "description": "统营、釜山、丽水都有海景缆车，跟着这个牌子就能找到售票处。",
-        "tip": "外来词：cable car → 케이블카。"
+        "tip": "外来词：cable car → 케이블카。",
+        "full": "케이블카（缆车）＋탑승（乘坐）"
       },
       "zh-TW": {
         "reading": "keibeulka",
         "meaning": "纜車",
         "description": "統營、釜山、麗水都有海景纜車，跟著這個牌子就能找到售票處。",
-        "tip": "外來詞：cable car → 케이블카。"
+        "tip": "外來詞：cable car → 케이블카。",
+        "full": "케이블카（纜車）＋탑승（乘坐）"
       }
     },
     "image_credit": {
@@ -4902,6 +5007,7 @@
   {
     "id": "s198",
     "text": "우도",
+    "full": "우도쉼팡",
     "romanization": "udo",
     "pronunciation": "[우도]",
     "category": "local",
@@ -4919,25 +5025,29 @@
         "reading": "udo",
         "meaning": "Udo Island (Jeju)",
         "description": "A small island a 15-minute ferry ride off Jeju’s east coast: white-sand beaches, cliffs and peanut ice cream.",
-        "tip": "도 = island (島), as in 제주도 and 월미도."
+        "tip": "도 = island (島), as in 제주도 and 월미도.",
+        "full": "우도 (Udo Island) + 쉼팡 (Jeju dialect for a resting spot)"
       },
       "ja": {
         "reading": "ウド",
         "meaning": "牛島(ウド)",
         "description": "済州島の東からフェリーで15分の小さな島。白い砂浜と断崖、ピーナッツアイスが名物です。",
-        "tip": "도=島。제주도・월미도の도と同じです。"
+        "tip": "도=島。제주도・월미도の도と同じです。",
+        "full": "우도（牛島）＋쉼팡（済州の方言で「休み場」）"
       },
       "zh": {
         "reading": "udo",
         "meaning": "牛岛（济州）",
         "description": "济州岛东边坐船15分钟就到的小岛：白沙滩、海边悬崖，还有花生冰淇淋。",
-        "tip": "도＝岛：“牛岛”。和 제주도（济州岛）、월미도（月尾岛）的도一样。"
+        "tip": "도＝岛：“牛岛”。和 제주도（济州岛）、월미도（月尾岛）的도一样。",
+        "full": "우도（牛岛）＋쉼팡（济州方言，休息处）"
       },
       "zh-TW": {
         "reading": "udo",
         "meaning": "牛島（濟州）",
         "description": "濟州島東邊坐船15分鐘就到的小島：白沙灘、海邊懸崖，還有花生冰淇淋。",
-        "tip": "도＝島：「牛島」。和 제주도（濟州島）、월미도（月尾島）的도一樣。"
+        "tip": "도＝島：「牛島」。和 제주도（濟州島）、월미도（月尾島）的도一樣。",
+        "full": "우도（牛島）＋쉼팡（濟州方言，休息處）"
       }
     },
     "image_credit": {
@@ -5002,6 +5112,7 @@
   {
     "id": "s200",
     "text": "스타벅스",
+    "full": "스타벅스커피",
     "romanization": "Seutabeokseu",
     "pronunciation": "[스타벅쓰]",
     "category": "brands",
@@ -5019,25 +5130,29 @@
         "reading": "Seutabeokseu",
         "meaning": "Starbucks",
         "description": "Most branches show only the green logo, but older and heritage-area shops (Insadong, Jeju) spell the name in Hangul.",
-        "tip": "Each English sound gets its own syllable: Star-bucks → 스-타-벅-스. ㄱ batchim makes the last 스 tense: [스타벅쓰]."
+        "tip": "Each English sound gets its own syllable: Star-bucks → 스-타-벅-스. ㄱ batchim makes the last 스 tense: [스타벅쓰].",
+        "full": "스타벅스 (Starbucks) + 커피 (coffee)"
       },
       "ja": {
         "reading": "スタボクス",
         "meaning": "スターバックス",
         "description": "ほとんどの店はロゴだけですが、仁寺洞など古い街並みの店ではハングルで店名を書いています。",
-        "tip": "英語の音を1音ずつハングルに：스-타-벅-스。ㄱパッチムで最後の스が詰まって[스타벅쓰]。"
+        "tip": "英語の音を1音ずつハングルに：스-타-벅-스。ㄱパッチムで最後の스が詰まって[스타벅쓰]。",
+        "full": "스타벅스（スターバックス）＋커피（コーヒー）"
       },
       "zh": {
         "reading": "Seutabeokseu",
         "meaning": "星巴克",
         "description": "大多数门店只有绿色标志，但仁寺洞等老街区的门店会用韩文写店名。",
-        "tip": "英语的每个音拆成一个音节：스-타-벅-스。ㄱ收音让最后的스变紧音[스타벅쓰]。"
+        "tip": "英语的每个音拆成一个音节：스-타-벅-스。ㄱ收音让最后的스变紧音[스타벅쓰]。",
+        "full": "스타벅스（星巴克）＋커피（咖啡）"
       },
       "zh-TW": {
         "reading": "Seutabeokseu",
         "meaning": "星巴克",
         "description": "大多數門店只有綠色標誌，但仁寺洞等老街區的門店會用韓文寫店名。",
-        "tip": "英語的每個音拆成一個音節：스-타-벅-스。ㄱ收音讓最後的스變緊音[스타벅쓰]。"
+        "tip": "英語的每個音拆成一個音節：스-타-벅-스。ㄱ收音讓最後的스變緊音[스타벅쓰]。",
+        "full": "스타벅스（星巴克）＋커피（咖啡）"
       }
     },
     "image_credit": {

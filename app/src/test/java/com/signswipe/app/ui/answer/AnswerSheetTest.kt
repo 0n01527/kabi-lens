@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.click
@@ -67,6 +68,17 @@ class AnswerSheetTest {
         compose.onAllNodesWithTag("syl:$first")[0].performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("jamo").assertIsDisplayed()
+    }
+
+    @Test fun `v1_17 a sign with a longer name shows the whole sign and its parts`() {
+        val s = signs.first { it.id.value == "s01" }
+        show(s)
+        compose.onNodeWithText("On the sign").assertExists()
+        compose.onNodeWithText(s.text(com.signswipe.core.domain.model.Lang.EN).fullParts).assertExists()
+        compose.onNodeWithTag("full:화").performScrollTo().performClick()
+        compose.waitForIdle()
+        val j = compose.onNodeWithTag("jamo", useUnmergedTree = true).fetchSemanticsNode().config.toString()
+        kotlin.test.assertTrue("화 = " in j, j) // tapping the whole sign breaks it down too
     }
 
     @Test fun `FR-41 shows reading, pronunciation, meaning, tags and tip`() {

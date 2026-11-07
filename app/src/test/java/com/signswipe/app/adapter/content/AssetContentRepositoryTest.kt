@@ -82,6 +82,23 @@ class AssetContentRepositoryTest {
         spots.forEach { assertTrue(it.signIds.size in 3..12, "${it.id} has ${it.signIds.size} stops") }
     }
 
+    /** v1.17: signs whose photo shows a longer name read the whole sign and explain it part by part. */
+    @Test fun `v1_17 whole-sign names are on the photo, contain the taught word, and are explained in every language`() {
+        val byId = repo.signs().associateBy { it.id.value }
+        assertEquals("화일약국", byId.getValue("s01").fullSign)
+        assertEquals("신한은행", byId.getValue("s094").fullSign)
+        val full = repo.signs().filter { it.fullSign != null }
+        assertTrue(full.size >= 20, "${full.size} signs read the whole sign")
+        full.forEach { s ->
+            listOf(Lang.EN, Lang.JA, Lang.ZH, Lang.ZH_TW).forEach { l ->
+                val parts = s.text(l).fullParts
+                val hangulInParts = parts.filter { it in '가'..'힣' }
+                assertTrue(parts.isNotBlank() && s.hangul.replace(" ", "") in hangulInParts, "${s.id.value}/${l.code}: $parts")
+                assertTrue(s.fullSign!!.filter { it in '가'..'힣' } == hangulInParts, "${s.id.value}/${l.code} names every part in order: $parts")
+            }
+        }
+    }
+
     /** QA Q-03: the Gyeongbokgung card showed a Changdeokgung sign — the course had no sign of its own place. */
     @Test fun `Q-03 a spot course opens with the sign of its own place`() {
         val byId = repo.signs().associateBy { it.id }

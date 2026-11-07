@@ -17,6 +17,7 @@ internal data class SignDto(
     @SerialName("target_box") val targetBox: List<Float>,
     val l10n: Map<String, SignTextDto>,
     @SerialName("image_credit") val imageCredit: CreditDto,
+    val full: String? = null,
 )
 
 @Serializable
@@ -25,6 +26,7 @@ internal data class SignTextDto(
     val meaning: String = "",
     val description: String = "",
     val tip: String = "",
+    val full: String = "",
 )
 
 @Serializable

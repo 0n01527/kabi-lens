@@ -102,6 +102,20 @@ fun AnswerBody(
             val stars = "★".repeat(sign.difficulty) + "☆".repeat(3 - sign.difficulty)
             Tag(stars, stringResource(R.string.answer_difficulty, sign.difficulty))
         }
+        // v1.17: the whole sign on the photo (화일약국) and how it breaks down, when it is longer than the word taught
+        val full = sign.fullSign
+        if (full != null && text.fullParts.isNotBlank()) {
+            Column(Modifier.padding(top = 16.dp).fillMaxWidth().testTag("answer:full")) {
+                Text(stringResource(R.string.answer_fullSign), style = MaterialTheme.typography.labelLarge, color = Palette.textSub)
+                FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    HangulDecomposer.blocks(full).forEachIndexed { i, ch ->
+                        if (HangulDecomposer.decompose(ch) == null) Text(ch, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.align(Alignment.CenterVertically))
+                        else Syllable(ch, picked == "f$i:$ch", small = true, tag = "full") { picked = "f$i:$ch" }
+                    }
+                }
+                Text(text.fullParts, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = Palette.textBody, modifier = Modifier.padding(top = 6.dp))
+            }
+        }
         if (text.tip.isNotBlank()) {
             Row(
                 Modifier
@@ -124,21 +138,21 @@ fun AnswerBody(
 }
 
 @Composable
-private fun Syllable(ch: String, on: Boolean, onClick: () -> Unit) {
+private fun Syllable(ch: String, on: Boolean, small: Boolean = false, tag: String = "syl", onClick: () -> Unit) {
     val shape = RoundedCornerShape(10.dp)
     // The block keeps a 48dp touch target (NFR-04) even with the lighter, smaller glyph.
     androidx.compose.foundation.layout.Box(
         Modifier
-            .testTag("syl:$ch")
+            .testTag("$tag:$ch")
             .semantics { selected = on }
             .clickable(role = Role.Button, onClick = onClick)
             .background(if (on) Palette.brandSoft else Palette.surface, shape)
             .border(1.dp, Palette.outline, shape)
-            .defaultMinSize(minWidth = 48.dp, minHeight = 52.dp)
+            .defaultMinSize(minWidth = 48.dp, minHeight = if (small) 48.dp else 52.dp)
             .padding(horizontal = 6.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,
     ) {
-        Text(ch, style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 42.sp, fontWeight = FontWeight.Bold))
+        Text(ch, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (small) 24.sp else 34.sp, lineHeight = if (small) 30.sp else 42.sp, fontWeight = FontWeight.Bold))
     }
 }
 

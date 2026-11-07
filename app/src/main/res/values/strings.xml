@@ -181,6 +181,7 @@
     <string name="answer_save">Save</string>
     <string name="answer_unsave">Remove from saved</string>
     <string name="answer_difficulty">Difficulty %1$d of 3</string>
+    <string name="answer_fullSign">On the sign</string>
     <string name="photo_open">View full photo</string>
     <string name="voice_label">Voice</string>
     <string name="voice_typecast">Typecast</string>

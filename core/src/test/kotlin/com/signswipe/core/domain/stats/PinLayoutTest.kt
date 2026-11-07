@@ -62,4 +62,25 @@ class PinLayoutTest {
         assertEquals(50f, p.y)
         assertEquals(LabelSide.BELOW, p.side)
     }
+
+    /** The country map: Busan, Ulsan, Daegu and Gyeongnam sit close together; Ulsan's name found no side (prototype check). */
+    @Test fun `every region and spot on the country map keeps its name`() {
+        val kh = w * MapArea.KOREA.aspect.coerceIn(0.55f, 1.75f)
+        val korea = listOf(
+            Triple("seoul", GeoPoint(37.566, 126.978), "Seoul"), Triple("busan", GeoPoint(35.18, 129.075), "Busan"),
+            Triple("gyeonggi", GeoPoint(37.12, 127.55), "Gyeonggi"), Triple("jeju", GeoPoint(33.38, 126.55), "Jeju"),
+            Triple("incheon", GeoPoint(37.46, 126.4), "Incheon"), Triple("gangwon", GeoPoint(37.78, 128.45), "Gangwon"),
+            Triple("gyeongbuk", GeoPoint(36.35, 128.75), "Gyeongbuk"), Triple("gyeongnam", GeoPoint(35.3, 128.15), "Gyeongnam"),
+            Triple("daegu", GeoPoint(35.87, 128.6), "Daegu"), Triple("ulsan", GeoPoint(35.55, 129.31), "Ulsan"),
+            Triple("udo", GeoPoint(33.5, 126.95), "Udo Island"),
+        )
+        val boxes = korea.mapIndexed { i, (id, g, name) ->
+            val (x, y) = MapArea.KOREA.project(g)
+            PinBox(id, x * w, y * kh, icon = if (i < 3) 44f else 34f, labelW = name.length * 6.2f + 8f, labelH = 18f)
+        }
+        val placed = PinLayout.arrange(boxes, w, kh)
+        assertEquals(emptyList(), placed.filter { it.labelRect == null }.map { it.id })
+        val rects = placed.flatMap { p -> listOfNotNull(p.iconRect, p.labelRect) }
+        for (i in rects.indices) for (j in i + 1 until rects.size) assertTrue(!rects[i].overlaps(rects[j]), "${rects[i]} vs ${rects[j]}")
+    }
 }

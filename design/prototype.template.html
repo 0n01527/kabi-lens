@@ -902,7 +902,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* v1.3 FR-130 regions / v1.7 FR-160 spots: a horizontal row of ranked course cards. Place names in the reader's language. */
 function seasonSection(){const se=season();if(!se)return '';const list=(SEASONS[se]||[]).map(id=>BY[id]).filter(Boolean);if(!list.length)return '';
-  return `<div class="sec">${SEASON_EMOJI[se]} ${t('home.seasonTitle',{season:t('season.'+se)})}<small class="maplink" data-season="${se}" role="button">${t('home.seasonGo')}</small></div><div class="seasonrow" data-seasonrow="${se}">${list.map(s=>`<button class="sthumb" data-season="${se}" aria-label="${s.text} · ${s.en}"><img src="${s.img}" alt=""><span><b>${s.text}</b><small>${s.en}</small></span></button>`).join('')}</div>`}
+  return `<div class="sec">${SEASON_EMOJI[se]} ${t('home.seasonTitle',{season:t('season.'+se)})}<small class="maplink" data-season="${se}" role="button">${t('home.seasonGo')}</small></div><div class="seasonrow" data-seasonrow="${se}">${list.map(s=>`<button class="sthumb" data-season="${se}" aria-label="${s.text} · ${s.en}"><img src="${s.img}" alt=""><span><b style="${fitKo(s.text,16)}">${s.text}</b><small>${esc(thumbCap(s.en))}</small></span></button>`).join('')}</div>`}
 function forYouSection(){const ap=ageProfile();if(!ap)return '';const list=ap.courses.map(id=>COURSES.find(c=>c.id===id)).filter(Boolean);if(!list.length)return '';
   return `<div class="sec">${t('home.forYou')} · ${ageLabel(S.settings.age)}</div><div class="courses">${list.map(c=>{const tx=c.l10n[lang()]||c.l10n.en,place=tx.place||c.l10n.en.place||c.region,cv=BY[c.signs[0]];
    return `<button class="course v3" data-course="${c.id}" aria-label="${place}"><span class="cimg"><img src="${cv?cv.img:''}" alt=""></span><strong>${place}</strong></button>`}).join('')}</div>`}
@@ -953,7 +953,9 @@ function render(fade){app.innerHTML=VIEWS[S.screen]();const el=app.firstElementC
   markJump()}
 const tabs=on=>`<nav class="tabs">${[['home','home','tab.learn'],['wordbook','bookmark','tab.saved'],['map','map','tab.map'],['progress','monitoring','tab.progress'],['settings','person','tab.profile']].map(([k,i,l])=>`<button class="${on===k?'on':''}" data-go="${k}"><span class="ms">${i}</span>${t(l)}</button>`).join('')}</nav>`;
 const backbar=(title,extra='')=>`<div class="topbar back"><button class="iconbtn" data-act="back" aria-label="${t('common.back')}"><span class="ms">arrow_back</span></button><h1>${title}</h1>${extra}</div>`;
-const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b>${s.text}</b><span>${esc(s.en)}</span></div></button>`;
+/* QA Q-11: card captions drop a trailing (qualifier); long Hangul names shrink to fit */
+const thumbCap=m=>(m||'').replace(/\s*[(（][^()（）]*[)）]\s*$/,'')||m, fitKo=(t,base,w=88)=>`font-size:${Math.min(base,Math.floor(w/(t.length*1.05)))}px`;
+const thumb=(s,attr)=>`<button class="thumb" ${attr}><img src="${s.img}" alt="" loading="lazy"><div class="t"><b style="${fitKo(s.text,19,130)}">${s.text}</b><span>${esc(thumbCap(s.en))}</span></div></button>`;
 /* v1.10.2: calm topic tiles — icon, name, sign count (no busy street photo) */
 const ctile=(c,on,attr)=>`<button class="ctile v2 ${on?'on':''}" ${attr} aria-pressed="${on}"><i class="ic">${c.e}</i><span><b>${c.l}</b><small>${t('progress.cards',{n:SIGNS.filter(s=>s.cat===c.k).length})}</small></span></button>`;
 

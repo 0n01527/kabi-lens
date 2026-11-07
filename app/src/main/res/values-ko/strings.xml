@@ -181,6 +181,7 @@
     <string name="answer_save">저장</string>
     <string name="answer_unsave">저장에서 빼기</string>
     <string name="answer_difficulty">난이도 3 중 %1$d</string>
+    <string name="answer_fullSign">간판 전체</string>
     <string name="photo_open">사진 크게 보기</string>
     <string name="voice_label">음성</string>
     <string name="voice_typecast">Typecast</string>

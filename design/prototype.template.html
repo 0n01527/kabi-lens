@@ -210,6 +210,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .syl:hover,.syl.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
 .ans-sub{margin-top:8px;font-size:16px;font-weight:800;color:var(--textSub)}
 .ans-mean{font-size:22px;font-weight:900;margin-top:16px}
+.ans-full{margin-top:16px}.ans-full small{font-size:13px;font-weight:800;color:var(--textSub)}.ans-full .ans-ko.sm{font-size:24px;margin-top:6px;flex:none}.ans-full .ans-ko i{width:8px}.ans-full p{margin-top:6px;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}
 .ans-desc{font-size:16px;font-weight:600;margin-top:6px;line-height:1.5;color:var(--ink)}
 .ans-meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tag{font-size:12px;font-weight:900;padding:5px 10px;border-radius:10px;background:var(--bg2);color:var(--textSub);letter-spacing:.04em}
@@ -854,8 +855,8 @@ const CATS=[{k:'food',e:'🍜'},{k:'transport',e:'🚇'},{k:'shopping',e:'🛍�
 CATS.forEach(c=>Object.defineProperty(c,'l',{get:()=>t('category.'+c.k)}));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const L10N=(s,f)=>((s.l10n[lang()]||{})[f]??s.l10n.en[f]??'');
-const SIGNS=RAW.map(s=>{const o={id:s.id,text:s.text,romRR:s.romanization,pron:s.pronunciation||'',cat:s.category,d:s.difficulty,img:IMG_DIR+s.image,box:s.target_box,credit:s.image_credit};
-  ['reading:rom','meaning:en','description:desc','tip:tip'].forEach(x=>{const[f,k]=x.split(':');Object.defineProperty(o,k,{get:()=>L10N(s,f)})});return o});
+const SIGNS=RAW.map(s=>{const o={id:s.id,text:s.text,full:s.full||'',romRR:s.romanization,pron:s.pronunciation||'',cat:s.category,d:s.difficulty,img:IMG_DIR+s.image,box:s.target_box,credit:s.image_credit};
+  ['reading:rom','meaning:en','description:desc','tip:tip','full:parts'].forEach(x=>{const[f,k]=x.split(':');Object.defineProperty(o,k,{get:()=>L10N(s,f)})});return o});
 const BY=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 const catImg=k=>(SIGNS.find(s=>s.cat===k)||SIGNS[0]).img;
 const cons=CHART.consonants, vow=CHART.vowels, fin=CHART.finals;
@@ -1250,6 +1251,7 @@ function answerBody(s,withStar=true){const p=P(s.id),c=CAT[s.cat];
   <div class="ans-sub">${[S.settings.rom?s.rom:'',s.pron].filter(Boolean).join(' · ')}</div>
   ${voiceSwitch()}
   <div class="ans-mean">${esc(s.en)}</div>${s.desc?`<div class="ans-desc">${esc(s.desc)}</div>`:''}
+  ${s.full&&s.parts?`<div class="ans-full"><small>${t('answer.fullSign')}</small><div class="ans-ko sm">${[...s.full].map(ch=>/[가-힣]/.test(ch)?`<span class="syl" data-syl="${ch}">${ch}</span>`:ch===' '?'<i></i>':`<b>${ch}</b>`).join('')}</div><p>${esc(s.parts)}</p></div>`:''}
   <div class="ans-meta"><span class="tag">${c.e} ${lang()==='en'?c.l.toUpperCase():c.l}</span><span class="tag">${'★'.repeat(s.d)}${'☆'.repeat(3-s.d)}</span></div>
   ${s.tip?`<div class="tipbox"><span class="ms">lightbulb</span><div>${esc(s.tip)}</div></div>`:''}
   <div class="jamo" id="jamo">${t('answer.tapSyllable')}</div>`}

@@ -179,6 +179,7 @@
     <string name="answer_save">保存</string>
     <string name="answer_unsave">保存を解除</string>
     <string name="answer_difficulty">難しさ %1$d/3</string>
+    <string name="answer_fullSign">看板の全文</string>
     <string name="photo_open">写真を大きく見る</string>
     <string name="voice_label">音声</string>
     <string name="voice_typecast">Typecast</string>

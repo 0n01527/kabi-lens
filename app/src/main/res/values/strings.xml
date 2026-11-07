@@ -55,6 +55,7 @@
     <string name="ai_title">Not in Kabi Lens? Ask AI to read it</string>
     <string name="ai_ask">Ask AI · %1$d left today</string>
     <string name="ai_note">Sends this one photo to Google Gemini to read it. Nothing is saved.</string>
+    <string name="ai_noteCrop">Sends only this sign’s part of the photo to Google Gemini. Nothing is saved.</string>
     <string name="ai_asking">Reading with AI…</string>
     <string name="ai_noKey">To use AI, add your own Gemini API key in Profile › AI sign reading.</string>
     <string name="ai_limit">You’ve used today’s 5 AI readings. They reset tomorrow.</string>
@@ -128,7 +129,7 @@
     <string name="home_streakTip">Study every day to keep your streak 🔥</string>
     <string name="scan_open">Read a real sign</string>
     <string name="scan_title">Read a real sign</string>
-    <string name="scan_hint">Fit the sign inside the frame</string>
+    <string name="scan_hint">Fit one sign inside the frame</string>
     <string name="scan_shutter">Take photo</string>
     <string name="scan_gallery">Choose a photo</string>
     <string name="scan_reading">Reading the sign…</string>
@@ -310,5 +311,10 @@
     <string name="home_seasonGo">Learn these</string>
     <string name="settings_seasonal">Seasonal touches</string>
     <string name="scan_maybe">Not sure. Is it one of these?</string>
+    <string name="scan_spots">Signs in this photo</string>
+    <string name="scan_spotsHint">Tap a number to read that sign.</string>
+    <string name="scan_inFrame">Inside the frame</string>
+    <string name="scan_spotN">Sign %1$d</string>
+    <string name="scan_spotA11y">Sign %1$d: %2$s</string>
     <string name="ai_matched">AI checked it: this sign is in Kabi Lens</string>
 </resources>

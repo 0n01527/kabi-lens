@@ -1,5 +1,7 @@
 package com.signswipe.app.shots
 
+import android.graphics.Bitmap
+
 import com.signswipe.app.ui.home.HomeScreen
 import com.signswipe.app.ui.session.SessionCard
 import com.signswipe.app.ui.session.SessionScreen
@@ -51,6 +53,45 @@ open class CoreScreensShots : Shots() {
     @Test fun scanUnknown() = render("62-scan-unknown") {
         val outcome = t.container.matchScan(listOf("하늘 문구점"))
         com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(outcome), true, {}, {}, {}, {}, {}, {}, {}) { }
+    }
+
+    /** v1.17 FR-204: an "arcade" of four sign photos (eval item arcade01) with numbered signs; number 2 picked. */
+    @Test fun scanMulti() {
+        val ev = kotlinx.serialization.json.Json.parseToJsonElement(javaClass.classLoader!!.getResource("multi_sign_eval.json")!!.readText())
+        val item = (ev as kotlinx.serialization.json.JsonObject)["items"]!!.let { it as kotlinx.serialization.json.JsonArray }
+            .map { it as kotlinx.serialization.json.JsonObject }.first { (it["cols"].toString() == "2") }
+        fun f(e: kotlinx.serialization.json.JsonElement) = (e as kotlinx.serialization.json.JsonPrimitive).content.toFloat()
+        val lines = (item["lines"] as kotlinx.serialization.json.JsonArray).map { l ->
+            val o = l as kotlinx.serialization.json.JsonObject
+            val b = o["box"] as kotlinx.serialization.json.JsonArray
+            com.signswipe.core.domain.scan.OcrLine((o["text"] as kotlinx.serialization.json.JsonPrimitive).content, com.signswipe.core.domain.scan.Area(f(b[0]), f(b[1]), f(b[2]), f(b[3])))
+        }
+        val byId = signs.associateBy { it.id.value }
+        val photo = Bitmap.createBitmap(750, 1000, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(photo)
+        (item["tiles"] as kotlinx.serialization.json.JsonArray).forEachIndexed { i, tile ->
+            val id = ((tile as kotlinx.serialization.json.JsonObject)["sign"] as kotlinx.serialization.json.JsonPrimitive).content
+            val src = compose.activity.assets.open(byId.getValue(id).image).use { android.graphics.BitmapFactory.decodeStream(it) }
+            canvas.drawBitmap(src, null, android.graphics.Rect((i % 2) * 375, (i / 2) * 500, (i % 2 + 1) * 375, (i / 2 + 1) * 500), null)
+        }
+        val all = t.container.matchScan.withBoxes(lines, null)
+        val picked = t.container.matchScan.forSpot(all, all.spots[1])
+        // the same data feeds the HTML prototype's arcade sample (design/prototype.template.html ARCADE)
+        println("ARCADE " + kotlinx.serialization.json.buildJsonObject {
+            put("tiles", item["tiles"]!!)
+            put("spots", kotlinx.serialization.json.JsonArray(all.spots.map { sp ->
+                kotlinx.serialization.json.buildJsonObject {
+                    put("n", kotlinx.serialization.json.JsonPrimitive(sp.number))
+                    put("box", kotlinx.serialization.json.JsonArray(listOf(sp.box.left, sp.box.top, sp.box.right, sp.box.bottom).map { kotlinx.serialization.json.JsonPrimitive(Math.round(it * 1000) / 1000.0) }))
+                    put("lines", kotlinx.serialization.json.JsonArray(sp.lines.map { kotlinx.serialization.json.JsonPrimitive(it) }))
+                    put("sign", kotlinx.serialization.json.JsonPrimitive(sp.match?.sign?.id?.value))
+                    put("exact", kotlinx.serialization.json.JsonPrimitive(sp.match?.exact ?: false))
+                }
+            }))
+        })
+        render("61b-scan-multi") {
+            com.signswipe.app.ui.scan.ScanScreen(com.signswipe.app.ui.scan.ScanUi.Done(picked, photo), true, {}, {}, {}, {}, {}, {}, {}) { }
+        }
     }
 
     /** v1.10 FR-180: no bundled sign matched -> the AI reading (fake answer, no network). */

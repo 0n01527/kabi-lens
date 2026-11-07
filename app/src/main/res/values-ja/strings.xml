@@ -54,6 +54,7 @@
     <string name="ai_title">アプリにない看板？ AIに読んでもらう</string>
     <string name="ai_ask">AIに聞く・今日あと%1$d回</string>
     <string name="ai_note">この写真1枚だけをGoogle Geminiに送って読みます。保存はしません。</string>
+    <string name="ai_noteCrop">この看板の部分だけをGoogle Geminiに送って読みます。保存はしません。</string>
     <string name="ai_asking">AIが読んでいます…</string>
     <string name="ai_noKey">AIを使うには、「設定 › AIで看板を読む」でGemini APIキーを登録してください。</string>
     <string name="ai_limit">今日のAI読み取り5回を使い切りました。明日また使えます。</string>
@@ -126,7 +127,7 @@
     <string name="home_streakTip">毎日続けて、連続記録をのばそう🔥</string>
     <string name="scan_open">本物の看板を読む</string>
     <string name="scan_title">本物の看板を読む</string>
-    <string name="scan_hint">看板を枠の中に入れてください</string>
+    <string name="scan_hint">読みたい看板を1つ枠の中に</string>
     <string name="scan_shutter">撮影</string>
     <string name="scan_gallery">写真を選ぶ</string>
     <string name="scan_reading">看板を読んでいます…</string>
@@ -306,5 +307,10 @@
     <string name="home_seasonGo">まとめて覚える</string>
     <string name="settings_seasonal">季節の飾り</string>
     <string name="scan_maybe">はっきり読めませんでした。このどれかですか?</string>
+    <string name="scan_spots">この写真の看板</string>
+    <string name="scan_spotsHint">番号をタップすると、その看板だけを読みます。</string>
+    <string name="scan_inFrame">枠の中</string>
+    <string name="scan_spotN">看板 %1$d</string>
+    <string name="scan_spotA11y">看板 %1$d：%2$s</string>
     <string name="ai_matched">AIが確認しました。Kabi Lensにある看板です</string>
 </resources>

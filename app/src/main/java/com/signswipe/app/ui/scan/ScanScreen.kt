@@ -64,12 +64,17 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -138,13 +143,23 @@ fun ScanRoute(onBack: () -> Unit, onOpenSign: (SignId) -> Unit) {
         if (uri != null) PhotoLoader.load(context.contentResolver, uri)?.let { vm.read(it, 0) } ?: vm.failed()
     }
     val capture = remember { ImageCapture.Builder().setResolutionSelector(captureResolution()).build() }
+    // v1.17 FR-204: where the dashed guide frame sits in the preview (px), to read only the sign inside it
+    val frameInView = remember { FrameInView() }
     val shutter = {
         capture.takePicture(ContextCompat.getMainExecutor(context), object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 val rotation = image.imageInfo.rotationDegrees
                 val bitmap = runCatching { image.toBitmap() }.getOrNull()
                 image.close()
-                if (bitmap != null) vm.read(bitmap, rotation) else vm.failed()
+                if (bitmap != null) {
+                    val turned = rotation % 180 != 0
+                    val w = if (turned) bitmap.height else bitmap.width
+                    val h = if (turned) bitmap.width else bitmap.height
+                    val frame = frameInView.area?.let { com.signswipe.core.domain.scan.FrameMapper.toPhoto(frameInView.viewW, frameInView.viewH, it, w, h) }
+                    vm.read(bitmap, rotation, frame)
+                } else {
+                    vm.failed()
+                }
             }
             override fun onError(exception: ImageCaptureException) = vm.failed()
         })
@@ -161,9 +176,19 @@ fun ScanRoute(onBack: () -> Unit, onOpenSign: (SignId) -> Unit) {
         onSay = { vm.say(it) },
         ai = ai,
         onAskAi = vm::askAi,
+        onSpot = vm::selectSpot,
+        sendsPart = vm.sendsPart,
+        onFrame = { w, h, a -> frameInView.viewW = w; frameInView.viewH = h; frameInView.area = a },
         preview = { m -> CameraPreview(capture, m) },
     )
     if (ttsDialog) TtsMissingDialog(onDismiss = { ttsDialog = false })
+}
+
+/** v1.17 FR-204: the guide frame's place in the preview view, in pixels (written on layout, read on capture). */
+private class FrameInView {
+    var viewW = 0f
+    var viewH = 0f
+    var area: com.signswipe.core.domain.scan.Area? = null
 }
 
 private fun captureResolution() = ResolutionSelector.Builder()
@@ -205,15 +230,18 @@ fun ScanScreen(
     onSay: (String) -> Unit,
     ai: AiUi = AiUi.Hidden,
     onAskAi: () -> Unit = {},
+    onSpot: (Int) -> Unit = {},
+    sendsPart: Boolean = false,
+    onFrame: (Float, Float, com.signswipe.core.domain.scan.Area) -> Unit = { _, _, _ -> },
     preview: @Composable (Modifier) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("screen:scan")) {
         BackBar(stringResource(R.string.scan_title), stringResource(R.string.common_back), onBack)
         when (state) {
-            is ScanUi.Done -> ResultPanel(state.outcome, onAgain, onOpenSign, onSay, Modifier.weight(1f), ai, onAskAi)
+            is ScanUi.Done -> ResultPanel(state.outcome, onAgain, onOpenSign, onSay, Modifier.weight(1f), ai, onAskAi, state.photo, onSpot, sendsPart)
             ScanUi.Failed -> Message(stringResource(R.string.scan_failed), onAgain, Modifier.weight(1f))
             else -> {
-                Viewfinder(cameraAllowed, state == ScanUi.Reading, onAllowCamera, preview, Modifier.weight(1f).padding(horizontal = 16.dp))
+                Viewfinder(cameraAllowed, state == ScanUi.Reading, onAllowCamera, preview, Modifier.weight(1f).padding(horizontal = 16.dp), onFrame)
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -236,9 +264,17 @@ fun ScanScreen(
 }
 
 @Composable
-private fun Viewfinder(cameraAllowed: Boolean, reading: Boolean, onAllow: () -> Unit, preview: @Composable (Modifier) -> Unit, modifier: Modifier) {
+private fun Viewfinder(
+    cameraAllowed: Boolean, reading: Boolean, onAllow: () -> Unit, preview: @Composable (Modifier) -> Unit, modifier: Modifier,
+    onFrame: (Float, Float, com.signswipe.core.domain.scan.Area) -> Unit = { _, _, _ -> },
+) {
     val shape = RoundedCornerShape(24.dp)
-    Box(modifier.fillMaxWidth().clip(shape).background(Palette.ink).border(1.dp, Palette.outline, shape), contentAlignment = Alignment.Center) {
+    var view by remember { mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+    Box(
+        modifier.fillMaxWidth().clip(shape).background(Palette.ink).border(1.dp, Palette.outline, shape)
+            .onGloballyPositioned { view = it },
+        contentAlignment = Alignment.Center,
+    ) {
         if (cameraAllowed) {
             preview(Modifier.fillMaxSize().testTag("scan:preview"))
             // the guide frame: signs read best straight on and filling most of it
@@ -252,6 +288,11 @@ private fun Viewfinder(cameraAllowed: Boolean, reading: Boolean, onAllow: () -> 
                             cornerRadius = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx()),
                             style = Stroke(3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))),
                         )
+                    }
+                    .onGloballyPositioned { f ->
+                        val v = view ?: return@onGloballyPositioned
+                        val r = v.localBoundingBoxOf(f)
+                        onFrame(v.size.width.toFloat(), v.size.height.toFloat(), com.signswipe.core.domain.scan.Area(r.left, r.top, r.right, r.bottom))
                     }
                     .testTag("scan:frame"),
             )
@@ -309,17 +350,28 @@ private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
 private fun ResultPanel(
     outcome: ScanOutcome, onAgain: () -> Unit, onOpenSign: (SignId) -> Unit, onSay: (String) -> Unit, modifier: Modifier,
     ai: AiUi = AiUi.Hidden, onAskAi: () -> Unit = {},
+    photo: android.graphics.Bitmap? = null, onSpot: (Int) -> Unit = {}, sendsPart: Boolean = false,
 ) {
     if (outcome.nothingRead) {
         Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             Message(stringResource(R.string.scan_nothing), onAgain, Modifier)
-            AiCard(ai, onAskAi, onSay, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), onOpenSign)
+            AiCard(ai, onAskAi, onSay, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), onOpenSign, sendsPart)
         }
         return
     }
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).testTag("scan:result")) {
-            Text(stringResource(R.string.scan_read), style = MaterialTheme.typography.labelLarge, color = Palette.textSub)
+            // v1.17 FR-204: a photo with several signs shows each one as a number to tap
+            if (photo != null && outcome.spots.size >= 2) PhotoSpots(photo, outcome, onSpot, Modifier.padding(bottom = 14.dp))
+            val focusLabel = when {
+                outcome.spot != null -> stringResource(R.string.scan_spotN, outcome.spot!!)
+                outcome.framed -> stringResource(R.string.scan_inFrame)
+                else -> null
+            }
+            Text(
+                listOfNotNull(stringResource(R.string.scan_read), focusLabel).joinToString(" · "),
+                style = MaterialTheme.typography.labelLarge, color = Palette.textSub, modifier = Modifier.testTag("scan:focus"),
+            )
             Text(
                 outcome.lines.joinToString("  "),
                 style = MaterialTheme.typography.titleLarge,
@@ -340,14 +392,14 @@ private fun ResultPanel(
                 Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     outcome.maybe.forEach { MatchRow(it, guess = true) { onOpenSign(it.sign.id) } }
                 }
-                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign)
+                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign, sendsPart)
             } else {
                 com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.CONFUSED, size = 72.dp) // v1.13: not one of our signs
                 Text(stringResource(R.string.scan_notInApp), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = Palette.brandDark)
                 SyllableBreakdown(outcome.hangul, Modifier.padding(top = 12.dp).testTag("scan:syllables")) {
                     PopIconButton(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.answer_listen), { onSay(outcome.hangul) }, modifier = Modifier.testTag("scan:listen"))
                 }
-                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign)
+                AiCard(ai, onAskAi, onSay, Modifier.padding(top = 20.dp, bottom = 8.dp), onOpenSign, sendsPart)
             }
         }
         Box(Modifier.padding(16.dp)) { PopButton(stringResource(R.string.scan_again), onAgain, icon = Icons.Rounded.PhotoCamera, modifier = Modifier.testTag("scan:again")) }
@@ -396,7 +448,7 @@ private fun Message(text: String, onAgain: () -> Unit, modifier: Modifier) {
  * The button says how many of today's 5 readings are left; the note says exactly what is sent where.
  */
 @Composable
-fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modifier = Modifier, onOpenSign: (SignId) -> Unit = {}) {
+fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modifier = Modifier, onOpenSign: (SignId) -> Unit = {}, sendsPart: Boolean = false) {
     if (ai == AiUi.Hidden) return
     val shape = RoundedCornerShape(20.dp)
     Column(
@@ -405,7 +457,7 @@ fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modif
     ) {
         Text(stringResource(R.string.ai_title), style = MaterialTheme.typography.titleSmall, color = Palette.ink)
         when (ai) {
-            is AiUi.Ready -> AiAskOrWhy(ai.status, onAsk)
+            is AiUi.Ready -> AiAskOrWhy(ai.status, onAsk, sendsPart)
             AiUi.Asking -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("ai:asking")) {
                 com.signswipe.app.ui.common.Kabi(com.signswipe.app.ui.common.KabiMood.READING, size = 44.dp) // v1.13
                 androidx.compose.material3.CircularProgressIndicator(color = Palette.brand, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
@@ -418,13 +470,13 @@ fun AiCard(ai: AiUi, onAsk: () -> Unit, onSay: (String) -> Unit, modifier: Modif
 }
 
 @Composable
-private fun AiAskOrWhy(status: com.signswipe.core.application.AiStatus, onAsk: () -> Unit) {
+private fun AiAskOrWhy(status: com.signswipe.core.application.AiStatus, onAsk: () -> Unit, sendsPart: Boolean = false) {
     when {
         !status.hasKey -> AiNote(stringResource(R.string.ai_noKey), "ai:noKey")
         status.remaining == 0 -> AiNote(stringResource(R.string.ai_limit), "ai:limit")
         else -> {
             PopButton(stringResource(R.string.ai_ask, status.remaining), onAsk, style = com.signswipe.app.ui.components.PopStyle.Cyan, modifier = Modifier.testTag("ai:ask"))
-            Text(stringResource(R.string.ai_note), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
+            Text(stringResource(if (sendsPart) R.string.ai_noteCrop else R.string.ai_note), style = MaterialTheme.typography.bodySmall, color = Palette.textSub)
         }
     }
 }
@@ -483,3 +535,53 @@ private fun AiAnswerView(answer: com.signswipe.core.application.AiAnswer, onAsk:
 @Composable
 private fun AiNote(text: String, tag: String) =
     Text(text, style = MaterialTheme.typography.bodyMedium, color = Palette.textBody, modifier = Modifier.testTag(tag))
+
+/**
+ * v1.17 FR-204: the photo with a numbered box on each sign (green = in Kabi Lens, amber = a guess, white = not in the
+ * app yet). The picked one is drawn thicker. Each number is a 48dp button read out as "Sign 2: GS25 편의점".
+ */
+@Composable
+private fun PhotoSpots(photo: android.graphics.Bitmap, outcome: ScanOutcome, onSpot: (Int) -> Unit, modifier: Modifier) {
+    val image = remember(photo) { photo.asImageBitmap() }
+    Column(modifier.fillMaxWidth().testTag("scan:spots")) {
+        Text(stringResource(R.string.scan_spots), style = MaterialTheme.typography.titleSmall, color = Palette.ink)
+        Text(stringResource(R.string.scan_spotsHint), style = MaterialTheme.typography.bodySmall, color = Palette.textSub, modifier = Modifier.padding(bottom = 8.dp))
+        val ratio = photo.width.toFloat() / photo.height.coerceAtLeast(1)
+        androidx.compose.foundation.layout.BoxWithConstraints(
+            Modifier.fillMaxWidth().heightIn(max = 280.dp).aspectRatio(ratio, matchHeightConstraintsFirst = true)
+                .align(Alignment.CenterHorizontally).clip(RoundedCornerShape(16.dp)).background(Palette.ink),
+        ) {
+            val w = maxWidth
+            val h = maxHeight
+            androidx.compose.foundation.Image(image, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds)
+            outcome.spots.forEach { s ->
+                val picked = outcome.spot == s.number
+                val color = when {
+                    s.match?.exact == true -> Palette.known
+                    s.match != null -> Palette.amber
+                    else -> Color.White
+                }
+                val label = stringResource(R.string.scan_spotA11y, s.number, s.lines.joinToString(" "))
+                Box(
+                    Modifier.offset(x = w * s.box.left, y = h * s.box.top).size(w * s.box.width, h * s.box.height)
+                        .border(if (picked) 4.dp else 2.dp, color, RoundedCornerShape(6.dp)),
+                )
+                // the number: a 48dp touch target centred on the box's top-left corner, kept inside the photo
+                val bx = (w * s.box.left - 24.dp + 12.dp).coerceIn(0.dp, (w - 48.dp).coerceAtLeast(0.dp))
+                val by = (h * s.box.top - 24.dp + 12.dp).coerceIn(0.dp, (h - 48.dp).coerceAtLeast(0.dp))
+                Box(
+                    Modifier.offset(x = bx, y = by).size(48.dp)
+                        .semantics { contentDescription = label; selected = picked }
+                        .clickable(role = Role.Button) { onSpot(s.number) }
+                        .testTag("scan:spot:${s.number}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        Modifier.size(26.dp).background(if (picked) Palette.brand else color, CircleShape).border(1.5.dp, Palette.ink, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) { Text("${s.number}", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Black), color = Palette.ink) }
+                }
+            }
+        }
+    }
+}

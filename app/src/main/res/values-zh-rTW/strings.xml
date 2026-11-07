@@ -54,6 +54,7 @@
     <string name="ai_title">App 裡沒有這個招牌？讓 AI 來讀</string>
     <string name="ai_ask">問 AI · 今天還剩 %1$d 次</string>
     <string name="ai_note">只把這張照片發給 Google Gemini 識別，不會儲存。</string>
+    <string name="ai_noteCrop">只把照片裡這塊招牌的部分發給 Google Gemini 識別，不會儲存。</string>
     <string name="ai_asking">AI 正在識別…</string>
     <string name="ai_noKey">要使用 AI，請在「我的 › AI 讀招牌」裡填入你的 Gemini API 金鑰。</string>
     <string name="ai_limit">今天的 5 次 AI 識別已用完，明天會恢復。</string>
@@ -125,7 +126,7 @@
     <string name="home_streakTip">每天學一點，保持連續打卡 🔥</string>
     <string name="scan_open">拍招牌來讀</string>
     <string name="scan_title">拍招牌來讀</string>
-    <string name="scan_hint">把招牌放進框裡</string>
+    <string name="scan_hint">把要讀的一塊招牌放進框裡</string>
     <string name="scan_shutter">拍照</string>
     <string name="scan_gallery">從相簿選擇</string>
     <string name="scan_reading">正在識別招牌…</string>
@@ -305,5 +306,10 @@
     <string name="home_seasonGo">一起學</string>
     <string name="settings_seasonal">季節裝飾</string>
     <string name="scan_maybe">不太確定。是下面這些嗎?</string>
+    <string name="scan_spots">照片裡的招牌</string>
+    <string name="scan_spotsHint">點數字，只讀那一塊招牌。</string>
+    <string name="scan_inFrame">框裡的招牌</string>
+    <string name="scan_spotN">招牌 %1$d</string>
+    <string name="scan_spotA11y">招牌 %1$d：%2$s</string>
     <string name="ai_matched">AI 已確認:這塊招牌在 Kabi Lens 裡</string>
 </resources>

@@ -1,8 +1,8 @@
-# Kabi Lens (KL) — Android 구현 설계서 v1.16
+# Kabi Lens (KL) — Android 구현 설계서 v1.17
 
 | 항목 | 내용 |
 |---|---|
-| 입력 문서 | `docs/PRD_SRS.md` v1.13, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
+| 입력 문서 | `docs/PRD_SRS.md` v1.17, `design/prototype.html`(화면·동작 기준), `docs/REDESIGN_V2.md`(v1.8 시각 디자인) — 버전별 변경은 문서 끝 부록 |
 | 플랫폼 | Android 네이티브, Kotlin 2.0, Jetpack Compose, minSdk 26 / target 35 |
 | 설계 원칙 | **경량 헥사고날**, **의존성 주입(생성자 주입)**, **TDD** — 구현 시 반드시 지킨다 (§2, §8) |
 | 다국어 | 영어(기본), 일본어, 중국어 간체(v1.4), 중국어 번체(대만식, v1.12). 이후 언어는 데이터만 추가 (§6) |
@@ -677,3 +677,28 @@ SessionRoute (ViewModel: SessionViewModel)
 - AI: `AiReading.lines`(사진 속 모든 한글 줄, 최대 12), 프롬프트에 `lines`와 "글자 그대로, 없는 단어를 추측하지 말 것", `maxOutputTokens` 700, 응답의 `thought` 부분은 건너뜀(gemini-3.5-flash-lite). `ExplainWithAi(content = …)`가 AI 답(주 글자 + lines)을 `SignMatcher`로 맞춰 `AiAnswer.Read.matches`(확답만), 캐시된 답도 같은 방식. 저장 DTO `AiReadingDto.lines`(기본값 빈 목록이라 옛 파일 호환).
 - 측정: `app/src/test/resources/scan_eval.json`(2,369장: 앱 사진 105장 × 7가지 촬영 조건 + 한글이 있는 실제 거리 사진 1,634장의 RapidOCR 결과, 사진별 `visible`/`absent` 판정). `ScanAccuracyTest`가 확답 오답률 < 1%(현재 734건 중 1건)와 앱 사진 확답률 ≥ 55%(현재 58%)를 지킨다. 도구는 개발 PC 쪽(`/tmp` 작업 폴더)이고 앱에는 들어가지 않는다.
 - 테스트: `SignMatcherTest`(확답/추측, 단어 규칙 13가지 실제 OCR 줄), `AiTest`(AI 답 → 앱 간판, 캐시), `GeminiSignExplainerTest`(lines, thought 건너뜀), `ScanTest`(추측 화면·AI 확인 카드·뷰모델 연결), `ScanAccuracyTest`.
+
+## 부록: v1.16.2~v1.16.8 설계 변경 (실기기 QA·미룬 항목)
+- 토스트: `toastBottom(route, navBar)` = 화면별 여백(탭 80dp·세션 150dp·그 외 24dp) + `WindowInsets.navigationBars` 높이(AppRoot). `ToastPlacementTest`.
+- 지도: `PinLayout`(core/domain/stats) — 배지를 서로 24dp(이름 한 줄) 떨어지게 밀고(최대 약 34dp 이동, 상자 안), 이름은 아래·위·오른쪽·왼쪽·네 모서리 중 처음 빈 자리(배지·다른 이름·상자 밖과 겹치지 않음). 자리가 없으면 막고 있는 이름들을 다른 빈 자리로 한 단계 옮겨 본다. 앱 `MapBox`는 `rememberTextMeasurer`로 이름 폭을 재서 넘기고, 이름 라벨은 표시만(누름은 48dp 배지). 프로토타입 `pinLayout()`은 같은 알고리즘(JS). `PinLayoutTest`(서울 확대·전국 지도 실제 좌표), `MapTest`.
+- 제목: `SignSwipeTypography`의 headline*·titleLarge/Medium에 `LineBreak.Heading`(구 단위·균형, Android 13+).
+- 인사말: `Greeting.TODAY`(`stats.lastDoneDay == today`이고 남은 학습이 있을 때). 결과: `StreakPolicy.finish`가 `session.missed`에 있는 카드를 Not yet으로.
+- 알림: `afterNotificationRequest(granted, canAskAgain)` → ENABLE/NOTHING/OPEN_SETTINGS, `NotificationsOffDialog`(`ACTION_APP_NOTIFICATION_SETTINGS`). `canAskAgain` = `shouldShowRequestPermissionRationale`.
+- 하단 탭: `Routes.TABS = HOME, SAVED, MAP, PROGRESS, SETTINGS`. `MapRoute(onBack = null)`이면 `TopBar` 제목만, 시스템 바 여백은 `TabScreen`이 담당.
+- 계절 카드: `SignThumb`의 한글 이름은 `AutoSizeText`(최소 12sp), 설명은 `thumbMeaning()`(끝 괄호 제거). `SignThumbFitTest`(NATIVE 그래픽, 말줄임·줄 끝으로 잘림 판정).
+- 간판 전체: `Sign.fullSign`(가르치는 낱말을 포함해야 함, init 검사) + `SignText.fullParts`. JSON `full`(간판), `l10n.<lang>.full`(풀이). `AnswerBody`의 "On the sign" 블록(태그 `full:<음절>`, 같은 자모 줄 공유).
+- 아이콘: mipmap PNG 20개 + 스토어 2개의 팻말 글자를 스크립트로 "KL"(Inter Bold)로 교체, 테마 아이콘은 글자를 투명하게.
+
+## 부록: v1.17 설계 변경 (여러 간판 사진, FR-204)
+- core `domain/scan/SignSpots.kt`:
+  - `Area`(0~1 비율 또는 화면 px), `OcrLine(text, box?)`, `SignSpot(number, box, lines, matches)`.
+  - `SignSpots.locate(lines, signs)`: 위치 있는 줄을 union-find로 묶음 — 쌓임(가로 겹침 ≥ 좁은 쪽 50%, 세로 간격 ≤ 작은 줄 높이 × 0.6, 높이 비 ≤ 3) 또는 나란함(세로 겹침 ≥ 60%, 가로 간격 ≤ 높이 × 0.5, 높이 비 ≤ 2). 한글 없는 묶음 제외, 넓이 큰 순 최대 10개, 번호는 행(중심 높이 차 ≤ 높이 × 0.5) → 왼쪽 순. 묶음마다 `SignMatcher.match`.
+  - `ScanFocus.inside(lines, frame, minShare = 0.5)`, `ScanFocus.nearest(spots, frame)`.
+  - `FrameMapper.toPhoto(viewW, viewH, frame, photoW, photoH)`: CameraX FILL_CENTER(크게 맞춰 가운데 자름)를 거꾸로 계산.
+- `ScanOutcome(lines, matches, spots, framed, spot)`. `MatchScannedText.withBoxes(lines, frame)`: 틀 안 한글 → 그 줄만(framed), 없으면 가장 가까운 간판(`forSpot`), 틀 없음 → 전체. `forSpot(all, spot)`: 그 간판 줄만 읽고 번호는 유지.
+- 포트 `TextReader.readLines(bitmap, rotation)`(기본 구현은 위치 없음). `MlKitTextReader`는 `Text.Line.boundingBox`를 바로 선(회전 적용) 사진 크기로 나눠 비율로.
+- `ScanViewModel`: `read(bitmap, rotation, frame?)`, `selectSpot(n)`, `focus`(틀 또는 고른 간판 상자) — `askAi`는 `crop(photo, focus)`(상하좌우 15% 여백)만 JPEG로. 사진은 결과가 보이는 동안 메모리에만. `ScanUi.Done(outcome, photo)`(간판 2개 이상일 때만 사진).
+- `ScanScreen`: `Viewfinder`가 `onGloballyPositioned`로 틀의 위치(px)를 알려 주고 촬영 시 `FrameMapper`로 사진 좌표. 결과 위 `PhotoSpots`(사진 + 상자 + 48dp 번호 버튼, 접근성 "Sign n: …", 선택 표시). AI 안내는 부분 전송이면 `ai.noteCrop`.
+- 측정: `app/src/test/resources/multi_sign_eval.json` — 앱 간판 사진 4장(2×2) 또는 6장(3×2)을 붙인 합성 60장, RapidOCR(PP-OCRv5 한국어 mobile) 줄과 상자, 사진 단독 OCR(`alone`). `MultiSignScanTest`: 번호 고르기 ≥ 85%(현재 87%), 틀 ≥ 75%(80%), 섞인 번호 ≤ 5%(1.7%), 사진에 없는 간판 확답 ≤ 1%(0.7%). 만드는 도구는 개발 PC 쪽(앱에 없음).
+- 프로토타입: `SCAN_SAMPLES`의 '상가' 표본 — `ARCADE`(앱 `SignSpots` 결과를 `CoreScreensShots.scanMulti`가 출력)로 같은 번호 상자.
+

@@ -67,11 +67,60 @@ class ScanTest {
         assertEquals(ScanUi.Failed, vm.state.first { it != ScanUi.Reading && it != ScanUi.Aiming })
     }
 
-    private fun show(state: ScanUi, allowed: Boolean = true, onOpen: (SignId) -> Unit = {}, onSay: (String) -> Unit = {}, onAllow: () -> Unit = {}) =
+    // ---- v1.17 FR-204: many signs on one photo ----
+    private val arcade = listOf(
+        com.signswipe.core.domain.scan.OcrLine("온누리약국", com.signswipe.core.domain.scan.Area(0.05f, 0.40f, 0.35f, 0.50f)),
+        com.signswipe.core.domain.scan.OcrLine("GS25 편의점", com.signswipe.core.domain.scan.Area(0.60f, 0.40f, 0.95f, 0.50f)),
+    )
+
+    @Test fun `FR-204 the aiming frame reads the sign inside it and the photo keeps numbered signs`() = runTest {
+        val vm = ScanViewModel(t.textReader, t.container.matchScan, { null })
+        t.ocrBoxes = arcade
+        vm.read(photo, 0, frame = com.signswipe.core.domain.scan.Area(0.55f, 0.3f, 1f, 0.6f))
+        val done = assertIs<ScanUi.Done>(vm.state.first { it is ScanUi.Done })
+        assertTrue(done.outcome.framed)
+        assertEquals(listOf(id("편의점")), done.outcome.found.map { it.sign.id })
+        assertEquals(2, done.outcome.spots.size)
+        assertTrue(done.photo != null, "the photo stays in memory for the numbered boxes")
+        vm.selectSpot(1)
+        val one = assertIs<ScanUi.Done>(vm.state.value)
+        assertEquals(1, one.outcome.spot)
+        assertEquals(listOf(id("약국")), one.outcome.found.map { it.sign.id })
+    }
+
+    @Test fun `FR-204 asking AI about one numbered sign sends only that part of the photo`() = runTest {
+        val sent = mutableListOf<Bitmap>()
+        val vm = ScanViewModel(t.textReader, t.container.matchScan, { null }, t.container.explainWithAi, t.container.aiStatus, { com.signswipe.core.domain.model.Lang.EN }, { b -> sent += b; byteArrayOf(9) })
+        t.aiKeys.key = "k".repeat(30)
+        t.ocrBoxes = listOf(
+            com.signswipe.core.domain.scan.OcrLine("왕만두", com.signswipe.core.domain.scan.Area(0.05f, 0.40f, 0.35f, 0.50f)),
+            com.signswipe.core.domain.scan.OcrLine("행복분식", com.signswipe.core.domain.scan.Area(0.60f, 0.40f, 0.95f, 0.50f)),
+        )
+        val big = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888)
+        vm.read(big, 0)
+        vm.state.first { it is ScanUi.Done }
+        vm.selectSpot(2)
+        vm.ai.first { it is AiUi.Ready }
+        vm.askAi()
+        vm.ai.first { it is AiUi.Answered }
+        val crop = sent.single()
+        assertTrue(crop.width < 120 && crop.height < 80, "only the sign's part: ${crop.width}x${crop.height}")
+    }
+
+    @Test fun `FR-204 numbered boxes on the photo pick a sign`() {
+        var picked: Int? = null
+        val out = t.container.matchScan.withBoxes(arcade, null)
+        show(ScanUi.Done(out, Bitmap.createBitmap(30, 40, Bitmap.Config.ARGB_8888)), onSpot = { picked = it })
+        compose.onNodeWithText("Signs in this photo").performScrollTo().assertExists()
+        compose.onNodeWithContentDescription("Sign 2: GS25 편의점").performClick()
+        assertEquals(2, picked)
+    }
+
+    private fun show(state: ScanUi, allowed: Boolean = true, onOpen: (SignId) -> Unit = {}, onSay: (String) -> Unit = {}, onAllow: () -> Unit = {}, onSpot: (Int) -> Unit = {}) =
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides t.container) {
                 SignSwipeTheme {
-                    ScanScreen(state, allowed, {}, {}, {}, onAllow, {}, onOpen, onSay) { m -> Box(m.background(Palette.ink)) }
+                    ScanScreen(state, allowed, {}, {}, {}, onAllow, {}, onOpen, onSay, onSpot = onSpot) { m -> Box(m.background(Palette.ink)) }
                 }
             }
         }

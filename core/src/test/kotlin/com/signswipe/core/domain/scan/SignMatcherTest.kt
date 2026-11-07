@@ -123,4 +123,38 @@ class MatchScannedTextTest {
         assertEquals("한강라면", r.hangul)
         assertTrue(match(listOf("SALE 50%")).nothingRead)
     }
+
+    /** v1.17 FR-204: with positions, the frame decides what is read; the whole photo still lists every sign. */
+    @Test fun `FR-204 the aiming frame picks the sign inside it, spots keep the rest`() {
+        val lines = listOf(
+            OcrLine("행복약국", Area(0.05f, 0.4f, 0.35f, 0.5f)),
+            OcrLine("출구", Area(0.6f, 0.4f, 0.9f, 0.5f)),
+        )
+        val framed = match.withBoxes(lines, frame = Area(0.55f, 0.3f, 0.95f, 0.6f))
+        assertTrue(framed.framed)
+        assertEquals(listOf("출구"), framed.lines)
+        assertEquals(listOf("exit"), framed.found.map { it.sign.id.value })
+        assertEquals(listOf("pharm", "exit"), framed.spots.mapNotNull { it.match?.sign?.id?.value })
+    }
+
+    @Test fun `FR-204 a frame that missed reads the nearest sign, a gallery photo reads the whole photo`() {
+        val lines = listOf(OcrLine("행복약국", Area(0.05f, 0.4f, 0.35f, 0.5f)), OcrLine("출구", Area(0.6f, 0.4f, 0.9f, 0.5f)))
+        val missed = match.withBoxes(lines, frame = Area(0.5f, 0.8f, 0.7f, 0.95f))
+        assertFalse(missed.framed)
+        assertEquals(listOf("exit"), missed.found.map { it.sign.id.value }, "not every board on the photo")
+        assertEquals(2, missed.spot)
+        val gallery = match.withBoxes(lines, frame = null)
+        assertFalse(gallery.framed)
+        assertEquals(2, gallery.spots.size)
+    }
+
+    @Test fun `FR-204 choosing a spot reads only that sign`() {
+        val lines = listOf(OcrLine("행복약국", Area(0.05f, 0.4f, 0.35f, 0.5f)), OcrLine("출구", Area(0.6f, 0.4f, 0.9f, 0.5f)))
+        val all = match.withBoxes(lines, frame = null)
+        val one = match.forSpot(all, all.spots.first { it.match?.sign?.id?.value == "pharm" })
+        assertEquals(listOf("행복약국"), one.lines)
+        assertEquals(listOf("pharm"), one.found.map { it.sign.id.value })
+        assertEquals(all.spots, one.spots, "the numbers stay on the photo")
+        assertEquals(1, one.spot)
+    }
 }

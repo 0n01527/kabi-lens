@@ -160,8 +160,18 @@ object SignMatcher {
     }
 }
 
-/** What the camera read and which bundled signs it looks like (FR-140~142). */
-data class ScanOutcome(val lines: List<String>, val matches: List<ScanMatch>) {
+/**
+ * What the camera read and which bundled signs it looks like (FR-140~142).
+ * v1.17 FR-204: [spots] are all the signs on the photo (numbered boxes); [framed] = only the aiming frame was read;
+ * [spot] = the number the learner picked, whose lines are the ones read.
+ */
+data class ScanOutcome(
+    val lines: List<String>,
+    val matches: List<ScanMatch>,
+    val spots: List<SignSpot> = emptyList(),
+    val framed: Boolean = false,
+    val spot: Int? = null,
+) {
     /** v1.16 FR-202: signs whose letters really are in the photo — the only answers shown as "found". */
     val found: List<ScanMatch> get() = matches.filter { it.exact }
 

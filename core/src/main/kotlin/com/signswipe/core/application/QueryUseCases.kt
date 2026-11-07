@@ -110,6 +110,27 @@ class MatchScannedText(private val content: ContentRepository) {
         val clean = lines.map { it.trim() }.filter { it.isNotEmpty() }
         return com.signswipe.core.domain.scan.ScanOutcome(clean, com.signswipe.core.domain.scan.SignMatcher.match(clean, content.signs()))
     }
+
+    /**
+     * v1.17 FR-204: lines with their place on the photo. The lines mostly inside the aiming [frame] are read (one sign out
+     * of many); when the frame holds no Hangul — or there is no frame (gallery) — the whole photo is read. Either way
+     * every sign on the photo is kept as a numbered spot.
+     */
+    fun withBoxes(lines: List<com.signswipe.core.domain.scan.OcrLine>, frame: com.signswipe.core.domain.scan.Area?): com.signswipe.core.domain.scan.ScanOutcome {
+        val clean = lines.map { it.copy(text = it.text.trim()) }.filter { it.text.isNotEmpty() }
+        val spots = com.signswipe.core.domain.scan.SignSpots.locate(clean, content.signs())
+        val inFrame = frame?.let { com.signswipe.core.domain.scan.ScanFocus.inside(clean, it) }
+            ?.takeIf { f -> com.signswipe.core.domain.scan.SignMatcher.hangul(f.joinToString("") { it.text }).isNotEmpty() }
+        if (inFrame != null) return invoke(inFrame.map { it.text }).copy(spots = spots, framed = true)
+        // the frame missed: read the sign closest to where it was aimed, not every board on the photo
+        val nearest = frame?.let { f -> com.signswipe.core.domain.scan.ScanFocus.nearest(spots, f) }
+        if (nearest != null && spots.size > 1) return forSpot(invoke(emptyList()).copy(spots = spots), nearest)
+        return invoke(clean.map { it.text }).copy(spots = spots)
+    }
+
+    /** v1.17 FR-204: the learner tapped spot [s] — read only that sign, keep the numbers on the photo. */
+    fun forSpot(all: com.signswipe.core.domain.scan.ScanOutcome, s: com.signswipe.core.domain.scan.SignSpot): com.signswipe.core.domain.scan.ScanOutcome =
+        invoke(s.lines).copy(spots = all.spots, framed = false, spot = s.number)
 }
 
 /** v1.9 (FR-172): the learner's age range and the courses recommended for it, in the profile's order. */

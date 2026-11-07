@@ -9,6 +9,8 @@ import android.os.Build
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.signswipe.core.domain.scan.Area
+import com.signswipe.core.domain.scan.OcrLine
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -16,6 +18,9 @@ import kotlin.coroutines.resumeWithException
 /** Port for v1.5 FR-140: reads the lines of text in a photo. Tests use a fake; the app uses ML Kit. */
 fun interface TextReader {
     suspend fun read(bitmap: Bitmap, rotationDegrees: Int): List<String>
+
+    /** v1.17 FR-204: the same lines with where they are in the upright photo (fractions); readers that can't tell give none. */
+    suspend fun readLines(bitmap: Bitmap, rotationDegrees: Int): List<OcrLine> = read(bitmap, rotationDegrees).map { OcrLine(it) }
 }
 
 /**
@@ -25,9 +30,21 @@ fun interface TextReader {
 class MlKitTextReader : TextReader {
     private val client by lazy { TextRecognition.getClient(KoreanTextRecognizerOptions.Builder().build()) }
 
-    override suspend fun read(bitmap: Bitmap, rotationDegrees: Int): List<String> = suspendCancellableCoroutine { cont ->
+    override suspend fun read(bitmap: Bitmap, rotationDegrees: Int): List<String> = readLines(bitmap, rotationDegrees).map { it.text }
+
+    /** ML Kit gives each line's box in the upright image (rotation already applied), so it is divided by the upright size. */
+    override suspend fun readLines(bitmap: Bitmap, rotationDegrees: Int): List<OcrLine> = suspendCancellableCoroutine { cont ->
+        val turned = rotationDegrees % 180 != 0
+        val w = (if (turned) bitmap.height else bitmap.width).toFloat()
+        val h = (if (turned) bitmap.width else bitmap.height).toFloat()
         client.process(InputImage.fromBitmap(bitmap, rotationDegrees))
-            .addOnSuccessListener { text -> cont.resume(text.textBlocks.flatMap { b -> b.lines.map { it.text } }) }
+            .addOnSuccessListener { text ->
+                cont.resume(
+                    text.textBlocks.flatMap { b ->
+                        b.lines.map { l -> OcrLine(l.text, l.boundingBox?.let { r -> Area(r.left / w, r.top / h, r.right / w, r.bottom / h) }) }
+                    },
+                )
+            }
             .addOnFailureListener { cont.resumeWithException(it) }
     }
 }

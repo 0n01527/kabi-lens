@@ -33,7 +33,14 @@ class TestContainer(onboardingDone: Boolean = true, splashMillis: Long = 1_000) 
     /** What the fake camera OCR "reads" next (v1.5 FR-140). */
     var ocrLines: List<String> = emptyList()
     var ocrFails = false
-    val textReader = com.signswipe.app.adapter.ocr.TextReader { _, _ -> if (ocrFails) error("ocr failed") else ocrLines }
+    /** v1.17 FR-204: lines with their place on the photo; when set they win over [ocrLines]. */
+    var ocrBoxes: List<com.signswipe.core.domain.scan.OcrLine>? = null
+    val textReader = object : com.signswipe.app.adapter.ocr.TextReader {
+        override suspend fun read(bitmap: android.graphics.Bitmap, rotationDegrees: Int): List<String> =
+            readLines(bitmap, rotationDegrees).map { it.text }
+        override suspend fun readLines(bitmap: android.graphics.Bitmap, rotationDegrees: Int): List<com.signswipe.core.domain.scan.OcrLine> =
+            if (ocrFails) error("ocr failed") else ocrBoxes ?: ocrLines.map { com.signswipe.core.domain.scan.OcrLine(it) }
+    }
     // v1.10 AI fakes: no real key store (Robolectric has no Android Keystore) and no network.
     val aiKeys = FakeAiKeys()
     val aiUsage = FakeAiUsage()

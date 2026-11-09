@@ -25,6 +25,16 @@ class LocaleAndReminderTest {
         assertEquals(Lang.EN, LocaleResolver.resolve(null, listOf("ko-KR"), supported)) // LR-02: Korean users get English
     }
 
+    /** v1.17.1 (LR-02): the app is for visitors — a Korean phone opens in English even though the Korean
+     *  developer UI is in the language list; Korean is only shown when someone picks it in Profile. */
+    @Test fun `LR-02 a Korean device opens in English even with the Korean developer UI supported`() {
+        val all = listOf(Lang.EN, Lang.JA, Lang.ZH, Lang.ZH_TW, Lang.KO)
+        assertEquals(Lang.EN, LocaleResolver.resolve(null, listOf("ko-KR"), all))
+        assertEquals(Lang.EN, LocaleResolver.resolve(null, listOf("ko-KR", "en-US"), all))
+        assertEquals(Lang.JA, LocaleResolver.resolve(null, listOf("ko-KR", "ja-JP"), all))
+        assertEquals(Lang.KO, LocaleResolver.resolve(Lang.KO, listOf("en-US"), all), "picking Korean on purpose still works")
+    }
+
     @Test fun `TC-I07 the user's choice wins over the device`() =
         assertEquals(Lang.EN, LocaleResolver.resolve(Lang.EN, listOf("ja-JP"), supported))
 

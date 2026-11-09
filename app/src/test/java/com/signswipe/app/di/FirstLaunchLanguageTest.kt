@@ -17,6 +17,12 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34])
 class FirstLaunchLanguageTest {
+    /**
+     * Returns the language the screens are drawn in: the per-app locale when the app set one, else the phone's own
+     * first language when the app has strings for it (values-ko exists for the developer UI), else the default English.
+     * v1.17.2: found on the real phone — 1.17.1 saved English but never set the app locale, so a Korean phone still
+     * drew every screen from values-ko.
+     */
     private fun firstLaunch(vararg device: String): Lang {
         val t = TestContainer(onboardingDone = false)
         t.locale.device = device.toList()
@@ -24,6 +30,8 @@ class FirstLaunchLanguageTest {
             assertTrue(Lang.KO in t.container.content.languages(), "the Korean developer UI is bundled")
             val lang = t.container.syncLanguage()
             assertEquals(lang, t.settings.load()?.lang, "the first-launch language is saved")
+            val shown = t.locale.current() ?: Lang.of(device.first()).takeIf { it in t.container.content.languages() } ?: Lang.EN
+            assertEquals(lang, shown, "the screens are drawn in the saved language")
             lang
         }
     }

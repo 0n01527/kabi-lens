@@ -554,7 +554,14 @@ private fun PhotoSpots(photo: android.graphics.Bitmap, outcome: ScanOutcome, onS
             val w = maxWidth
             val h = maxHeight
             androidx.compose.foundation.Image(image, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds)
-            outcome.spots.forEach { s ->
+            // v1.17.3: numbers whose circles would overlap are moved apart (a busy arcade photo hid 5 under 7)
+            val badges = remember(outcome.spots, w, h) {
+                spreadBadges(
+                    outcome.spots.map { s -> (w * s.box.left - 12.dp).value to (h * s.box.top - 12.dp).value },
+                    width = (w - 48.dp).coerceAtLeast(0.dp).value, height = (h - 48.dp).coerceAtLeast(0.dp).value, gap = 30f,
+                )
+            }
+            outcome.spots.forEachIndexed { idx, s ->
                 val picked = outcome.spot == s.number
                 val color = when {
                     s.match?.exact == true -> Palette.known
@@ -567,8 +574,8 @@ private fun PhotoSpots(photo: android.graphics.Bitmap, outcome: ScanOutcome, onS
                         .border(if (picked) 4.dp else 2.dp, color, RoundedCornerShape(6.dp)),
                 )
                 // the number: a 48dp touch target centred on the box's top-left corner, kept inside the photo
-                val bx = (w * s.box.left - 24.dp + 12.dp).coerceIn(0.dp, (w - 48.dp).coerceAtLeast(0.dp))
-                val by = (h * s.box.top - 24.dp + 12.dp).coerceIn(0.dp, (h - 48.dp).coerceAtLeast(0.dp))
+                val bx = badges[idx].first.dp
+                val by = badges[idx].second.dp
                 Box(
                     Modifier.offset(x = bx, y = by).size(48.dp)
                         .semantics { contentDescription = label; selected = picked }
@@ -584,4 +591,24 @@ private fun PhotoSpots(photo: android.graphics.Bitmap, outcome: ScanOutcome, onS
             }
         }
     }
+}
+
+/**
+ * v1.17.3: top-left corners (dp) of the number badges, in spot order. Each starts at its box's corner (clamped to the
+ * photo); one that would sit within [gap] of a number already placed is moved to the nearest free place around it.
+ */
+internal fun spreadBadges(points: List<Pair<Float, Float>>, width: Float, height: Float, gap: Float): List<Pair<Float, Float>> {
+    val placed = mutableListOf<Pair<Float, Float>>()
+    fun free(p: Pair<Float, Float>) = placed.all { q -> kotlin.math.hypot(p.first - q.first, p.second - q.second) >= gap }
+    fun clamp(x: Float, y: Float) = x.coerceIn(0f, width.coerceAtLeast(0f)) to y.coerceIn(0f, height.coerceAtLeast(0f))
+    val dirs = listOf(1f to 0f, 0f to 1f, -1f to 0f, 0f to -1f, 1f to 1f, -1f to 1f, 1f to -1f, -1f to -1f)
+    points.forEach { (x0, y0) ->
+        val start = clamp(x0, y0)
+        val spot = if (free(start)) start else {
+            (1..4).asSequence().flatMap { k -> dirs.asSequence().map { (dx, dy) -> clamp(start.first + dx * gap * k, start.second + dy * gap * k) } }
+                .firstOrNull { free(it) } ?: start
+        }
+        placed += spot
+    }
+    return placed
 }

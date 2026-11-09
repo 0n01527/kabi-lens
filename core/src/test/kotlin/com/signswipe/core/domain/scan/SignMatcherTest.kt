@@ -16,6 +16,8 @@ class SignMatcherTest {
         TestSigns.sign("trans", hangul = "갈아타는 곳"),
         TestSigns.sign("mak", hangul = "막국수"),
         TestSigns.sign("kalshop", hangul = "칼국수집"),
+        TestSigns.sign("toilet", hangul = "화장실"),
+        TestSigns.sign("cosm", hangul = "화장품"),
     )
     private fun ids(r: List<ScanMatch>) = r.map { it.sign.id.value }
 
@@ -104,6 +106,19 @@ class SignMatcherTest {
     @Test fun `hangul text helper keeps only syllables`() {
         assertEquals("편의점", SignMatcher.hangul("CU 편의점 24h!"))
     }
+    /**
+     * v1.17.3 (real phone, S25 Ultra): the phone's OCR read the restroom sign "전통 화장실" as "전통 화장" — the last
+     * syllable was cut off at the edge of its box. A word that is the start of a longer sign (2 of 3 syllables or more)
+     * is now a guess, never an answer: "화장실? 화장품?" — 화장 alone never reads as a confident 화장실.
+     */
+    @Test fun `v1_17_3 a sign cut off at the end is a guess, not an answer`() {
+        val r = SignMatcher.match(listOf("전통 화장", "Tradition Toilet"), signs)
+        assertTrue(r.isNotEmpty() && r.none { it.exact }, "a guess, not an answer: $r")
+        assertTrue("toilet" in ids(r))
+        assertTrue("conv" in ids(SignMatcher.match(listOf("편의"), signs)), "편의 → 편의점?")
+        assertTrue(SignMatcher.match(listOf("화"), signs).isEmpty(), "one syllable is too little")
+        assertTrue(SignMatcher.match(listOf("화장 실습실"), signs).none { it.exact && it.sign.id.value == "toilet" })
+    }
 }
 
 class MatchScannedTextTest {
@@ -156,5 +171,21 @@ class MatchScannedTextTest {
         assertEquals(listOf("pharm"), one.found.map { it.sign.id.value })
         assertEquals(all.spots, one.spots, "the numbers stay on the photo")
         assertEquals(1, one.spot)
+    }
+
+    /**
+     * v1.17.3 (real phone): "We read" under a photo with numbered signs showed the board noise too
+     * ("708-1s0E이 주가니다 갈아타는 곳 Transfer 과건가D ..."). It now shows the signs on the photo, in number order;
+     * the noise is still not thrown away for matching.
+     */
+    @Test fun `v1_17_3 We read lists the signs on the photo, not the small print around them`() {
+        val lines = listOf(
+            OcrLine("행복약국", Area(0.05f, 0.40f, 0.35f, 0.50f)),
+            OcrLine("과건가D", Area(0.40f, 0.70f, 0.46f, 0.72f)),
+            OcrLine("출구", Area(0.60f, 0.40f, 0.90f, 0.50f)),
+        )
+        val gallery = match.withBoxes(lines, frame = null)
+        assertEquals(listOf("행복약국", "출구"), gallery.lines)
+        assertEquals(setOf("pharm", "exit"), gallery.found.map { it.sign.id.value }.toSet())
     }
 }

@@ -17,7 +17,8 @@ data class ScanMatch(val sign: Sign, val score: Double, val exact: Boolean)
  * - otherwise the closest window of the text is compared jamo by jamo (one misread jamo is forgiven),
  *   scoring at most 0.85 so a verbatim hit always ranks first. Only about one jamo per 8 may differ, so
  *   칼국수 is not taken for 막국수;
- * - a shop-type sign ending in 집 also matches its food word alone (손칼국수 → 칼국수집), as a guess (v1.16).
+ * - a shop-type sign ending in 집 also matches its food word alone (손칼국수 → 칼국수집), as a guess (v1.16);
+ * - a line ending in the start of a sign (화장 → 화장실), as the phone's OCR sometimes cuts the last syllable, is a guess (v1.17.3).
  *
  * v1.16 FR-202 (accuracy): only verbatim hits are reported as "found". A jamo-close (fuzzy) hit is only a guess:
  * the screen asks "is it this?" and offers the AI check, so a misread never shows up as a confident answer.
@@ -124,8 +125,20 @@ object SignMatcher {
         val stem = target.removeSuffix("집").takeIf { it != target && it.length >= 2 }
         if (stem != null && words.any { ws -> ws.any { it.contains(stem) } }) return 0.86 to false
         if (target.length < 2) return null
-        return candidates.mapNotNull { fuzzy(target, it) }.maxOrNull()?.let { it * 0.85 to false }
+        candidates.mapNotNull { fuzzy(target, it) }.maxOrNull()?.let { return it * 0.85 to false }
+        // v1.17.3: the phone's OCR can drop a sign's last syllable at the edge of its box (전통 화장실 → 전통 화장)
+        return if (cutOff(target, words)) 0.80 to false else null
     }
+
+    /**
+     * v1.17.3: a line ends with the start of [target] — two thirds of it or more, at least two syllables
+     * (화장 → 화장실, 편의 → 편의점). Only ever a guess: 화장 could as well be 화장품.
+     */
+    private fun cutOff(target: String, words: List<List<String>>): Boolean =
+        target.length >= 3 && words.any { ws ->
+            val w = ws.lastOrNull() ?: return@any false
+            w.length >= 2 && w.length < target.length && w.length * 3 >= target.length * 2 && target.startsWith(w)
+        }
 
     /** Best jamo similarity between [target] and any window of [text] of about the same length, if close enough. */
     private fun fuzzy(target: String, text: String): Double? {

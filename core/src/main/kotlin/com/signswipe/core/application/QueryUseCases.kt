@@ -125,7 +125,9 @@ class MatchScannedText(private val content: ContentRepository) {
         // the frame missed: read the sign closest to where it was aimed, not every board on the photo
         val nearest = frame?.let { f -> com.signswipe.core.domain.scan.ScanFocus.nearest(spots, f) }
         if (nearest != null && spots.size > 1) return forSpot(invoke(emptyList()).copy(spots = spots), nearest)
-        return invoke(clean.map { it.text }).copy(spots = spots)
+        // v1.17.3: with numbered signs, "We read" lists those signs (in number order), not the small print around them
+        val whole = invoke(clean.map { it.text })
+        return (if (spots.size >= 2) whole.copy(lines = spots.flatMap { it.lines }) else whole).copy(spots = spots)
     }
 
     /** v1.17 FR-204: the learner tapped spot [s] — read only that sign, keep the numbers on the photo. */

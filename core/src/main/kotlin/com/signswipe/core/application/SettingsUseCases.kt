@@ -119,8 +119,13 @@ class SyncLanguage(
                 stored
             }
             else -> {
-                val resolved = LocaleResolver.resolve(null, appLocale.deviceLanguageTags(), supported)
+                val tags = appLocale.deviceLanguageTags()
+                val resolved = LocaleResolver.resolve(null, tags, supported)
                 settings.save(s.copy(lang = resolved))
+                // v1.17.2: the screens follow the phone language unless the app sets its own. A Korean phone would draw
+                // them from values-ko (the developer UI), so set the app language whenever it differs from the phone's.
+                val phone = tags.firstOrNull()?.let(Lang::of)?.takeIf { it in supported }
+                if (phone != resolved) appLocale.apply(resolved)
                 resolved
             }
         }

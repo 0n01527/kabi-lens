@@ -45,15 +45,33 @@ object SignSpots {
     fun locate(lines: List<OcrLine>, signs: List<Sign>): List<SignSpot> {
         val placed = lines.filter { it.box != null && it.box.size > 0f }
         if (placed.isEmpty()) return emptyList()
-        val groups = group(placed).filter { g -> g.any { SignMatcher.hangul(it.text).isNotEmpty() } }
-        val boxes = groups.map { g -> g.map { it.box!! }.reduce(Area::union) }
-        val biggest = groups.indices.sortedByDescending { boxes[it].size }.take(MAX)
-        return readingOrder(biggest.map { boxes[it] }).mapIndexed { n, k ->
-            val g = groups[biggest[k]]
+        val tallest = placed.maxOf { it.box!!.height }
+        val found = group(placed).filter { g -> g.any { SignMatcher.hangul(it.text).isNotEmpty() } }.map { g ->
             val text = g.sortedWith(compareBy({ it.box!!.top }, { it.box!!.left })).map { it.text }
-            SignSpot(n + 1, boxes[biggest[k]], text, SignMatcher.match(text, signs))
+            Triple(g, text, SignMatcher.match(text, signs))
+        }.filter { (g, text, matches) -> matches.isNotEmpty() || looksLikeASign(g, text, tallest) }
+        val boxes = found.map { (g) -> g.map { it.box!! }.reduce(Area::union) }
+        val biggest = found.indices.sortedByDescending { boxes[it].size }.take(MAX)
+        return readingOrder(biggest.map { boxes[it] }).mapIndexed { n, k ->
+            val (_, text, matches) = found[biggest[k]]
+            SignSpot(n + 1, boxes[biggest[k]], text, matches)
         }
     }
+
+    /**
+     * v1.17.3 (real phone): the phone's OCR also reads small print and blur around the signs (a departures board, a
+     * reflection) as Hangul-looking noise. Text that matches no bundled sign is a spot only when it looks like a sign:
+     * its letters are at least [MIN_HEIGHT] of the tallest line on the photo and mostly Hangul (digits aside).
+     */
+    private fun looksLikeASign(g: List<OcrLine>, text: List<String>, tallest: Float): Boolean {
+        val joined = text.joinToString("")
+        val letters = joined.count { it.isLetter() }
+        val hangul = SignMatcher.hangul(joined).length
+        return g.maxOf { it.box!!.height } >= MIN_HEIGHT * tallest && letters > 0 && hangul >= MIN_HANGUL * letters
+    }
+
+    private const val MIN_HEIGHT = 0.4f
+    private const val MIN_HANGUL = 0.6f
 
     /** Union of lines that touch as parts of one sign (see [together]). */
     private fun group(lines: List<OcrLine>): List<List<OcrLine>> {

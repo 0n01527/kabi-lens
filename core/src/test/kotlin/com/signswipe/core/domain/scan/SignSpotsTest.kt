@@ -80,4 +80,23 @@ class SignSpotsTest {
         assertEquals(0.375f, cropped.top, 0.001f)
         assertEquals(0.625f, cropped.bottom, 0.001f)
     }
+
+    /**
+     * v1.17.3 (real phone): the phone's OCR also reads the small, blurred print around the signs — a departures board,
+     * a reflection — as Hangul-looking noise ("과건가D", "708-1s0E이 주가니다"). Those became extra numbers on the photo
+     * and pushed the real ones aside. A spot that matches no sign is kept only when it is a real sign: as big as the
+     * signs around it (at least 40% of the tallest line) and mostly Hangul.
+     */
+    @Test fun `v1_17_3 small or garbled text that matches nothing is not a numbered spot`() {
+        val photo = listOf(
+            line("갈아타는 곳", 0.10f, 0.10f, 0.40f, 0.16f),          // a sign in the app
+            line("왕만두", 0.55f, 0.60f, 0.85f, 0.67f),               // a big shop name not in the app: kept
+            line("과건가D", 0.15f, 0.35f, 0.22f, 0.37f),              // small print on a departures board
+            line("708-1s0E이 주가니다", 0.30f, 0.40f, 0.45f, 0.42f),   // small and garbled
+            line("CU 24 OPEN 이", 0.55f, 0.20f, 0.90f, 0.27f),        // big but hardly Hangul
+        )
+        val spots = SignSpots.locate(photo, signs + TestSigns.sign("trans", hangul = "갈아타는 곳"))
+        assertEquals(listOf("갈아타는 곳", "왕만두"), spots.map { it.lines.joinToString(" ") })
+        assertEquals(listOf(1, 2), spots.map { it.number })
+    }
 }

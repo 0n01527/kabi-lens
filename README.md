@@ -14,6 +14,18 @@
 | 언어 | 영어, 일본어, 중국어 간체(v1.4), 중국어 번체(대만식, v1.12), 한국어 (개발자 버전, v1.14.1 — UI만 한국어, 간판 설명은 영어). 언어마다 테마 색(v1.6: 서울 하늘·사쿠라·등롱 빨강, v1.12: 비취). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
 | 테스트 | JUnit + Robolectric + Compose UI Test, 685개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
+## 중간 프로젝트 제출 자료 (2026.11.11 발표)
+
+| 자료 | 링크 |
+|---|---|
+| 개발 과정 기록 (타임라인·개발 방식) | [docs/DEV_JOURNEY.md](docs/DEV_JOURNEY.md) |
+| 발표 PPT · 대본 · 슬라이드 | [presentation/](presentation) |
+| 실기기 시연 영상 (갤럭시 S25 Ultra) | [demo/KabiLens_시연영상.mp4](demo/KabiLens_시연영상.mp4) |
+| 최종 앱 APK v1.19.6 | [release/](release) |
+| 버전별 코드 리뷰 기록 (v1.19.6까지) | [docs/CODE_REVIEW_LOG.md](docs/CODE_REVIEW_LOG.md) |
+
+> 이 저장소의 코드는 v1.17.3까지예요. v1.18 ~ v1.19.6은 작업 공간 초기화로 코드가 남지 않아, 변경 내용은 코드 리뷰 기록으로, 동작은 최종 APK와 시연 영상으로 확인할 수 있어요. 자세한 내용은 [개발 과정 기록](docs/DEV_JOURNEY.md#알려-두는-점-v118--v1196-코드)에 있어요.
+
 ## 문서
 
 - [PRD + SRS v1.17](docs/PRD_SRS.md)
@@ -21,6 +33,7 @@
 - [구현 설계서](docs/DESIGN.md)
 - [v2 디자인 명세 (Instagram·KakaoTalk·Woori 참고, v1.8부터 앱에 적용)](docs/REDESIGN_V2.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
+- [개발 과정 기록](docs/DEV_JOURNEY.md)
 - [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
 - [HTML 대조 체크리스트](docs/HTML_PARITY.md)

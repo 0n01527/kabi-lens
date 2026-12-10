@@ -9,9 +9,11 @@
 |---|---|
 | 하루하루의 작업 | 커밋 기록 (`git log`, 커밋 약 660개, 기능 단위로 잘게 나눔) |
 | 버전별 작업 단위 | 브랜치 70여 개 (`phase-1` ~ `phase-30`, `v1.1-design` ~ `v1.17.3-prototype`) — 모두 `--no-ff`로 main에 병합해 갈래가 그대로 보여요 |
+| 버전마다 들어간 커밋 전체 | [VERSION_HISTORY.md](VERSION_HISTORY.md) — 병합 73번, 커밋 541개를 버전별로 정리 |
 | 버전마다 무엇을 왜 고쳤는지 | [CODE_REVIEW_LOG.md](CODE_REVIEW_LOG.md) — 요청 → 재현 → 수정 → 검증 순서로 기록 |
 | 처음 기획 | [PRD_SRS.md](PRD_SRS.md), [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md) |
 | 설계와 구현 계획 | [DESIGN.md](DESIGN.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [TRACEABILITY.md](TRACEABILITY.md) |
+| 버전 태그 | GitHub의 Tags 목록 — 병합 지점마다 `v1.x` 태그 |
 | 발표 자료·시연 영상·최종 앱 | [`presentation/`](../presentation), [`demo/`](../demo), [`release/`](../release) |
 
 ## 개발 방식 (AI와 대화하며 개발한 규칙)

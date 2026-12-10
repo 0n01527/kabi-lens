@@ -18,8 +18,10 @@
 
 | 자료 | 링크 |
 |---|---|
+| 중간 발표 자료 PDF | [presentation/KabiLens_중간발표.pdf](presentation/KabiLens_중간발표.pdf) |
 | 개발 과정 기록 (타임라인·개발 방식) | [docs/DEV_JOURNEY.md](docs/DEV_JOURNEY.md) |
-| 발표 PPT · 대본 · 슬라이드 | [presentation/](presentation) |
+| 버전별 전체 수정 내역 (모든 커밋) | [docs/VERSION_HISTORY.md](docs/VERSION_HISTORY.md) |
+| 발표 PPT · 대본 · 슬라이드 이미지 | [presentation/](presentation) |
 | 실기기 시연 영상 (갤럭시 S25 Ultra) | [demo/KabiLens_시연영상.mp4](demo/KabiLens_시연영상.mp4) |
 | 최종 앱 APK v1.19.6 | [release/](release) |
 | 버전별 코드 리뷰 기록 (v1.19.6까지) | [docs/CODE_REVIEW_LOG.md](docs/CODE_REVIEW_LOG.md) |
@@ -34,6 +36,7 @@
 - [v2 디자인 명세 (Instagram·KakaoTalk·Woori 참고, v1.8부터 앱에 적용)](docs/REDESIGN_V2.md)
 - [구현 계획서(30 Phase)](docs/IMPLEMENTATION_PLAN.md)
 - [개발 과정 기록](docs/DEV_JOURNEY.md)
+- [버전별 전체 수정 내역](docs/VERSION_HISTORY.md)
 - [Phase별·버전별 코드 리뷰 기록](docs/CODE_REVIEW_LOG.md)
 - [요구사항 추적 매트릭스](docs/TRACEABILITY.md)
 - [HTML 대조 체크리스트](docs/HTML_PARITY.md)

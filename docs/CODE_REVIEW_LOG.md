@@ -201,3 +201,8 @@
 - 변경: 최종 문서(v1.19.6 기준)와 개발 과정 기록(DEV_JOURNEY), 발표 자료, 시연 영상, 최종 APK를 저장소에 추가. README에 제출 자료 표와 코드 범위 안내 추가.
 - 점검: 전체 기록(모든 브랜치·커밋)에서 API 키·토큰·개인 키·서명 비밀번호 패턴 검색 → 실제 값 없음(`storePassword=비밀번호` 같은 안내용 예시만). `.env`·`local.properties`·`key.properties`·`*.jks` 커밋 이력 없음. 거리 사진 원본 미포함.
 - 결과: 코드 변경 없음, 문서·자료만 추가.
+
+## submission-pdf-history (2026-12-11)
+- 요청: 과제 제출(발표 자료 PDF + 공개 GitHub 링크)용으로 모든 수정 사항과 과정이 보이게.
+- 변경: 중간 발표 PDF 추가, `git log`에서 버전별 전체 커밋 목록(VERSION_HISTORY.md) 생성, 병합 지점마다 버전 태그, README·DEV_JOURNEY에 안내 추가.
+- 점검: 추가한 PDF·문서에 API 키·토큰 패턴 없음. 코드 변경 없음.

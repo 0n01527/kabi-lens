@@ -21,12 +21,14 @@
 | 중간 발표 자료 PDF | [presentation/KabiLens_중간발표.pdf](presentation/KabiLens_중간발표.pdf) |
 | 개발 과정 기록 (타임라인·개발 방식) | [docs/DEV_JOURNEY.md](docs/DEV_JOURNEY.md) |
 | 버전별 전체 수정 내역 (모든 커밋) | [docs/VERSION_HISTORY.md](docs/VERSION_HISTORY.md) |
+| v1.17.4~v1.19.6 버전별 기록 | [docs/versions/](docs/versions) |
+| 발표 전후 과정 (실기기 검사·발표 준비·예상 질문·GitHub 공개) | [docs/process/](docs/process) |
 | 발표 PPT · 대본 · 슬라이드 이미지 | [presentation/](presentation) |
 | 실기기 시연 영상 (갤럭시 S25 Ultra) | [demo/KabiLens_시연영상.mp4](demo/KabiLens_시연영상.mp4) |
 | 최종 앱 APK v1.19.6 | [release/](release) |
 | 버전별 코드 리뷰 기록 (v1.19.6까지) | [docs/CODE_REVIEW_LOG.md](docs/CODE_REVIEW_LOG.md) |
 
-> 이 저장소의 코드는 v1.17.3까지예요. v1.18 ~ v1.19.6은 작업 공간 초기화로 코드가 남지 않아, 변경 내용은 코드 리뷰 기록으로, 동작은 최종 APK와 시연 영상으로 확인할 수 있어요. 자세한 내용은 [개발 과정 기록](docs/DEV_JOURNEY.md#알려-두는-점-v118--v1196-코드)에 있어요.
+> 이 저장소의 코드는 v1.17.3까지예요. v1.17.4 ~ v1.19.6은 작업 공간 초기화로 코드가 남지 않아, 변경 내용은 버전별 기록 브랜치(`record/<버전>`)와 코드 리뷰 기록으로, 동작은 최종 APK와 시연 영상으로 확인할 수 있어요. 자세한 내용은 [개발 과정 기록](docs/DEV_JOURNEY.md#알려-두는-점-v118--v1196-코드)에 있어요.
 
 ## 문서
 

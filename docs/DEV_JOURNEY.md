@@ -10,6 +10,8 @@
 | 하루하루의 작업 | 커밋 기록 (`git log`, 커밋 약 660개, 기능 단위로 잘게 나눔) |
 | 버전별 작업 단위 | 브랜치 70여 개 (`phase-1` ~ `phase-30`, `v1.1-design` ~ `v1.17.3-prototype`) — 모두 `--no-ff`로 main에 병합해 갈래가 그대로 보여요 |
 | 버전마다 들어간 커밋 전체 | [VERSION_HISTORY.md](VERSION_HISTORY.md) — 병합 73번, 커밋 541개를 버전별로 정리 |
+| v1.17.4~v1.19.6 버전별 기록 | [versions/](versions) — `record/<버전>` 브랜치로 병합 |
+| 발표 전후 과정(실기기 검사·발표 준비·예상 질문·GitHub 공개) | [process/](process) |
 | 버전마다 무엇을 왜 고쳤는지 | [CODE_REVIEW_LOG.md](CODE_REVIEW_LOG.md) — 요청 → 재현 → 수정 → 검증 순서로 기록 |
 | 처음 기획 | [PRD_SRS.md](PRD_SRS.md), [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md) |
 | 설계와 구현 계획 | [DESIGN.md](DESIGN.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [TRACEABILITY.md](TRACEABILITY.md) |
@@ -43,7 +45,9 @@
 | 11/10 | v1.18~v1.18.2 | 실제 거리 사진으로 읽기 개선, **합성 간판 6,500개로 OCR 실수 패턴 → 교정 규칙** |
 | 11/10 | v1.19~v1.19.2 | 홈 디자인, 지도·조준 틀, 카메라 재점검 |
 | 11/10~11 | v1.19.3~v1.19.6 | 끝말 교정(대줄→대출), 잡글자 제거, AI 읽기 결과 소리, 홈 사진 자연스럽게, 지도 숫자·달력 제거, 남성 성우 음성 수정 |
-| 11/11 | 발표 | 시연 영상 포함 8분 발표 |
+| 11/11 | 발표 | 시연 영상 포함 8분 발표 ([준비 과정](process/02_presentation.md)) |
+| 12/01 | 자소서 | 프로젝트 소재 정리 |
+| 12/09~15 | 제출 준비 | GitHub 공개, 기록 복원, 비밀값 점검 ([과정](process/04_portfolio_and_github.md)) |
 
 ## 숫자로 본 결과
 
@@ -55,5 +59,5 @@
 
 v1.18 ~ v1.19.6(11/10~11, 커밋 약 60개)은 클라우드 작업 공간에서 만든 뒤 노트북으로 옮기기 전에 작업 공간이 초기화되어, **이 저장소의 코드는 v1.17.3까지**예요. 그 이후 버전은 다음으로 확인할 수 있어요.
 
-- 무엇을 왜 바꿨는지: [CODE_REVIEW_LOG.md](CODE_REVIEW_LOG.md)의 v1.17.4 ~ v1.19.6 항목 (최종 문서)
+- 무엇을 왜 바꿨는지: [versions/](versions) 폴더(버전마다 `record/<버전>` 브랜치로 병합)와 [CODE_REVIEW_LOG.md](CODE_REVIEW_LOG.md)
 - 실제 동작: [`release/KabiLens-KL-1.19.6.apk`](../release) (발표에 쓴 최종 앱), [`demo/`](../demo) 시연 영상

@@ -8,11 +8,11 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 1.17.3 (versionCode 28) |
+| 버전 | 저장소 코드 1.17.3 (versionCode 28) · 발표·최종 APK 1.19.6 (아래 '알려 두는 점') |
 | 플랫폼 | Android 8.0(API 26) ~ 15(API 35), Kotlin + Jetpack Compose, 학습은 오프라인(카메라는 간판 읽기용, 인터넷은 선택 기능 "Ask AI"만 HTTPS로) |
 | 구조 | 경량 헥사고날: `:core`(순수 Kotlin 도메인·포트·유스케이스) / `:app`(어댑터·UI·DI) |
 | 언어 | 영어, 일본어, 중국어 간체(v1.4), 중국어 번체(대만식, v1.12), 한국어 (개발자 버전, v1.14.1 — UI만 한국어, 간판 설명은 영어). 언어마다 테마 색(v1.6: 서울 하늘·사쿠라·등롱 빨강, v1.12: 비취). UI 문구는 `content/strings.json` 한 곳, 간판 설명은 `content/signs.json`의 `l10n` |
-| 테스트 | JUnit + Robolectric + Compose UI Test, 685개. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
+| 테스트 | JUnit + Robolectric + Compose UI Test. 이 저장소 코드(v1.17.3) 기준 685개, 발표에서 말한 732개는 최종 v1.19.6 기준. 커버리지(v1.0 측정): core 줄 96.9%, app 줄 94.0% |
 
 ## 중간 프로젝트 제출 자료 (2026.11.11 발표)
 
